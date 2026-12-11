@@ -1616,8 +1616,20 @@
   children:
   - A004-EVT-SCR05-01
   - A004-EVT-SCR05-02
+  - A004-MSG-E-11
+  - A004-EVT-SCR05-03
+  - A004-ITEM-SCR05-01
+  - A004-ITEM-SCR05-02
+  - A004-ITEM-SCR05-03
+  - A004-ITEM-SCR05-04
+  - A004-ITEM-SCR05-05
+  - A004-ITEM-SCR05-06
+  - A004-ITEM-SCR05-09
+  - A004-ITEM-SCR05-07
+  - A004-ITEM-SCR05-08
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
+  p4: W0 spec v0.1
 - id: A004-SCR-06
   type: SCR
   name: Editor
@@ -1648,8 +1660,27 @@
   - A004-EVT-SCR06-05
   - A004-EVT-SCR06-06
   - A004-EVT-SCR06-07
+  - A004-MSG-E-12
+  - A004-MSG-E-13
+  - A004-EVT-SCR06-09
+  - A004-EVT-SCR06-10
+  - A004-EVT-SCR06-11
+  - A004-EVT-SCR06-12
+  - A004-ITEM-SCR06-01
+  - A004-ITEM-SCR06-02
+  - A004-ITEM-SCR06-03
+  - A004-ITEM-SCR06-04
+  - A004-ITEM-SCR06-05
+  - A004-ITEM-SCR06-06
+  - A004-ITEM-SCR06-07
+  - A004-ITEM-SCR06-08
+  - A004-ITEM-SCR06-09
+  - A004-ITEM-SCR06-11
+  - A004-ITEM-SCR06-12
+  - A004-ITEM-SCR06-10
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
+  p4: W0 spec v0.1
 - id: A004-SCR-07
   type: SCR
   name: Layout and frame picker
@@ -1671,8 +1702,14 @@
   children:
   - A004-EVT-SCR07-01
   - A004-EVT-SCR07-02
+  - A004-ITEM-SCR07-01
+  - A004-ITEM-SCR07-02
+  - A004-ITEM-SCR07-03
+  - A004-ITEM-SCR07-04
+  - A004-ITEM-SCR07-05
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
+  p4: W0 spec v0.1
 - id: A004-SCR-08
   type: SCR
   name: Voice recorder
@@ -1691,8 +1728,17 @@
   - A004-FN-02
   children:
   - A004-EVT-SCR08-01
+  - A004-MSG-I-10
+  - A004-EVT-SCR08-02
+  - A004-EVT-SCR08-03
+  - A004-ITEM-SCR08-01
+  - A004-ITEM-SCR08-02
+  - A004-ITEM-SCR08-03
+  - A004-ITEM-SCR08-04
+  - A004-ITEM-SCR08-05
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
+  p4: W0 spec v0.1
 - id: A004-SCR-09
   type: SCR
   name: Page view and export
@@ -1714,8 +1760,17 @@
   - A004-EVT-SCR09-02
   - A004-EVT-SCR09-03
   - A004-AD-03
+  - A004-MSG-E-14
+  - A004-EVT-SCR09-04
+  - A004-ITEM-SCR09-01
+  - A004-ITEM-SCR09-06
+  - A004-ITEM-SCR09-02
+  - A004-ITEM-SCR09-03
+  - A004-ITEM-SCR09-04
+  - A004-ITEM-SCR09-05
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
+  p4: W0 spec v0.1
 - id: A004-SCR-10
   type: SCR
   name: History
@@ -1964,6 +2019,7 @@
   - A004-EVT-SCR04-02
   - A004-EVT-SCR04-03
   - A004-EVT-SCR14-01
+  - A004-EVT-SCR05-03
   children:
   - A004-REPO-PROFILE-R
   - A004-REPO-PROFILE-W
@@ -1996,6 +2052,8 @@
   - A004-EVT-SCR06-04
   - A004-EVT-SCR06-05
   - A004-EVT-SCR08-01
+  - A004-EVT-SCR06-11
+  - A004-EVT-SCR08-02
   children:
   - A004-REPO-ENTRY-W
   - A004-IF-MLKIT
@@ -2091,6 +2149,7 @@
   parents:
   - A004-EVT-SCR16-01
   - A004-FN-21
+  - A004-EVT-SCR09-04
   children:
   - A004-REPO-ENTITLEMENT-R
   - A004-REPO-SETTINGS-R
@@ -3178,7 +3237,7 @@
   trigger: Tap item
   svc: SVC-04
   msg: ''
-  next: '06'
+  next: stay (sheet open)
   local_only: true
   doc: 31_events
   rationale:
@@ -3935,6 +3994,9 @@
   - A004-SCR-10
   children:
   - A004-IF-ADMOB
+  - A004-AC-AD01-01
+  - A004-AC-AD01-02
+  - A004-AC-AD01-03
   label: PROVISIONAL
   source: P3 basic design 2026-12-11
 - id: A004-AD-02
@@ -3956,6 +4018,9 @@
   - A004-SCR-12
   children:
   - A004-IF-ADMOB
+  - A004-AC-AD02-01
+  - A004-AC-AD02-02
+  - A004-AC-AD02-03
   label: PROVISIONAL
   source: P3 basic design 2026-12-11
 - id: A004-AD-03
@@ -3977,6 +4042,9 @@
   - A004-SCR-09
   children:
   - A004-IF-ADMOB
+  - A004-AC-AD03-01
+  - A004-AC-AD03-02
+  - A004-AC-AD03-03
   label: PROVISIONAL
   source: P3 basic design 2026-12-11
 - id: A004-AD-04
@@ -3998,5 +4066,1300 @@
   - A004-SCR-16
   children:
   - A004-IF-ADMOB
+  - A004-AC-AD04-01
+  - A004-AC-AD04-02
+  - A004-AC-AD04-03
   label: PROVISIONAL
   source: P3 basic design 2026-12-11
+- id: A004-MSG-E-11
+  type: MSG
+  text_en: Couldn't load your pages. Try again.
+  doc: 37_messages
+  parents:
+  - A004-SCR-05
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-MSG-E-12
+  type: MSG
+  text_en: Couldn't save. Free up some space and try again. Your draft is kept.
+  doc: 37_messages
+  parents:
+  - A004-SCR-06
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-MSG-E-13
+  type: MSG
+  text_en: Couldn't add that photo. Try another one.
+  doc: 37_messages
+  parents:
+  - A004-SCR-06
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-MSG-E-14
+  type: MSG
+  text_en: This page was deleted.
+  doc: 37_messages
+  parents:
+  - A004-SCR-09
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-MSG-I-10
+  type: MSG
+  text_en: Recording too short. Hold a little longer.
+  doc: 37_messages
+  parents:
+  - A004-SCR-08
+  - A004-EVT-SCR08-02
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-EVT-SCR05-03
+  type: EVT
+  name: Switch mode
+  trigger: Tap Work/Personal
+  svc: SVC-01
+  msg: ''
+  next: —
+  local_only: true
+  doc: 31_events
+  source: P4 W0 review
+  rationale:
+    W1: Mode for the next page
+    W2: Switch mode
+    W3: Users on SCR-05
+    W6: Tap Work/Personal
+    W8: Standard control for this action
+    W10: Stuck in one mode
+    H1: Calls SVC-01; next —
+    H5: AC FN05-01
+  parents:
+  - A004-SCR-05
+  children:
+  - A004-SVC-01
+  label: PROVISIONAL
+- id: A004-EVT-SCR06-09
+  type: EVT
+  name: Change date
+  trigger: Tap date
+  svc: —
+  msg: ''
+  next: date picker
+  local_only: true
+  doc: 31_events
+  source: P4 W0 review
+  rationale:
+    W1: Back-fill a missed day
+    W2: Change date
+    W3: Users on SCR-06
+    W6: Tap date
+    W8: Standard control for this action
+    W10: Can't write for yesterday
+    H1: Calls —; next date picker
+    H5: AC FN17-02
+  parents:
+  - A004-SCR-06
+  children: []
+  label: PROVISIONAL
+- id: A004-EVT-SCR06-10
+  type: EVT
+  name: Remove tag
+  trigger: Tap ✕ on chip
+  svc: —
+  msg: ''
+  next: —
+  local_only: true
+  doc: 31_events
+  source: P4 W0 review
+  rationale:
+    W1: Undo a parsed tag
+    W2: Remove tag
+    W3: Users on SCR-06
+    W6: Tap ✕ on chip
+    W8: Standard control for this action
+    W10: Wrong tags stick
+    H1: Calls —; next —
+    H5: AC FN09-03
+  parents:
+  - A004-SCR-06
+  children: []
+  label: PROVISIONAL
+- id: A004-EVT-SCR06-11
+  type: EVT
+  name: Photo slot menu
+  trigger: Long-press slot
+  svc: SVC-03
+  msg: ''
+  next: —
+  local_only: true
+  doc: 31_events
+  source: P4 W0 review
+  rationale:
+    W1: Replace or remove a photo
+    W2: Photo slot menu
+    W3: Users on SCR-06
+    W6: Long-press slot
+    W8: Standard control for this action
+    W10: Photos stuck
+    H1: Calls SVC-03; next —
+    H5: AC FN04-01
+  parents:
+  - A004-SCR-06
+  children:
+  - A004-SVC-03
+  label: PROVISIONAL
+- id: A004-EVT-SCR06-12
+  type: EVT
+  name: Play voice note
+  trigger: Tap voice chip
+  svc: —
+  msg: ''
+  next: —
+  local_only: true
+  doc: 31_events
+  source: P4 W0 review
+  rationale:
+    W1: Hear the note
+    W2: Play voice note
+    W3: Users on SCR-06
+    W6: Tap voice chip
+    W8: Standard control for this action
+    W10: Voice note unusable
+    H1: Calls —; next —
+    H5: AC FN02-01
+  parents:
+  - A004-SCR-06
+  children: []
+  label: PROVISIONAL
+- id: A004-EVT-SCR08-02
+  type: EVT
+  name: Stop and attach
+  trigger: Release (or second tap)
+  svc: SVC-03
+  msg: MSG-I-10
+  next: —
+  local_only: true
+  doc: 31_events
+  source: P4 W0 review
+  rationale:
+    W1: Attach the recording as a chip
+    W2: Stop and attach
+    W3: Users on SCR-08
+    W6: Release (or second tap)
+    W8: Standard control for this action
+    W10: Recording lost
+    H1: Calls SVC-03; next —
+    H5: AC FN02-01
+  parents:
+  - A004-SCR-08
+  children:
+  - A004-SVC-03
+  - A004-MSG-I-10
+  label: PROVISIONAL
+- id: A004-EVT-SCR08-03
+  type: EVT
+  name: Close recorder
+  trigger: Tap chevron
+  svc: —
+  msg: ''
+  next: '06'
+  local_only: true
+  doc: 31_events
+  source: P4 W0 review
+  rationale:
+    W1: Back to typing
+    W2: Close recorder
+    W3: Users on SCR-08
+    W6: Tap chevron
+    W8: Standard control for this action
+    W10: Keyboard unreachable
+    H1: Calls —; next 06
+    H5: AC FN02-01
+  parents:
+  - A004-SCR-08
+  children: []
+  label: PROVISIONAL
+- id: A004-EVT-SCR09-04
+  type: EVT
+  name: Share result
+  trigger: Share target chosen
+  svc: SVC-10
+  msg: ''
+  next: AD-03 check
+  local_only: true
+  doc: 31_events
+  source: P4 W0 review
+  rationale:
+    W1: Decide the interstitial (check order in §10a)
+    W2: Share result
+    W3: Users on SCR-09
+    W6: Share target chosen
+    W8: Standard control for this action
+    W10: Ad shown after cancel or low mood
+    H1: Calls SVC-10; next AD-03 check
+    H5: AC AD03-01
+  parents:
+  - A004-SCR-09
+  children:
+  - A004-SVC-10
+  label: PROVISIONAL
+- id: A004-ITEM-SCR05-01
+  type: ITEM
+  name: Greeting + name
+  control: text
+  required: —
+  format: '"Hi, {name}" / "Hi there" if empty, 1 line'
+  default: from profile
+  source_data: TBL-06.display_name
+  editable: 'no'
+  parent_fn: FN-08
+  doc: 40_screen-specs/SCR-05
+  rationale:
+    W1: Makes the diary feel personal
+    W3: All users
+    W6: Top of Today
+    W8: Short greeting, no time-of-day guessing
+    W10: Screen feels generic (D1)
+    H5: AC FN08-01
+    W2: '"Hi, {name}" / "Hi there" if empty, 1 line'
+    H1: 'no'
+  parents:
+  - A004-SCR-05
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR05-02
+  type: ITEM
+  name: Avatar button
+  control: image button 48 dp, label "Profile"
+  required: —
+  format: circle
+  default: system avatar 1
+  source_data: TBL-06.avatar_ref
+  editable: tap → SCR-14
+  parent_fn: FN-08
+  doc: 40_screen-specs/SCR-05
+  rationale:
+    W1: Identity + shortcut to profile
+    W3: All users
+    W6: Top right
+    W8: 'Avatar instead of a gear: Settings is a tab already'
+    W10: No quick path to profile
+    H5: Taps per WAU
+    W2: circle
+    H1: tap → SCR-14
+  parents:
+  - A004-SCR-05
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR05-03
+  type: ITEM
+  name: Streak chip
+  control: chip
+  required: —
+  format: '"{n}-day streak"; skip day badge "1 skip day used"'
+  default: 0 hidden
+  source_data: SVC-06 (RULE-02)
+  editable: 'no'
+  parent_fn: FN-09
+  doc: 40_screen-specs/SCR-05
+  rationale:
+    W1: Gentle habit cue (BR-01)
+    W3: All users with ≥1 entry
+    W6: Under greeting
+    W8: Small chip; never red, never 'you lost'
+    W10: Retention hook gone
+    H5: D7 vs streak users
+    W2: '"{n}-day streak"; skip day badge "1 skip day used"'
+    H1: 'no'
+  parents:
+  - A004-SCR-05
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR05-04
+  type: ITEM
+  name: Mode switch
+  control: segmented 2
+  required: —
+  format: Work | Personal
+  default: profile.main_mode
+  source_data: TBL-06.main_mode
+  editable: 'yes'
+  parent_fn: FN-05, FN-06
+  doc: 40_screen-specs/SCR-05
+  rationale:
+    W1: Switch Work/Personal for the next page
+    W3: All users
+    W6: Under streak
+    W8: 'Segmented: two equal choices, visible state'
+    W10: Users stuck in one mode
+    H5: Mode share per entry
+    W2: Work | Personal
+    H1: 'yes'
+  parents:
+  - A004-SCR-05
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR05-05
+  type: ITEM
+  name: Today's pages list
+  control: list of cards
+  required: —
+  format: 'card: time, mood chip (colour+word), first line, media icons'
+  default: empty
+  source_data: REPO-ENTRY-R today
+  editable: tap → SCR-09
+  parent_fn: FN-09
+  doc: 40_screen-specs/SCR-05
+  rationale:
+    W1: See what you wrote today
+    W3: All users
+    W6: Main area
+    W8: Cards show mood word + colour (RULE-01, AA)
+    W10: Users can't see today's pages
+    H5: Cards opened per DAU
+    W2: 'card: time, mood chip (colour+word), first line, media icons'
+    H1: tap → SCR-09
+  parents:
+  - A004-SCR-05
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR05-06
+  type: ITEM
+  name: Empty state
+  control: illustration + text
+  required: —
+  format: '"Your page for today is waiting." + arrow to +'
+  default: shown when 0 today
+  source_data: —
+  editable: 'no'
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-05
+  rationale:
+    W1: Invite the first page without pressure
+    W3: New/idle users
+    W6: When list empty
+    W8: Text points at +, no extra button (one primary action)
+    W10: Blank screen confuses new users
+    H5: First-entry rate D0
+    W2: '"Your page for today is waiting." + arrow to +'
+    H1: 'no'
+  parents:
+  - A004-SCR-05
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR05-09
+  type: ITEM
+  name: Retry (error state)
+  control: text button 48 dp
+  required: —
+  format: '"Retry"'
+  default: shown on MSG-E-11
+  source_data: —
+  editable: tap → reload
+  parent_fn: FN-09
+  doc: 40_screen-specs/SCR-05
+  rationale:
+    W1: Recover from a read error
+    W3: Users hitting a DB error
+    W6: Error state only
+    W8: Single retry; no error codes (STD-SCR-08)
+    W10: User stuck on an error
+    H5: Crash-free sessions
+    W2: '"Retry"'
+    H1: tap → reload
+  parents:
+  - A004-SCR-05
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR05-07
+  type: ITEM
+  name: New page FAB
+  control: FAB 64 dp
+  required: —
+  format: + icon, label "New page" for TalkBack
+  default: —
+  source_data: —
+  editable: tap → SCR-06
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-05
+  rationale:
+    W1: Start the core action in one tap
+    W3: All users
+    W6: Bottom right above tab bar
+    W8: FAB in thumb zone; only primary action on screen
+    W10: Core action buried
+    H5: gss_core_action funnel
+    W2: + icon, label "New page" for TalkBack
+    H1: tap → SCR-06
+  parents:
+  - A004-SCR-05
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR05-08
+  type: ITEM
+  name: Tab bar
+  control: nav bar 64 dp
+  required: —
+  format: Today / History / Stats / Settings, glyph + label
+  default: Today
+  source_data: —
+  editable: —
+  parent_fn: P-017
+  doc: 40_screen-specs/SCR-05
+  rationale:
+    W1: Move between the 4 areas
+    W3: All users
+    W6: Bottom
+    W8: Labels always shown (UI-1.5 64 dp)
+    W10: Areas unreachable
+    H5: Tab switches per session
+    W2: Today / History / Stats / Settings, glyph + label
+    H1: —
+  parents:
+  - A004-SCR-05
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR06-01
+  type: ITEM
+  name: Close
+  control: icon button 48 dp, label "Close"
+  required: —
+  format: X glyph
+  default: —
+  source_data: —
+  editable: → EVT-SCR06-07
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Leave the editor
+    W3: All users
+    W6: Top left
+    W8: Standard close glyph
+    W10: User trapped in editor
+    H5: —
+    W2: X glyph
+    H1: → EVT-SCR06-07
+  parents:
+  - A004-SCR-06
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR06-02
+  type: ITEM
+  name: Date/time
+  control: text button
+  required: 'yes'
+  format: '"Thu, Dec 11 · 9:41 PM" local'
+  default: now
+  source_data: TBL-01.created_at
+  editable: yes (tap → date picker, past only)
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Back-fill a missed day
+    W3: All users
+    W6: Top bar
+    W8: Tap-to-edit keeps the bar clean
+    W10: Can't write for yesterday (Calendar day)
+    H5: AC FN17-02
+    W2: '"Thu, Dec 11 · 9:41 PM" local'
+    H1: yes (tap → date picker, past only)
+  parents:
+  - A004-SCR-06
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR06-03
+  type: ITEM
+  name: Save
+  control: text button 48 dp
+  required: —
+  format: '"Save"; looks disabled until mood picked, tap then shows MSG-V-01'
+  default: disabled
+  source_data: —
+  editable: —
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Commit the page
+    W3: All users
+    W6: Top right
+    W8: 'Text button: explicit, always same place'
+    W10: No explicit commit; users unsure
+    H5: AC FN01-01/02
+    W2: '"Save"; looks disabled until mood picked, tap then shows MSG-V-01'
+    H1: —
+  parents:
+  - A004-SCR-06
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR06-04
+  type: ITEM
+  name: Mood row
+  control: 5 chips
+  required: 'yes'
+  format: 'Work: Drained/Stuck/Steady/Productive/Great; Personal: Rough/Low/Okay/Good/Great'
+  default: none
+  source_data: TBL-01.mood (CODE-MOOD)
+  editable: 'yes'
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: One-tap capture of the day (RULE-01)
+    W3: All users
+    W6: First row under bar
+    W8: Colour + word chips, 48 dp targets
+    W10: Mood stats/calendar impossible
+    H5: AC FN01-01/02, FN06-03
+    W2: 'Work: Drained/Stuck/Steady/Productive/Great; Personal: Rough/Low/Okay/Good/Great'
+    H1: 'yes'
+  parents:
+  - A004-SCR-06
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR06-05
+  type: ITEM
+  name: Page canvas
+  control: rich page
+  required: 'no'
+  format: layout/frame render with text, photos, scans, voice chips, stickers
+  default: template by mode
+  source_data: TBL-01, TBL-02
+  editable: 'yes'
+  parent_fn: FN-05, FN-06
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: The page itself in the chosen layout
+    W3: All users
+    W6: Main area
+    W8: 'Live layout render: what you see is what you export'
+    W10: No WYSIWYG, export surprises
+    H5: AC FN05-01, FN07-01
+    W2: layout/frame render with text, photos, scans, voice chips, stickers
+    H1: 'yes'
+  parents:
+  - A004-SCR-06
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR06-06
+  type: ITEM
+  name: Text field
+  control: multiline text
+  required: 'no'
+  format: 'max 10,000 chars; #tags parsed'
+  default: empty, placeholder "What happened today?"
+  source_data: TBL-01.body, TBL-03
+  editable: 'yes'
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Write freely
+    W3: All users
+    W6: In canvas
+    W8: 'Plain text, tags inline: no extra field'
+    W10: Text capture missing
+    H5: AC FN01-01
+    W2: 'max 10,000 chars; #tags parsed'
+    H1: 'yes'
+  parents:
+  - A004-SCR-06
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR06-07
+  type: ITEM
+  name: Tag chips
+  control: chips
+  required: 'no'
+  format: 'from #words, max 10 per page'
+  default: —
+  source_data: TBL-03/04
+  editable: remove by tap ✕
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Show tags that were understood
+    W3: All users
+    W6: Under text
+    W8: Inline parse instead of separate tag dialog
+    W10: Users can't see/remove tags
+    H5: AC FN09-03
+    W2: 'from #words, max 10 per page'
+    H1: remove by tap ✕
+  parents:
+  - A004-SCR-06
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR06-08
+  type: ITEM
+  name: Toolbar
+  control: 4 buttons 56 dp + label
+  required: —
+  format: Voice / Photo / Scan / Layout (Work) or Frames (Personal); at 200% font the bar grows to 2 lines, labels never hidden
+  default: —
+  source_data: —
+  editable: —
+  parent_fn: FN-02..06
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Reach capture tools with one thumb
+    W3: All users
+    W6: Bottom, above keyboard
+    W8: 4 labelled buttons; no overflow menu
+    W10: Capture tools hidden
+    H5: Use per tool
+    W2: Voice / Photo / Scan / Layout (Work) or Frames (Personal); at 200% font the bar grows to 2 lines, labels never hidden
+    H1: —
+  parents:
+  - A004-SCR-06
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR06-09
+  type: ITEM
+  name: Photo slot
+  control: image slot
+  required: 'no'
+  format: max 6 per page, ≤300 KB each
+  default: empty frame slot "Add photo"
+  source_data: TBL-02
+  editable: 'yes (long-press: replace/remove)'
+  parent_fn: FN-04
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Put photos into frame slots
+    W3: All users
+    W6: In canvas
+    W8: Slot shows target shape of the frame
+    W10: Photos float without layout
+    H5: AC FN04-01..03
+    W2: max 6 per page, ≤300 KB each
+    H1: 'yes (long-press: replace/remove)'
+  parents:
+  - A004-SCR-06
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR06-11
+  type: ITEM
+  name: Draft banner
+  control: snackbar
+  required: —
+  format: '"Draft restored" + Undo'
+  default: after process death
+  source_data: autosave
+  editable: Undo discards draft
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Show that unsaved work came back
+    W3: Users after a crash/kill
+    W6: Top of canvas, 4 s
+    W8: 'Snackbar: informs without blocking'
+    W10: User unsure which version they see
+    H5: Draft restore count
+    W2: '"Draft restored" + Undo'
+    H1: Undo discards draft
+  parents:
+  - A004-SCR-06
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR06-12
+  type: ITEM
+  name: Character counter
+  control: text
+  required: —
+  format: '"9,612 / 10,000" from 9,500 chars'
+  default: hidden
+  source_data: —
+  editable: 'no'
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Warn before the page limit
+    W3: Long writers
+    W6: Under text
+    W8: Appears late, no clutter for most users
+    W10: Text silently cut at limit
+    H5: —
+    W2: '"9,612 / 10,000" from 9,500 chars'
+    H1: 'no'
+  parents:
+  - A004-SCR-06
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR06-10
+  type: ITEM
+  name: Voice chip
+  control: chip 48 dp, label "Voice note, 32 seconds, play"
+  required: 'no'
+  format: play icon + "0:32"
+  default: —
+  source_data: TBL-02 voice
+  editable: remove via long-press
+  parent_fn: FN-02
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Play back a voice note on the page
+    W3: Users with voice notes
+    W6: In canvas
+    W8: Compact chip keeps text visible
+    W10: Voice note not findable
+    H5: AC FN02-01
+    W2: play icon + "0:32"
+    H1: remove via long-press
+  parents:
+  - A004-SCR-06
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR07-01
+  type: ITEM
+  name: Sheet handle + title
+  control: header
+  required: —
+  format: '"Layouts" (Work) / "Frames" (Personal)'
+  default: by mode
+  source_data: —
+  editable: —
+  parent_fn: FN-05, FN-06
+  doc: 40_screen-specs/SCR-07
+  rationale:
+    W1: Name what is being chosen
+    W3: Editor users
+    W6: Top of sheet
+    W8: Word changes with mode so it reads naturally
+    W10: Users unsure what the sheet changes
+    H5: —
+    W2: '"Layouts" (Work) / "Frames" (Personal)'
+    H1: —
+  parents:
+  - A004-SCR-07
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR07-02
+  type: ITEM
+  name: Layout grid (Work)
+  control: grid 3 cols
+  required: —
+  format: '6 layouts: Daily log, Meeting note, Checklist, Weekly plan, Project log, Blank grid'
+  default: current
+  source_data: Template catalogue
+  editable: tap → apply
+  parent_fn: FN-05
+  doc: 40_screen-specs/SCR-07
+  rationale:
+    W1: Pick a work layout fast
+    W3: Work mode
+    W6: Sheet body
+    W8: Thumbnails show structure, label under each
+    W10: Owner's 6 layouts unreachable
+    H5: AC FN05-01
+    W2: '6 layouts: Daily log, Meeting note, Checklist, Weekly plan, Project log, Blank grid'
+    H1: tap → apply
+  parents:
+  - A004-SCR-07
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR07-03
+  type: ITEM
+  name: Frame family grid (Personal)
+  control: grid 2 cols
+  required: —
+  format: 10 families with thumbnail; locked packs show 'Ad' badge
+  default: current
+  source_data: Template catalogue + TBL-05
+  editable: tap → apply / → SCR-16
+  parent_fn: FN-06, FN-13
+  doc: 40_screen-specs/SCR-07
+  rationale:
+    W1: Pick a personal frame family
+    W3: Personal mode
+    W6: Sheet body
+    W8: 'Large thumbnails: style is visual'
+    W10: Personal styles unreachable
+    H5: AC FN06-01, FN13-01
+    W2: 10 families with thumbnail; locked packs show 'Ad' badge
+    H1: tap → apply / → SCR-16
+  parents:
+  - A004-SCR-07
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR07-04
+  type: ITEM
+  name: Colour row
+  control: 8 swatches 48 dp, label = colour name
+  required: —
+  format: page colours Paper, Blush, Sky, Sage, Sand, Lilac, Night, Custom (separate from mood colours)
+  default: frame default
+  source_data: TBL-01.colour
+  editable: 'yes'
+  parent_fn: FN-06
+  doc: 40_screen-specs/SCR-07
+  rationale:
+    W1: Personal colour choice (Owner scope)
+    W3: Personal mode
+    W6: Under grid
+    W8: Own page palette, not mood colours, so a page colour is never read as a mood
+    W10: No colour personalisation
+    H5: AC FN06-01
+    W2: page colours Paper, Blush, Sky, Sage, Sand, Lilac, Night, Custom (separate from mood colours)
+    H1: 'yes'
+  parents:
+  - A004-SCR-07
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR07-05
+  type: ITEM
+  name: Stickers tab
+  control: tab + grid
+  required: —
+  format: original GSS sticker set
+  default: —
+  source_data: TBL-01.sticker_json
+  editable: drag onto page
+  parent_fn: FN-06
+  doc: 40_screen-specs/SCR-07
+  rationale:
+    W1: Decorate pages (Gen Z expressive layer)
+    W3: Personal mode
+    W6: Second tab of sheet
+    W8: Original art only (copyright rule)
+    W10: Personal pages feel flat
+    H5: Sticker use per entry
+    W2: original GSS sticker set
+    H1: drag onto page
+  parents:
+  - A004-SCR-07
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR08-01
+  type: ITEM
+  name: Record button
+  control: hold button 72 dp; tap-to-start/stop when TalkBack or switch access is on
+  required: —
+  format: mic glyph; 'Hold to record' / 'Tap to record'; announces 'Recording' / 'Stopped'
+  default: idle
+  source_data: —
+  editable: —
+  parent_fn: FN-02
+  doc: 40_screen-specs/SCR-08
+  rationale:
+    W1: Record only while holding
+    W3: Mic-allowed users
+    W6: Inline panel
+    W8: Hold-to-record prevents forgotten recordings
+    W10: Accidental long recordings
+    H5: AC FN02-01
+    W2: mic glyph; 'Hold to record' / 'Tap to record'; announces 'Recording' / 'Stopped'
+    H1: —
+  parents:
+  - A004-SCR-08
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR08-02
+  type: ITEM
+  name: Timer
+  control: text
+  required: —
+  format: '"0:32 / 3:00"'
+  default: 0:00
+  source_data: —
+  editable: —
+  parent_fn: FN-02
+  doc: 40_screen-specs/SCR-08
+  rationale:
+    W1: Show the 3-minute limit (RULE-10)
+    W3: Recording users
+    W6: Next to button
+    W8: Remaining-time visible avoids surprise stop
+    W10: Sudden cut-offs feel like bugs
+    H5: AC FN02-02
+    W2: '"0:32 / 3:00"'
+    H1: —
+  parents:
+  - A004-SCR-08
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR08-03
+  type: ITEM
+  name: Level meter
+  control: bars
+  required: —
+  format: live input level
+  default: flat
+  source_data: mic
+  editable: —
+  parent_fn: FN-02
+  doc: 40_screen-specs/SCR-08
+  rationale:
+    W1: Confirm the mic hears you
+    W3: Recording users
+    W6: Panel centre
+    W8: Simple bars, no waveform editing in MVP
+    W10: Silent recordings unnoticed
+    H5: Empty-recording rate
+    W2: live input level
+    H1: —
+  parents:
+  - A004-SCR-08
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR08-04
+  type: ITEM
+  name: Close panel
+  control: icon button 48 dp, label "Close recorder"
+  required: —
+  format: down chevron
+  default: —
+  source_data: —
+  editable: → SCR-06 keyboard
+  parent_fn: FN-02
+  doc: 40_screen-specs/SCR-08
+  rationale:
+    W1: Return to typing
+    W3: Recording users
+    W6: Panel top right
+    W8: Chevron reads as collapse, not delete
+    W10: User can't get the keyboard back
+    H5: —
+    W2: down chevron
+    H1: → SCR-06 keyboard
+  parents:
+  - A004-SCR-08
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR08-05
+  type: ITEM
+  name: Denied state
+  control: text + button
+  required: —
+  format: MSG-I-02 + "Open settings"
+  default: when RECORD_AUDIO denied
+  source_data: —
+  editable: tap → system settings
+  parent_fn: FN-02
+  doc: 40_screen-specs/SCR-08
+  rationale:
+    W1: Explain and recover from a denied mic
+    W3: Users who denied
+    W6: Panel body
+    W8: Plain explanation; typing keeps working
+    W10: Dead-end Voice button
+    H5: AC FN02-03
+    W2: MSG-I-02 + "Open settings"
+    H1: tap → system settings
+  parents:
+  - A004-SCR-08
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR09-01
+  type: ITEM
+  name: Back
+  control: icon button
+  required: —
+  format: back glyph
+  default: —
+  source_data: —
+  editable: → previous
+  parent_fn: FN-09
+  doc: 40_screen-specs/SCR-09
+  rationale:
+    W1: Return to list/calendar
+    W3: All users
+    W6: Top left
+    W8: System back + visible button
+    W10: Gesture-nav users may not find the way back
+    H5: —
+    W2: back glyph
+    H1: → previous
+  parents:
+  - A004-SCR-09
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR09-06
+  type: ITEM
+  name: Mood chip + date
+  control: chip + heading
+  required: —
+  format: mood word + colour; date in page style
+  default: —
+  source_data: TBL-01
+  editable: 'no'
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-09
+  rationale:
+    W1: Show when and how the day felt
+    W3: All users
+    W6: Top of page
+    W8: Same chip as Today for recognition
+    W10: Page lacks context
+    H5: —
+    W2: mood word + colour; date in page style
+    H1: 'no'
+  parents:
+  - A004-SCR-09
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR09-02
+  type: ITEM
+  name: Page render
+  control: read-only page
+  required: —
+  format: exact page render
+  default: —
+  source_data: TBL-01/02
+  editable: 'no'
+  parent_fn: FN-07
+  doc: 40_screen-specs/SCR-09
+  rationale:
+    W1: Read the page as saved
+    W3: All users
+    W6: Main
+    W8: Same renderer as editor and export
+    W10: No reading view
+    H5: AC FN07-01
+    W2: exact page render
+    H1: 'no'
+  parents:
+  - A004-SCR-09
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR09-03
+  type: ITEM
+  name: Share button
+  control: button
+  required: —
+  format: '"Share" with share glyph'
+  default: —
+  source_data: —
+  editable: → EVT-SCR09-01
+  parent_fn: FN-07
+  doc: 40_screen-specs/SCR-09
+  rationale:
+    W1: Export page as image (Owner scope)
+    W3: All users
+    W6: Bottom bar left
+    W8: Primary action of this screen
+    W10: Export unreachable
+    H5: Exports per WAU
+    W2: '"Share" with share glyph'
+    H1: → EVT-SCR09-01
+  parents:
+  - A004-SCR-09
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR09-04
+  type: ITEM
+  name: Edit button
+  control: button
+  required: —
+  format: '"Edit"'
+  default: —
+  source_data: —
+  editable: → SCR-06
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-09
+  rationale:
+    W1: Fix the page
+    W3: All users
+    W6: Bottom bar centre
+    W8: Secondary action
+    W10: Read-only pages
+    H5: —
+    W2: '"Edit"'
+    H1: → SCR-06
+  parents:
+  - A004-SCR-09
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR09-05
+  type: ITEM
+  name: Delete button
+  control: icon button
+  required: —
+  format: trash glyph, label "Move to Trash" for TalkBack
+  default: —
+  source_data: —
+  editable: → EVT-SCR09-02
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-09
+  rationale:
+    W1: Remove a page (to Trash 30 days)
+    W3: All users
+    W6: Bottom bar right
+    W8: 'Icon only + confirm: rare action'
+    W10: Can't remove pages
+    H5: AC TR-01
+    W2: trash glyph, label "Move to Trash" for TalkBack
+    H1: → EVT-SCR09-02
+  parents:
+  - A004-SCR-09
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-AC-AD01-01
+  type: AC
+  given: Remove ads bought, holdout cohort, or age under 13
+  when: History opens
+  then: No native ad requested or shown
+  label: PROVISIONAL
+  source: P4 ad map 2026-12-11
+  doc: 42_ad-placement-map
+  parents:
+  - A004-AD-01
+  children: []
+- id: A004-AC-AD01-02
+  type: AC
+  given: Offline or no fill
+  when: History opens
+  then: No empty card; list renders as if no ad
+  label: PROVISIONAL
+  source: P4 ad map 2026-12-11
+  doc: 42_ad-placement-map
+  parents:
+  - A004-AD-01
+  children: []
+- id: A004-AC-AD01-03
+  type: AC
+  given: Native ad shown
+  when: User looks at the card
+  then: Card carries an 'Ad' label and AdChoices icon and looks different from entry cards (RULE-06)
+  label: PROVISIONAL
+  source: P4 ad map 2026-12-11
+  doc: 42_ad-placement-map
+  parents:
+  - A004-AD-01
+  children: []
+- id: A004-AC-AD02-01
+  type: AC
+  given: Fewer than 3 entries
+  when: Stats opens
+  then: No banner (the screen shows only the 'write 3 pages' hint)
+  label: PROVISIONAL
+  source: P4 ad map 2026-12-11
+  doc: 42_ad-placement-map
+  parents:
+  - A004-AD-02
+  children: []
+- id: A004-AC-AD02-02
+  type: AC
+  given: Offline or no fill
+  when: Stats opens
+  then: Banner slot collapses to 0 dp
+  label: PROVISIONAL
+  source: P4 ad map 2026-12-11
+  doc: 42_ad-placement-map
+  parents:
+  - A004-AD-02
+  children: []
+- id: A004-AC-AD02-03
+  type: AC
+  given: Age 13-17 or no consent for personalised ads
+  when: Banner requested
+  then: Request is non-personalised
+  label: PROVISIONAL
+  source: P4 ad map 2026-12-11
+  doc: 42_ad-placement-map
+  parents:
+  - A004-AD-02
+  children: []
+- id: A004-AC-AD03-01
+  type: AC
+  given: The page being shared has mood 1-2, or age under 13, or Remove ads, or holdout
+  when: User picks a share target
+  then: No interstitial
+  label: PROVISIONAL
+  source: P4 ad map 2026-12-11
+  doc: 42_ad-placement-map
+  parents:
+  - A004-AD-03
+  children: []
+- id: A004-AC-AD03-02
+  type: AC
+  given: Share sheet dismissed without a target, export failed, or offline
+  when: Back on page view
+  then: No interstitial
+  label: PROVISIONAL
+  source: P4 ad map 2026-12-11
+  doc: 42_ad-placement-map
+  parents:
+  - A004-AD-03
+  children: []
+- id: A004-AC-AD03-03
+  type: AC
+  given: An interstitial showed 3 minutes ago, or 3 already today
+  when: User shares again
+  then: No interstitial
+  label: PROVISIONAL
+  source: P4 ad map 2026-12-11
+  doc: 42_ad-placement-map
+  parents:
+  - A004-AD-03
+  children: []
+- id: A004-AC-AD04-01
+  type: AC
+  given: Age under 13
+  when: User opens a locked pack
+  then: Pack is free; no ad offered (P-022, pending Owner)
+  label: PROVISIONAL
+  source: P4 ad map 2026-12-11
+  doc: 42_ad-placement-map
+  parents:
+  - A004-AD-04
+  children: []
+- id: A004-AC-AD04-02
+  type: AC
+  given: No fill or offline
+  when: User taps Watch
+  then: MSG-I-04, pack stays locked
+  label: PROVISIONAL
+  source: P4 ad map 2026-12-11
+  doc: 42_ad-placement-map
+  parents:
+  - A004-AD-04
+  children: []
+- id: A004-AC-AD04-03
+  type: AC
+  given: User closes the ad before the reward
+  when: Ad closes
+  then: Pack stays locked; offer stays available
+  label: PROVISIONAL
+  source: P4 ad map 2026-12-11
+  doc: 42_ad-placement-map
+  parents:
+  - A004-AD-04
+  children: []

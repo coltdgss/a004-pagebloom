@@ -1,0 +1,311 @@
+{
+ "@@locale": "en",
+ "today.greeting": "Hi, {name}",
+ "@today.greeting": {
+  "description": "SCR-05 Today; max 24 chars; tone warm"
+ },
+ "today.greetingNoName": "Hi there",
+ "@today.greetingNoName": {
+  "description": "SCR-05 Today; max 24 chars; tone warm"
+ },
+ "today.streak": "{count}-day streak",
+ "@today.streak": {
+  "description": "SCR-05 Today; max 20 chars; tone encouraging"
+ },
+ "today.skipUsed": "1 skip day used",
+ "@today.skipUsed": {
+  "description": "SCR-05 Today; max 20 chars; tone neutral"
+ },
+ "today.empty": "Your page for today is waiting.",
+ "@today.empty": {
+  "description": "SCR-05 Today; max 48 chars; tone inviting"
+ },
+ "today.newPage": "New page",
+ "@today.newPage": {
+  "description": "SCR-05 Today; max 16 chars; tone plain"
+ },
+ "common.modeWork": "Work",
+ "@common.modeWork": {
+  "description": "SCR-05 Today; max 10 chars; tone plain"
+ },
+ "common.modePersonal": "Personal",
+ "@common.modePersonal": {
+  "description": "SCR-05 Today; max 10 chars; tone plain"
+ },
+ "common.retry": "Retry",
+ "@common.retry": {
+  "description": "SCR-05 Today; max 10 chars; tone plain"
+ },
+ "tab.today": "Today",
+ "@tab.today": {
+  "description": "SCR-05 Today; max 10 chars; tone plain"
+ },
+ "tab.history": "History",
+ "@tab.history": {
+  "description": "SCR-05 Today; max 10 chars; tone plain"
+ },
+ "tab.stats": "Stats",
+ "@tab.stats": {
+  "description": "SCR-05 Today; max 10 chars; tone plain"
+ },
+ "tab.settings": "Settings",
+ "@tab.settings": {
+  "description": "SCR-05 Today; max 10 chars; tone plain"
+ },
+ "today.profile": "Profile",
+ "@today.profile": {
+  "description": "SCR-05 Today; max 12 chars; tone plain"
+ },
+ "editor.save": "Save",
+ "@editor.save": {
+  "description": "SCR-06 Editor; max 10 chars; tone plain"
+ },
+ "editor.placeholder": "What happened today?",
+ "@editor.placeholder": {
+  "description": "SCR-06 Editor; max 40 chars; tone inviting"
+ },
+ "editor.voice": "Voice",
+ "@editor.voice": {
+  "description": "SCR-06 Editor; max 8 chars; tone plain"
+ },
+ "editor.photo": "Photo",
+ "@editor.photo": {
+  "description": "SCR-06 Editor; max 8 chars; tone plain"
+ },
+ "editor.scan": "Scan",
+ "@editor.scan": {
+  "description": "SCR-06 Editor; max 8 chars; tone plain"
+ },
+ "editor.layout": "Layout",
+ "@editor.layout": {
+  "description": "SCR-06 Editor; max 8 chars; tone plain"
+ },
+ "editor.frames": "Frames",
+ "@editor.frames": {
+  "description": "SCR-06 Editor; max 8 chars; tone plain"
+ },
+ "editor.close": "Close",
+ "@editor.close": {
+  "description": "SCR-06 Editor; max 10 chars; tone plain"
+ },
+ "editor.charCount": "{count} / 10,000",
+ "@editor.charCount": {
+  "description": "SCR-06 Editor; max 16 chars; tone neutral"
+ },
+ "editor.undo": "Undo",
+ "@editor.undo": {
+  "description": "SCR-06 Editor; max 8 chars; tone plain"
+ },
+ "dialog.discardNew": "Discard",
+ "@dialog.discardNew": {
+  "description": "SCR-06 Editor; max 10 chars; tone plain"
+ },
+ "dialog.discardEdit": "Discard changes?",
+ "@dialog.discardEdit": {
+  "description": "SCR-06 Editor; max 24 chars; tone neutral"
+ },
+ "dialog.keepEditing": "Keep editing",
+ "@dialog.keepEditing": {
+  "description": "SCR-06 Editor; max 14 chars; tone plain"
+ },
+ "msg.tagLimit": "Up to 10 tags per page.",
+ "@msg.tagLimit": {
+  "description": "SCR-06 Editor; max 32 chars; tone plain"
+ },
+ "layout.meeting.attendees": "Attendees",
+ "@layout.meeting.attendees": {
+  "description": "SCR-06 Editor; max 16 chars; tone plain"
+ },
+ "layout.meeting.notes": "Notes",
+ "@layout.meeting.notes": {
+  "description": "SCR-06 Editor; max 16 chars; tone plain"
+ },
+ "layout.meeting.actions": "Actions",
+ "@layout.meeting.actions": {
+  "description": "SCR-06 Editor; max 16 chars; tone plain"
+ },
+ "editor.addPhoto": "Add photo",
+ "@editor.addPhoto": {
+  "description": "SCR-06 Editor; max 14 chars; tone plain"
+ },
+ "editor.draftRestored": "Draft restored",
+ "@editor.draftRestored": {
+  "description": "SCR-06 Editor; max 24 chars; tone neutral"
+ },
+ "picker.layouts": "Layouts",
+ "@picker.layouts": {
+  "description": "SCR-07 Layout and frame picker; max 14 chars; tone plain"
+ },
+ "picker.frames": "Frames",
+ "@picker.frames": {
+  "description": "SCR-07 Layout and frame picker; max 14 chars; tone plain"
+ },
+ "picker.stickers": "Stickers",
+ "@picker.stickers": {
+  "description": "SCR-07 Layout and frame picker; max 14 chars; tone plain"
+ },
+ "picker.needsInternet": "Needs internet",
+ "@picker.needsInternet": {
+  "description": "SCR-07 Layout and frame picker; max 18 chars; tone plain"
+ },
+ "picker.adBadge": "Ad",
+ "@picker.adBadge": {
+  "description": "SCR-07 Layout and frame picker; max 4 chars; tone plain"
+ },
+ "layout.daily": "Daily log",
+ "@layout.daily": {
+  "description": "SCR-07 Layout and frame picker; max 14 chars; tone plain"
+ },
+ "layout.meeting": "Meeting note",
+ "@layout.meeting": {
+  "description": "SCR-07 Layout and frame picker; max 14 chars; tone plain"
+ },
+ "layout.checklist": "Checklist",
+ "@layout.checklist": {
+  "description": "SCR-07 Layout and frame picker; max 14 chars; tone plain"
+ },
+ "layout.weekly": "Weekly plan",
+ "@layout.weekly": {
+  "description": "SCR-07 Layout and frame picker; max 14 chars; tone plain"
+ },
+ "layout.project": "Project log",
+ "@layout.project": {
+  "description": "SCR-07 Layout and frame picker; max 14 chars; tone plain"
+ },
+ "layout.blank": "Blank grid",
+ "@layout.blank": {
+  "description": "SCR-07 Layout and frame picker; max 14 chars; tone plain"
+ },
+ "voice.hold": "Hold to record",
+ "@voice.hold": {
+  "description": "SCR-08 Voice recorder; max 20 chars; tone plain"
+ },
+ "voice.openSettings": "Open settings",
+ "@voice.openSettings": {
+  "description": "SCR-08 Voice recorder; max 16 chars; tone plain"
+ },
+ "voice.tap": "Tap to record",
+ "@voice.tap": {
+  "description": "SCR-08 Voice recorder; max 20 chars; tone plain"
+ },
+ "voice.recording": "Recording",
+ "@voice.recording": {
+  "description": "SCR-08 Voice recorder; max 14 chars; tone plain"
+ },
+ "voice.stopped": "Stopped",
+ "@voice.stopped": {
+  "description": "SCR-08 Voice recorder; max 14 chars; tone plain"
+ },
+ "voice.close": "Close recorder",
+ "@voice.close": {
+  "description": "SCR-08 Voice recorder; max 20 chars; tone plain"
+ },
+ "page.share": "Share",
+ "@page.share": {
+  "description": "SCR-09 Page view and export; max 10 chars; tone plain"
+ },
+ "page.edit": "Edit",
+ "@page.edit": {
+  "description": "SCR-09 Page view and export; max 10 chars; tone plain"
+ },
+ "page.moveToTrash": "Move to Trash",
+ "@page.moveToTrash": {
+  "description": "SCR-09 Page view and export; max 20 chars; tone plain"
+ },
+ "dialog.cancel": "Cancel",
+ "@dialog.cancel": {
+  "description": "SCR-09 Page view and export; max 10 chars; tone plain"
+ },
+ "msg.v01": "Pick a mood to save.",
+ "@msg.v01": {
+  "description": "MSG-V-01"
+ },
+ "msg.w02": "Discard this page? Your changes will be lost.",
+ "@msg.w02": {
+  "description": "MSG-W-02"
+ },
+ "msg.e03": "Up to 6 photos per page.",
+ "@msg.e03": {
+  "description": "MSG-E-03"
+ },
+ "msg.i01": "3-minute limit reached.",
+ "@msg.i01": {
+  "description": "MSG-I-01"
+ },
+ "msg.i02": "Microphone access lets you add voice notes. You can still type.",
+ "@msg.i02": {
+  "description": "MSG-I-02"
+ },
+ "msg.e04": "Scanner isn't available on this device. Add a photo instead.",
+ "@msg.e04": {
+  "description": "MSG-E-04"
+ },
+ "msg.e05": "Couldn't create the image. Try again.",
+ "@msg.e05": {
+  "description": "MSG-E-05"
+ },
+ "msg.w03": "Move this page to Trash? You can restore it for 30 days.",
+ "@msg.w03": {
+  "description": "MSG-W-03"
+ },
+ "msg.e11": "Couldn't load your pages. Try again.",
+ "@msg.e11": {
+  "description": "MSG-E-11"
+ },
+ "msg.e12": "Couldn't save. Free up some space and try again. Your draft is kept.",
+ "@msg.e12": {
+  "description": "MSG-E-12"
+ },
+ "msg.e13": "Couldn't add that photo. Try another one.",
+ "@msg.e13": {
+  "description": "MSG-E-13"
+ },
+ "msg.e14": "This page was deleted.",
+ "@msg.e14": {
+  "description": "MSG-E-14"
+ },
+ "msg.i10": "Recording too short. Hold a little longer.",
+ "@msg.i10": {
+  "description": "MSG-I-10"
+ },
+ "mood.work.1": "Drained",
+ "@mood.work.1": {
+  "description": "Mood label, RULE-01; max 12 chars"
+ },
+ "mood.work.2": "Stuck",
+ "@mood.work.2": {
+  "description": "Mood label, RULE-01; max 12 chars"
+ },
+ "mood.work.3": "Steady",
+ "@mood.work.3": {
+  "description": "Mood label, RULE-01; max 12 chars"
+ },
+ "mood.work.4": "Productive",
+ "@mood.work.4": {
+  "description": "Mood label, RULE-01; max 12 chars"
+ },
+ "mood.work.5": "Great",
+ "@mood.work.5": {
+  "description": "Mood label, RULE-01; max 12 chars"
+ },
+ "mood.personal.1": "Rough",
+ "@mood.personal.1": {
+  "description": "Mood label, RULE-01; max 12 chars"
+ },
+ "mood.personal.2": "Low",
+ "@mood.personal.2": {
+  "description": "Mood label, RULE-01; max 12 chars"
+ },
+ "mood.personal.3": "Okay",
+ "@mood.personal.3": {
+  "description": "Mood label, RULE-01; max 12 chars"
+ },
+ "mood.personal.4": "Good",
+ "@mood.personal.4": {
+  "description": "Mood label, RULE-01; max 12 chars"
+ },
+ "mood.personal.5": "Great",
+ "@mood.personal.5": {
+  "description": "Mood label, RULE-01; max 12 chars"
+ }
+}

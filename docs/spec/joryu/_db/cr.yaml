@@ -34,3 +34,4 @@
   status: approved-applied
   decider: Owner
   decided: Owner 2026-12-11 (J3 card)
+- {id: A004-CR-005, change: "RULE-11 + AC FN13-03: under 13 gets no ads at all and free packs (P-022); AC FN02-01 reworded to 'hold the record button in the voice panel'; AC FN01-02 quotes MSG-V-01 'Pick a mood to save.'; RULE-05 clarified to the shared page's mood (P-021)", reason: "P4 W0 independent review findings 1, 2, 7, 11", impact: "RULE-05, RULE-11, AC FN13-03, AC FN02-01, AC FN01-02, SCR-07, SCR-09, AD-03, AD-04", size: S, requested_by: "brain (P4 review)", status: proposed, decider: Owner}

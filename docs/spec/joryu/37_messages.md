@@ -29,3 +29,8 @@
 | MSG-I-09 | Your purchase is pending. It will unlock when payment completes. |
 | MSG-W-04 | Importing replaces everything in Pagebloom on this phone. Continue? |
 | MSG-V-02 | Use at least 8 characters. |
+| MSG-E-11 | Couldn't load your pages. Try again. |
+| MSG-E-12 | Couldn't save. Free up some space and try again. Your draft is kept. |
+| MSG-E-13 | Couldn't add that photo. Try another one. |
+| MSG-E-14 | This page was deleted. |
+| MSG-I-10 | Recording too short. Hold a little longer. |

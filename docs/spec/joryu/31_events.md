@@ -1,8 +1,8 @@
 # 31 · Events
 
-- Input documents: P2 system requirements (J2 approved, A004-DEC-06), `_db/registry.yaml`
-- Revision: v1.1 2026-12-11 P3 draft after independent review (PROVISIONAL until J3)
-- IDs omit the `A004-` prefix inside this app's documents; registry, ADRs, tasks and commits use full IDs.
+- Input documents: P2 (J2), 30_screens-transitions, `_db/registry.yaml`
+- Revision: v1.2 2026-12-11 (P4 W0 additions)
+- IDs omit the `A004-` prefix inside this app's documents.
 
 All events are local (no BFF: no server, ADR-0001).
 
@@ -19,20 +19,28 @@ All events are local (no BFF: no server, ADR-0001).
 | EVT-SCR04-03 | Skip | Tap Skip | SVC-01 | — | 05 | FN08-02 |
 | EVT-SCR05-01 | New page | Tap + | — | — | 06 | FN01-01 |
 | EVT-SCR05-02 | Open entry | Tap entry card | — | — | 09 | FN09-01 |
+| EVT-SCR05-03 | Switch mode | Tap Work/Personal | SVC-01 | — | — | FN05-01 |
 | EVT-SCR06-01 | Pick mood | Tap 1 of 5 moods | — | — | — | FN01-01 |
 | EVT-SCR06-02 | Save | Tap Save | SVC-02 | MSG-V-01 | 05 | FN01-01 |
-| EVT-SCR06-08 | Rating check after save | Save succeeded | SVC-06 | — | 21 | FN22-01 |
 | EVT-SCR06-03 | Add voice | Tap Voice | SVC-03 | MSG-I-02 | 08 | FN02-01 |
 | EVT-SCR06-04 | Add photo | Tap Photo | SVC-03 | MSG-E-03 | — | FN04-01 |
 | EVT-SCR06-05 | Scan paper page | Tap Scan | SVC-03 | MSG-E-04 | — | FN03-01 |
 | EVT-SCR06-06 | Change layout | Tap Layout | — | — | 07 | FN05-01 |
 | EVT-SCR06-07 | Discard draft | Back with unsaved changes | SVC-02 | MSG-W-02 | prev | FN01-02 |
-| EVT-SCR07-01 | Apply layout/frame | Tap item | SVC-04 | — | 06 | FN06-01 |
+| EVT-SCR06-08 | Rating check after save | Save succeeded | SVC-06 | — | 21 | FN22-01 |
+| EVT-SCR06-09 | Change date | Tap date | — | — | date picker | FN17-02 |
+| EVT-SCR06-10 | Remove tag | Tap ✕ on chip | — | — | — | FN09-03 |
+| EVT-SCR06-11 | Photo slot menu | Long-press slot | SVC-03 | — | — | FN04-01 |
+| EVT-SCR06-12 | Play voice note | Tap voice chip | — | — | — | FN02-01 |
+| EVT-SCR07-01 | Apply layout/frame | Tap item | SVC-04 | — | stay (sheet open) | FN06-01 |
 | EVT-SCR07-02 | Unlock pack | Tap locked pack | — | — | 16 | FN13-01 |
 | EVT-SCR08-01 | Record | Hold button | SVC-03 | MSG-I-01 | — | FN02-01 |
+| EVT-SCR08-02 | Stop and attach | Release (or second tap) | SVC-03 | MSG-I-10 | — | FN02-01 |
+| EVT-SCR08-03 | Close recorder | Tap chevron | — | — | 06 | FN02-01 |
 | EVT-SCR09-01 | Export/share image | Tap Share | SVC-05 | MSG-E-05 | share sheet | FN07-01 |
 | EVT-SCR09-02 | Delete page | Tap Delete + confirm | SVC-02 | MSG-W-03 | prev | TR-01 |
 | EVT-SCR09-03 | Edit | Tap Edit | — | — | 06 | FN01-01 |
+| EVT-SCR09-04 | Share result | Share target chosen | SVC-10 | — | AD-03 check | AD03-01 |
 | EVT-SCR10-01 | Search | Type in search | SVC-06 | — | — | FN09-03 |
 | EVT-SCR10-02 | Filter by tag | Tap tag chip | SVC-06 | — | — | FN09-03 |
 | EVT-SCR10-03 | Switch to calendar | Tap Calendar segment | — | — | 11 | FN17-01 |

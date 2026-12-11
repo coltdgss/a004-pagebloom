@@ -13,7 +13,7 @@ user_role: Owner
 doc_language: vi          # PROVISIONAL (Q-006): docs in Vietnamese, IDs/terms English; end-user text English
 phase: P4
 progress_pct: 70
-mode: { default: C }
+mode: { default: C, autonomous_window: "A until 2026-12-11T20:20Z (Owner via coordinator, 17:10Z); gate items batched, no publish/delete/spend" }
 granularity: { bff: "N/A (local app)", svc: per_use_case, repo: per_aggregate_rw_split, if: per_sdk_call_type }
 bd_dd_boundary: [common_errors, timeout_retry, classes, sql]
 gate_thresholds: { J1: 80, J2: 85, J3: 85, J4: 90, J5: 95 }

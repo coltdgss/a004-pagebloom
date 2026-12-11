@@ -24,3 +24,6 @@
 - date: 2026-12-11
   work: "Independent review (RV-006, 11 findings, all fixed); P3 v1.1: 264 elements; validate_db --phase P3 critical 0 major 0 minor 8 (Could/Won't FN); gic_check 0; CR-001..004 proposed for J3"
   metrics: {tool_errors: 2 (generator replace collisions), reviewer_findings: 11, rework_rounds: 2}
+- date: 2026-12-11
+  work: "J3 approved (DEC-07); autonomous window (DEC-08). P4 W0: 5 screen specs, 5 mockups, ad map + 12 AD AC, ARB en (W0 keys); review RV-009 fixed; CR-005 + P-021/022 for Owner"
+  metrics: {elements: 326, validate_p4: "0/0/8", scan_copy_mockup: "0", reviewer_findings: 12, rework_rounds: 2, tool_errors: 1}
