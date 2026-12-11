@@ -83,7 +83,7 @@ None
 ## 11. Open questions
 | Q | Question | Default in use |
 |---|---|---|
-| Q-P4-02 | Under-13 policy (P-022) | No ads, free packs, purchases hidden |
+| Q-P4-02 | Under-13 policy | Decided A004-DEC-09: no ads, free packs, purchases hidden |
 
 ## Revision history
 | Version | Date | Content |

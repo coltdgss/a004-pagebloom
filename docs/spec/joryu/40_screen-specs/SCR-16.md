@@ -45,7 +45,7 @@ Uses STD-SCR-07@1. Parameters: value shown first (pack preview + 'Unlock {pack} 
 ## 5. States
 | State | Display |
 |---|---|
-| Under 13 | never shown; pack free per P-022 / CR-005 (pending Owner) |
+| Under 13 | never shown; pack free (RULE-11, A004-DEC-09) |
 | No fill/offline | MSG-I-04 |
 
 ## 6. Input validation

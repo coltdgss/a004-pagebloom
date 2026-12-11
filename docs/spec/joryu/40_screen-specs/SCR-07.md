@@ -53,7 +53,7 @@ Sheet: handle, title, tabs (Layouts|Frames for Personal also Stickers), grid, co
 | Loading thumbnails | placeholders ≤ 200 ms |
 | Locked pack | badge 'Ad' (label 'Unlock with an ad') |
 | Offline + undownloaded pack | greyed, 'Needs internet' |
-| Under 13 | all packs free, no badge, no ads (P-022 / CR-005 pending Owner) |
+| Under 13 | all packs free, no badge, no ads (RULE-11, A004-DEC-09) |
 
 ## 6. Input validation
 None.
@@ -86,7 +86,7 @@ Applies: AC-FN05-01, AC-FN05-02, AC-FN05-03, AC-FN06-01, AC-FN06-02, AC-FN06-03,
 No ad on this sheet; 'Ad' badge only labels the rewarded path (STD-SCR-07).
 
 ## 10b. Consent, age, permissions
-Under 18: rewarded is non-personalized. Under 13: packs free and no ad requests (P-022, CR-005 pending Owner).
+Under 18: rewarded is non-personalized. Under 13: packs free and no ad requests (RULE-11, A004-DEC-09).
 
 ## 10c. Offline, devices, localization
 Bundled 6 layouts + 10 families offline; extra packs need network. ARB picker.*, layout.*
@@ -103,7 +103,7 @@ None
 ## 11. Open questions
 | Q | Question | Default in use |
 |---|---|---|
-| Q-P4-02 | Should under-13 users be able to unlock packs with child-directed rewarded ads, or are packs simply free for them? | Free for under 13 (no ads to children for unlocks; simpler and safer) |
+| Q-P4-02 | Under-13 unlock policy | Decided A004-DEC-09: packs free, no ads |
 
 ## Revision history
 | Version | Date | Content |

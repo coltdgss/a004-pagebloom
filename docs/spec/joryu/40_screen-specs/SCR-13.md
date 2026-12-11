@@ -107,7 +107,7 @@ Restore purchases or Privacy options offline → MSG-E-15 · Lock turned off →
 All rows ≥ 56 dp; TalkBack reads switch state
 
 ## 10. Acceptance criteria
-Applies: AC-FN10-01, AC-FN10-02, AC-FN10-03, AC-FN11-01, AC-FN11-02, AC-FN11-03, AC-FN12-01, AC-FN12-02, AC-FN12-03, AC-FN12-04, AC-FN19-01, AC-FN19-02, AC-FN19-03, AC-FN19-04, AC-FN19-05, AC-FN20-01, AC-FN20-02, AC-FN20-03, AC-FN20-04 (texts in 25_acceptance-criteria / registry). Test viewpoints per AC: display, input, events, permissions, exceptions, non-functional.
+Applies: AC-FN10-01, AC-FN10-02, AC-FN10-03, AC-FN11-01, AC-FN11-02, AC-FN11-03, AC-FN12-01, AC-FN12-02, AC-FN12-03, AC-FN12-04, AC-FN19-01, AC-FN19-02, AC-FN19-03, AC-FN19-04, AC-FN19-05, AC-FN20-01, AC-FN20-02, AC-FN20-03, AC-FN20-04, AC-FN20-05 (texts in 25_acceptance-criteria / registry). Test viewpoints per AC: display, input, events, permissions, exceptions, non-functional.
 
 ## 10a. Ads
 None.

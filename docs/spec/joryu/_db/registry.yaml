@@ -435,6 +435,7 @@
   - A004-MSG-E-09
   - A004-BAT-01
   - A004-AC-FN20-04
+  - A004-AC-FN20-05
 - id: A004-FN-21
   type: FN
   name: Ad-free holdout cohort (5% of new installs) to measure BR-05
@@ -562,13 +563,15 @@
   type: AC
   given: Đang soạn, chưa chọn tâm trạng
   when: Bấm Lưu
-  then: Không lưu, hàng tâm trạng rung nhẹ và hiện nhắc "Pick a mood"
-  label: PROVISIONAL
+  then: Không lưu, hàng tâm trạng rung nhẹ và hiện MSG-V-01 "Pick a mood to save."
+  label: CONFIRMED
   source: P2 doc §AC
   doc: 25_acceptance-criteria
   parents:
   - A004-FN-01
   children: []
+  cr: A004-CR-005
+  decided: A004-DEC-09
 - id: A004-AC-FN01-03
   type: AC
   given: Mục đã lưu
@@ -583,14 +586,16 @@
 - id: A004-AC-FN02-01
   type: AC
   given: Quyền micro đã cấp
-  when: Giữ nút Voice rồi thả
+  when: Hold the record button in the voice panel, then release
   then: Đoạn ghi gắn vào trang, hiện thời lượng, phát lại được
-  label: PROVISIONAL
+  label: CONFIRMED
   source: P2 doc §AC
   doc: 25_acceptance-criteria
   parents:
   - A004-FN-02
   children: []
+  cr: A004-CR-005
+  decided: A004-DEC-09
 - id: A004-AC-FN02-02
   type: AC
   given: Đang ghi
@@ -1071,14 +1076,16 @@
 - id: A004-AC-FN13-03
   type: AC
   given: User aged 13-17 or under 13
-  when: A rewarded ad is requested
-  then: Request is non-personalized (13-17) or child-directed (under 13) per RULE-08/RULE-11
-  label: PROVISIONAL
+  when: A rewarded unlock is offered
+  then: '13-17: request is non-personalized (RULE-08). Under 13: no ad request is made and the pack is already free (RULE-11)'
+  label: CONFIRMED
   source: P2 doc §AC
   doc: 25_acceptance-criteria
   parents:
   - A004-FN-13
   children: []
+  cr: A004-CR-005
+  decided: A004-DEC-09
 - id: A004-AC-FN21-01
   type: AC
   given: New install assigned to the ad-free holdout cohort
@@ -1156,14 +1163,16 @@
   children: []
 - id: A004-RULE-05
   type: RULE
-  name: Interstitial chỉ sau Export/Share thành công; tối đa 1 mỗi 5 phút, 3 mỗi ngày; không sau mục có tâm trạng mức 1–2
+  name: Interstitial chỉ sau Export/Share thành công; tối đa 1 mỗi 5 phút, 3 mỗi ngày; không hiện khi trang đang chia sẻ có tâm trạng mức 1–2 (P-021)
   why: Điểm nghỉ tự nhiên; tôn trọng lúc người dùng buồn
-  label: PROVISIONAL
+  label: CONFIRMED
   source: P2 doc §RULE
   doc: 23_business-rules
   parents:
   - A004-FN-07
   children: []
+  cr: A004-CR-005
+  decided: A004-DEC-09
 - id: A004-RULE-06
   type: RULE
   name: Native trong Lịch sử tối đa 1 mỗi 8 mục và ghi rõ "Ad"
@@ -1220,15 +1229,17 @@
   children: []
 - id: A004-RULE-11
   type: RULE
-  name: 'Under 13: child-directed flag for AdMob, purchases hidden, analytics off'
+  name: 'Under 13: no ad requests at all, frame packs free, purchases hidden, analytics off'
   why: LEG-002; safe if under-13 users arrive
-  label: PROVISIONAL
+  label: CONFIRMED
   source: P2 doc §RULE
   doc: 23_business-rules
   parents:
   - A004-FN-19
   - A004-FN-12
   children: []
+  cr: A004-CR-005
+  decided: A004-DEC-09
 - id: A004-IF-UMP
   type: IF
   name: Google UMP
@@ -3198,6 +3209,7 @@
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   cr: A004-CR-006
+  decided: A004-DEC-09
 - id: A004-EVT-SCR04-02
   type: EVT
   name: Save profile
@@ -3800,6 +3812,7 @@
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   cr: A004-CR-006
+  decided: A004-DEC-09
 - id: A004-EVT-SCR13-03
   type: EVT
   name: Privacy options
@@ -3876,6 +3889,7 @@
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   cr: A004-CR-006
+  decided: A004-DEC-09
 - id: A004-EVT-SCR13-06
   type: EVT
   name: Open Remove ads
@@ -4124,6 +4138,7 @@
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   cr: A004-CR-006
+  decided: A004-DEC-09
 - id: A004-EVT-SCR21-01
   type: EVT
   name: Review sheet
@@ -5594,13 +5609,15 @@
   type: AC
   given: Age under 13
   when: User opens a locked pack
-  then: Pack is free; no ad offered (P-022, pending Owner)
-  label: PROVISIONAL
+  then: Pack is free; no ad offered (RULE-11, A004-DEC-09)
+  label: CONFIRMED
   source: P4 ad map 2026-12-11
   doc: 42_ad-placement-map
   parents:
   - A004-AD-04
   children: []
+  cr: A004-CR-005
+  decided: A004-DEC-09
 - id: A004-AC-AD04-02
   type: AC
   given: No fill or offline
@@ -6997,25 +7014,27 @@
   given: A page is in Trash
   when: User taps Delete now and confirms MSG-W-05
   then: Page and its photos and voice files are deleted at once; Cancel changes nothing
-  label: PROVISIONAL
+  label: CONFIRMED
   source: P4 review RV-010 2026-12-11
   doc: 25_acceptance-criteria
   cr: A004-CR-006
   parents:
   - A004-FN-01
   children: []
+  decided: A004-DEC-09
 - id: A004-AC-FN20-04
   type: AC
   given: Any data exists
   when: User taps Delete all data, confirms MSG-W-07 and types DELETE
   then: All pages, media, settings, keys and purchases cache are erased; app restarts at SCR-02; a wrong typed word keeps the button disabled
-  label: PROVISIONAL
+  label: CONFIRMED
   source: P4 review RV-010 2026-12-11
   doc: 25_acceptance-criteria
   cr: A004-CR-006
   parents:
   - A004-FN-20
   children: []
+  decided: A004-DEC-09
 - id: A004-MSG-W-06
   type: MSG
   text_en: This file isn't protected. Anyone who opens it can read your pages.
@@ -7096,7 +7115,7 @@
     W8: Standard control for this action
     W10: Lock-in
     H1: Calls SVC-11; next share sheet
-    H5: AC FN20-03
+    H5: AC FN20-05
   parents:
   - A004-SCR-17
   children:
@@ -7565,7 +7584,7 @@
     W6: Under backup file
     W8: Separate from the password file; warns the file is readable
     W10: Users locked into the app
-    H5: AC FN20-03
+    H5: AC FN20-05
     W2: '"Export as text" + "Plain text, no password." → MSG-W-06 confirm → share sheet'
     H1: EVT-SCR17-04
   parents:
@@ -7748,3 +7767,16 @@
   children: []
   label: PROVISIONAL
   source: P4 W0 2026-12-11
+- id: A004-AC-FN20-05
+  type: AC
+  given: Any pages exist
+  when: User taps Export as text and confirms MSG-W-06
+  then: A plain .txt file with dates, moods and text is offered to the share sheet; no media; nothing is uploaded by the app
+  label: CONFIRMED
+  source: P4 review RV-010 2026-12-11 (was planned as FN20-03; ID taken by CR-004)
+  doc: 25_acceptance-criteria
+  cr: A004-CR-006
+  decided: A004-DEC-09
+  parents:
+  - A004-FN-20
+  children: []

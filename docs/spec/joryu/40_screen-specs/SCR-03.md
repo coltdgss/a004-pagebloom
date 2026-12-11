@@ -63,7 +63,7 @@ Applies: AC-FN19-01, AC-FN19-02, AC-FN19-03, AC-FN19-04, AC-FN19-05 (texts in 25
 Ads load only after canRequestAds() is true.
 
 ## 10b. Consent, age, permissions
-UMP; under 13 → no form; ad behaviour per RULE-11 as amended by CR-005 (pending Owner)
+UMP; under 13 → no form; no ad requests at all (RULE-11, CR-005 approved A004-DEC-09)
 
 ## 10c. Offline, devices, localization
 Skipped offline.

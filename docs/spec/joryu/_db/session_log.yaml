@@ -35,3 +35,6 @@
 - date: 2026-12-11
   work: "Re-checked with skill v4.10 (GSS-11 applied A004 proposals 1-4): scan_copy ARB 0 findings (was 10 false minor); validate_db flagged 18 major = missing CRUD matrix on 9 tables (rule since v4.7) -> crud C/R/U/D + personal added; now 0/0/8"
   metrics: {elements: 417, validate_p4: "0/0/8", scan_copy_arb: "0", skill_version: 4.10.0}
+- date: 2026-12-12
+  work: "J4 approved with all defaults (A004-DEC-09, card 2026-12-11T23:48Z). Applied CR-005 (RULE-11 no ads under 13, AC FN13-03/FN02-01/FN01-02, RULE-05 shared page mood, AC-AD04-01) and closed CR-006; ADR-0003 under-13 policy; fixed AC ID collision (export as text = AC FN20-05); views 25/31/52 regenerated; phase P5"
+  metrics: {elements: 418, validate_p4: "0/0/8", scan_copy_arb: "0", tool_errors: 1 (regex left a stray quote)}

@@ -67,7 +67,7 @@ All events are local (no BFF: no server, ADR-0001).
 | EVT-SCR17-01 | Export backup file | Tap Export + password | SVC-11 | MSG-E-07 | share sheet | FN20-01 |
 | EVT-SCR17-02 | Import backup file | Pick file + password, confirm replace | SVC-11 | MSG-W-04 | 05 | FN20-02 |
 | EVT-SCR17-03 | Google backup info | Screen opened | SVC-11 | — | — | FN20-01 |
-| EVT-SCR17-04 | Export as text | Tap Export as text, confirm MSG-W-06 | SVC-11 | MSG-W-06 | share sheet | FN20-03 |
+| EVT-SCR17-04 | Export as text | Tap Export as text, confirm MSG-W-06 | SVC-11 | MSG-W-06 | share sheet | FN20-05 |
 | EVT-SCR17-05 | Delete all data | Tap Delete all data, confirm MSG-W-07 + type DELETE | SVC-11 | MSG-W-07 | SCR-02 (fresh start) | FN20-04 |
 | EVT-SCR18-01 | Open legal text | Tap a legal row | — | — | text view | — |
 | EVT-SCR19-01 | Restore page | Tap Restore | SVC-02 | — | — | TR-02 |

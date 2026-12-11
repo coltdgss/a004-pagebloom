@@ -39,7 +39,7 @@ Uses STD-SCR-10@1 (export in open format, delete all). Deviation: Google backup 
 | ITEM-SCR17-02 | FN-20 | Full portable backup | All users | Middle | Password file: only full backup (ADR-0002) | Photos/voice lost on device change | AC FN20-01 |
 | ITEM-SCR17-03 | FN-20 | Restore on a new phone | All users | Middle | Replace with confirm (simpler than merge) | No restore path | AC FN20-02 |
 | ITEM-SCR17-04 | FN-20 | Set expectations (CR-002) | All users | Under status | One sentence, no jargon | Surprise data loss | — |
-| ITEM-SCR17-05 | FN-20 | Data portability in an open format (STD-SCR-10) | All users | Under backup file | Separate from the password file; warns the file is readable | Users locked into the app | AC FN20-03 |
+| ITEM-SCR17-05 | FN-20 | Data portability in an open format (STD-SCR-10) | All users | Under backup file | Separate from the password file; warns the file is readable | Users locked into the app | AC FN20-05 |
 | ITEM-SCR17-06 | FN-20 | User right to erase everything (STD-SCR-10) | All users | Last row | Red text + typed confirm: cannot be undone | No in-app erase; GDPR erasure request by email | AC FN20-04 |
 
 ## 4. Events
@@ -84,7 +84,7 @@ Low storage during export → MSG-E-07 · Import from newer app version → MSG-
 Export 500 pages with media ≤ 60 s; file streamed, never fully in memory
 
 ## 10. Acceptance criteria
-Applies: AC-FN20-01, AC-FN20-02, AC-FN20-03, AC-FN20-04 (texts in 25_acceptance-criteria / registry). Test viewpoints per AC: display, input, events, permissions, exceptions, non-functional.
+Applies: AC-FN20-01, AC-FN20-02, AC-FN20-03, AC-FN20-04, AC-FN20-05 (texts in 25_acceptance-criteria / registry). Test viewpoints per AC: display, input, events, permissions, exceptions, non-functional.
 
 ## 10a. Ads
 None.
