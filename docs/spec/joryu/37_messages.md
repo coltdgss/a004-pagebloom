@@ -34,3 +34,4 @@
 | MSG-E-13 | Couldn't add that photo. Try another one. |
 | MSG-E-14 | This page was deleted. |
 | MSG-I-10 | Recording too short. Hold a little longer. |
+| MSG-W-05 | Delete this page for good? This can't be undone. |

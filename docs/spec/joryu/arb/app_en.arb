@@ -2,7 +2,12 @@
  "@@locale": "en",
  "today.greeting": "Hi, {name}",
  "@today.greeting": {
-  "description": "SCR-05 Today; max 24 chars; tone warm"
+  "description": "SCR-05 Today; max 24 chars; tone warm",
+  "placeholders": {
+   "name": {
+    "type": "String"
+   }
+  }
  },
  "today.greetingNoName": "Hi there",
  "@today.greetingNoName": {
@@ -10,7 +15,12 @@
  },
  "today.streak": "{count}-day streak",
  "@today.streak": {
-  "description": "SCR-05 Today; max 20 chars; tone encouraging"
+  "description": "SCR-05 Today; max 20 chars; tone encouraging",
+  "placeholders": {
+   "count": {
+    "type": "int"
+   }
+  }
  },
  "today.skipUsed": "1 skip day used",
  "@today.skipUsed": {
@@ -90,7 +100,12 @@
  },
  "editor.charCount": "{count} / 10,000",
  "@editor.charCount": {
-  "description": "SCR-06 Editor; max 16 chars; tone neutral"
+  "description": "SCR-06 Editor; max 16 chars; tone neutral",
+  "placeholders": {
+   "count": {
+    "type": "int"
+   }
+  }
  },
  "editor.undo": "Undo",
  "@editor.undo": {
@@ -216,6 +231,125 @@
  "@dialog.cancel": {
   "description": "SCR-09 Page view and export; max 10 chars; tone plain"
  },
+ "history.list": "List",
+ "@history.list": {
+  "description": "SCR-10 History; max 10 chars; tone plain"
+ },
+ "history.calendar": "Calendar",
+ "@history.calendar": {
+  "description": "SCR-10 History; max 10 chars; tone plain"
+ },
+ "history.search": "Search your pages",
+ "@history.search": {
+  "description": "SCR-10 History; max 24 chars; tone plain"
+ },
+ "history.all": "All",
+ "@history.all": {
+  "description": "SCR-10 History; max 6 chars; tone plain"
+ },
+ "history.empty": "No pages yet",
+ "@history.empty": {
+  "description": "SCR-10 History; max 20 chars; tone plain"
+ },
+ "history.noMatch": "No pages match",
+ "@history.noMatch": {
+  "description": "SCR-10 History; max 20 chars; tone plain"
+ },
+ "history.clearSearch": "Clear search",
+ "@history.clearSearch": {
+  "description": "SCR-10 History; max 16 chars; tone plain"
+ },
+ "ad.label": "Ad",
+ "@ad.label": {
+  "description": "SCR-10 History; max 4 chars; tone plain"
+ },
+ "calendar.writeForDay": "Write for this day",
+ "@calendar.writeForDay": {
+  "description": "SCR-11 Calendar month; max 24 chars; tone inviting"
+ },
+ "calendar.prevMonth": "Previous month",
+ "@calendar.prevMonth": {
+  "description": "SCR-11 Calendar month; max 20 chars; tone plain"
+ },
+ "calendar.nextMonth": "Next month",
+ "@calendar.nextMonth": {
+  "description": "SCR-11 Calendar month; max 20 chars; tone plain"
+ },
+ "stats.7days": "7 days",
+ "@stats.7days": {
+  "description": "SCR-12 Stats; max 10 chars; tone plain"
+ },
+ "stats.30days": "30 days",
+ "@stats.30days": {
+  "description": "SCR-12 Stats; max 10 chars; tone plain"
+ },
+ "stats.moods": "Your moods",
+ "@stats.moods": {
+  "description": "SCR-12 Stats; max 20 chars; tone plain"
+ },
+ "stats.pagesPerWeek": "Pages per week",
+ "@stats.pagesPerWeek": {
+  "description": "SCR-12 Stats; max 20 chars; tone plain"
+ },
+ "stats.bestStreak": "Best streak: {count} days",
+ "@stats.bestStreak": {
+  "description": "SCR-12 Stats; max 24 chars; tone encouraging",
+  "placeholders": {
+   "count": {
+    "type": "int"
+   }
+  }
+ },
+ "stats.notEnough": "Write 3 pages to see your trends.",
+ "@stats.notEnough": {
+  "description": "SCR-12 Stats; max 40 chars; tone encouraging"
+ },
+ "trash.title": "Trash",
+ "@trash.title": {
+  "description": "SCR-19 Trash; max 12 chars; tone plain"
+ },
+ "trash.daysLeft": "{days} days left",
+ "@trash.daysLeft": {
+  "description": "SCR-19 Trash; max 16 chars; tone neutral",
+  "placeholders": {
+   "days": {
+    "type": "int"
+   }
+  }
+ },
+ "trash.restore": "Restore",
+ "@trash.restore": {
+  "description": "SCR-19 Trash; max 10 chars; tone plain"
+ },
+ "trash.deleteNow": "Delete now",
+ "@trash.deleteNow": {
+  "description": "SCR-19 Trash; max 12 chars; tone plain"
+ },
+ "trash.empty": "Trash is empty",
+ "@trash.empty": {
+  "description": "SCR-19 Trash; max 20 chars; tone plain"
+ },
+ "trash.footer": "Pages are deleted for good after 30 days.",
+ "@trash.footer": {
+  "description": "SCR-19 Trash; max 48 chars; tone neutral"
+ },
+ "widget.streak": "{count}-day streak",
+ "@widget.streak": {
+  "description": "SCR-22 Home-screen widget; max 20 chars; tone encouraging",
+  "placeholders": {
+   "count": {
+    "type": "int"
+   }
+  }
+ },
+ "widget.start": "Start today",
+ "@widget.start": {
+  "description": "SCR-22 Home-screen widget; max 14 chars; tone inviting"
+ },
+ "widget.newPage": "New page",
+ "@widget.newPage": {
+  "description": "SCR-22 Home-screen widget; max 12 chars; tone plain"
+ },
  "msg.v01": "Pick a mood to save.",
  "@msg.v01": {
   "description": "MSG-V-01"
@@ -247,6 +381,10 @@
  "msg.w03": "Move this page to Trash? You can restore it for 30 days.",
  "@msg.w03": {
   "description": "MSG-W-03"
+ },
+ "msg.w05": "Delete this page for good? This can't be undone.",
+ "@msg.w05": {
+  "description": "MSG-W-05"
  },
  "msg.e11": "Couldn't load your pages. Try again.",
  "@msg.e11": {

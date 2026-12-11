@@ -1792,8 +1792,16 @@
   - A004-EVT-SCR10-02
   - A004-EVT-SCR10-03
   - A004-AD-01
+  - A004-EVT-SCR10-04
+  - A004-ITEM-SCR10-01
+  - A004-ITEM-SCR10-02
+  - A004-ITEM-SCR10-03
+  - A004-ITEM-SCR10-04
+  - A004-ITEM-SCR10-05
+  - A004-ITEM-SCR10-06
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
+  p4: W0 spec v0.1
 - id: A004-SCR-11
   type: SCR
   name: Calendar month
@@ -1812,8 +1820,14 @@
   - A004-FN-17
   children:
   - A004-EVT-SCR11-01
+  - A004-EVT-SCR11-02
+  - A004-ITEM-SCR11-01
+  - A004-ITEM-SCR11-02
+  - A004-ITEM-SCR11-03
+  - A004-ITEM-SCR11-04
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
+  p4: W0 spec v0.1
 - id: A004-SCR-12
   type: SCR
   name: Stats
@@ -1833,8 +1847,15 @@
   children:
   - A004-EVT-SCR12-01
   - A004-AD-02
+  - A004-ITEM-SCR12-01
+  - A004-ITEM-SCR12-02
+  - A004-ITEM-SCR12-03
+  - A004-ITEM-SCR12-04
+  - A004-ITEM-SCR12-05
+  - A004-ITEM-SCR12-06
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
+  p4: W0 spec v0.1
 - id: A004-SCR-13
   type: SCR
   name: Settings
@@ -1964,8 +1985,14 @@
   children:
   - A004-EVT-SCR19-01
   - A004-EVT-SCR19-02
+  - A004-MSG-W-05
+  - A004-ITEM-SCR19-01
+  - A004-ITEM-SCR19-02
+  - A004-ITEM-SCR19-03
+  - A004-ITEM-SCR19-04
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
+  p4: W0 spec v0.1
 - id: A004-SCR-20
   type: SCR
   name: Reminder permission pre-prompt
@@ -2007,8 +2034,11 @@
   - A004-FN-11
   children:
   - A004-EVT-SCR22-01
+  - A004-ITEM-SCR22-01
+  - A004-ITEM-SCR22-02
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
+  p4: W0 spec v0.1
 - id: A004-SVC-01
   type: SVC
   name: OnboardingService
@@ -5363,3 +5393,608 @@
   parents:
   - A004-AD-04
   children: []
+- id: A004-MSG-W-05
+  type: MSG
+  text_en: Delete this page for good? This can't be undone.
+  doc: 37_messages
+  parents:
+  - A004-SCR-19
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-EVT-SCR10-04
+  type: EVT
+  name: Clear search
+  trigger: Tap Clear search
+  svc: —
+  msg: ''
+  next: —
+  local_only: true
+  doc: 31_events
+  source: P4 W0 review
+  rationale:
+    W1: Back to all pages
+    W2: Clear search
+    W3: Users on SCR-10
+    W6: Tap Clear search
+    W8: Standard control for this action
+    W10: User stuck in empty results
+    H1: Calls —; next —
+    H5: AC FN09-03
+  parents:
+  - A004-SCR-10
+  children: []
+  label: PROVISIONAL
+- id: A004-EVT-SCR11-02
+  type: EVT
+  name: Change month
+  trigger: Tap arrow or swipe
+  svc: —
+  msg: ''
+  next: —
+  local_only: true
+  doc: 31_events
+  source: P4 W0 review
+  rationale:
+    W1: Browse months
+    W2: Change month
+    W3: Users on SCR-11
+    W6: Tap arrow or swipe
+    W8: Standard control for this action
+    W10: Only one month visible
+    H1: Calls —; next —
+    H5: AC FN17-01
+  parents:
+  - A004-SCR-11
+  children: []
+  label: PROVISIONAL
+- id: A004-ITEM-SCR10-01
+  type: ITEM
+  name: Segment List | Calendar
+  control: segmented 2
+  required: —
+  format: List | Calendar
+  default: List
+  source_data: —
+  editable: tap → SCR-11
+  parent_fn: FN-09, FN-17
+  doc: 40_screen-specs/SCR-10
+  rationale:
+    W1: Two ways to look back in one tab (P-017)
+    W3: All users
+    W6: Top of History
+    W8: Segment keeps 4 tabs
+    W10: Calendar needs a 5th tab
+    H5: Segment use
+    W2: List | Calendar
+    H1: tap → SCR-11
+  parents:
+  - A004-SCR-10
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR10-02
+  type: ITEM
+  name: Search field
+  control: search box 48 dp
+  required: 'no'
+  format: free text, matches body and tags, ≥ 2 chars
+  default: empty, hint "Search your pages"
+  source_data: SVC-06 search (local FTS)
+  editable: 'yes'
+  parent_fn: FN-09
+  doc: 40_screen-specs/SCR-10
+  rationale:
+    W1: Find an old page fast
+    W3: Users with many pages
+    W6: Under segment
+    W8: On-device full-text search; no network
+    W10: Old pages lost in a long list
+    H5: AC FN09-03
+    W2: free text, matches body and tags, ≥ 2 chars
+    H1: 'yes'
+  parents:
+  - A004-SCR-10
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR10-03
+  type: ITEM
+  name: Tag filter chips
+  control: chip row, scroll
+  required: 'no'
+  format: top 10 tags by use + "All"
+  default: All
+  source_data: TBL-03/04
+  editable: 'yes'
+  parent_fn: FN-09
+  doc: 40_screen-specs/SCR-10
+  rationale:
+    W1: Group pages by topic
+    W3: Users who tag
+    W6: Under search
+    W8: 'Chips: one tap, visible state'
+    W10: Tags have no use
+    H5: Filter use
+    W2: top 10 tags by use + "All"
+    H1: 'yes'
+  parents:
+  - A004-SCR-10
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR10-04
+  type: ITEM
+  name: Entry list
+  control: sectioned list by day
+  required: —
+  format: day header ("Thu, Dec 11"), cards as Today
+  default: newest first, 30 per page, lazy
+  source_data: REPO-ENTRY-R
+  editable: tap → SCR-09
+  parent_fn: FN-09
+  doc: 40_screen-specs/SCR-10
+  rationale:
+    W1: Browse past pages
+    W3: All users
+    W6: Main
+    W8: 'Same card as Today: learn once'
+    W10: No way back to old pages
+    H5: AC FN09-01
+    W2: day header ("Thu, Dec 11"), cards as Today
+    H1: tap → SCR-09
+  parents:
+  - A004-SCR-10
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR10-05
+  type: ITEM
+  name: Native ad card
+  control: native card
+  required: —
+  format: '''Ad'' label + AdChoices, after every 8th entry'
+  default: hidden <8 entries
+  source_data: IF-ADMOB
+  editable: —
+  parent_fn: BR-04
+  doc: 40_screen-specs/SCR-10
+  rationale:
+    W1: Ad revenue at a scroll break (RULE-06)
+    W3: Users without Remove ads, 13+
+    W6: In list
+    W8: Clearly labelled card, different style from entries
+    W10: No inventory on the most-scrolled screen
+    H5: AC-AD01-01..03
+    W2: '''Ad'' label + AdChoices, after every 8th entry'
+    H1: —
+  parents:
+  - A004-SCR-10
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR10-06
+  type: ITEM
+  name: Empty / no results
+  control: text
+  required: —
+  format: '"No pages yet" / "No pages match"'
+  default: —
+  source_data: —
+  editable: —
+  parent_fn: FN-09
+  doc: 40_screen-specs/SCR-10
+  rationale:
+    W1: Explain an empty list
+    W3: All users
+    W6: Main
+    W8: Plain sentence + clear search link
+    W10: Looks broken
+    H5: —
+    W2: '"No pages yet" / "No pages match"'
+    H1: —
+  parents:
+  - A004-SCR-10
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR11-01
+  type: ITEM
+  name: Month header
+  control: title + arrows 48 dp
+  required: —
+  format: '"December 2026", prev/next'
+  default: current month
+  source_data: —
+  editable: tap arrows
+  parent_fn: FN-17
+  doc: 40_screen-specs/SCR-11
+  rationale:
+    W1: Move between months
+    W3: All users
+    W6: Top
+    W8: Arrows + swipe
+    W10: Only one month visible
+    H5: —
+    W2: '"December 2026", prev/next'
+    H1: tap arrows
+  parents:
+  - A004-SCR-11
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR11-02
+  type: ITEM
+  name: Day grid
+  control: 7×6 grid
+  required: —
+  format: day number; mood colour fill + word on tap; today ring
+  default: —
+  source_data: SVC-06 calendar (RULE-03)
+  editable: tap → day
+  parent_fn: FN-17
+  doc: 40_screen-specs/SCR-11
+  rationale:
+    W1: See moods across the month
+    W3: All users
+    W6: Main
+    W8: Colour fill + text on tap (never colour alone)
+    W10: Mood pattern invisible
+    H5: AC FN17-01
+    W2: day number; mood colour fill + word on tap; today ring
+    H1: tap → day
+  parents:
+  - A004-SCR-11
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR11-03
+  type: ITEM
+  name: Legend
+  control: 5 labelled dots
+  required: —
+  format: mood words for current mode
+  default: —
+  source_data: CODE-MOOD
+  editable: —
+  parent_fn: FN-17
+  doc: 40_screen-specs/SCR-11
+  rationale:
+    W1: Read the colours
+    W3: All users
+    W6: Under grid
+    W8: Legend uses words, not just colours (AA)
+    W10: Colours meaningless to new users
+    H5: AC FN06-03
+    W2: mood words for current mode
+    H1: —
+  parents:
+  - A004-SCR-11
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR11-04
+  type: ITEM
+  name: Day sheet
+  control: bottom sheet
+  required: —
+  format: pages of that day or "Write for this day"
+  default: —
+  source_data: REPO-ENTRY-R
+  editable: tap → SCR-09 / SCR-06
+  parent_fn: FN-17
+  doc: 40_screen-specs/SCR-11
+  rationale:
+    W1: Act on a chosen day
+    W3: All users
+    W6: After tap on a day
+    W8: Sheet keeps month in view
+    W10: Calendar is read-only decoration
+    H5: AC FN17-02
+    W2: pages of that day or "Write for this day"
+    H1: tap → SCR-09 / SCR-06
+  parents:
+  - A004-SCR-11
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR12-01
+  type: ITEM
+  name: Range switch
+  control: segmented 2
+  required: —
+  format: 7 days | 30 days
+  default: 7 days
+  source_data: —
+  editable: 'yes'
+  parent_fn: FN-09
+  doc: 40_screen-specs/SCR-12
+  rationale:
+    W1: Short vs month trend
+    W3: All users
+    W6: Top
+    W8: Two ranges only (MVP)
+    W10: One fixed view
+    H5: Range switch use
+    W2: 7 days | 30 days
+    H1: 'yes'
+  parents:
+  - A004-SCR-12
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR12-02
+  type: ITEM
+  name: Mood distribution
+  control: horizontal bars
+  required: —
+  format: 5 bars with word + count
+  default: —
+  source_data: SVC-06
+  editable: 'no'
+  parent_fn: FN-09
+  doc: 40_screen-specs/SCR-12
+  rationale:
+    W1: See how the period felt
+    W3: All users
+    W6: Card 1
+    W8: Bars with words, no scores or judgements
+    W10: No feedback loop
+    H5: AC FN09-02
+    W2: 5 bars with word + count
+    H1: 'no'
+  parents:
+  - A004-SCR-12
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR12-03
+  type: ITEM
+  name: Pages per week
+  control: column chart
+  required: —
+  format: weeks on x, pages on y
+  default: —
+  source_data: SVC-06
+  editable: 'no'
+  parent_fn: FN-09, BR-03
+  doc: 40_screen-specs/SCR-12
+  rationale:
+    W1: Show writing habit (BR-03 ≥ 4/week)
+    W3: All users
+    W6: Card 2
+    W8: Simple columns
+    W10: BR-03 invisible to the user
+    H5: —
+    W2: weeks on x, pages on y
+    H1: 'no'
+  parents:
+  - A004-SCR-12
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR12-04
+  type: ITEM
+  name: Best streak
+  control: stat tile
+  required: —
+  format: '"Best streak: 12 days"'
+  default: —
+  source_data: SVC-06
+  editable: 'no'
+  parent_fn: FN-09
+  doc: 40_screen-specs/SCR-12
+  rationale:
+    W1: Celebrate consistency
+    W3: All users
+    W6: Card 3
+    W8: Single number, positive framing
+    W10: Less motivation
+    H5: D7 retention
+    W2: '"Best streak: 12 days"'
+    H1: 'no'
+  parents:
+  - A004-SCR-12
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR12-05
+  type: ITEM
+  name: Banner slot
+  control: adaptive banner 50 dp
+  required: —
+  format: inside scroll under cards
+  default: hidden <3 entries
+  source_data: IF-ADMOB
+  editable: —
+  parent_fn: BR-04
+  doc: 40_screen-specs/SCR-12
+  rationale:
+    W1: Ad revenue on a low-intensity screen (SK-008)
+    W3: Users without Remove ads, 13+
+    W6: Under charts
+    W8: In-scroll, never sticky (space budget)
+    W10: No inventory here
+    H5: AC-AD02-01..03
+    W2: inside scroll under cards
+    H1: —
+  parents:
+  - A004-SCR-12
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR12-06
+  type: ITEM
+  name: Not-enough-data hint
+  control: text
+  required: —
+  format: '"Write 3 pages to see your trends."'
+  default: shown <3 entries
+  source_data: —
+  editable: —
+  parent_fn: FN-09
+  doc: 40_screen-specs/SCR-12
+  rationale:
+    W1: Explain empty charts
+    W3: New users
+    W6: Instead of charts
+    W8: Concrete number, no guilt
+    W10: Empty charts look broken
+    H5: —
+    W2: '"Write 3 pages to see your trends."'
+    H1: —
+  parents:
+  - A004-SCR-12
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR19-01
+  type: ITEM
+  name: Trash list
+  control: list
+  required: —
+  format: page cards + "{n} days left"
+  default: —
+  source_data: REPO-ENTRY-R deleted
+  editable: —
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-19
+  rationale:
+    W1: See what can be recovered
+    W3: Users who deleted
+    W6: Main
+    W8: Days-left makes the 30-day rule visible
+    W10: Users don't know pages expire
+    H5: AC TR-01
+    W2: page cards + "{n} days left"
+    H1: —
+  parents:
+  - A004-SCR-19
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR19-02
+  type: ITEM
+  name: Restore
+  control: text button 48 dp
+  required: —
+  format: '"Restore"'
+  default: —
+  source_data: —
+  editable: EVT-SCR19-01
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-19
+  rationale:
+    W1: Undo a delete
+    W3: Users
+    W6: On each card
+    W8: One tap, no confirm (safe action)
+    W10: Mistakes permanent
+    H5: AC TR-02
+    W2: '"Restore"'
+    H1: EVT-SCR19-01
+  parents:
+  - A004-SCR-19
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR19-03
+  type: ITEM
+  name: Delete now
+  control: text button 48 dp
+  required: —
+  format: '"Delete now" + confirm MSG-W-05'
+  default: —
+  source_data: —
+  editable: EVT-SCR19-02
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-19
+  rationale:
+    W1: User control over own data
+    W3: Users
+    W6: On each card
+    W8: Confirm because it can't be undone
+    W10: Data kept against the user's will
+    H5: —
+    W2: '"Delete now" + confirm MSG-W-05'
+    H1: EVT-SCR19-02
+  parents:
+  - A004-SCR-19
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR19-04
+  type: ITEM
+  name: Empty state
+  control: text
+  required: —
+  format: '"Trash is empty"'
+  default: —
+  source_data: —
+  editable: —
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-19
+  rationale:
+    W1: Explain an empty list
+    W3: Users
+    W6: Main
+    W8: Plain
+    W10: Looks broken
+    H5: —
+    W2: '"Trash is empty"'
+    H1: —
+  parents:
+  - A004-SCR-19
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR22-01
+  type: ITEM
+  name: Streak count
+  control: text
+  required: —
+  format: '"4-day streak" or "Start today"'
+  default: —
+  source_data: SVC-06 (BAT-04)
+  editable: —
+  parent_fn: FN-11
+  doc: 40_screen-specs/SCR-22
+  rationale:
+    W1: Daily cue on the home screen
+    W3: Widget users
+    W6: Widget left
+    W8: Number only, never entry text (RULE-07)
+    W10: No reason to tap
+    H5: AC FN11-03
+    W2: '"4-day streak" or "Start today"'
+    H1: —
+  parents:
+  - A004-SCR-22
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR22-02
+  type: ITEM
+  name: + button
+  control: button 48 dp
+  required: —
+  format: + (label "New page")
+  default: —
+  source_data: —
+  editable: EVT-SCR22-01
+  parent_fn: FN-11
+  doc: 40_screen-specs/SCR-22
+  rationale:
+    W1: Start a page in one tap
+    W3: Widget users
+    W6: Widget right
+    W8: Same + as Today for recognition
+    W10: Widget has no action
+    H5: Widget taps per DAU
+    W2: + (label "New page")
+    H1: EVT-SCR22-01
+  parents:
+  - A004-SCR-22
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
