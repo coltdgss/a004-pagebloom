@@ -27,3 +27,8 @@
 - date: 2026-12-11
   work: "J3 approved (DEC-07); autonomous window (DEC-08). P4 W0: 5 screen specs, 5 mockups, ad map + 12 AD AC, ARB en (W0 keys); review RV-009 fixed; CR-005 + P-021/022 for Owner"
   metrics: {elements: 326, validate_p4: "0/0/8", scan_copy_mockup: "0", reviewer_findings: 12, rework_rounds: 2, tool_errors: 1}
+- date: 2026-12-11
+  work: "Autonomous window: P4 W1 (5 screens), W2 (8), W3 (4) specs + 11 mockups; independent review RV-010 (1 critical, 9 major, 4 minor) -> 13 fixed, 1 open pending Owner (under-13, CR-005); CR-006 proposed (corrections to J3 elements); views 25_acceptance-criteria and 31_events regenerated from the registry"
+  metrics: {elements: 417, validate_p4: "0/0/8", gic: "0/0/0", scan_copy_mockup: "0 (16 files)", scan_copy_arb_minor: 10 (placeholder metadata ignored by scanner), reviewer_findings: 14, rework_rounds: 1, tool_errors: 3 (quote escaping in generator patches)}
+  skill_feedback: "scan_copy ignores ARB @key.placeholders metadata (false minor); validate_db does not check spec-vs-registry message IDs (reviewer found EVT-SCR19-02 MSG mismatch); no check that view docs (31_events) are in sync with the registry"
+  next: "J4 approval per group W0-W3 + CR-005/006 + Q-P4 list; then P5 (traceability to TC, task breakdown, release checklist)"
