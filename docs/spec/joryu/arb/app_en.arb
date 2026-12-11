@@ -350,6 +350,157 @@
  "@widget.newPage": {
   "description": "SCR-22 Home-screen widget; max 12 chars; tone plain"
  },
+ "settings.appLock": "App lock",
+ "@settings.appLock": {
+  "description": "SCR-13 Settings; max 16 chars; tone plain"
+ },
+ "settings.reminder": "Daily reminder",
+ "@settings.reminder": {
+  "description": "SCR-13 Settings; max 20 chars; tone plain"
+ },
+ "settings.backup": "Backup and restore",
+ "@settings.backup": {
+  "description": "SCR-13 Settings; max 24 chars; tone plain"
+ },
+ "settings.trash": "Trash",
+ "@settings.trash": {
+  "description": "SCR-13 Settings; max 10 chars; tone plain"
+ },
+ "settings.removeAds": "Remove ads",
+ "@settings.removeAds": {
+  "description": "SCR-13 Settings; max 16 chars; tone plain"
+ },
+ "settings.adsRemoved": "Ads removed",
+ "@settings.adsRemoved": {
+  "description": "SCR-13 Settings; max 16 chars; tone plain"
+ },
+ "settings.restore": "Restore purchases",
+ "@settings.restore": {
+  "description": "SCR-13 Settings; max 24 chars; tone plain"
+ },
+ "settings.privacyOptions": "Privacy options",
+ "@settings.privacyOptions": {
+  "description": "SCR-13 Settings; max 20 chars; tone plain"
+ },
+ "settings.doNotSell": "Do not sell or share my info",
+ "@settings.doNotSell": {
+  "description": "SCR-13 Settings; max 32 chars; tone plain"
+ },
+ "settings.legal": "Legal and about",
+ "@settings.legal": {
+  "description": "SCR-13 Settings; max 20 chars; tone plain"
+ },
+ "profile.title": "Profile",
+ "@profile.title": {
+  "description": "SCR-14 Profile and avatar; max 12 chars; tone plain"
+ },
+ "profile.usePhoto": "Use my photo",
+ "@profile.usePhoto": {
+  "description": "SCR-14 Profile and avatar; max 16 chars; tone plain"
+ },
+ "profile.removePhoto": "Remove photo",
+ "@profile.removePhoto": {
+  "description": "SCR-14 Profile and avatar; max 16 chars; tone plain"
+ },
+ "profile.name": "Your name",
+ "@profile.name": {
+  "description": "SCR-14 Profile and avatar; max 16 chars; tone plain"
+ },
+ "profile.mainMode": "Start new pages in",
+ "@profile.mainMode": {
+  "description": "SCR-14 Profile and avatar; max 24 chars; tone plain"
+ },
+ "profile.save": "Save",
+ "@profile.save": {
+  "description": "SCR-14 Profile and avatar; max 8 chars; tone plain"
+ },
+ "removeAds.title": "Remove ads",
+ "@removeAds.title": {
+  "description": "SCR-15 Remove ads; max 16 chars; tone plain"
+ },
+ "removeAds.benefit1": "No ads, ever",
+ "@removeAds.benefit1": {
+  "description": "SCR-15 Remove ads; max 24 chars; tone plain"
+ },
+ "removeAds.benefit2": "Supports Pagebloom",
+ "@removeAds.benefit2": {
+  "description": "SCR-15 Remove ads; max 24 chars; tone warm"
+ },
+ "removeAds.buy": "Remove ads for {price}",
+ "@removeAds.buy": {
+  "description": "SCR-15 Remove ads; max 28 chars; tone plain",
+  "placeholders": {
+   "price": {
+    "type": "String"
+   }
+  }
+ },
+ "unlock.title": "Unlock {pack}",
+ "@unlock.title": {
+  "description": "SCR-16 Unlock frame pack; max 28 chars; tone inviting",
+  "placeholders": {
+   "pack": {
+    "type": "String"
+   }
+  }
+ },
+ "unlock.watch": "Watch an ad",
+ "@unlock.watch": {
+  "description": "SCR-16 Unlock frame pack; max 16 chars; tone plain"
+ },
+ "unlock.removeAds": "Remove ads instead",
+ "@unlock.removeAds": {
+  "description": "SCR-16 Unlock frame pack; max 24 chars; tone plain"
+ },
+ "backup.google": "Google backup: text and moods",
+ "@backup.google": {
+  "description": "SCR-17 Backup and restore; max 36 chars; tone plain"
+ },
+ "backup.googleOff": "Google backup is off on this phone",
+ "@backup.googleOff": {
+  "description": "SCR-17 Backup and restore; max 40 chars; tone plain"
+ },
+ "backup.photosNote": "Photos and voice notes are only in the backup file.",
+ "@backup.photosNote": {
+  "description": "SCR-17 Backup and restore; max 56 chars; tone plain"
+ },
+ "backup.export": "Export backup file",
+ "@backup.export": {
+  "description": "SCR-17 Backup and restore; max 24 chars; tone plain"
+ },
+ "backup.import": "Import backup file",
+ "@backup.import": {
+  "description": "SCR-17 Backup and restore; max 24 chars; tone plain"
+ },
+ "backup.password": "Backup password",
+ "@backup.password": {
+  "description": "SCR-17 Backup and restore; max 20 chars; tone plain"
+ },
+ "backup.confirm": "Confirm password",
+ "@backup.confirm": {
+  "description": "SCR-17 Backup and restore; max 20 chars; tone plain"
+ },
+ "legal.title": "Legal and about",
+ "@legal.title": {
+  "description": "SCR-18 Legal and about; max 20 chars; tone plain"
+ },
+ "notif.title": "Get a gentle nudge at {time}",
+ "@notif.title": {
+  "description": "SCR-20 Reminder permission pre-prompt; max 40 chars; tone warm",
+  "placeholders": {
+   "time": {
+    "type": "String"
+   }
+  }
+ },
+ "notif.allow": "Allow",
+ "@notif.allow": {
+  "description": "SCR-20 Reminder permission pre-prompt; max 10 chars; tone plain"
+ },
+ "notif.notNow": "Not now",
+ "@notif.notNow": {
+  "description": "SCR-20 Reminder permission pre-prompt; max 10 chars; tone plain"
+ },
  "msg.v01": "Pick a mood to save.",
  "@msg.v01": {
   "description": "MSG-V-01"
@@ -385,6 +536,14 @@
  "msg.w05": "Delete this page for good? This can't be undone.",
  "@msg.w05": {
   "description": "MSG-W-05"
+ },
+ "msg.e15": "You're offline. Try again when you're connected.",
+ "@msg.e15": {
+  "description": "MSG-E-15"
+ },
+ "msg.e16": "This backup is from a newer Pagebloom. Update the app to open it.",
+ "@msg.e16": {
+  "description": "MSG-E-16"
  },
  "msg.e11": "Couldn't load your pages. Try again.",
  "@msg.e11": {

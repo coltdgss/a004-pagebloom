@@ -35,3 +35,5 @@
 | MSG-E-14 | This page was deleted. |
 | MSG-I-10 | Recording too short. Hold a little longer. |
 | MSG-W-05 | Delete this page for good? This can't be undone. |
+| MSG-E-15 | You're offline. Try again when you're connected. |
+| MSG-E-16 | This backup is from a newer Pagebloom. Update the app to open it. |

@@ -1885,8 +1885,15 @@
   - A004-EVT-SCR13-05
   - A004-EVT-SCR13-06
   - A004-EVT-SCR13-07
+  - A004-MSG-E-15
+  - A004-ITEM-SCR13-01
+  - A004-ITEM-SCR13-02
+  - A004-ITEM-SCR13-03
+  - A004-ITEM-SCR13-04
+  - A004-ITEM-SCR13-05
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
+  p4: W0 spec v0.1
 - id: A004-SCR-14
   type: SCR
   name: Profile and avatar
@@ -1905,8 +1912,14 @@
   - A004-FN-08
   children:
   - A004-EVT-SCR14-01
+  - A004-EVT-SCR14-02
+  - A004-ITEM-SCR14-01
+  - A004-ITEM-SCR14-02
+  - A004-ITEM-SCR14-03
+  - A004-ITEM-SCR14-04
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
+  p4: W0 spec v0.1
 - id: A004-SCR-15
   type: SCR
   name: Remove ads
@@ -1919,6 +1932,7 @@
   - A004-EVT-SCR15-01
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
+  p4: W0 spec v0.1
 - id: A004-SCR-16
   type: SCR
   name: Unlock frame pack
@@ -1933,6 +1947,7 @@
   - A004-AD-04
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
+  p4: W0 spec v0.1
 - id: A004-SCR-17
   type: SCR
   name: Backup and restore
@@ -1953,8 +1968,15 @@
   children:
   - A004-EVT-SCR17-01
   - A004-EVT-SCR17-02
+  - A004-MSG-E-16
+  - A004-EVT-SCR17-03
+  - A004-ITEM-SCR17-01
+  - A004-ITEM-SCR17-02
+  - A004-ITEM-SCR17-03
+  - A004-ITEM-SCR17-04
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
+  p4: W0 spec v0.1
 - id: A004-SCR-18
   type: SCR
   name: Legal and about
@@ -1966,6 +1988,7 @@
   children: []
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
+  p4: W0 spec v0.1
 - id: A004-SCR-19
   type: SCR
   name: Trash
@@ -2004,6 +2027,7 @@
   children: []
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
+  p4: W0 spec v0.1
 - id: A004-SCR-21
   type: SCR
   name: Rating prompt
@@ -2016,6 +2040,7 @@
   - A004-EVT-SCR21-01
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
+  p4: W0 spec v0.1
 - id: A004-SCR-22
   type: SCR
   name: Home-screen widget
@@ -2050,6 +2075,7 @@
   - A004-EVT-SCR04-03
   - A004-EVT-SCR14-01
   - A004-EVT-SCR05-03
+  - A004-EVT-SCR14-02
   children:
   - A004-REPO-PROFILE-R
   - A004-REPO-PROFILE-W
@@ -2197,6 +2223,7 @@
   parents:
   - A004-EVT-SCR17-01
   - A004-EVT-SCR17-02
+  - A004-EVT-SCR17-03
   children:
   - A004-REPO-ENTRY-R
   - A004-REPO-ENTRY-W
@@ -5995,6 +6022,397 @@
     H1: EVT-SCR22-01
   parents:
   - A004-SCR-22
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-MSG-E-15
+  type: MSG
+  text_en: You're offline. Try again when you're connected.
+  doc: 37_messages
+  parents:
+  - A004-SCR-13
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-MSG-E-16
+  type: MSG
+  text_en: This backup is from a newer Pagebloom. Update the app to open it.
+  doc: 37_messages
+  parents:
+  - A004-SCR-17
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-EVT-SCR14-02
+  type: EVT
+  name: Save profile
+  trigger: Tap Save
+  svc: SVC-01
+  msg: ''
+  next: prev
+  local_only: true
+  doc: 31_events
+  source: P4 W0 review
+  rationale:
+    W1: Commit profile changes
+    W2: Save profile
+    W3: Users on SCR-14
+    W6: Tap Save
+    W8: Standard control for this action
+    W10: Edits lost
+    H1: Calls SVC-01; next prev
+    H5: AC FN08-01
+  parents:
+  - A004-SCR-14
+  children:
+  - A004-SVC-01
+  label: PROVISIONAL
+- id: A004-EVT-SCR17-03
+  type: EVT
+  name: Google backup info
+  trigger: Screen opened
+  svc: SVC-11
+  msg: ''
+  next: —
+  local_only: true
+  doc: 31_events
+  source: P4 W0 review
+  rationale:
+    W1: Show backup scope (CR-002)
+    W2: Google backup info
+    W3: Users on SCR-17
+    W6: Screen opened
+    W8: Standard control for this action
+    W10: Users assume photos are in Google backup
+    H1: Calls SVC-11; next —
+    H5: AC FN20-01
+  parents:
+  - A004-SCR-17
+  children:
+  - A004-SVC-11
+  label: PROVISIONAL
+- id: A004-ITEM-SCR13-01
+  type: ITEM
+  name: Profile card
+  control: card 72 dp
+  required: —
+  format: avatar + name + mode
+  default: —
+  source_data: TBL-06
+  editable: tap → SCR-14
+  parent_fn: FN-08
+  doc: 40_screen-specs/SCR-13
+  rationale:
+    W1: Settings doubles as 'Me' (deviation)
+    W3: All users
+    W6: Top of Settings
+    W8: Card on top saves a 5th tab (P-017)
+    W10: Profile hard to find
+    H5: Profile edits per WAU
+    W2: avatar + name + mode
+    H1: tap → SCR-14
+  parents:
+  - A004-SCR-13
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR13-02
+  type: ITEM
+  name: Lock row
+  control: switch row 56 dp
+  required: —
+  format: '"App lock" + PIN/biometric setup'
+  default: 'off'
+  source_data: TBL-07.lock_enabled
+  editable: 'yes'
+  parent_fn: FN-10
+  doc: 40_screen-specs/SCR-13
+  rationale:
+    W1: Turn privacy lock on/off
+    W3: All users
+    W6: Privacy group
+    W8: 'Switch: binary setting'
+    W10: Lock unreachable
+    H5: AC FN10-01
+    W2: '"App lock" + PIN/biometric setup'
+    H1: 'yes'
+  parents:
+  - A004-SCR-13
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR13-03
+  type: ITEM
+  name: Reminder row
+  control: row + time
+  required: —
+  format: '"Daily reminder" + time'
+  default: 'off'
+  source_data: TBL-07.reminder_time
+  editable: yes → time picker → SCR-20
+  parent_fn: FN-11
+  doc: 40_screen-specs/SCR-13
+  rationale:
+    W1: Habit support
+    W3: All users
+    W6: Habits group
+    W8: Time shown in the row
+    W10: No reminder
+    H5: AC FN11-01
+    W2: '"Daily reminder" + time'
+    H1: yes → time picker → SCR-20
+  parents:
+  - A004-SCR-13
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR13-04
+  type: ITEM
+  name: Backup row
+  control: row
+  required: —
+  format: '"Backup and restore" + last backup date'
+  default: —
+  source_data: —
+  editable: → SCR-17
+  parent_fn: FN-20
+  doc: 40_screen-specs/SCR-13
+  rationale:
+    W1: Protect data on phone change
+    W3: All users
+    W6: Data group
+    W8: Date shows backup freshness
+    W10: Data loss on device change
+    H5: AC FN20-01
+    W2: '"Backup and restore" + last backup date'
+    H1: → SCR-17
+  parents:
+  - A004-SCR-13
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR13-05
+  type: ITEM
+  name: Trash row
+  control: row
+  required: —
+  format: '"Trash" + count'
+  default: —
+  source_data: REPO-ENTRY-R
+  editable: → SCR-19
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-13
+  rationale:
+    W1: Reach deleted pages
+    W3: All users
+    W6: Data group
+    W8: Count hints there is something to recover
+    W10: Trash unreachable
+    H5: AC TR-02
+    W2: '"Trash" + count'
+    H1: → SCR-19
+  parents:
+  - A004-SCR-13
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR14-01
+  type: ITEM
+  name: Avatar picker
+  control: grid + photo button
+  required: —
+  format: system avatar families (6 × 4) + "Use my photo"
+  default: current
+  source_data: TBL-06
+  editable: 'yes'
+  parent_fn: FN-08
+  doc: 40_screen-specs/SCR-14
+  rationale:
+    W1: Choose how you appear
+    W3: All users
+    W6: Top
+    W8: Original GSS avatars (Canva-made, licence logged in ASSETS.md); own photo via Photo Picker
+    W10: No personalisation
+    H5: AC FN08-02
+    W2: system avatar families (6 × 4) + "Use my photo"
+    H1: 'yes'
+  parents:
+  - A004-SCR-14
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR14-02
+  type: ITEM
+  name: Name field
+  control: text 48 dp
+  required: 'no'
+  format: max 24 chars, emoji allowed
+  default: empty
+  source_data: TBL-06.display_name
+  editable: 'yes'
+  parent_fn: FN-08
+  doc: 40_screen-specs/SCR-14
+  rationale:
+    W1: Greeting name
+    W3: All users
+    W6: Under avatar
+    W8: Optional; app works with no name
+    W10: Generic greeting
+    H5: AC FN08-01
+    W2: max 24 chars, emoji allowed
+    H1: 'yes'
+  parents:
+  - A004-SCR-14
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR14-03
+  type: ITEM
+  name: Main mode
+  control: segmented 2
+  required: —
+  format: Work | Personal
+  default: current
+  source_data: TBL-06.main_mode
+  editable: 'yes'
+  parent_fn: FN-05, FN-06
+  doc: 40_screen-specs/SCR-14
+  rationale:
+    W1: Default mode for new pages
+    W3: All users
+    W6: Under name
+    W8: Same control as Today
+    W10: Users re-pick mode each time
+    H5: —
+    W2: Work | Personal
+    H1: 'yes'
+  parents:
+  - A004-SCR-14
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR14-04
+  type: ITEM
+  name: Save
+  control: button 48 dp
+  required: —
+  format: '"Save"'
+  default: —
+  source_data: —
+  editable: EVT-SCR14-02
+  parent_fn: FN-08
+  doc: 40_screen-specs/SCR-14
+  rationale:
+    W1: Commit profile
+    W3: All users
+    W6: Bottom
+    W8: Explicit save
+    W10: Edits lost
+    H5: AC FN08-01
+    W2: '"Save"'
+    H1: EVT-SCR14-02
+  parents:
+  - A004-SCR-14
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR17-01
+  type: ITEM
+  name: Google backup status
+  control: status row
+  required: —
+  format: '"Google backup: text and moods, last {date}" or "Off on this phone"'
+  default: —
+  source_data: system BackupManager
+  editable: 'no'
+  parent_fn: FN-20
+  doc: 40_screen-specs/SCR-17
+  rationale:
+    W1: Show what Google backup covers (CR-002)
+    W3: All users
+    W6: Top
+    W8: Honest scope statement avoids false safety
+    W10: Users think photos are backed up
+    H5: —
+    W2: '"Google backup: text and moods, last {date}" or "Off on this phone"'
+    H1: 'no'
+  parents:
+  - A004-SCR-17
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR17-02
+  type: ITEM
+  name: Export file
+  control: button 48 dp
+  required: —
+  format: '"Export backup file" → password dialog (≥ 8 chars, confirm)'
+  default: —
+  source_data: SVC-11
+  editable: EVT-SCR17-01
+  parent_fn: FN-20
+  doc: 40_screen-specs/SCR-17
+  rationale:
+    W1: Full portable backup
+    W3: All users
+    W6: Middle
+    W8: 'Password file: only full backup (ADR-0002)'
+    W10: Photos/voice lost on device change
+    H5: AC FN20-01
+    W2: '"Export backup file" → password dialog (≥ 8 chars, confirm)'
+    H1: EVT-SCR17-01
+  parents:
+  - A004-SCR-17
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR17-03
+  type: ITEM
+  name: Import file
+  control: button 48 dp
+  required: —
+  format: '"Import backup file" → MSG-W-04 confirm'
+  default: —
+  source_data: SVC-11
+  editable: EVT-SCR17-02
+  parent_fn: FN-20
+  doc: 40_screen-specs/SCR-17
+  rationale:
+    W1: Restore on a new phone
+    W3: All users
+    W6: Middle
+    W8: Replace with confirm (simpler than merge)
+    W10: No restore path
+    H5: AC FN20-02
+    W2: '"Import backup file" → MSG-W-04 confirm'
+    H1: EVT-SCR17-02
+  parents:
+  - A004-SCR-17
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR17-04
+  type: ITEM
+  name: Photos warning
+  control: info text
+  required: —
+  format: '"Photos and voice notes are only in the backup file."'
+  default: —
+  source_data: —
+  editable: —
+  parent_fn: FN-20
+  doc: 40_screen-specs/SCR-17
+  rationale:
+    W1: Set expectations (CR-002)
+    W3: All users
+    W6: Under status
+    W8: One sentence, no jargon
+    W10: Surprise data loss
+    H5: —
+    W2: '"Photos and voice notes are only in the backup file."'
+    H1: —
+  parents:
+  - A004-SCR-17
   children: []
   label: PROVISIONAL
   source: P4 W0 2026-12-11
