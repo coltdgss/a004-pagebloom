@@ -22,9 +22,9 @@
 | BR-03 | FN-14 | Could | — | — | — | — | 0 | 0 | — |
 | BR-03 | FN-15 | Could | — | — | — | — | 0 | 0 | — |
 | — | FN-16 | Won't | — | — | — | — | 0 | 0 | — |
-| BR-01 | FN-17 | Must | UC-06 | SCR-11 | — | TBL-01 | 3 | 3 | T-016 |
+| BR-01 | FN-17 | Must | UC-06 | SCR-11 | SVC-06 | TBL-01 | 3 | 3 | T-016 |
 | BR-03 | FN-18 | Could | — | — | — | — | 0 | 0 | — |
 | BR-04 | FN-19 | Must | UC-01, UC-10 | SCR-02, SCR-03, SCR-04, SCR-13, SCR-18 | SVC-01, SVC-07, SVC-08, SVC-09, SVC-12 | TBL-06, TBL-07 | 5 | 5 | T-002, T-005, T-020 |
 | BR-02 | FN-20 | Must | UC-10 | SCR-13, SCR-17 | SVC-07, SVC-08, SVC-09, SVC-11, SVC-12 | TBL-01, TBL-02, TBL-03, TBL-04, TBL-05, TBL-06, TBL-07, TBL-08, TBL-FILE-01 | 5 | 5 | T-023 |
-| BR-05 | FN-21 | Should | — | — | — | TBL-07 | 1 | 1 | T-026 |
+| BR-05 | FN-21 | Should | — | — | SVC-10 | TBL-07 | 1 | 1 | T-026 |
 | BR-02 | FN-22 | Should | — | SCR-21 | — | TBL-07 | 3 | 3 | T-027 |

@@ -48,8 +48,8 @@ All events are local (no BFF: no server, ADR-0001).
 | EVT-SCR10-03 | Switch to calendar | Tap Calendar segment | — | — | 11 | FN17-01 |
 | EVT-SCR10-04 | Clear search | Tap Clear search | — | — | — | FN09-03 |
 | EVT-SCR10-05 | Write first page | Tap Write your first page | — | — | 06 | FN09-03 |
-| EVT-SCR11-01 | Open day | Tap day | — | — | 09/06 | FN17-02 |
-| EVT-SCR11-02 | Change month | Tap arrow or swipe | — | — | — | FN17-01 |
+| EVT-SCR11-01 | Open day | Tap day | SVC-06 | — | 09/06 | FN17-02 |
+| EVT-SCR11-02 | Change month | Tap arrow or swipe | SVC-06 | — | — | FN17-01 |
 | EVT-SCR12-01 | Change range | Tap 7 / 30 days | SVC-06 | — | — | FN09-02 |
 | EVT-SCR13-01 | Toggle lock | Switch Lock | SVC-07 | — | 01 setup | FN10-01 |
 | EVT-SCR13-02 | Set reminder | Pick time | SVC-08 | — | time picker, then 20 if permission missing | FN11-01 |

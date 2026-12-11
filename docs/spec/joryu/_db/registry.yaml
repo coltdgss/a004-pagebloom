@@ -1547,6 +1547,7 @@
   parents: []
   children:
   - A004-TC-NFR-ENV-02
+  - A004-T-028
 - id: A004-NFR-ENV-03
   type: NFR
   name: Mọi chuỗi qua ARB, không chữ tiếng Việt hay ⟦…⟧ trong bản build
@@ -2319,6 +2320,8 @@
   - A004-EVT-SCR10-01
   - A004-EVT-SCR10-02
   - A004-EVT-SCR12-01
+  - A004-EVT-SCR11-01
+  - A004-EVT-SCR11-02
   children:
   - A004-REPO-ENTRY-R
   - A004-IF-REVIEW
@@ -3826,7 +3829,7 @@
   type: EVT
   name: Open day
   trigger: Tap day
-  svc: —
+  svc: SVC-06
   msg: ''
   next: 09/06
   local_only: true
@@ -3842,7 +3845,8 @@
     H5: AC FN17-02
   parents:
   - A004-SCR-11
-  children: []
+  children:
+  - A004-SVC-06
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-EVT-SCR12-01
@@ -5795,7 +5799,7 @@
   type: EVT
   name: Change month
   trigger: Tap arrow or swipe
-  svc: —
+  svc: SVC-06
   msg: ''
   next: —
   local_only: true
@@ -5812,7 +5816,8 @@
     H5: AC FN17-01
   parents:
   - A004-SCR-11
-  children: []
+  children:
+  - A004-SVC-06
   label: PROVISIONAL
 - id: A004-ITEM-SCR10-01
   type: ITEM
@@ -8706,7 +8711,7 @@
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
   steps: Given Remove ads bought, holdout cohort, or age under 13; When History opens
   expected: No native ad requested or shown
-  automation: integration_test/ads_test.dart
+  automation: test/acceptance/a004_ads_test.dart
   doc: 53_test-viewpoints-cases
   parents:
   - A004-AC-AD01-01
@@ -8720,7 +8725,7 @@
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
   steps: Given Offline or no fill; When History opens
   expected: No empty card; list renders as if no ad
-  automation: integration_test/ads_test.dart
+  automation: test/acceptance/a004_ads_test.dart
   doc: 53_test-viewpoints-cases
   parents:
   - A004-AC-AD01-02
@@ -8734,7 +8739,7 @@
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
   steps: Given Native ad shown; When User looks at the card
   expected: Card carries an 'Ad' label and AdChoices icon and looks different from entry cards (RULE-06)
-  automation: integration_test/ads_test.dart
+  automation: test/acceptance/a004_ads_test.dart
   doc: 53_test-viewpoints-cases
   parents:
   - A004-AC-AD01-03
@@ -8748,7 +8753,7 @@
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
   steps: Given Fewer than 3 entries; When Stats opens
   expected: No banner (the screen shows only the 'write 3 pages' hint)
-  automation: integration_test/ads_test.dart
+  automation: test/acceptance/a004_ads_test.dart
   doc: 53_test-viewpoints-cases
   parents:
   - A004-AC-AD02-01
@@ -8762,7 +8767,7 @@
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
   steps: Given Offline or no fill; When Stats opens
   expected: Banner slot collapses to 0 dp
-  automation: integration_test/ads_test.dart
+  automation: test/acceptance/a004_ads_test.dart
   doc: 53_test-viewpoints-cases
   parents:
   - A004-AC-AD02-02
@@ -8776,7 +8781,7 @@
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
   steps: Given Age 13-17 or no consent for personalised ads; When Banner requested
   expected: Request is non-personalised
-  automation: integration_test/ads_test.dart
+  automation: test/acceptance/a004_ads_test.dart
   doc: 53_test-viewpoints-cases
   parents:
   - A004-AC-AD02-03
@@ -8790,7 +8795,7 @@
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
   steps: Given The page being shared has mood 1-2, or age under 13, or Remove ads, or holdout; When User picks a share target
   expected: No interstitial
-  automation: integration_test/ads_test.dart
+  automation: test/acceptance/a004_ads_test.dart
   doc: 53_test-viewpoints-cases
   parents:
   - A004-AC-AD03-01
@@ -8804,7 +8809,7 @@
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
   steps: Given Share sheet dismissed without a target, export failed, or offline; When Back on page view
   expected: No interstitial
-  automation: integration_test/ads_test.dart
+  automation: test/acceptance/a004_ads_test.dart
   doc: 53_test-viewpoints-cases
   parents:
   - A004-AC-AD03-02
@@ -8818,7 +8823,7 @@
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
   steps: Given An interstitial showed 3 minutes ago, or 3 already today; When User shares again
   expected: No interstitial
-  automation: integration_test/ads_test.dart
+  automation: test/acceptance/a004_ads_test.dart
   doc: 53_test-viewpoints-cases
   parents:
   - A004-AC-AD03-03
@@ -8832,7 +8837,7 @@
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
   steps: Given Age under 13; When User opens a locked pack
   expected: Pack is free; no ad offered (RULE-11, A004-DEC-09)
-  automation: integration_test/ads_test.dart
+  automation: test/acceptance/a004_ads_test.dart
   doc: 53_test-viewpoints-cases
   parents:
   - A004-AC-AD04-01
@@ -8846,7 +8851,7 @@
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
   steps: Given No fill or offline; When User taps Watch
   expected: MSG-I-04, pack stays locked
-  automation: integration_test/ads_test.dart
+  automation: test/acceptance/a004_ads_test.dart
   doc: 53_test-viewpoints-cases
   parents:
   - A004-AC-AD04-02
@@ -8860,7 +8865,7 @@
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
   steps: Given User closes the ad before the reward; When Ad closes
   expected: Pack stays locked; offer stays available
-  automation: integration_test/ads_test.dart
+  automation: test/acceptance/a004_ads_test.dart
   doc: 53_test-viewpoints-cases
   parents:
   - A004-AC-AD04-03
@@ -9225,7 +9230,7 @@
   depends:
   - A004-T-002
   area: lib/features/onboarding
-  notes: STD-SCR-02@1, STD-SCR-01@1; store band only (CODE-AGE)
+  notes: STD-SCR-02@1, STD-SCR-01@1; ask birth year, store only the band (CODE-AGE u13/13_15/16_17/18p, AC FN19-04)
   screens:
   - A004-SCR-02
   - A004-SCR-03
@@ -9248,9 +9253,10 @@
   priority: P0
   depends:
   - A004-T-003
+  - A004-T-004
   - A004-T-005
   area: lib/features/profile
-  notes: STD-SCR-03@1 deviation 2 cards; Photo Picker, no storage permission
+  notes: STD-SCR-03@1 deviation 2 cards; 24 system avatars = 6 families x 4 (Q-P4-05, Canva-made, licence in ASSETS.md); Photo Picker, no storage permission
   screens:
   - A004-SCR-04
   - A004-SCR-14
@@ -9278,11 +9284,9 @@
   area: lib/app/shell, lib/theme
   notes: 4 tabs (P-017), tab bar 64 dp, GSS Glyphs, brand palette, dark mode, 200% font
   screens: []
-  refs:
-  - A004-NFR-ENV-02
+  refs: []
   acceptance: []
-  nfr_tcs:
-  - A004-TC-NFR-ENV-02
+  nfr_tcs: []
   branch: task/A004-T-007
   status: todo
   doc: 55_task-breakdown
@@ -9299,13 +9303,13 @@
   - A004-T-003
   - A004-T-007
   area: lib/features/today
-  notes: ''
+  notes: Streak logic lives in SVC-06 (1 missed day per 7 allowed, SK-010) and is reused by Stats and the widget
   screens:
   - A004-SCR-05
   refs:
   - A004-SVC-06
   acceptance:
-  - A004-AC-FN09-01
+  - A004-AC-FN09-02
   nfr_tcs: []
   branch: task/A004-T-008
   status: todo
@@ -9320,6 +9324,7 @@
   name: 'Editor: text, mood, tags, date'
   priority: P0
   depends:
+  - A004-T-002
   - A004-T-008
   area: lib/features/editor
   notes: 10,000 chars per page (Q-P4-01); draft kept on errors
@@ -9459,7 +9464,6 @@
   acceptance:
   - A004-AC-FN07-01
   - A004-AC-FN07-02
-  - A004-AC-FN07-03
   nfr_tcs: []
   branch: task/A004-T-014
   status: todo
@@ -9496,7 +9500,9 @@
   name: Mood calendar
   priority: P0
   depends:
+  - A004-T-009
   - A004-T-015
+  - A004-T-020
   area: lib/features/calendar
   notes: Mood symbols switch (AC FN17-03)
   screens:
@@ -9527,7 +9533,7 @@
   - A004-SCR-12
   refs: []
   acceptance:
-  - A004-AC-FN09-02
+  - A004-AC-FN09-01
   nfr_tcs: []
   branch: task/A004-T-017
   status: todo
@@ -9704,7 +9710,7 @@
   - A004-T-015
   - A004-T-017
   area: lib/features/ads
-  notes: Read also 42_ad-placement-map.md and specs SCR-09, SCR-10, SCR-12. Native History, banner Stats, interstitial after share (not for mood 1-2 page, P-021), rewarded unlock; no ads for u13
+  notes: Native History, banner Stats, interstitial after share (not for mood 1-2 page, P-021), rewarded unlock; no ads for u13
   screens:
   - A004-SCR-16
   refs:
@@ -9727,6 +9733,7 @@
   - A004-AC-AD04-01
   - A004-AC-AD04-02
   - A004-AC-AD04-03
+  - A004-AC-FN07-03
   - A004-AC-FN13-01
   - A004-AC-FN13-02
   - A004-AC-FN13-03
@@ -9746,6 +9753,7 @@
   depends:
   - A004-T-002
   - A004-T-020
+  - A004-T-024
   area: lib/features/purchase
   notes: Price from Play; Money gate sets it (Q-P4-06); hidden for u13
   screens:
@@ -9769,7 +9777,7 @@
 - id: A004-T-026
   type: TASK
   name: Ad-free holdout cohort
-  priority: P1
+  priority: P0
   depends:
   - A004-T-002
   - A004-T-024
@@ -9837,6 +9845,7 @@
   - A004-T-023
   - A004-T-024
   - A004-T-025
+  - A004-T-026
   area: whole app, store listing
   notes: 56_release-checklist; Data safety and IARC from 57; ASSETS.md licences
   screens: []
@@ -9845,12 +9854,14 @@
   - A004-NFR-AVL-02
   - A004-NFR-PER-01
   - A004-NFR-PER-03
+  - A004-NFR-ENV-02
   acceptance: []
   nfr_tcs:
   - A004-TC-NFR-AVL-01
   - A004-TC-NFR-AVL-02
   - A004-TC-NFR-PER-01
   - A004-TC-NFR-PER-03
+  - A004-TC-NFR-ENV-02
   branch: task/A004-T-028
   status: todo
   doc: 55_task-breakdown
@@ -9859,6 +9870,7 @@
   - A004-NFR-AVL-02
   - A004-NFR-PER-01
   - A004-NFR-PER-03
+  - A004-NFR-ENV-02
   children: []
   label: PROVISIONAL
   source: P5 2026-12-12

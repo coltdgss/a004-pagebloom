@@ -12,12 +12,13 @@ Play counts data as collected only when it leaves the device. Diary text, moods,
 |---|---|---|---|---|---|---|
 | Device or other IDs (advertising ID) | Yes | Yes (ad networks) | Advertising | No for 13+, not used for u13 | AdMob + mediation (IF-ADMOB) | PROVISIONAL |
 | App interactions (ad events, feature use without content) | Yes | Yes (Google for ads); analytics: No (service provider) | Analytics, advertising | No for 13+; off for u13 | AdMob, Firebase Analytics (IF-ANALYTICS) | PROVISIONAL |
-| Crash logs, diagnostics | Yes | No (service provider) | App functionality, analytics | No | Firebase Crashlytics (IF-CRASH) | PROVISIONAL |
+| Approximate location (IP-derived) | NEEDS-CONFIRMATION (check AdMob and Firebase SDK data disclosures) | Yes if AdMob collects it | Advertising, fraud prevention | No | AdMob, Firebase | NEEDS-CONFIRMATION |
+| Crash logs, diagnostics | Yes | No (service provider) | App functionality, analytics | No | Firebase Crashlytics (IF-CRASH); for u13 no user or ad identifiers attached (ADR-0003) | PROVISIONAL |
 | Purchase history | Handled by Google Play Billing | No | App functionality | — | IF-BILLING | NEEDS-CONFIRMATION |
 | Diary text, moods, photos, audio | No (on device only) | No | — | — | — | PROVISIONAL |
 | Android system backup of text and moods | NEEDS-CONFIRMATION | No | Backup | User controls system backup | IF-BACKUP (end-to-end encrypted, ADR-0002) | NEEDS-CONFIRMATION |
 
-Security answers: data encrypted in transit (SDKs use TLS) — Yes; users can request deletion — Yes, in-app Delete all data (AC FN20-04) and uninstall; independent security review — No.
+Security answers (PROVISIONAL): data encrypted in transit (SDKs use TLS) — Yes; users can request deletion — Yes, in-app Delete all data (AC FN20-04) and uninstall; independent security review — No.
 
 Open point: the Play help page does not mention Android Auto Backup. The closest FAQ says a user-initiated upload to the user's own cloud account, which the app cannot read, needs no declaration. Ask the lawyer or GSS legal master before submitting.
 

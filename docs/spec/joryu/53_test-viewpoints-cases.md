@@ -1,6 +1,6 @@
 # 53 · Test viewpoints and cases
 
-- Input documents: 25_acceptance-criteria, 13 NFR, 10 BR, V-model (skill §13)
+- Input documents: 25_acceptance-criteria (72 AC), NFR (10), BR (5), V-model (skill §13)
 - Revision: v1.0 2026-12-12 (P5 draft, generated from `_db/registry.yaml`)
 - IDs omit the `A004-` prefix inside this app's documents.
 
@@ -14,18 +14,18 @@
 
 | TC | Verifies | Level | Steps | Expected | Automation |
 |---|---|---|---|---|---|
-| TC-AD01-01 | AC-AD01-01 | ITb (ads integration) | Given Remove ads bought, holdout cohort, or age under 13; When History opens | No native ad requested or shown | integration_test/ads_test.dart |
-| TC-AD01-02 | AC-AD01-02 | ITb (ads integration) | Given Offline or no fill; When History opens | No empty card; list renders as if no ad | integration_test/ads_test.dart |
-| TC-AD01-03 | AC-AD01-03 | ITb (ads integration) | Given Native ad shown; When User looks at the card | Card carries an 'Ad' label and AdChoices icon and looks different from entry cards (RULE-06) | integration_test/ads_test.dart |
-| TC-AD02-01 | AC-AD02-01 | ITb (ads integration) | Given Fewer than 3 entries; When Stats opens | No banner (the screen shows only the 'write 3 pages' hint) | integration_test/ads_test.dart |
-| TC-AD02-02 | AC-AD02-02 | ITb (ads integration) | Given Offline or no fill; When Stats opens | Banner slot collapses to 0 dp | integration_test/ads_test.dart |
-| TC-AD02-03 | AC-AD02-03 | ITb (ads integration) | Given Age 13-17 or no consent for personalised ads; When Banner requested | Request is non-personalised | integration_test/ads_test.dart |
-| TC-AD03-01 | AC-AD03-01 | ITb (ads integration) | Given The page being shared has mood 1-2, or age under 13, or Remove ads, or holdout; When User picks a share target | No interstitial | integration_test/ads_test.dart |
-| TC-AD03-02 | AC-AD03-02 | ITb (ads integration) | Given Share sheet dismissed without a target, export failed, or offline; When Back on page view | No interstitial | integration_test/ads_test.dart |
-| TC-AD03-03 | AC-AD03-03 | ITb (ads integration) | Given An interstitial showed 3 minutes ago, or 3 already today; When User shares again | No interstitial | integration_test/ads_test.dart |
-| TC-AD04-01 | AC-AD04-01 | ITb (ads integration) | Given Age under 13; When User opens a locked pack | Pack is free; no ad offered (RULE-11, A004-DEC-09) | integration_test/ads_test.dart |
-| TC-AD04-02 | AC-AD04-02 | ITb (ads integration) | Given No fill or offline; When User taps Watch | MSG-I-04, pack stays locked | integration_test/ads_test.dart |
-| TC-AD04-03 | AC-AD04-03 | ITb (ads integration) | Given User closes the ad before the reward; When Ad closes | Pack stays locked; offer stays available | integration_test/ads_test.dart |
+| TC-AD01-01 | AC-AD01-01 | ITb (ads integration) | Given Remove ads bought, holdout cohort, or age under 13; When History opens | No native ad requested or shown | test/acceptance/a004_ads_test.dart |
+| TC-AD01-02 | AC-AD01-02 | ITb (ads integration) | Given Offline or no fill; When History opens | No empty card; list renders as if no ad | test/acceptance/a004_ads_test.dart |
+| TC-AD01-03 | AC-AD01-03 | ITb (ads integration) | Given Native ad shown; When User looks at the card | Card carries an 'Ad' label and AdChoices icon and looks different from entry cards (RULE-06) | test/acceptance/a004_ads_test.dart |
+| TC-AD02-01 | AC-AD02-01 | ITb (ads integration) | Given Fewer than 3 entries; When Stats opens | No banner (the screen shows only the 'write 3 pages' hint) | test/acceptance/a004_ads_test.dart |
+| TC-AD02-02 | AC-AD02-02 | ITb (ads integration) | Given Offline or no fill; When Stats opens | Banner slot collapses to 0 dp | test/acceptance/a004_ads_test.dart |
+| TC-AD02-03 | AC-AD02-03 | ITb (ads integration) | Given Age 13-17 or no consent for personalised ads; When Banner requested | Request is non-personalised | test/acceptance/a004_ads_test.dart |
+| TC-AD03-01 | AC-AD03-01 | ITb (ads integration) | Given The page being shared has mood 1-2, or age under 13, or Remove ads, or holdout; When User picks a share target | No interstitial | test/acceptance/a004_ads_test.dart |
+| TC-AD03-02 | AC-AD03-02 | ITb (ads integration) | Given Share sheet dismissed without a target, export failed, or offline; When Back on page view | No interstitial | test/acceptance/a004_ads_test.dart |
+| TC-AD03-03 | AC-AD03-03 | ITb (ads integration) | Given An interstitial showed 3 minutes ago, or 3 already today; When User shares again | No interstitial | test/acceptance/a004_ads_test.dart |
+| TC-AD04-01 | AC-AD04-01 | ITb (ads integration) | Given Age under 13; When User opens a locked pack | Pack is free; no ad offered (RULE-11, A004-DEC-09) | test/acceptance/a004_ads_test.dart |
+| TC-AD04-02 | AC-AD04-02 | ITb (ads integration) | Given No fill or offline; When User taps Watch | MSG-I-04, pack stays locked | test/acceptance/a004_ads_test.dart |
+| TC-AD04-03 | AC-AD04-03 | ITb (ads integration) | Given User closes the ad before the reward; When Ad closes | Pack stays locked; offer stays available | test/acceptance/a004_ads_test.dart |
 | TC-BR-01 | BR-01 | UAT (soft launch G-D7/G-D30) | Read Command Center / Play Console / AdMob for the soft-launch cohort | Retention D1/D7/D30 35%/15%/7% within 90 days of soft launch | metrics review |
 | TC-BR-02 | BR-02 | UAT (soft launch G-D7/G-D30) | Read Command Center / Play Console / AdMob for the soft-launch cohort | Store rating >= 4.5 within 90 days of soft launch | metrics review |
 | TC-BR-03 | BR-03 | UAT (soft launch G-D7/G-D30) | Read Command Center / Play Console / AdMob for the soft-launch cohort | Entries per active user per week >= 4 within 90 days | metrics review |

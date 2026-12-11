@@ -14,3 +14,10 @@
   findings: {critical: 1, major: 9, minor: 4}
   fixed: "1 consent failure = no ad requests; 3 age bands -> 4 (CODE-AGE); 4 items/rationale/events for SCR-15/16/18/20/21, system-UI screens marked no mockup; 5 SCR-20 order, Android<=12, permanent deny, RULE-09 reading; 6 EVT-SCR19-02 MSG-W-05 (CR-006); 7 SCR-17 export text + delete all specified (AC FN20-03/04, MSG-W-06/07, MSG-V-03); 8 SCR-10 first-page CTA; 9 SCR-11 mood symbols (AC FN17-03); 10 SCR-13 items 06-11, Do not sell inside Privacy options; 11 trace fixes; 12 SCR-21 suppression states; 13 ICU plurals, MSG-W-08, streak rule SK-010; 14 wave labels, pipe escape, AC lists per spec"
   open: "2 under-13 behaviour waits for CR-005 / P-022 (Owner); RULE-09 wording in CR-005 clarification"
+- id: RV-011
+  date: 2026-12-12
+  scope: P5 handover (50, 53-58, docs/tasks, CHECKLIST, tests)
+  reviewer: independent agent (fresh context)
+  findings: {critical: 2, major: 5, minor: 3}
+  fixed: "1 FN09-01/02 swapped between T-008 and T-017; 2 ads test stubs test/acceptance/a004_ads_test.dart; 3 deps T-006<-T-004, T-009<-T-002, T-016<-T-009/T-020, T-025<-T-024, FN07-03 moved to T-024; 4 T-026 holdout P0 and before T-028; 5 explicit read lists per task; 6 56: trademark, LEG-004..007 hard blockers, Play app-content declarations; 7 57: location row, u13 crash note, PROVISIONAL security answers; 8 calendar events linked to SVC-06, FN SVC in traceability; 9 counts fixed; 10 notes T-005/T-006, NFR-ENV-02 moved to T-028"
+  open: "9 Vietnamese AC texts -> CR-007 proposed for Owner"

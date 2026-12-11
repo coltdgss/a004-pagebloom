@@ -38,3 +38,8 @@
 - date: 2026-12-12
   work: "J4 approved with all defaults (A004-DEC-09, card 2026-12-11T23:48Z). Applied CR-005 (RULE-11 no ads under 13, AC FN13-03/FN02-01/FN01-02, RULE-05 shared page mood, AC-AD04-01) and closed CR-006; ADR-0003 under-13 policy; fixed AC ID collision (export as text = AC FN20-05); views 25/31/52 regenerated; phase P5"
   metrics: {elements: 418, validate_p4: "0/0/8", scan_copy_arb: "0", tool_errors: 1 (regex left a stray quote)}
+- date: 2026-12-12
+  work: "P5 draft: 87 TC (72 AC, 10 NFR, 5 BR), 28 tasks A004-T-001..028 with docs/tasks, CHECKLIST.md, SPEC-CHANGELOG.md, 50/53/54/55/56/57/58, CLAUDE.md handover section, 19 acceptance test stub files; fixed broken YAML in decisions.yaml (DEC-03) and qa.yaml (Q-002..005); review RV-011 (2 critical, 5 major, 3 minor) fixed except CR-007"
+  metrics: {elements: 533, validate_p5: "0/0/8", gic: "0", scan_copy_arb: "0", reviewer_findings: 10, rework_rounds: 1, tool_errors: 2}
+  skill_feedback: "validate_db does not parse decisions.yaml/qa.yaml (both were invalid YAML for a day unnoticed); ac_to_tests skips AC whose parent is AD (no ads stub); task generator has no dependency-vs-AC check (AC needing a later task)"
+  next: "J5 approval (handover) + CR-007; then Owner: G1 gate, repo default branch, Money gate, LEG, trademark; build starts with T-001"
