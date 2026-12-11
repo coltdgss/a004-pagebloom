@@ -1544,8 +1544,15 @@
   - A004-EVT-SCR01-01
   - A004-EVT-SCR01-02
   - A004-EVT-SCR01-03
+  - A004-EVT-SCR01-04
+  - A004-ITEM-SCR01-01
+  - A004-ITEM-SCR01-02
+  - A004-ITEM-SCR01-03
+  - A004-ITEM-SCR01-04
+  - A004-ITEM-SCR01-05
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
+  p4: W0 spec v0.1
 - id: A004-SCR-02
   type: SCR
   name: Age check
@@ -1557,8 +1564,11 @@
   children:
   - A004-EVT-SCR02-01
   - A004-EVT-SCR02-02
+  - A004-ITEM-SCR02-01
+  - A004-ITEM-SCR02-02
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
+  p4: W0 spec v0.1
 - id: A004-SCR-03
   type: SCR
   name: Privacy consent
@@ -1569,8 +1579,10 @@
   - A004-FN-19
   children:
   - A004-EVT-SCR03-01
+  - A004-ITEM-SCR03-01
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
+  p4: W0 spec v0.1
 - id: A004-SCR-04
   type: SCR
   name: 'Welcome: mode and profile'
@@ -1593,8 +1605,15 @@
   - A004-EVT-SCR04-01
   - A004-EVT-SCR04-02
   - A004-EVT-SCR04-03
+  - A004-EVT-SCR04-04
+  - A004-ITEM-SCR04-01
+  - A004-ITEM-SCR04-02
+  - A004-ITEM-SCR04-03
+  - A004-ITEM-SCR04-04
+  - A004-ITEM-SCR04-05
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
+  p4: W0 spec v0.1
 - id: A004-SCR-05
   type: SCR
   name: Today
@@ -2076,6 +2095,7 @@
   - A004-EVT-SCR14-01
   - A004-EVT-SCR05-03
   - A004-EVT-SCR14-02
+  - A004-EVT-SCR04-04
   children:
   - A004-REPO-PROFILE-R
   - A004-REPO-PROFILE-W
@@ -6413,6 +6433,378 @@
     H1: —
   parents:
   - A004-SCR-17
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-EVT-SCR01-04
+  type: EVT
+  name: Forgot PIN
+  trigger: Tap Forgot PIN?
+  svc: —
+  msg: ''
+  next: info sheet
+  local_only: true
+  doc: 31_events
+  source: P4 W0 review
+  rationale:
+    W1: Honest recovery path
+    W2: Forgot PIN
+    W3: Users on SCR-01
+    W6: Tap Forgot PIN?
+    W8: Standard control for this action
+    W10: Panic uninstall, data lost
+    H1: Calls —; next info sheet
+    H5: AC FN10-03
+  parents:
+  - A004-SCR-01
+  children: []
+  label: PROVISIONAL
+- id: A004-EVT-SCR04-04
+  type: EVT
+  name: Use my photo
+  trigger: Tap Use my photo
+  svc: SVC-01
+  msg: ''
+  next: Photo Picker
+  local_only: true
+  doc: 31_events
+  source: P4 W0 review
+  rationale:
+    W1: Own avatar without storage permission
+    W2: Use my photo
+    W3: Users on SCR-04
+    W6: Tap Use my photo
+    W8: Standard control for this action
+    W10: No own photo
+    H1: Calls SVC-01; next Photo Picker
+    H5: AC FN08-02
+  parents:
+  - A004-SCR-04
+  children:
+  - A004-SVC-01
+  label: PROVISIONAL
+- id: A004-ITEM-SCR01-01
+  type: ITEM
+  name: App mark
+  control: image 64 dp
+  required: —
+  format: logo mark only, no app name, no user name
+  default: —
+  source_data: asset
+  editable: 'no'
+  parent_fn: FN-10
+  doc: 40_screen-specs/SCR-01
+  rationale:
+    W1: Show which app is locked without revealing anything personal
+    W3: Users with lock on
+    W6: Top
+    W8: 'Logo only: name or avatar would leak who owns it'
+    W10: Lock screen looks like a system error
+    H5: —
+    W2: logo mark only, no app name, no user name
+    H1: 'no'
+  parents:
+  - A004-SCR-01
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR01-02
+  type: ITEM
+  name: PIN dots
+  control: indicator
+  required: —
+  format: 4–6 dots, filled per digit
+  default: empty
+  source_data: —
+  editable: 'no'
+  parent_fn: FN-10
+  doc: 40_screen-specs/SCR-01
+  rationale:
+    W1: Feedback on digits typed
+    W3: Users with lock on
+    W6: Under mark
+    W8: Dots hide digits from onlookers
+    W10: No typing feedback
+    H5: AC FN10-02
+    W2: 4–6 dots, filled per digit
+    H1: 'no'
+  parents:
+  - A004-SCR-01
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR01-03
+  type: ITEM
+  name: Keypad
+  control: grid 3×4, keys 64 dp
+  required: —
+  format: digits 0–9, delete
+  default: —
+  source_data: —
+  editable: 'yes'
+  parent_fn: FN-10
+  doc: 40_screen-specs/SCR-01
+  rationale:
+    W1: Enter PIN
+    W3: Users with lock on
+    W6: Lower half
+    W8: 'Own keypad: no system keyboard learning or suggestions'
+    W10: PIN could leak to keyboard apps
+    H5: AC FN10-02
+    W2: digits 0–9, delete
+    H1: 'yes'
+  parents:
+  - A004-SCR-01
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR01-04
+  type: ITEM
+  name: Biometric button
+  control: icon button 48 dp
+  required: —
+  format: fingerprint/face glyph; hidden if not enrolled
+  default: shown
+  source_data: system BiometricPrompt
+  editable: 'yes'
+  parent_fn: FN-10
+  doc: 40_screen-specs/SCR-01
+  rationale:
+    W1: Re-open the biometric prompt after cancel
+    W3: Users with biometrics
+    W6: Keypad bottom-left
+    W8: System prompt only; no custom biometrics (W8 SCR-01)
+    W10: Stuck on PIN after one cancel
+    H5: AC FN10-01
+    W2: fingerprint/face glyph; hidden if not enrolled
+    H1: 'yes'
+  parents:
+  - A004-SCR-01
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR01-05
+  type: ITEM
+  name: Forgot PIN link
+  control: text button 48 dp
+  required: —
+  format: '"Forgot PIN?"'
+  default: —
+  source_data: —
+  editable: 'yes'
+  parent_fn: FN-10
+  doc: 40_screen-specs/SCR-01
+  rationale:
+    W1: Explain the honest recovery path
+    W3: Users who forgot
+    W6: Below keypad
+    W8: 'Link, not a button: rare action'
+    W10: Users uninstall in panic and lose data
+    H5: Q-P4-09
+    W2: '"Forgot PIN?"'
+    H1: 'yes'
+  parents:
+  - A004-SCR-01
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR02-01
+  type: ITEM
+  name: Birth year picker
+  control: wheel picker
+  required: 'yes'
+  format: year, current−100 … current
+  default: none selected
+  source_data: —
+  editable: 'yes'
+  parent_fn: FN-19
+  doc: 40_screen-specs/SCR-02
+  rationale:
+    W1: Neutral age question (STD-SCR-02)
+    W3: New users without a store age signal
+    W6: First run
+    W8: 'Year only: least data needed, no default to avoid nudging'
+    W10: Under-13 users get personalised ads
+    H5: AC FN19-01
+    W2: year, current−100 … current
+    H1: 'yes'
+  parents:
+  - A004-SCR-02
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR02-02
+  type: ITEM
+  name: Continue
+  control: button 48 dp
+  required: —
+  format: '"Continue", disabled until a year is picked'
+  default: disabled
+  source_data: —
+  editable: EVT-SCR02-02
+  parent_fn: FN-19
+  doc: 40_screen-specs/SCR-02
+  rationale:
+    W1: Commit age band
+    W3: New users
+    W6: Bottom
+    W8: One clear action
+    W10: —
+    H5: AC FN19-02
+    W2: '"Continue", disabled until a year is picked'
+    H1: EVT-SCR02-02
+  parents:
+  - A004-SCR-02
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR03-01
+  type: ITEM
+  name: Consent form
+  control: system UMP form
+  required: —
+  format: Google UMP form for EEA/UK/CH; nothing elsewhere
+  default: —
+  source_data: IF-UMP
+  editable: SDK
+  parent_fn: FN-19
+  doc: 40_screen-specs/SCR-03
+  rationale:
+    W1: Lawful ad consent
+    W3: Users in consent regions
+    W6: After age check
+    W8: Certified CMP form, not our own
+    W10: Ads blocked or unlawful in EEA
+    H5: AC FN19-03
+    W2: Google UMP form for EEA/UK/CH; nothing elsewhere
+    H1: SDK
+  parents:
+  - A004-SCR-03
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR04-01
+  type: ITEM
+  name: Mode cards
+  control: 2 selectable cards 120 dp
+  required: 'yes'
+  format: Work / Personal, each with a mini page preview
+  default: Personal
+  source_data: TBL-06.main_mode
+  editable: 'yes'
+  parent_fn: FN-05, FN-06
+  doc: 40_screen-specs/SCR-04
+  rationale:
+    W1: Start in the mode that fits
+    W3: New users
+    W6: Card 1
+    W8: Preview shows the real difference (P-017 W8)
+    W10: Wrong mode, day-1 churn
+    H5: AC FN19-04
+    W2: Work / Personal, each with a mini page preview
+    H1: 'yes'
+  parents:
+  - A004-SCR-04
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR04-02
+  type: ITEM
+  name: Name field
+  control: text 48 dp
+  required: 'no'
+  format: max 24 chars
+  default: empty
+  source_data: TBL-06.display_name
+  editable: 'yes'
+  parent_fn: FN-08
+  doc: 40_screen-specs/SCR-04
+  rationale:
+    W1: Personal greeting
+    W3: New users
+    W6: Card 2
+    W8: Optional, skippable
+    W10: Generic greeting
+    H5: AC FN08-01
+    W2: max 24 chars
+    H1: 'yes'
+  parents:
+  - A004-SCR-04
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR04-03
+  type: ITEM
+  name: Avatar row
+  control: horizontal list 56 dp
+  required: —
+  format: 6 system avatars + 'Use my photo'
+  default: avatar 1
+  source_data: TBL-06.avatar
+  editable: 'yes'
+  parent_fn: FN-08
+  doc: 40_screen-specs/SCR-04
+  rationale:
+    W1: Feel it is yours
+    W3: New users
+    W6: Card 2
+    W8: Short row; full grid lives in SCR-14
+    W10: No personalisation
+    H5: AC FN08-02
+    W2: 6 system avatars + 'Use my photo'
+    H1: 'yes'
+  parents:
+  - A004-SCR-04
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR04-04
+  type: ITEM
+  name: Next / Start writing
+  control: button 48 dp
+  required: —
+  format: '"Next" then "Start writing"'
+  default: —
+  source_data: —
+  editable: EVT-SCR04-02
+  parent_fn: FN-19
+  doc: 40_screen-specs/SCR-04
+  rationale:
+    W1: Move on
+    W3: New users
+    W6: Bottom
+    W8: Second card ends with the core action
+    W10: Users do not reach Today
+    H5: AC FN19-05
+    W2: '"Next" then "Start writing"'
+    H1: EVT-SCR04-02
+  parents:
+  - A004-SCR-04
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR04-05
+  type: ITEM
+  name: Skip
+  control: text button 48 dp
+  required: —
+  format: '"Skip"'
+  default: —
+  source_data: —
+  editable: EVT-SCR04-03
+  parent_fn: FN-19
+  doc: 40_screen-specs/SCR-04
+  rationale:
+    W1: Respect users who want to write now
+    W3: New users
+    W6: Top right
+    W8: Skip on both cards (STD-SCR-03 AC)
+    W10: Forced onboarding, drop-off
+    H5: NFR-PER-05
+    W2: '"Skip"'
+    H1: EVT-SCR04-03
+  parents:
+  - A004-SCR-04
   children: []
   label: PROVISIONAL
   source: P4 W0 2026-12-11

@@ -501,6 +501,66 @@
  "@notif.notNow": {
   "description": "SCR-20 Reminder permission pre-prompt; max 10 chars; tone plain"
  },
+ "lock.enterPin": "Enter your PIN",
+ "@lock.enterPin": {
+  "description": "SCR-01 Lock; max 20 chars; tone plain"
+ },
+ "lock.forgot": "Forgot PIN?",
+ "@lock.forgot": {
+  "description": "SCR-01 Lock; max 16 chars; tone plain"
+ },
+ "lock.forgotBody": "Your PIN can't be recovered because your pages never leave this phone. If you can use your fingerprint or face, unlock with it and set a new PIN. Otherwise you can clear the app's data in system settings and restore a backup file.",
+ "@lock.forgotBody": {
+  "description": "SCR-01 Lock; max 240 chars; tone plain"
+ },
+ "age.title": "What year were you born?",
+ "@age.title": {
+  "description": "SCR-02 Age check; max 32 chars; tone plain"
+ },
+ "age.continue": "Continue",
+ "@age.continue": {
+  "description": "SCR-02 Age check; max 12 chars; tone plain"
+ },
+ "welcome.modeTitle": "How will you use Pagebloom?",
+ "@welcome.modeTitle": {
+  "description": "SCR-04 Welcome: mode and profile; max 36 chars; tone warm"
+ },
+ "welcome.work": "Work",
+ "@welcome.work": {
+  "description": "SCR-04 Welcome: mode and profile; max 10 chars; tone plain"
+ },
+ "welcome.workSub": "Quick, tidy notes",
+ "@welcome.workSub": {
+  "description": "SCR-04 Welcome: mode and profile; max 24 chars; tone plain"
+ },
+ "welcome.personal": "Personal",
+ "@welcome.personal": {
+  "description": "SCR-04 Welcome: mode and profile; max 10 chars; tone plain"
+ },
+ "welcome.personalSub": "Colour, frames and photos",
+ "@welcome.personalSub": {
+  "description": "SCR-04 Welcome: mode and profile; max 28 chars; tone plain"
+ },
+ "welcome.profileTitle": "Make it yours",
+ "@welcome.profileTitle": {
+  "description": "SCR-04 Welcome: mode and profile; max 24 chars; tone warm"
+ },
+ "welcome.namePlaceholder": "Your name (optional)",
+ "@welcome.namePlaceholder": {
+  "description": "SCR-04 Welcome: mode and profile; max 24 chars; tone plain"
+ },
+ "welcome.next": "Next",
+ "@welcome.next": {
+  "description": "SCR-04 Welcome: mode and profile; max 10 chars; tone plain"
+ },
+ "welcome.start": "Start writing",
+ "@welcome.start": {
+  "description": "SCR-04 Welcome: mode and profile; max 16 chars; tone plain"
+ },
+ "welcome.skip": "Skip",
+ "@welcome.skip": {
+  "description": "SCR-04 Welcome: mode and profile; max 8 chars; tone plain"
+ },
  "msg.v01": "Pick a mood to save.",
  "@msg.v01": {
   "description": "MSG-V-01"
