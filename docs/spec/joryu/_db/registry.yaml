@@ -15,6 +15,7 @@
   - A004-FN-09
   - A004-FN-11
   - A004-FN-17
+  - A004-TC-BR-01
 - id: A004-BR-02
   type: BR
   name: Store rating >= 4.5 within 90 days of soft launch
@@ -27,6 +28,7 @@
   - A004-FN-10
   - A004-FN-20
   - A004-FN-22
+  - A004-TC-BR-02
 - id: A004-BR-03
   type: BR
   name: Entries per active user per week >= 4 within 90 days
@@ -42,6 +44,7 @@
   - A004-FN-14
   - A004-FN-15
   - A004-FN-18
+  - A004-TC-BR-03
 - id: A004-BR-04
   type: BR
   name: Ad revenue ARPDAU target set at Money gate
@@ -53,6 +56,7 @@
   - A004-FN-12
   - A004-FN-13
   - A004-FN-19
+  - A004-TC-BR-04
 - id: A004-BR-05
   type: BR
   name: 'Ads do not lower D1: D1 with ads >= D1 ads-off - 2 pts (soft launch A/B)'
@@ -62,6 +66,7 @@
   parents: []
   children:
   - A004-FN-21
+  - A004-TC-BR-05
 - id: A004-FN-01
   type: FN
   name: 'Ghi mục: chữ, tâm trạng 5 mức, #tag'
@@ -88,6 +93,9 @@
   - A004-SCR-19
   - A004-BAT-02
   - A004-AC-TR-03
+  - A004-T-003
+  - A004-T-009
+  - A004-T-018
 - id: A004-FN-02
   type: FN
   name: Ghi âm gắn vào trang, tối đa 3 phút
@@ -108,6 +116,7 @@
   - A004-RULE-10
   - A004-SCR-06
   - A004-SCR-08
+  - A004-T-012
 - id: A004-FN-03
   type: FN
   name: Chụp hoặc scan trang giấy thành ảnh
@@ -127,6 +136,7 @@
   - A004-RULE-09
   - A004-IF-MLKIT
   - A004-SCR-06
+  - A004-T-013
 - id: A004-FN-04
   type: FN
   name: Thêm tối đa 6 ảnh vào khung
@@ -145,6 +155,8 @@
   - A004-AC-FN04-03
   - A004-RULE-10
   - A004-SCR-06
+  - A004-T-004
+  - A004-T-011
 - id: A004-FN-05
   type: FN
   name: 'Chế độ Công việc: 6 bố cục'
@@ -163,6 +175,7 @@
   - A004-AC-FN05-03
   - A004-SCR-06
   - A004-SCR-07
+  - A004-T-010
 - id: A004-FN-06
   type: FN
   name: 'Chế độ Cá nhân: 10 họ khung, màu, sticker'
@@ -182,6 +195,7 @@
   - A004-AC-FN06-03
   - A004-SCR-06
   - A004-SCR-07
+  - A004-T-010
 - id: A004-FN-07
   type: FN
   name: Xuất hoặc chia sẻ trang thành ảnh
@@ -201,6 +215,7 @@
   - A004-RULE-05
   - A004-IF-SHARE
   - A004-SCR-09
+  - A004-T-014
 - id: A004-FN-08
   type: FN
   name: 'Hồ sơ: tên, avatar riêng hoặc của hệ thống'
@@ -219,6 +234,7 @@
   - A004-AC-FN08-03
   - A004-SCR-04
   - A004-SCR-14
+  - A004-T-006
 - id: A004-FN-09
   type: FN
   name: Hôm nay, Lịch sử, chuỗi ngày, Thống kê 7/30 ngày
@@ -241,6 +257,10 @@
   - A004-SCR-05
   - A004-SCR-10
   - A004-SCR-12
+  - A004-T-007
+  - A004-T-008
+  - A004-T-015
+  - A004-T-017
 - id: A004-FN-10
   type: FN
   name: Khóa app bằng sinh trắc học hoặc PIN
@@ -259,6 +279,8 @@
   - A004-AC-FN10-03
   - A004-SCR-01
   - A004-SCR-13
+  - A004-T-019
+  - A004-T-020
 - id: A004-FN-11
   type: FN
   name: Nhắc viết mỗi ngày và widget
@@ -283,6 +305,8 @@
   - A004-MSG-I-05
   - A004-BAT-03
   - A004-BAT-04
+  - A004-T-021
+  - A004-T-022
 - id: A004-FN-12
   type: FN
   name: Gói Bỏ quảng cáo mua một lần
@@ -304,6 +328,7 @@
   - A004-SCR-13
   - A004-SCR-15
   - A004-AC-FN12-04
+  - A004-T-025
 - id: A004-FN-13
   type: FN
   name: Mở gói khung, sticker bằng quảng cáo thưởng
@@ -323,6 +348,7 @@
   - A004-IF-ADMOB
   - A004-SCR-07
   - A004-SCR-16
+  - A004-T-024
 - id: A004-FN-14
   type: FN
   name: Nhận dạng chữ viết tay
@@ -374,6 +400,7 @@
   - A004-RULE-01
   - A004-RULE-03
   - A004-SCR-11
+  - A004-T-016
 - id: A004-FN-18
   type: FN
   name: Lấy cuộc họp từ lịch điện thoại
@@ -413,6 +440,9 @@
   - A004-SCR-04
   - A004-SCR-13
   - A004-SCR-18
+  - A004-T-002
+  - A004-T-005
+  - A004-T-020
 - id: A004-FN-20
   type: FN
   name: 'Backup: password file (full) + Android system backup (text and moods only, Android 9+)'
@@ -436,6 +466,7 @@
   - A004-BAT-01
   - A004-AC-FN20-04
   - A004-AC-FN20-05
+  - A004-T-023
 - id: A004-FN-21
   type: FN
   name: Ad-free holdout cohort (5% of new installs) to measure BR-05
@@ -451,6 +482,7 @@
   - A004-IF-ADMOB
   - A004-IF-RC
   - A004-SVC-10
+  - A004-T-026
 - id: A004-UC-01
   type: UC
   name: 'Mở app lần đầu: tuổi, đồng ý quyền riêng tư, chọn chế độ, hồ sơ'
@@ -558,7 +590,8 @@
   doc: 25_acceptance-criteria
   parents:
   - A004-FN-01
-  children: []
+  children:
+  - A004-TC-FN01-01
 - id: A004-AC-FN01-02
   type: AC
   given: Đang soạn, chưa chọn tâm trạng
@@ -569,7 +602,8 @@
   doc: 25_acceptance-criteria
   parents:
   - A004-FN-01
-  children: []
+  children:
+  - A004-TC-FN01-02
   cr: A004-CR-005
   decided: A004-DEC-09
 - id: A004-AC-FN01-03
@@ -582,7 +616,8 @@
   doc: 25_acceptance-criteria
   parents:
   - A004-FN-01
-  children: []
+  children:
+  - A004-TC-FN01-03
 - id: A004-AC-FN02-01
   type: AC
   given: Quyền micro đã cấp
@@ -593,7 +628,8 @@
   doc: 25_acceptance-criteria
   parents:
   - A004-FN-02
-  children: []
+  children:
+  - A004-TC-FN02-01
   cr: A004-CR-005
   decided: A004-DEC-09
 - id: A004-AC-FN02-02
@@ -606,7 +642,8 @@
   doc: 25_acceptance-criteria
   parents:
   - A004-FN-02
-  children: []
+  children:
+  - A004-TC-FN02-02
 - id: A004-AC-FN02-03
   type: AC
   given: Quyền micro bị từ chối
@@ -617,7 +654,8 @@
   doc: 25_acceptance-criteria
   parents:
   - A004-FN-02
-  children: []
+  children:
+  - A004-TC-FN02-03
 - id: A004-AC-FN03-01
   type: AC
   given: Quyền camera đã cấp
@@ -628,7 +666,8 @@
   doc: 25_acceptance-criteria
   parents:
   - A004-FN-03
-  children: []
+  children:
+  - A004-TC-FN03-01
 - id: A004-AC-FN03-02
   type: AC
   given: Không tìm thấy mép trang
@@ -639,7 +678,8 @@
   doc: 25_acceptance-criteria
   parents:
   - A004-FN-03
-  children: []
+  children:
+  - A004-TC-FN03-02
   cr: A004-CR-003
 - id: A004-AC-FN03-03
   type: AC
@@ -651,7 +691,8 @@
   doc: 25_acceptance-criteria
   parents:
   - A004-FN-03
-  children: []
+  children:
+  - A004-TC-FN03-03
   cr: A004-CR-003
 - id: A004-AC-FN04-01
   type: AC
@@ -663,7 +704,8 @@
   doc: 25_acceptance-criteria
   parents:
   - A004-FN-04
-  children: []
+  children:
+  - A004-TC-FN04-01
 - id: A004-AC-FN04-02
   type: AC
   given: Trang đã có 6 ảnh
@@ -674,7 +716,8 @@
   doc: 25_acceptance-criteria
   parents:
   - A004-FN-04
-  children: []
+  children:
+  - A004-TC-FN04-02
 - id: A004-AC-FN04-03
   type: AC
   given: Bất kỳ
@@ -685,7 +728,8 @@
   doc: 25_acceptance-criteria
   parents:
   - A004-FN-04
-  children: []
+  children:
+  - A004-TC-FN04-03
 - id: A004-AC-FN05-01
   type: AC
   given: Chế độ Công việc
@@ -696,7 +740,8 @@
   doc: 25_acceptance-criteria
   parents:
   - A004-FN-05
-  children: []
+  children:
+  - A004-TC-FN05-01
 - id: A004-AC-FN05-02
   type: AC
   given: Trang Công việc đã có nội dung
@@ -707,7 +752,8 @@
   doc: 25_acceptance-criteria
   parents:
   - A004-FN-05
-  children: []
+  children:
+  - A004-TC-FN05-02
 - id: A004-AC-FN05-03
   type: AC
   given: Cỡ chữ hệ thống 200%
@@ -718,7 +764,8 @@
   doc: 25_acceptance-criteria
   parents:
   - A004-FN-05
-  children: []
+  children:
+  - A004-TC-FN05-03
 - id: A004-AC-FN06-01
   type: AC
   given: Chế độ Cá nhân
@@ -729,7 +776,8 @@
   doc: 25_acceptance-criteria
   parents:
   - A004-FN-06
-  children: []
+  children:
+  - A004-TC-FN06-01
 - id: A004-AC-FN06-02
   type: AC
   given: Gói khung chưa tải, máy offline
@@ -740,7 +788,8 @@
   doc: 25_acceptance-criteria
   parents:
   - A004-FN-06
-  children: []
+  children:
+  - A004-TC-FN06-02
 - id: A004-AC-FN06-03
   type: AC
   given: Bất kỳ
@@ -751,7 +800,8 @@
   doc: 25_acceptance-criteria
   parents:
   - A004-FN-06
-  children: []
+  children:
+  - A004-TC-FN06-03
 - id: A004-AC-FN07-01
   type: AC
   given: Một trang đã lưu
@@ -762,7 +812,8 @@
   doc: 25_acceptance-criteria
   parents:
   - A004-FN-07
-  children: []
+  children:
+  - A004-TC-FN07-01
 - id: A004-AC-FN07-02
   type: AC
   given: Trang có ghi âm
@@ -773,7 +824,8 @@
   doc: 25_acceptance-criteria
   parents:
   - A004-FN-07
-  children: []
+  children:
+  - A004-TC-FN07-02
 - id: A004-AC-FN07-03
   type: AC
   given: Người dùng chưa mua Bỏ QC
@@ -784,7 +836,8 @@
   doc: 25_acceptance-criteria
   parents:
   - A004-FN-07
-  children: []
+  children:
+  - A004-TC-FN07-03
 - id: A004-AC-FN08-01
   type: AC
   given: Đang mở app lần đầu
@@ -795,7 +848,8 @@
   doc: 25_acceptance-criteria
   parents:
   - A004-FN-08
-  children: []
+  children:
+  - A004-TC-FN08-01
 - id: A004-AC-FN08-02
   type: AC
   given: Người dùng bỏ qua
@@ -806,7 +860,8 @@
   doc: 25_acceptance-criteria
   parents:
   - A004-FN-08
-  children: []
+  children:
+  - A004-TC-FN08-02
 - id: A004-AC-FN08-03
   type: AC
   given: Người dùng dùng ảnh riêng
@@ -817,7 +872,8 @@
   doc: 25_acceptance-criteria
   parents:
   - A004-FN-08
-  children: []
+  children:
+  - A004-TC-FN08-03
 - id: A004-AC-FN09-01
   type: AC
   given: Có mục trong 30 ngày
@@ -828,7 +884,8 @@
   doc: 25_acceptance-criteria
   parents:
   - A004-FN-09
-  children: []
+  children:
+  - A004-TC-FN09-01
 - id: A004-AC-FN09-02
   type: AC
   given: Bỏ lỡ đúng 1 ngày
@@ -839,7 +896,8 @@
   doc: 25_acceptance-criteria
   parents:
   - A004-FN-09
-  children: []
+  children:
+  - A004-TC-FN09-02
 - id: A004-AC-FN09-03
   type: AC
   given: Chưa có mục nào
@@ -850,7 +908,8 @@
   doc: 25_acceptance-criteria
   parents:
   - A004-FN-09
-  children: []
+  children:
+  - A004-TC-FN09-03
 - id: A004-AC-FN10-01
   type: AC
   given: Khóa đang bật
@@ -861,7 +920,8 @@
   doc: 25_acceptance-criteria
   parents:
   - A004-FN-10
-  children: []
+  children:
+  - A004-TC-FN10-01
 - id: A004-AC-FN10-02
   type: AC
   given: Nhập sai PIN 5 lần
@@ -872,7 +932,8 @@
   doc: 25_acceptance-criteria
   parents:
   - A004-FN-10
-  children: []
+  children:
+  - A004-TC-FN10-02
 - id: A004-AC-FN10-03
   type: AC
   given: Khóa đang bật
@@ -883,7 +944,8 @@
   doc: 25_acceptance-criteria
   parents:
   - A004-FN-10
-  children: []
+  children:
+  - A004-TC-FN10-03
 - id: A004-AC-FN12-01
   type: AC
   given: Chưa mua
@@ -894,7 +956,8 @@
   doc: 25_acceptance-criteria
   parents:
   - A004-FN-12
-  children: []
+  children:
+  - A004-TC-FN12-01
 - id: A004-AC-FN12-02
   type: AC
   given: Thanh toán lỗi hoặc bị hủy
@@ -905,7 +968,8 @@
   doc: 25_acceptance-criteria
   parents:
   - A004-FN-12
-  children: []
+  children:
+  - A004-TC-FN12-02
 - id: A004-AC-FN12-03
   type: AC
   given: Đã mua, cài lại app
@@ -916,7 +980,8 @@
   doc: 25_acceptance-criteria
   parents:
   - A004-FN-12
-  children: []
+  children:
+  - A004-TC-FN12-03
 - id: A004-AC-FN17-01
   type: AC
   given: Có mục trong tháng
@@ -927,7 +992,8 @@
   doc: 25_acceptance-criteria
   parents:
   - A004-FN-17
-  children: []
+  children:
+  - A004-TC-FN17-01
 - id: A004-AC-FN17-02
   type: AC
   given: Ngày không có mục
@@ -938,7 +1004,8 @@
   doc: 25_acceptance-criteria
   parents:
   - A004-FN-17
-  children: []
+  children:
+  - A004-TC-FN17-02
 - id: A004-AC-FN17-03
   type: AC
   given: Người dùng mù màu
@@ -949,7 +1016,8 @@
   doc: 25_acceptance-criteria
   parents:
   - A004-FN-17
-  children: []
+  children:
+  - A004-TC-FN17-03
 - id: A004-AC-FN19-01
   type: AC
   given: Người dùng ở EEA/UK/CH
@@ -960,7 +1028,8 @@
   doc: 25_acceptance-criteria
   parents:
   - A004-FN-19
-  children: []
+  children:
+  - A004-TC-FN19-01
 - id: A004-AC-FN19-02
   type: AC
   given: Tín hiệu tuổi hoặc tự khai < 18
@@ -971,7 +1040,8 @@
   doc: 25_acceptance-criteria
   parents:
   - A004-FN-19
-  children: []
+  children:
+  - A004-TC-FN19-02
 - id: A004-AC-FN19-03
   type: AC
   given: Bất kỳ
@@ -982,7 +1052,8 @@
   doc: 25_acceptance-criteria
   parents:
   - A004-FN-19
-  children: []
+  children:
+  - A004-TC-FN19-03
 - id: A004-AC-FN20-01
   type: AC
   given: Xuất file sao lưu với mật khẩu
@@ -993,7 +1064,8 @@
   doc: 25_acceptance-criteria
   parents:
   - A004-FN-20
-  children: []
+  children:
+  - A004-TC-FN20-01
   cr: A004-CR-002
 - id: A004-AC-FN20-02
   type: AC
@@ -1005,7 +1077,8 @@
   doc: 25_acceptance-criteria
   parents:
   - A004-FN-20
-  children: []
+  children:
+  - A004-TC-FN20-02
 - id: A004-AC-FN20-03
   type: AC
   given: Bất kỳ
@@ -1016,7 +1089,8 @@
   doc: 25_acceptance-criteria
   parents:
   - A004-FN-20
-  children: []
+  children:
+  - A004-TC-FN20-03
   cr: A004-CR-004
 - id: A004-AC-FN11-01
   type: AC
@@ -1028,7 +1102,8 @@
   doc: 25_acceptance-criteria
   parents:
   - A004-FN-11
-  children: []
+  children:
+  - A004-TC-FN11-01
 - id: A004-AC-FN11-02
   type: AC
   given: Notification permission denied
@@ -1039,7 +1114,8 @@
   doc: 25_acceptance-criteria
   parents:
   - A004-FN-11
-  children: []
+  children:
+  - A004-TC-FN11-02
 - id: A004-AC-FN11-03
   type: AC
   given: Home-screen widget added and device locked
@@ -1050,7 +1126,8 @@
   doc: 25_acceptance-criteria
   parents:
   - A004-FN-11
-  children: []
+  children:
+  - A004-TC-FN11-03
 - id: A004-AC-FN13-01
   type: AC
   given: Online, ad consent resolved, frame pack locked
@@ -1061,7 +1138,8 @@
   doc: 25_acceptance-criteria
   parents:
   - A004-FN-13
-  children: []
+  children:
+  - A004-TC-FN13-01
 - id: A004-AC-FN13-02
   type: AC
   given: Offline or no fill
@@ -1072,7 +1150,8 @@
   doc: 25_acceptance-criteria
   parents:
   - A004-FN-13
-  children: []
+  children:
+  - A004-TC-FN13-02
 - id: A004-AC-FN13-03
   type: AC
   given: User aged 13-17 or under 13
@@ -1083,7 +1162,8 @@
   doc: 25_acceptance-criteria
   parents:
   - A004-FN-13
-  children: []
+  children:
+  - A004-TC-FN13-03
   cr: A004-CR-005
   decided: A004-DEC-09
 - id: A004-AC-FN21-01
@@ -1096,7 +1176,8 @@
   doc: 25_acceptance-criteria
   parents:
   - A004-FN-21
-  children: []
+  children:
+  - A004-TC-FN21-01
 - id: A004-AC-FN19-04
   type: AC
   given: No age signal from the store
@@ -1107,7 +1188,8 @@
   doc: 25_acceptance-criteria
   parents:
   - A004-FN-19
-  children: []
+  children:
+  - A004-TC-FN19-04
 - id: A004-AC-FN19-05
   type: AC
   given: User in the US or device sends GPC
@@ -1118,7 +1200,8 @@
   doc: 25_acceptance-criteria
   parents:
   - A004-FN-19
-  children: []
+  children:
+  - A004-TC-FN19-05
 - id: A004-RULE-01
   type: RULE
   name: Thang tâm trạng 5 mức chung cho 2 chế độ; chỉ khác chữ (Rough/Low/Okay/Good/Great; Drained/Stuck/Steady/Productive/Great)
@@ -1369,7 +1452,9 @@
   source: P2 doc §NFR
   doc: 13_nonfunctional-requirements
   parents: []
-  children: []
+  children:
+  - A004-TC-NFR-AVL-01
+  - A004-T-028
 - id: A004-NFR-AVL-02
   type: NFR
   name: Crash < 1,09%, ANR < 0,47%
@@ -1379,7 +1464,9 @@
   source: P2 doc §NFR
   doc: 13_nonfunctional-requirements
   parents: []
-  children: []
+  children:
+  - A004-TC-NFR-AVL-02
+  - A004-T-028
 - id: A004-NFR-PER-01
   type: NFR
   name: Mở app ≤ 2 giây trên máy chuẩn cấu hình thấp
@@ -1389,7 +1476,9 @@
   source: P2 doc §NFR
   doc: 13_nonfunctional-requirements
   parents: []
-  children: []
+  children:
+  - A004-TC-NFR-PER-01
+  - A004-T-028
 - id: A004-NFR-PER-05
   type: NFR
   name: Mở app tới lúc lưu một mục ≤ 30 giây
@@ -1399,7 +1488,8 @@
   source: P2 doc §NFR
   doc: 13_nonfunctional-requirements
   parents: []
-  children: []
+  children:
+  - A004-TC-NFR-PER-05
 - id: A004-NFR-PER-03
   type: NFR
   name: Tải về ≤ 40 MB
@@ -1409,7 +1499,9 @@
   source: P2 doc §NFR
   doc: 13_nonfunctional-requirements
   parents: []
-  children: []
+  children:
+  - A004-TC-NFR-PER-03
+  - A004-T-028
 - id: A004-NFR-MIG-01
   type: NFR
   name: Không mất dữ liệu từ bản N-1, N-2
@@ -1419,7 +1511,8 @@
   source: P2 doc §NFR
   doc: 13_nonfunctional-requirements
   parents: []
-  children: []
+  children:
+  - A004-TC-NFR-MIG-01
 - id: A004-NFR-SEC-02
   type: NFR
   name: Mã hóa dữ liệu khi lưu, không log dữ liệu cá nhân
@@ -1429,7 +1522,8 @@
   source: P2 doc §NFR
   doc: 13_nonfunctional-requirements
   parents: []
-  children: []
+  children:
+  - A004-TC-NFR-SEC-02
 - id: A004-NFR-ENV-01
   type: NFR
   name: Android 8.0 trở lên, màn ≥ 360×640 dp, target API theo yêu cầu Play hiện hành
@@ -1439,7 +1533,9 @@
   source: P2 doc §NFR
   doc: 13_nonfunctional-requirements
   parents: []
-  children: []
+  children:
+  - A004-TC-NFR-ENV-01
+  - A004-T-001
 - id: A004-NFR-ENV-02
   type: NFR
   name: Cỡ chữ 200%, tương phản AA, nhãn đọc màn hình, chạm ≥ 48 dp
@@ -1449,7 +1545,8 @@
   source: P2 doc §NFR
   doc: 13_nonfunctional-requirements
   parents: []
-  children: []
+  children:
+  - A004-TC-NFR-ENV-02
 - id: A004-NFR-ENV-03
   type: NFR
   name: Mọi chuỗi qua ARB, không chữ tiếng Việt hay ⟦…⟧ trong bản build
@@ -1459,7 +1556,9 @@
   source: P2 doc §NFR
   doc: 13_nonfunctional-requirements
   parents: []
-  children: []
+  children:
+  - A004-TC-NFR-ENV-03
+  - A004-T-001
 - id: A004-FN-22
   type: FN
   name: Rating prompt after a success moment (store in-app review)
@@ -1475,6 +1574,7 @@
   - A004-AC-FN22-03
   - A004-SCR-21
   - A004-IF-REVIEW
+  - A004-T-027
   label: PROVISIONAL
   source: P3 basic design 2026-12-11
 - id: A004-AC-FN22-01
@@ -1486,7 +1586,8 @@
   cr: A004-CR-001
   parents:
   - A004-FN-22
-  children: []
+  children:
+  - A004-TC-FN22-01
   label: PROVISIONAL
   source: P3 basic design 2026-12-11
 - id: A004-AC-FN22-02
@@ -1498,7 +1599,8 @@
   cr: A004-CR-001
   parents:
   - A004-FN-22
-  children: []
+  children:
+  - A004-TC-FN22-02
   label: PROVISIONAL
   source: P3 basic design 2026-12-11
 - id: A004-AC-FN22-03
@@ -1510,7 +1612,8 @@
   cr: A004-CR-001
   parents:
   - A004-FN-22
-  children: []
+  children:
+  - A004-TC-FN22-03
   label: PROVISIONAL
   source: P3 basic design 2026-12-11
 - id: A004-AC-TR-01
@@ -1522,7 +1625,8 @@
   cr: A004-CR-002
   parents:
   - A004-FN-01
-  children: []
+  children:
+  - A004-TC-TR-01
   label: PROVISIONAL
   source: P3 basic design 2026-12-11
 - id: A004-AC-TR-02
@@ -1534,7 +1638,8 @@
   cr: A004-CR-002
   parents:
   - A004-FN-01
-  children: []
+  children:
+  - A004-TC-TR-02
   label: PROVISIONAL
   source: P3 basic design 2026-12-11
 - id: A004-SCR-01
@@ -2485,7 +2590,8 @@
   cr: A004-CR-004
   parents:
   - A004-FN-12
-  children: []
+  children:
+  - A004-TC-FN12-04
   label: PROVISIONAL
   source: P3 basic design 2026-12-11
 - id: A004-TBL-01
@@ -5516,7 +5622,8 @@
   doc: 42_ad-placement-map
   parents:
   - A004-AD-01
-  children: []
+  children:
+  - A004-TC-AD01-01
 - id: A004-AC-AD01-02
   type: AC
   given: Offline or no fill
@@ -5527,7 +5634,8 @@
   doc: 42_ad-placement-map
   parents:
   - A004-AD-01
-  children: []
+  children:
+  - A004-TC-AD01-02
 - id: A004-AC-AD01-03
   type: AC
   given: Native ad shown
@@ -5538,7 +5646,8 @@
   doc: 42_ad-placement-map
   parents:
   - A004-AD-01
-  children: []
+  children:
+  - A004-TC-AD01-03
 - id: A004-AC-AD02-01
   type: AC
   given: Fewer than 3 entries
@@ -5549,7 +5658,8 @@
   doc: 42_ad-placement-map
   parents:
   - A004-AD-02
-  children: []
+  children:
+  - A004-TC-AD02-01
 - id: A004-AC-AD02-02
   type: AC
   given: Offline or no fill
@@ -5560,7 +5670,8 @@
   doc: 42_ad-placement-map
   parents:
   - A004-AD-02
-  children: []
+  children:
+  - A004-TC-AD02-02
 - id: A004-AC-AD02-03
   type: AC
   given: Age 13-17 or no consent for personalised ads
@@ -5571,7 +5682,8 @@
   doc: 42_ad-placement-map
   parents:
   - A004-AD-02
-  children: []
+  children:
+  - A004-TC-AD02-03
 - id: A004-AC-AD03-01
   type: AC
   given: The page being shared has mood 1-2, or age under 13, or Remove ads, or holdout
@@ -5582,7 +5694,8 @@
   doc: 42_ad-placement-map
   parents:
   - A004-AD-03
-  children: []
+  children:
+  - A004-TC-AD03-01
 - id: A004-AC-AD03-02
   type: AC
   given: Share sheet dismissed without a target, export failed, or offline
@@ -5593,7 +5706,8 @@
   doc: 42_ad-placement-map
   parents:
   - A004-AD-03
-  children: []
+  children:
+  - A004-TC-AD03-02
 - id: A004-AC-AD03-03
   type: AC
   given: An interstitial showed 3 minutes ago, or 3 already today
@@ -5604,7 +5718,8 @@
   doc: 42_ad-placement-map
   parents:
   - A004-AD-03
-  children: []
+  children:
+  - A004-TC-AD03-03
 - id: A004-AC-AD04-01
   type: AC
   given: Age under 13
@@ -5615,7 +5730,8 @@
   doc: 42_ad-placement-map
   parents:
   - A004-AD-04
-  children: []
+  children:
+  - A004-TC-AD04-01
   cr: A004-CR-005
   decided: A004-DEC-09
 - id: A004-AC-AD04-02
@@ -5628,7 +5744,8 @@
   doc: 42_ad-placement-map
   parents:
   - A004-AD-04
-  children: []
+  children:
+  - A004-TC-AD04-02
 - id: A004-AC-AD04-03
   type: AC
   given: User closes the ad before the reward
@@ -5639,7 +5756,8 @@
   doc: 42_ad-placement-map
   parents:
   - A004-AD-04
-  children: []
+  children:
+  - A004-TC-AD04-03
 - id: A004-MSG-W-05
   type: MSG
   text_en: Delete this page for good? This can't be undone.
@@ -7020,7 +7138,8 @@
   cr: A004-CR-006
   parents:
   - A004-FN-01
-  children: []
+  children:
+  - A004-TC-TR-03
   decided: A004-DEC-09
 - id: A004-AC-FN20-04
   type: AC
@@ -7033,7 +7152,8 @@
   cr: A004-CR-006
   parents:
   - A004-FN-20
-  children: []
+  children:
+  - A004-TC-FN20-04
   decided: A004-DEC-09
 - id: A004-MSG-W-06
   type: MSG
@@ -7779,4 +7899,1966 @@
   decided: A004-DEC-09
   parents:
   - A004-FN-20
+  children:
+  - A004-TC-FN20-05
+- id: A004-TC-FN01-01
+  type: TC
+  name: Verify AC-FN01-01
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Đang ở Hôm nay, máy ở chế độ máy bay; When Bấm +, chọn tâm trạng, gõ 1 dòng, bấm Lưu
+  expected: Mục xuất hiện đầu Hôm nay trong ≤ 1 giây, chuỗi ngày +1, ghi sự kiện gss_core_action
+  automation: test/acceptance/a004_fn_01_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN01-01
   children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-FN01-02
+  type: TC
+  name: Verify AC-FN01-02
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Đang soạn, chưa chọn tâm trạng; When Bấm Lưu
+  expected: Không lưu, hàng tâm trạng rung nhẹ và hiện MSG-V-01 "Pick a mood to save."
+  automation: test/acceptance/a004_fn_01_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN01-02
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-FN01-03
+  type: TC
+  name: Verify AC-FN01-03
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Mục đã lưu; When Kiểm tra file DB và log
+  expected: Nội dung được mã hóa; log và Crashlytics không chứa chữ của mục
+  automation: test/acceptance/a004_fn_01_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN01-03
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-FN02-01
+  type: TC
+  name: Verify AC-FN02-01
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Quyền micro đã cấp; When Hold the record button in the voice panel, then release
+  expected: Đoạn ghi gắn vào trang, hiện thời lượng, phát lại được
+  automation: test/acceptance/a004_fn_02_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN02-01
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-FN02-02
+  type: TC
+  name: Verify AC-FN02-02
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Đang ghi; When Chạm mốc 3 phút
+  expected: Tự dừng, giữ phần đã ghi, báo "3-minute limit"
+  automation: test/acceptance/a004_fn_02_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN02-02
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-FN02-03
+  type: TC
+  name: Verify AC-FN02-03
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Quyền micro bị từ chối; When Bấm Voice
+  expected: Hiện giải thích và lối mở Cài đặt; viết chữ vẫn dùng bình thường
+  automation: test/acceptance/a004_fn_02_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN02-03
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-FN03-01
+  type: TC
+  name: Verify AC-FN03-01
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Quyền camera đã cấp; When Chụp một trang giấy
+  expected: Ảnh được cắt góc, làm phẳng, gắn nhãn "Scan" và ngày
+  automation: test/acceptance/a004_fn_03_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN03-01
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-FN03-02
+  type: TC
+  name: Verify AC-FN03-02
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Không tìm thấy mép trang; When Chụp
+  expected: Scanner UI lets the user crop manually; the original photo is kept if no edge is found
+  automation: test/acceptance/a004_fn_03_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN03-02
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-FN03-03
+  type: TC
+  name: Verify AC-FN03-03
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given ML Kit scanner unavailable (no Play services module or unsupported device); When User taps Scan
+  expected: MSG-E-04 shown and Photo opens instead; the app never requests CAMERA
+  automation: test/acceptance/a004_fn_03_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN03-03
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-FN04-01
+  type: TC
+  name: Verify AC-FN04-01
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Trang có khung 3 ô ảnh; When Chọn 3 ảnh
+  expected: Mỗi ảnh vào một ô, nén còn ≤ 300 KB
+  automation: test/acceptance/a004_fn_04_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN04-01
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-FN04-02
+  type: TC
+  name: Verify AC-FN04-02
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Trang đã có 6 ảnh; When Thêm ảnh thứ 7
+  expected: Từ chối và báo "Up to 6 photos per page"
+  automation: test/acceptance/a004_fn_04_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN04-02
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-FN04-03
+  type: TC
+  name: Verify AC-FN04-03
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Bất kỳ; When Thêm ảnh
+  expected: Ảnh lưu trong vùng riêng của app, mã hóa, không xuất hiện trong thư viện ảnh của máy
+  automation: test/acceptance/a004_fn_04_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN04-03
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-FN05-01
+  type: TC
+  name: Verify AC-FN05-01
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Chế độ Công việc; When Mở danh sách bố cục
+  expected: Thấy đủ 6 bố cục, chọn một cái được trang mới trong ≤ 1 giây
+  automation: test/acceptance/a004_fn_05_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN05-01
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-FN05-02
+  type: TC
+  name: Verify AC-FN05-02
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Trang Công việc đã có nội dung; When Đổi sang bố cục khác
+  expected: Nội dung được giữ; phần không vừa đưa vào mục Notes, không mất chữ
+  automation: test/acceptance/a004_fn_05_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN05-02
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-FN05-03
+  type: TC
+  name: Verify AC-FN05-03
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Cỡ chữ hệ thống 200%; When Mở bất kỳ bố cục nào
+  expected: Không có chữ bị cắt, vùng chạm ≥ 48 dp
+  automation: test/acceptance/a004_fn_05_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN05-03
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-FN06-01
+  type: TC
+  name: Verify AC-FN06-01
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Chế độ Cá nhân; When Chọn họ khung, đổi màu, thêm sticker
+  expected: Trang đổi ngay, lưu cùng mục, mở lại y nguyên
+  automation: test/acceptance/a004_fn_06_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN06-01
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-FN06-02
+  type: TC
+  name: Verify AC-FN06-02
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Gói khung chưa tải, máy offline; When Chọn khung trong gói
+  expected: Báo cần mạng; 10 họ khung có sẵn vẫn dùng được
+  automation: test/acceptance/a004_fn_06_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN06-02
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-FN06-03
+  type: TC
+  name: Verify AC-FN06-03
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Bất kỳ; When Màu tâm trạng hiển thị
+  expected: Luôn kèm chữ, tương phản đạt WCAG AA
+  automation: test/acceptance/a004_fn_06_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN06-03
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-FN07-01
+  type: TC
+  name: Verify AC-FN07-01
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Một trang đã lưu; When Bấm Export hoặc Share page
+  expected: Tạo ảnh PNG 1080 px chiều ngang và mở share sheet
+  automation: test/acceptance/a004_fn_07_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN07-01
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-FN07-02
+  type: TC
+  name: Verify AC-FN07-02
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Trang có ghi âm; When Xuất ảnh
+  expected: Ảnh ghi "voice 0:32" thay cho file âm; không kèm file âm
+  automation: test/acceptance/a004_fn_07_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN07-02
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-FN07-03
+  type: TC
+  name: Verify AC-FN07-03
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Người dùng chưa mua Bỏ QC; When Xuất xong và quay lại
+  expected: Có thể hiện interstitial theo RULE-05; không bao giờ hiện trước khi xuất xong
+  automation: test/acceptance/a004_fn_07_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN07-03
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-FN08-01
+  type: TC
+  name: Verify AC-FN08-01
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Đang mở app lần đầu; When Chọn avatar hệ thống
+  expected: Avatar hiện ở Hôm nay và trên trang Cá nhân
+  automation: test/acceptance/a004_fn_08_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN08-01
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-FN08-02
+  type: TC
+  name: Verify AC-FN08-02
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Người dùng bỏ qua; When Bấm Skip
+  expected: Dùng avatar mặc định, sửa được trong Cài đặt
+  automation: test/acceptance/a004_fn_08_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN08-02
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-FN08-03
+  type: TC
+  name: Verify AC-FN08-03
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Người dùng dùng ảnh riêng; When Chọn ảnh
+  expected: Ảnh chỉ lưu trên máy; trang Công việc xuất ra không có avatar
+  automation: test/acceptance/a004_fn_08_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN08-03
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-FN09-01
+  type: TC
+  name: Verify AC-FN09-01
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Có mục trong 30 ngày; When Mở Thống kê
+  expected: Biểu đồ 7 và 30 ngày đúng số mục theo từng mức tâm trạng
+  automation: test/acceptance/a004_fn_09_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN09-01
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-FN09-02
+  type: TC
+  name: Verify AC-FN09-02
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Bỏ lỡ đúng 1 ngày; When Mở Hôm nay
+  expected: Chuỗi giữ nguyên và hiện "1 skip day used" (RULE-02)
+  automation: test/acceptance/a004_fn_09_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN09-02
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-FN09-03
+  type: TC
+  name: Verify AC-FN09-03
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Chưa có mục nào; When Mở Lịch sử
+  expected: Trạng thái rỗng có nút viết mục đầu, không có quảng cáo
+  automation: test/acceptance/a004_fn_09_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN09-03
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-FN10-01
+  type: TC
+  name: Verify AC-FN10-01
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Khóa đang bật; When Mở app hoặc quay lại sau 1 phút
+  expected: Hiện màn khóa; mở bằng sinh trắc học hoặc PIN
+  automation: test/acceptance/a004_fn_10_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN10-01
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-FN10-02
+  type: TC
+  name: Verify AC-FN10-02
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Nhập sai PIN 5 lần; When Nhập lần thứ 6
+  expected: Chờ 30 giây, tăng dần; không xóa dữ liệu
+  automation: test/acceptance/a004_fn_10_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN10-02
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-FN10-03
+  type: TC
+  name: Verify AC-FN10-03
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Khóa đang bật; When Mở danh sách app gần đây
+  expected: Ảnh xem trước của app bị che (FLAG_SECURE)
+  automation: test/acceptance/a004_fn_10_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN10-03
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-FN12-01
+  type: TC
+  name: Verify AC-FN12-01
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Chưa mua; When Mua Bỏ quảng cáo thành công
+  expected: Mọi quảng cáo biến mất ngay, không cần mở lại app
+  automation: test/acceptance/a004_fn_12_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN12-01
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-FN12-02
+  type: TC
+  name: Verify AC-FN12-02
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Thanh toán lỗi hoặc bị hủy; When Quay lại app
+  expected: Không thay đổi gì, báo lỗi ngắn
+  automation: test/acceptance/a004_fn_12_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN12-02
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-FN12-03
+  type: TC
+  name: Verify AC-FN12-03
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Đã mua, cài lại app; When Bấm Restore purchase
+  expected: Quyền Bỏ QC được khôi phục từ Play
+  automation: test/acceptance/a004_fn_12_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN12-03
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-FN17-01
+  type: TC
+  name: Verify AC-FN17-01
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Có mục trong tháng; When Mở Lịch
+  expected: Mỗi ngày có mục được tô màu của mức tâm trạng cao nhất trong ngày
+  automation: test/acceptance/a004_fn_17_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN17-01
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-FN17-02
+  type: TC
+  name: Verify AC-FN17-02
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Ngày không có mục; When Chạm vào ô
+  expected: Mở trình soạn cho ngày đó (ghi bù)
+  automation: test/acceptance/a004_fn_17_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN17-02
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-FN17-03
+  type: TC
+  name: Verify AC-FN17-03
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Người dùng mù màu; When Xem Lịch
+  expected: Mỗi ô có ký hiệu mức (1–5) khi bật chế độ tiếp cận
+  automation: test/acceptance/a004_fn_17_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN17-03
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-FN19-01
+  type: TC
+  name: Verify AC-FN19-01
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Người dùng ở EEA/UK/CH; When Mở app lần đầu
+  expected: Form UMP hiện trước khi khởi tạo SDK quảng cáo
+  automation: test/acceptance/a004_fn_19_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN19-01
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-FN19-02
+  type: TC
+  name: Verify AC-FN19-02
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Tín hiệu tuổi hoặc tự khai < 18; When Bất kỳ lần hiện quảng cáo
+  expected: Chỉ quảng cáo không cá nhân hóa, nội dung tối đa PG
+  automation: test/acceptance/a004_fn_19_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN19-02
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-FN19-03
+  type: TC
+  name: Verify AC-FN19-03
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Bất kỳ; When Mở Cài đặt
+  expected: Có mục Privacy options mở lại form UMP
+  automation: test/acceptance/a004_fn_19_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN19-03
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-FN20-01
+  type: TC
+  name: Verify AC-FN20-01
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Xuất file sao lưu với mật khẩu; When Nhập file đó trên máy mới
+  expected: All entries, photos, voice notes, profile, unlocks and settings return (except consent, age, PIN; asked again)
+  automation: test/acceptance/a004_fn_20_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN20-01
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-FN20-02
+  type: TC
+  name: Verify AC-FN20-02
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Sai mật khẩu; When Nhập file
+  expected: Từ chối, không ghi đè dữ liệu hiện có
+  automation: test/acceptance/a004_fn_20_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN20-02
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-FN20-03
+  type: TC
+  name: Verify AC-FN20-03
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Bất kỳ; When Kiểm tra luồng mạng khi sao lưu
+  expected: Nothing is sent to GSS, ad or analytics partners; only the Android system backup leaves the device, end-to-end encrypted (ADR-0002)
+  automation: test/acceptance/a004_fn_20_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN20-03
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-FN11-01
+  type: TC
+  name: Verify AC-FN11-01
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Reminder set for 20:00 and no entry today; When Device clock reaches 20:00
+  expected: A local notification shows a fixed prompt ("Time for today's page") with no diary text, mood or tag
+  automation: test/acceptance/a004_fn_11_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN11-01
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-FN11-02
+  type: TC
+  name: Verify AC-FN11-02
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Notification permission denied; When User turns on the reminder
+  expected: Explanation plus a link to system settings; the app keeps working without reminders
+  automation: test/acceptance/a004_fn_11_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN11-02
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-FN11-03
+  type: TC
+  name: Verify AC-FN11-03
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Home-screen widget added and device locked; When Widget is shown
+  expected: Widget shows only the streak count and a + button, never entry text (RULE-07)
+  automation: test/acceptance/a004_fn_11_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN11-03
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-FN13-01
+  type: TC
+  name: Verify AC-FN13-01
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Online, ad consent resolved, frame pack locked; When User taps 'Watch an ad to unlock' and finishes the rewarded ad
+  expected: Pack unlocks permanently, Entitlement saved, gss_feature_use logged
+  automation: test/acceptance/a004_fn_13_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN13-01
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-FN13-02
+  type: TC
+  name: Verify AC-FN13-02
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Offline or no fill; When User taps unlock
+  expected: Message 'No ad available right now', no empty ad space, pack stays locked, the 10 built-in frame families stay usable
+  automation: test/acceptance/a004_fn_13_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN13-02
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-FN13-03
+  type: TC
+  name: Verify AC-FN13-03
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given User aged 13-17 or under 13; When A rewarded unlock is offered
+  expected: '13-17: request is non-personalized (RULE-08). Under 13: no ad request is made and the pack is already free (RULE-11)'
+  automation: test/acceptance/a004_fn_13_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN13-03
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-FN21-01
+  type: TC
+  name: Verify AC-FN21-01
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given New install assigned to the ad-free holdout cohort; When User uses the app for 7 days
+  expected: No ad is requested; cohort flag (not user content) is attached to gss_* events so D1 can be compared
+  automation: test/acceptance/a004_fn_21_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN21-01
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-FN19-04
+  type: TC
+  name: Verify AC-FN19-04
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given No age signal from the store; When First app open
+  expected: Ask birth year with a neutral question and place the user in 1 of 4 age groups
+  automation: test/acceptance/a004_fn_19_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN19-04
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-FN19-05
+  type: TC
+  name: Verify AC-FN19-05
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given User in the US or device sends GPC; When Open Privacy options
+  expected: '''Do not sell or share my info'' button shown and ads switch to non-personalized'
+  automation: test/acceptance/a004_fn_19_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN19-05
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-FN22-01
+  type: TC
+  name: Verify AC-FN22-01
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given User saved >= 5 pages on >= 3 days, last save just succeeded; When Save completes
+  expected: In-app review sheet may show (store decides), max once per 60 days
+  automation: test/acceptance/a004_fn_22_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN22-01
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-FN22-02
+  type: TC
+  name: Verify AC-FN22-02
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Last action was an error, an ad, or a mood 1-2 entry; When Any trigger
+  expected: No rating prompt
+  automation: test/acceptance/a004_fn_22_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN22-02
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-FN22-03
+  type: TC
+  name: Verify AC-FN22-03
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Offline; When Trigger met
+  expected: Nothing shown; retried at next eligible save
+  automation: test/acceptance/a004_fn_22_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN22-03
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-TR-01
+  type: TC
+  name: Verify AC-TR-01
+  level: ITa (batch/job)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given A page is in Trash for more than 30 days; When Daily purge job runs
+  expected: Page, its photos and voice files are deleted for good
+  automation: test/acceptance/a004_fn_01_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-TR-01
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-TR-02
+  type: TC
+  name: Verify AC-TR-02
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given A page is in Trash; When User taps Restore
+  expected: Page returns to History on its original date with all media
+  automation: test/acceptance/a004_fn_01_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-TR-02
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-FN12-04
+  type: TC
+  name: Verify AC-FN12-04
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Age group is under 13; When User opens Settings or a locked frame pack
+  expected: No Remove ads row, no purchase button and SCR-15 cannot be opened (RULE-11)
+  automation: test/acceptance/a004_fn_12_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN12-04
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-AD01-01
+  type: TC
+  name: Verify AC-AD01-01
+  level: ITb (ads integration)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Remove ads bought, holdout cohort, or age under 13; When History opens
+  expected: No native ad requested or shown
+  automation: integration_test/ads_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-AD01-01
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-AD01-02
+  type: TC
+  name: Verify AC-AD01-02
+  level: ITb (ads integration)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Offline or no fill; When History opens
+  expected: No empty card; list renders as if no ad
+  automation: integration_test/ads_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-AD01-02
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-AD01-03
+  type: TC
+  name: Verify AC-AD01-03
+  level: ITb (ads integration)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Native ad shown; When User looks at the card
+  expected: Card carries an 'Ad' label and AdChoices icon and looks different from entry cards (RULE-06)
+  automation: integration_test/ads_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-AD01-03
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-AD02-01
+  type: TC
+  name: Verify AC-AD02-01
+  level: ITb (ads integration)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Fewer than 3 entries; When Stats opens
+  expected: No banner (the screen shows only the 'write 3 pages' hint)
+  automation: integration_test/ads_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-AD02-01
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-AD02-02
+  type: TC
+  name: Verify AC-AD02-02
+  level: ITb (ads integration)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Offline or no fill; When Stats opens
+  expected: Banner slot collapses to 0 dp
+  automation: integration_test/ads_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-AD02-02
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-AD02-03
+  type: TC
+  name: Verify AC-AD02-03
+  level: ITb (ads integration)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Age 13-17 or no consent for personalised ads; When Banner requested
+  expected: Request is non-personalised
+  automation: integration_test/ads_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-AD02-03
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-AD03-01
+  type: TC
+  name: Verify AC-AD03-01
+  level: ITb (ads integration)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given The page being shared has mood 1-2, or age under 13, or Remove ads, or holdout; When User picks a share target
+  expected: No interstitial
+  automation: integration_test/ads_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-AD03-01
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-AD03-02
+  type: TC
+  name: Verify AC-AD03-02
+  level: ITb (ads integration)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Share sheet dismissed without a target, export failed, or offline; When Back on page view
+  expected: No interstitial
+  automation: integration_test/ads_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-AD03-02
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-AD03-03
+  type: TC
+  name: Verify AC-AD03-03
+  level: ITb (ads integration)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given An interstitial showed 3 minutes ago, or 3 already today; When User shares again
+  expected: No interstitial
+  automation: integration_test/ads_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-AD03-03
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-AD04-01
+  type: TC
+  name: Verify AC-AD04-01
+  level: ITb (ads integration)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Age under 13; When User opens a locked pack
+  expected: Pack is free; no ad offered (RULE-11, A004-DEC-09)
+  automation: integration_test/ads_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-AD04-01
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-AD04-02
+  type: TC
+  name: Verify AC-AD04-02
+  level: ITb (ads integration)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given No fill or offline; When User taps Watch
+  expected: MSG-I-04, pack stays locked
+  automation: integration_test/ads_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-AD04-02
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-AD04-03
+  type: TC
+  name: Verify AC-AD04-03
+  level: ITb (ads integration)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given User closes the ad before the reward; When Ad closes
+  expected: Pack stays locked; offer stays available
+  automation: integration_test/ads_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-AD04-03
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-TR-03
+  type: TC
+  name: Verify AC-TR-03
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given A page is in Trash; When User taps Delete now and confirms MSG-W-05
+  expected: Page and its photos and voice files are deleted at once; Cancel changes nothing
+  automation: test/acceptance/a004_fn_01_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-TR-03
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-FN20-04
+  type: TC
+  name: Verify AC-FN20-04
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Any data exists; When User taps Delete all data, confirms MSG-W-07 and types DELETE
+  expected: All pages, media, settings, keys and purchases cache are erased; app restarts at SCR-02; a wrong typed word keeps the button disabled
+  automation: test/acceptance/a004_fn_20_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN20-04
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-FN20-05
+  type: TC
+  name: Verify AC-FN20-05
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Any pages exist; When User taps Export as text and confirms MSG-W-06
+  expected: A plain .txt file with dates, moods and text is offered to the share sheet; no media; nothing is uploaded by the app
+  automation: test/acceptance/a004_fn_20_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN20-05
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-NFR-AVL-01
+  type: TC
+  name: Measure NFR-AVL-01
+  level: ST (non-functional)
+  steps: Run every Must flow in airplane mode on the reference device
+  expected: Mọi FN Must chạy ở chế độ máy bay (trừ tải gói khung, mua hàng)
+  automation: manual + CI where possible
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-NFR-AVL-01
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-NFR-AVL-02
+  type: TC
+  name: Measure NFR-AVL-02
+  level: ST (non-functional)
+  steps: Android vitals in pre-launch report and soft launch (crash < 1.09%, ANR < 0.47%)
+  expected: Crash < 1,09%, ANR < 0,47%
+  automation: manual + CI where possible
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-NFR-AVL-02
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-NFR-PER-01
+  type: TC
+  name: Measure NFR-PER-01
+  level: ST (non-functional)
+  steps: Cold start to first frame on a low-end reference device (2 GB RAM), median of 10 runs <= 2 s
+  expected: Mở app ≤ 2 giây trên máy chuẩn cấu hình thấp
+  automation: manual + CI where possible
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-NFR-PER-01
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-NFR-PER-05
+  type: TC
+  name: Measure NFR-PER-05
+  level: ST (non-functional)
+  steps: 'Usability timing: install to first saved page, median of 5 testers <= 30 s'
+  expected: Mở app tới lúc lưu một mục ≤ 30 giây
+  automation: manual + CI where possible
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-NFR-PER-05
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-NFR-PER-03
+  type: TC
+  name: Measure NFR-PER-03
+  level: ST (non-functional)
+  steps: Release AAB download size from Play Console <= 40 MB
+  expected: Tải về ≤ 40 MB
+  automation: manual + CI where possible
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-NFR-PER-03
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-NFR-MIG-01
+  type: TC
+  name: Measure NFR-MIG-01
+  level: ST (non-functional)
+  steps: Install N-2 and N-1 with seeded data, upgrade to N, compare row counts and media hashes
+  expected: Không mất dữ liệu từ bản N-1, N-2
+  automation: manual + CI where possible
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-NFR-MIG-01
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-NFR-SEC-02
+  type: TC
+  name: Measure NFR-SEC-02
+  level: ST (non-functional)
+  steps: Inspect DB file (unreadable without key) and grep logcat/Crashlytics for seeded text
+  expected: Mã hóa dữ liệu khi lưu, không log dữ liệu cá nhân
+  automation: manual + CI where possible
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-NFR-SEC-02
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-NFR-ENV-01
+  type: TC
+  name: Measure NFR-ENV-01
+  level: ST (non-functional)
+  steps: Run smoke suite on Android 8.0 emulator and 360x640 dp screen
+  expected: Android 8.0 trở lên, màn ≥ 360×640 dp, target API theo yêu cầu Play hiện hành
+  automation: manual + CI where possible
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-NFR-ENV-01
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-NFR-ENV-02
+  type: TC
+  name: Measure NFR-ENV-02
+  level: ST (non-functional)
+  steps: Accessibility scanner + 200% font + TalkBack pass on every screen
+  expected: Cỡ chữ 200%, tương phản AA, nhãn đọc màn hình, chạm ≥ 48 dp
+  automation: manual + CI where possible
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-NFR-ENV-02
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-NFR-ENV-03
+  type: TC
+  name: Measure NFR-ENV-03
+  level: ST (non-functional)
+  steps: 'CI scan_copy and ARB lint: no Vietnamese, no ⟦…⟧, no hard-coded strings'
+  expected: Mọi chuỗi qua ARB, không chữ tiếng Việt hay ⟦…⟧ trong bản build
+  automation: manual + CI where possible
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-NFR-ENV-03
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-BR-01
+  type: TC
+  name: Soft-launch check BR-01
+  level: UAT (soft launch G-D7/G-D30)
+  steps: Read Command Center / Play Console / AdMob for the soft-launch cohort
+  expected: Retention D1/D7/D30 35%/15%/7% within 90 days of soft launch
+  automation: metrics review
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-BR-01
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-BR-02
+  type: TC
+  name: Soft-launch check BR-02
+  level: UAT (soft launch G-D7/G-D30)
+  steps: Read Command Center / Play Console / AdMob for the soft-launch cohort
+  expected: Store rating >= 4.5 within 90 days of soft launch
+  automation: metrics review
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-BR-02
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-BR-03
+  type: TC
+  name: Soft-launch check BR-03
+  level: UAT (soft launch G-D7/G-D30)
+  steps: Read Command Center / Play Console / AdMob for the soft-launch cohort
+  expected: Entries per active user per week >= 4 within 90 days
+  automation: metrics review
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-BR-03
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-BR-04
+  type: TC
+  name: Soft-launch check BR-04
+  level: UAT (soft launch G-D7/G-D30)
+  steps: Read Command Center / Play Console / AdMob for the soft-launch cohort
+  expected: Ad revenue ARPDAU target set at Money gate
+  automation: metrics review
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-BR-04
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-TC-BR-05
+  type: TC
+  name: Soft-launch check BR-05
+  level: UAT (soft launch G-D7/G-D30)
+  steps: Read Command Center / Play Console / AdMob for the soft-launch cohort
+  expected: 'Ads do not lower D1: D1 with ads >= D1 ads-off - 2 pts (soft launch A/B)'
+  automation: metrics review
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-BR-05
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-T-001
+  type: TASK
+  name: App scaffold, CI and copy guard
+  priority: P0
+  depends: []
+  area: lib/app, .github/workflows, tools/joryu
+  notes: Flutter app com.gsslabs.pagebloom; flavors dev/prod; vendor skill scripts to tools/joryu; copy templates/ci-joryu.yml; ARB pipeline (arb/app_en.arb); lint bans hard-coded strings; vn_release_locked stays true
+  screens: []
+  refs:
+  - A004-NFR-ENV-01
+  - A004-NFR-ENV-03
+  acceptance: []
+  nfr_tcs:
+  - A004-TC-NFR-ENV-01
+  - A004-TC-NFR-ENV-03
+  branch: task/A004-T-001
+  status: todo
+  doc: 55_task-breakdown
+  parents:
+  - A004-NFR-ENV-01
+  - A004-NFR-ENV-03
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-T-002
+  type: TASK
+  name: 'gss_core: age band, consent, ads gate, billing, analytics'
+  priority: P0
+  depends:
+  - A004-T-001
+  area: packages/gss_core usage, lib/core/privacy
+  notes: AdMob never initialised before canRequestAds() or for band u13 (ADR-0003); analytics off for u13; GIC events only via gss_core
+  screens: []
+  refs:
+  - A004-IF-UMP
+  - A004-IF-AGE
+  - A004-IF-ADMOB
+  - A004-IF-BILLING
+  - A004-IF-ANALYTICS
+  - A004-IF-CRASH
+  - A004-SVC-10
+  - A004-SVC-12
+  - A004-SVC-13
+  - A004-RULE-08
+  - A004-RULE-11
+  acceptance:
+  - A004-AC-FN19-02
+  nfr_tcs: []
+  branch: task/A004-T-002
+  status: todo
+  doc: 55_task-breakdown
+  parents:
+  - A004-FN-19
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-T-003
+  type: TASK
+  name: Encrypted local database and repositories
+  priority: P0
+  depends:
+  - A004-T-001
+  area: lib/data
+  notes: SQLCipher + DEK wrapped by Keystore (ADR-0002); schema v1 with migration tests; read/write repos per aggregate
+  screens: []
+  refs:
+  - A004-TBL-01
+  - A004-TBL-02
+  - A004-TBL-03
+  - A004-TBL-04
+  - A004-TBL-05
+  - A004-TBL-06
+  - A004-TBL-07
+  - A004-TBL-08
+  - A004-REPO-ENTRY-R
+  - A004-REPO-ENTRY-W
+  - A004-NFR-SEC-02
+  - A004-NFR-MIG-01
+  - A004-BAT-01
+  acceptance:
+  - A004-AC-FN01-03
+  nfr_tcs:
+  - A004-TC-NFR-SEC-02
+  - A004-TC-NFR-MIG-01
+  branch: task/A004-T-003
+  status: todo
+  doc: 55_task-breakdown
+  parents:
+  - A004-FN-01
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-T-004
+  type: TASK
+  name: Encrypted media file store
+  priority: P0
+  depends:
+  - A004-T-003
+  area: lib/data/media
+  notes: AES-GCM files in app-private storage, never in gallery; 512 px avatar crop
+  screens: []
+  refs:
+  - A004-TBL-FILE-01
+  - A004-SVC-03
+  acceptance: []
+  nfr_tcs: []
+  branch: task/A004-T-004
+  status: todo
+  doc: 55_task-breakdown
+  parents:
+  - A004-FN-04
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-T-005
+  type: TASK
+  name: 'Entry gate: age check and consent'
+  priority: P0
+  depends:
+  - A004-T-002
+  area: lib/features/onboarding
+  notes: STD-SCR-02@1, STD-SCR-01@1; store band only (CODE-AGE)
+  screens:
+  - A004-SCR-02
+  - A004-SCR-03
+  refs: []
+  acceptance:
+  - A004-AC-FN19-01
+  - A004-AC-FN19-04
+  nfr_tcs: []
+  branch: task/A004-T-005
+  status: todo
+  doc: 55_task-breakdown
+  parents:
+  - A004-FN-19
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-T-006
+  type: TASK
+  name: Welcome and profile
+  priority: P0
+  depends:
+  - A004-T-003
+  - A004-T-005
+  area: lib/features/profile
+  notes: STD-SCR-03@1 deviation 2 cards; Photo Picker, no storage permission
+  screens:
+  - A004-SCR-04
+  - A004-SCR-14
+  refs:
+  - A004-SVC-01
+  acceptance:
+  - A004-AC-FN08-01
+  - A004-AC-FN08-02
+  - A004-AC-FN08-03
+  nfr_tcs: []
+  branch: task/A004-T-006
+  status: todo
+  doc: 55_task-breakdown
+  parents:
+  - A004-FN-08
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-T-007
+  type: TASK
+  name: App shell, navigation and brand pack
+  priority: P0
+  depends:
+  - A004-T-001
+  area: lib/app/shell, lib/theme
+  notes: 4 tabs (P-017), tab bar 64 dp, GSS Glyphs, brand palette, dark mode, 200% font
+  screens: []
+  refs:
+  - A004-NFR-ENV-02
+  acceptance: []
+  nfr_tcs:
+  - A004-TC-NFR-ENV-02
+  branch: task/A004-T-007
+  status: todo
+  doc: 55_task-breakdown
+  parents:
+  - A004-FN-09
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-T-008
+  type: TASK
+  name: Today screen
+  priority: P0
+  depends:
+  - A004-T-003
+  - A004-T-007
+  area: lib/features/today
+  notes: ''
+  screens:
+  - A004-SCR-05
+  refs:
+  - A004-SVC-06
+  acceptance:
+  - A004-AC-FN09-01
+  nfr_tcs: []
+  branch: task/A004-T-008
+  status: todo
+  doc: 55_task-breakdown
+  parents:
+  - A004-FN-09
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-T-009
+  type: TASK
+  name: 'Editor: text, mood, tags, date'
+  priority: P0
+  depends:
+  - A004-T-008
+  area: lib/features/editor
+  notes: 10,000 chars per page (Q-P4-01); draft kept on errors
+  screens:
+  - A004-SCR-06
+  refs:
+  - A004-SVC-02
+  - A004-NFR-PER-05
+  acceptance:
+  - A004-AC-FN01-01
+  - A004-AC-FN01-02
+  nfr_tcs:
+  - A004-TC-NFR-PER-05
+  branch: task/A004-T-009
+  status: todo
+  doc: 55_task-breakdown
+  parents:
+  - A004-FN-01
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-T-010
+  type: TASK
+  name: Layouts and frame families
+  priority: P0
+  depends:
+  - A004-T-009
+  area: lib/features/templates
+  notes: 6 Work layouts, 10 Personal families; locked packs free for u13
+  screens:
+  - A004-SCR-07
+  refs:
+  - A004-SVC-04
+  acceptance:
+  - A004-AC-FN05-01
+  - A004-AC-FN05-02
+  - A004-AC-FN05-03
+  - A004-AC-FN06-01
+  - A004-AC-FN06-02
+  - A004-AC-FN06-03
+  nfr_tcs: []
+  branch: task/A004-T-010
+  status: todo
+  doc: 55_task-breakdown
+  parents:
+  - A004-FN-05
+  - A004-FN-06
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-T-011
+  type: TASK
+  name: Photos in frames
+  priority: P0
+  depends:
+  - A004-T-004
+  - A004-T-010
+  area: lib/features/editor/photos
+  notes: Up to 6 photos (MSG-E-03), Photo Picker
+  screens: []
+  refs: []
+  acceptance:
+  - A004-AC-FN04-01
+  - A004-AC-FN04-02
+  - A004-AC-FN04-03
+  nfr_tcs: []
+  branch: task/A004-T-011
+  status: todo
+  doc: 55_task-breakdown
+  parents:
+  - A004-FN-04
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-T-012
+  type: TASK
+  name: Voice notes
+  priority: P0
+  depends:
+  - A004-T-004
+  - A004-T-009
+  area: lib/features/voice
+  notes: Hold to record, 3 min cap; mic permission asked at first use (RULE-09)
+  screens:
+  - A004-SCR-08
+  refs: []
+  acceptance:
+  - A004-AC-FN02-01
+  - A004-AC-FN02-02
+  - A004-AC-FN02-03
+  nfr_tcs: []
+  branch: task/A004-T-012
+  status: todo
+  doc: 55_task-breakdown
+  parents:
+  - A004-FN-02
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-T-013
+  type: TASK
+  name: Paper page scan
+  priority: P0
+  depends:
+  - A004-T-011
+  area: lib/features/scan
+  notes: ML Kit Document Scanner, no CAMERA permission (CR-003)
+  screens: []
+  refs:
+  - A004-IF-MLKIT
+  acceptance:
+  - A004-AC-FN03-01
+  - A004-AC-FN03-02
+  - A004-AC-FN03-03
+  nfr_tcs: []
+  branch: task/A004-T-013
+  status: todo
+  doc: 55_task-breakdown
+  parents:
+  - A004-FN-03
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-T-014
+  type: TASK
+  name: Page view and image export
+  priority: P0
+  depends:
+  - A004-T-010
+  area: lib/features/export
+  notes: One tall image up to 1080x4000 px, then split (Q-P4-03); Work exports exclude own photo
+  screens:
+  - A004-SCR-09
+  refs:
+  - A004-SVC-05
+  - A004-IF-SHARE
+  acceptance:
+  - A004-AC-FN07-01
+  - A004-AC-FN07-02
+  - A004-AC-FN07-03
+  nfr_tcs: []
+  branch: task/A004-T-014
+  status: todo
+  doc: 55_task-breakdown
+  parents:
+  - A004-FN-07
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-T-015
+  type: TASK
+  name: History list and search
+  priority: P0
+  depends:
+  - A004-T-008
+  area: lib/features/history
+  notes: Local FTS; empty state with first-page button
+  screens:
+  - A004-SCR-10
+  refs: []
+  acceptance:
+  - A004-AC-FN09-03
+  nfr_tcs: []
+  branch: task/A004-T-015
+  status: todo
+  doc: 55_task-breakdown
+  parents:
+  - A004-FN-09
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-T-016
+  type: TASK
+  name: Mood calendar
+  priority: P0
+  depends:
+  - A004-T-015
+  area: lib/features/calendar
+  notes: Mood symbols switch (AC FN17-03)
+  screens:
+  - A004-SCR-11
+  refs: []
+  acceptance:
+  - A004-AC-FN17-01
+  - A004-AC-FN17-02
+  - A004-AC-FN17-03
+  nfr_tcs: []
+  branch: task/A004-T-016
+  status: todo
+  doc: 55_task-breakdown
+  parents:
+  - A004-FN-17
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-T-017
+  type: TASK
+  name: Stats and streak
+  priority: P0
+  depends:
+  - A004-T-015
+  area: lib/features/stats
+  notes: 'Streak: 1 missed day per 7 allowed (SK-010); ICU plurals'
+  screens:
+  - A004-SCR-12
+  refs: []
+  acceptance:
+  - A004-AC-FN09-02
+  nfr_tcs: []
+  branch: task/A004-T-017
+  status: todo
+  doc: 55_task-breakdown
+  parents:
+  - A004-FN-09
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-T-018
+  type: TASK
+  name: Trash and purge job
+  priority: P0
+  depends:
+  - A004-T-009
+  area: lib/features/trash
+  notes: 30-day purge; Delete now confirms MSG-W-05
+  screens:
+  - A004-SCR-19
+  refs:
+  - A004-BAT-02
+  acceptance:
+  - A004-AC-TR-01
+  - A004-AC-TR-02
+  - A004-AC-TR-03
+  nfr_tcs: []
+  branch: task/A004-T-018
+  status: todo
+  doc: 55_task-breakdown
+  parents:
+  - A004-FN-01
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-T-019
+  type: TASK
+  name: App lock
+  priority: P0
+  depends:
+  - A004-T-003
+  - A004-T-007
+  area: lib/features/lock
+  notes: BiometricPrompt + 4-6 digit PIN, Argon2id hash, FLAG_SECURE while on (P-020), lockout doubling to 5 min
+  screens:
+  - A004-SCR-01
+  refs:
+  - A004-SVC-07
+  acceptance:
+  - A004-AC-FN10-01
+  - A004-AC-FN10-02
+  - A004-AC-FN10-03
+  nfr_tcs: []
+  branch: task/A004-T-019
+  status: todo
+  doc: 55_task-breakdown
+  parents:
+  - A004-FN-10
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-T-020
+  type: TASK
+  name: Settings and legal
+  priority: P0
+  depends:
+  - A004-T-007
+  - A004-T-019
+  area: lib/features/settings
+  notes: Privacy options always reachable; legal texts bundled (LEG-004 must exist before G2)
+  screens:
+  - A004-SCR-13
+  - A004-SCR-18
+  refs: []
+  acceptance:
+  - A004-AC-FN19-03
+  - A004-AC-FN19-05
+  nfr_tcs: []
+  branch: task/A004-T-020
+  status: todo
+  doc: 55_task-breakdown
+  parents:
+  - A004-FN-19
+  - A004-FN-10
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-T-021
+  type: TASK
+  name: Daily reminder
+  priority: P1
+  depends:
+  - A004-T-020
+  area: lib/features/reminder
+  notes: Fixed text only (RULE-07); pre-prompt on Android 13+
+  screens:
+  - A004-SCR-20
+  refs:
+  - A004-BAT-03
+  - A004-SVC-08
+  acceptance:
+  - A004-AC-FN11-01
+  - A004-AC-FN11-02
+  nfr_tcs: []
+  branch: task/A004-T-021
+  status: todo
+  doc: 55_task-breakdown
+  parents:
+  - A004-FN-11
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-T-022
+  type: TASK
+  name: Home-screen widget
+  priority: P1
+  depends:
+  - A004-T-017
+  - A004-T-021
+  area: android/app widget, lib/features/widget
+  notes: Streak + New page only
+  screens:
+  - A004-SCR-22
+  refs:
+  - A004-BAT-04
+  acceptance:
+  - A004-AC-FN11-03
+  nfr_tcs: []
+  branch: task/A004-T-022
+  status: todo
+  doc: 55_task-breakdown
+  parents:
+  - A004-FN-11
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-T-023
+  type: TASK
+  name: Backup, restore, export, delete all
+  priority: P0
+  depends:
+  - A004-T-003
+  - A004-T-004
+  - A004-T-020
+  area: lib/features/backup
+  notes: .pbk format (Q-P4-07), Argon2id m64MiB t3 p1; Auto Backup rules with client-side encryption
+  screens:
+  - A004-SCR-17
+  refs:
+  - A004-SVC-11
+  - A004-IF-BACKUP
+  acceptance:
+  - A004-AC-FN20-01
+  - A004-AC-FN20-02
+  - A004-AC-FN20-03
+  - A004-AC-FN20-04
+  - A004-AC-FN20-05
+  nfr_tcs: []
+  branch: task/A004-T-023
+  status: todo
+  doc: 55_task-breakdown
+  parents:
+  - A004-FN-20
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-T-024
+  type: TASK
+  name: Ad placements and rewarded unlock
+  priority: P0
+  depends:
+  - A004-T-002
+  - A004-T-010
+  - A004-T-014
+  - A004-T-015
+  - A004-T-017
+  area: lib/features/ads
+  notes: Read also 42_ad-placement-map.md and specs SCR-09, SCR-10, SCR-12. Native History, banner Stats, interstitial after share (not for mood 1-2 page, P-021), rewarded unlock; no ads for u13
+  screens:
+  - A004-SCR-16
+  refs:
+  - A004-AD-01
+  - A004-AD-02
+  - A004-AD-03
+  - A004-AD-04
+  - A004-RULE-05
+  - A004-RULE-06
+  acceptance:
+  - A004-AC-AD01-01
+  - A004-AC-AD01-02
+  - A004-AC-AD01-03
+  - A004-AC-AD02-01
+  - A004-AC-AD02-02
+  - A004-AC-AD02-03
+  - A004-AC-AD03-01
+  - A004-AC-AD03-02
+  - A004-AC-AD03-03
+  - A004-AC-AD04-01
+  - A004-AC-AD04-02
+  - A004-AC-AD04-03
+  - A004-AC-FN13-01
+  - A004-AC-FN13-02
+  - A004-AC-FN13-03
+  nfr_tcs: []
+  branch: task/A004-T-024
+  status: todo
+  doc: 55_task-breakdown
+  parents:
+  - A004-FN-13
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-T-025
+  type: TASK
+  name: Remove ads purchase
+  priority: P0
+  depends:
+  - A004-T-002
+  - A004-T-020
+  area: lib/features/purchase
+  notes: Price from Play; Money gate sets it (Q-P4-06); hidden for u13
+  screens:
+  - A004-SCR-15
+  refs:
+  - A004-SVC-09
+  acceptance:
+  - A004-AC-FN12-01
+  - A004-AC-FN12-02
+  - A004-AC-FN12-03
+  - A004-AC-FN12-04
+  nfr_tcs: []
+  branch: task/A004-T-025
+  status: todo
+  doc: 55_task-breakdown
+  parents:
+  - A004-FN-12
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-T-026
+  type: TASK
+  name: Ad-free holdout cohort
+  priority: P1
+  depends:
+  - A004-T-002
+  - A004-T-024
+  area: lib/core/experiments
+  notes: 5% of new installs, Remote Config, BR-05 measurement
+  screens: []
+  refs:
+  - A004-IF-RC
+  acceptance:
+  - A004-AC-FN21-01
+  nfr_tcs: []
+  branch: task/A004-T-026
+  status: todo
+  doc: 55_task-breakdown
+  parents:
+  - A004-FN-21
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-T-027
+  type: TASK
+  name: Rating prompt
+  priority: P1
+  depends:
+  - A004-T-009
+  area: lib/features/review
+  notes: Suppressed after error, ad or mood 1-2 page
+  screens:
+  - A004-SCR-21
+  refs:
+  - A004-IF-REVIEW
+  acceptance:
+  - A004-AC-FN22-01
+  - A004-AC-FN22-02
+  - A004-AC-FN22-03
+  nfr_tcs: []
+  branch: task/A004-T-027
+  status: todo
+  doc: 55_task-breakdown
+  parents:
+  - A004-FN-22
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12
+- id: A004-T-028
+  type: TASK
+  name: Release hardening and store readiness
+  priority: P0
+  depends:
+  - A004-T-005
+  - A004-T-006
+  - A004-T-008
+  - A004-T-009
+  - A004-T-010
+  - A004-T-011
+  - A004-T-012
+  - A004-T-013
+  - A004-T-014
+  - A004-T-015
+  - A004-T-016
+  - A004-T-017
+  - A004-T-018
+  - A004-T-019
+  - A004-T-020
+  - A004-T-023
+  - A004-T-024
+  - A004-T-025
+  area: whole app, store listing
+  notes: 56_release-checklist; Data safety and IARC from 57; ASSETS.md licences
+  screens: []
+  refs:
+  - A004-NFR-AVL-01
+  - A004-NFR-AVL-02
+  - A004-NFR-PER-01
+  - A004-NFR-PER-03
+  acceptance: []
+  nfr_tcs:
+  - A004-TC-NFR-AVL-01
+  - A004-TC-NFR-AVL-02
+  - A004-TC-NFR-PER-01
+  - A004-TC-NFR-PER-03
+  branch: task/A004-T-028
+  status: todo
+  doc: 55_task-breakdown
+  parents:
+  - A004-NFR-AVL-01
+  - A004-NFR-AVL-02
+  - A004-NFR-PER-01
+  - A004-NFR-PER-03
+  children: []
+  label: PROVISIONAL
+  source: P5 2026-12-12

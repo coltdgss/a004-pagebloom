@@ -10,7 +10,7 @@
 - {id: P-009, status: proposed, topic: Style sample v0, decision: "W1 meeting note, W2 daily checklist, P1 scrapbook, P2 night journal, P3 moodboard grid; file design/A004-style-sample-v0.png", decided_by: null}
 - {id: A004-DEC-02, status: decided, topic: Trade name, decision: "Pagebloom; slug pagebloom; package com.gsslabs.pagebloom", decided_by: Owner, date: 2026-12-11, note: "trademark search pending"}
 - {id: P-010, status: proposed, topic: Calendar, decision: "FN-17 in-app month calendar with mood colours (Must, MVP); FN-18 import meetings from device calendar (Could, release 2, permission on tap only)", decided_by: null}
-- {id: A004-DEC-03, status: decided, topic: J1 skeleton + defaults Q-006..011 + positioning/title "Pagebloom: Diary with Lock" + style sample v2 + palette v0 + calendar FN-17/18, decided_by: Owner, date: 2026-12-11, source: "OK triển khai đi"}
+- {id: A004-DEC-03, status: decided, topic: 'J1 skeleton + defaults Q-006..011 + positioning/title "Pagebloom: Diary with Lock" + style sample v2 + palette v0 + calendar FN-17/18', decided_by: Owner, date: 2026-12-11, source: "OK triển khai đi"}
 - {id: A004-DEC-04, status: decided, topic: Operating mode, decision: "C milestone approval", decided_by: Owner, date: 2026-12-11}
 - {id: P-011, status: proposed, topic: P2 system requirements, decision: "UC-01..10, FN-01..20 (FN-19 onboarding/consent, FN-20 backup added), 42 AC, RULE-01..10, 7 entities, NFR 10, IF 9; doc https://claude.ai/artifact/VJnaEc3wXps8JuyjBhcpcz", decided_by: null}
 - {id: P-012, status: proposed, topic: Trash 30 days for deleted entries, decided_by: null}
