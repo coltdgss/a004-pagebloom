@@ -2,7 +2,7 @@
 
 | Item | Content |
 |---|---|
-| Version / date | 0.1 / 2026-12-11 (P4 wave W0) |
+| Version / date | 0.2 / 2026-12-11 (P4 wave W1) |
 | Input documents | 21_use-cases, 30_screens-transitions, 31_events, 37_messages, style sample v2 |
 | Purpose | FN-09 show 7 / 30-day mood trends and streak (BR-01 retention hook) |
 | Actors / permissions | User (single actor); Lock applies (SCR-01) |
@@ -24,10 +24,10 @@ Header: range switch · Cards: mood distribution, pages per week, best streak ·
 ## 3. Item definitions
 | ID | Name | Control | Required | Format | Default | Data source | Editable |
 |---|---|---|---|---|---|---|---|
-| ITEM-SCR12-01 | Range switch | segmented 2 | — | 7 days | 30 days | 7 days | — | yes |
+| ITEM-SCR12-01 | Range switch | segmented 2 | — | 7 days \| 30 days | 7 days | — | yes |
 | ITEM-SCR12-02 | Mood distribution | horizontal bars | — | 5 bars with word + count | — | SVC-06 | no |
 | ITEM-SCR12-03 | Pages per week | column chart | — | weeks on x, pages on y | — | SVC-06 | no |
-| ITEM-SCR12-04 | Best streak | stat tile | — | "Best streak: 12 days" | — | SVC-06 | no |
+| ITEM-SCR12-04 | Best streak | stat tile | — | "Best streak: 12 days" (ICU plural); streak = consecutive days with ≥ 1 page, 1 missed day allowed per 7 days (SK-010) | — | SVC-06 | no |
 | ITEM-SCR12-05 | Banner slot | adaptive banner 50 dp | — | inside scroll under cards | hidden <3 entries | IF-ADMOB | — |
 | ITEM-SCR12-06 | Not-enough-data hint | text | — | "Write 3 pages to see your trends." | shown <3 entries | — | — |
 
@@ -62,7 +62,7 @@ None.
 | stats.30days | 30 days | 10 | plain |
 | stats.moods | Your moods | 20 | plain |
 | stats.pagesPerWeek | Pages per week | 20 | plain |
-| stats.bestStreak | Best streak: {count} days | 24 | encouraging |
+| stats.bestStreak | {count, plural, =1{Best streak: 1 day} other{Best streak: {count} days}} | 28 | encouraging |
 | stats.notEnough | Write 3 pages to see your trends. | 40 | encouraging |
 
 ## 8. What-ifs
@@ -72,7 +72,7 @@ Mode mixing → stats count both modes on the same 1-5 scale (RULE-01) · Range 
 Compute ≤ 200 ms for 2,000 entries; charts have text alternatives for TalkBack
 
 ## 10. Acceptance criteria
-Inherited from P2/CR for: FN-09 (see 25_acceptance-criteria / registry). Test viewpoints: display, input, events, permissions, exceptions, non-functional.
+Applies: AC-FN09-01, AC-FN09-02, AC-FN09-03, AD-02 (texts in 25_acceptance-criteria / registry). Test viewpoints per AC: display, input, events, permissions, exceptions, non-functional.
 
 ## 10a. Ads
 AD-02 banner 50 dp inside scroll under the cards; none if < 3 entries (AC-AD02-01..03).
@@ -99,4 +99,5 @@ None
 ## Revision history
 | Version | Date | Content |
 |---|---|---|
-| 0.1 | 2026-12-11 | First draft, wave W0 |
+| 0.1 | 2026-12-11 | First draft, wave W1 |
+| 0.2 | 2026-12-11 | Review fixes (RV-010) |

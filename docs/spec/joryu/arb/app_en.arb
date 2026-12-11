@@ -291,9 +291,9 @@
  "@stats.pagesPerWeek": {
   "description": "SCR-12 Stats; max 20 chars; tone plain"
  },
- "stats.bestStreak": "Best streak: {count} days",
+ "stats.bestStreak": "{count, plural, =1{Best streak: 1 day} other{Best streak: {count} days}}",
  "@stats.bestStreak": {
-  "description": "SCR-12 Stats; max 24 chars; tone encouraging",
+  "description": "SCR-12 Stats; max 28 chars; tone encouraging",
   "placeholders": {
    "count": {
     "type": "int"
@@ -308,7 +308,7 @@
  "@trash.title": {
   "description": "SCR-19 Trash; max 12 chars; tone plain"
  },
- "trash.daysLeft": "{days} days left",
+ "trash.daysLeft": "{days, plural, =1{1 day left} other{{days} days left}}",
  "@trash.daysLeft": {
   "description": "SCR-19 Trash; max 16 chars; tone neutral",
   "placeholders": {
@@ -333,7 +333,7 @@
  "@trash.footer": {
   "description": "SCR-19 Trash; max 48 chars; tone neutral"
  },
- "widget.streak": "{count}-day streak",
+ "widget.streak": "{count, plural, =1{1-day streak} other{{count}-day streak}}",
  "@widget.streak": {
   "description": "SCR-22 Home-screen widget; max 20 chars; tone encouraging",
   "placeholders": {
@@ -382,9 +382,42 @@
  "@settings.privacyOptions": {
   "description": "SCR-13 Settings; max 20 chars; tone plain"
  },
- "settings.doNotSell": "Do not sell or share my info",
- "@settings.doNotSell": {
-  "description": "SCR-13 Settings; max 32 chars; tone plain"
+ "settings.moodSymbols": "Mood symbols",
+ "@settings.moodSymbols": {
+  "description": "SCR-13 Settings; max 20 chars; tone plain"
+ },
+ "settings.version": "Version {version}",
+ "@settings.version": {
+  "description": "SCR-13 Settings; max 24 chars; tone plain",
+  "placeholders": {
+   "version": {
+    "type": "String"
+   }
+  }
+ },
+ "settings.groupPrivacy": "Privacy",
+ "@settings.groupPrivacy": {
+  "description": "SCR-13 Settings; max 16 chars; tone plain"
+ },
+ "settings.groupAccessibility": "Accessibility",
+ "@settings.groupAccessibility": {
+  "description": "SCR-13 Settings; max 20 chars; tone plain"
+ },
+ "settings.groupHabits": "Habits",
+ "@settings.groupHabits": {
+  "description": "SCR-13 Settings; max 16 chars; tone plain"
+ },
+ "settings.groupData": "Data",
+ "@settings.groupData": {
+  "description": "SCR-13 Settings; max 16 chars; tone plain"
+ },
+ "settings.groupPurchases": "Purchases",
+ "@settings.groupPurchases": {
+  "description": "SCR-13 Settings; max 16 chars; tone plain"
+ },
+ "settings.groupAbout": "About",
+ "@settings.groupAbout": {
+  "description": "SCR-13 Settings; max 16 chars; tone plain"
  },
  "settings.legal": "Legal and about",
  "@settings.legal": {
@@ -480,9 +513,45 @@
  "@backup.confirm": {
   "description": "SCR-17 Backup and restore; max 20 chars; tone plain"
  },
+ "backup.lostWarning": "If you forget this password, nobody can open the file.",
+ "@backup.lostWarning": {
+  "description": "SCR-17 Backup and restore; max 60 chars; tone plain"
+ },
+ "backup.exportText": "Export as text",
+ "@backup.exportText": {
+  "description": "SCR-17 Backup and restore; max 20 chars; tone plain"
+ },
+ "backup.exportTextSub": "Plain text, no password.",
+ "@backup.exportTextSub": {
+  "description": "SCR-17 Backup and restore; max 28 chars; tone plain"
+ },
+ "backup.deleteAll": "Delete all data",
+ "@backup.deleteAll": {
+  "description": "SCR-17 Backup and restore; max 20 chars; tone plain"
+ },
+ "backup.typeDelete": "Type DELETE to confirm",
+ "@backup.typeDelete": {
+  "description": "SCR-17 Backup and restore; max 28 chars; tone plain"
+ },
  "legal.title": "Legal and about",
  "@legal.title": {
   "description": "SCR-18 Legal and about; max 20 chars; tone plain"
+ },
+ "legal.terms": "Terms of use",
+ "@legal.terms": {
+  "description": "SCR-18 Legal and about; max 20 chars; tone plain"
+ },
+ "legal.privacy": "Privacy policy",
+ "@legal.privacy": {
+  "description": "SCR-18 Legal and about; max 20 chars; tone plain"
+ },
+ "legal.licences": "Licences",
+ "@legal.licences": {
+  "description": "SCR-18 Legal and about; max 16 chars; tone plain"
+ },
+ "legal.contact": "Contact",
+ "@legal.contact": {
+  "description": "SCR-18 Legal and about; max 12 chars; tone plain"
  },
  "notif.title": "Get a gentle nudge at {time}",
  "@notif.title": {
@@ -501,6 +570,10 @@
  "@notif.notNow": {
   "description": "SCR-20 Reminder permission pre-prompt; max 10 chars; tone plain"
  },
+ "notif.body": "Only the time is shown, never your pages.",
+ "@notif.body": {
+  "description": "SCR-20 Reminder permission pre-prompt; max 44 chars; tone plain"
+ },
  "lock.enterPin": "Enter your PIN",
  "@lock.enterPin": {
   "description": "SCR-01 Lock; max 20 chars; tone plain"
@@ -509,9 +582,17 @@
  "@lock.forgot": {
   "description": "SCR-01 Lock; max 16 chars; tone plain"
  },
- "lock.forgotBody": "Your PIN can't be recovered because your pages never leave this phone. If you can use your fingerprint or face, unlock with it and set a new PIN. Otherwise you can clear the app's data in system settings and restore a backup file.",
+ "lock.forgotBody": "Your PIN can't be recovered because your pages never leave this phone.",
  "@lock.forgotBody": {
-  "description": "SCR-01 Lock; max 240 chars; tone plain"
+  "description": "SCR-01 Lock; max 120 chars; tone plain"
+ },
+ "lock.forgotBiometric": "If you can use your fingerprint or face, unlock with it and set a new PIN.",
+ "@lock.forgotBiometric": {
+  "description": "SCR-01 Lock; max 120 chars; tone plain"
+ },
+ "lock.forgotReset": "Otherwise, clear the app's data in system settings, then import your backup file.",
+ "@lock.forgotReset": {
+  "description": "SCR-01 Lock; max 120 chars; tone plain"
  },
  "age.title": "What year were you born?",
  "@age.title": {
@@ -604,6 +685,22 @@
  "msg.e16": "This backup is from a newer Pagebloom. Update the app to open it.",
  "@msg.e16": {
   "description": "MSG-E-16"
+ },
+ "msg.w06": "This file isn't protected. Anyone who opens it can read your pages.",
+ "@msg.w06": {
+  "description": "MSG-W-06"
+ },
+ "msg.w07": "Delete all pages, photos and settings? This can't be undone.",
+ "@msg.w07": {
+  "description": "MSG-W-07"
+ },
+ "msg.w08": "Discard changes to your profile?",
+ "@msg.w08": {
+  "description": "MSG-W-08"
+ },
+ "msg.v03": "Passwords don't match.",
+ "@msg.v03": {
+  "description": "MSG-V-03"
  },
  "msg.e11": "Couldn't load your pages. Try again.",
  "@msg.e11": {

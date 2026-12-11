@@ -2,7 +2,7 @@
 
 | Item | Content |
 |---|---|
-| Version / date | 0.1 / 2026-12-11 (P4 wave W0) |
+| Version / date | 0.2 / 2026-12-11 (P4 wave W1) |
 | Input documents | 21_use-cases, 30_screens-transitions, 31_events, 37_messages, style sample v2 |
 | Purpose | FN-11 one-tap start of today's page from the home screen (BR-01) |
 | Actors / permissions | User (single actor); Lock applies (SCR-01) |
@@ -24,7 +24,7 @@
 ## 3. Item definitions
 | ID | Name | Control | Required | Format | Default | Data source | Editable |
 |---|---|---|---|---|---|---|---|
-| ITEM-SCR22-01 | Streak count | text | — | "4-day streak" or "Start today" | — | SVC-06 (BAT-04) | — |
+| ITEM-SCR22-01 | Streak count | text | — | "4-day streak" or "Start today" (ICU plural; streak rule as SCR-12 ITEM-04, SK-010) | — | SVC-06 (BAT-04) | — |
 | ITEM-SCR22-02 | + button | button 48 dp | — | + (label "New page") | — | — | EVT-SCR22-01 |
 
 ## 3a. Element rationale (§0.0)
@@ -50,7 +50,7 @@ None.
 ## 7. User copy (ARB)
 | Key | Text | Max | Tone |
 |---|---|---|---|
-| widget.streak | {count}-day streak | 20 | encouraging |
+| widget.streak | {count, plural, =1{1-day streak} other{{count}-day streak}} | 20 | encouraging |
 | widget.start | Start today | 14 | inviting |
 | widget.newPage | New page | 12 | plain |
 
@@ -61,7 +61,7 @@ App data cleared → widget shows 'Start today' · Device reboot → BAT-04 refr
 Widget update only on save and midnight (battery)
 
 ## 10. Acceptance criteria
-Inherited from P2/CR for: FN-11 (see 25_acceptance-criteria / registry). Test viewpoints: display, input, events, permissions, exceptions, non-functional.
+Applies: AC-FN11-01, AC-FN11-02, AC-FN11-03 (texts in 25_acceptance-criteria / registry). Test viewpoints per AC: display, input, events, permissions, exceptions, non-functional.
 
 ## 10a. Ads
 None (Play policy: no ads in widgets).
@@ -88,4 +88,5 @@ None
 ## Revision history
 | Version | Date | Content |
 |---|---|---|
-| 0.1 | 2026-12-11 | First draft, wave W0 |
+| 0.1 | 2026-12-11 | First draft, wave W1 |
+| 0.2 | 2026-12-11 | Review fixes (RV-010) |

@@ -87,6 +87,7 @@
   - A004-SCR-06
   - A004-SCR-19
   - A004-BAT-02
+  - A004-AC-TR-03
 - id: A004-FN-02
   type: FN
   name: Ghi âm gắn vào trang, tối đa 3 phút
@@ -433,6 +434,7 @@
   - A004-SCR-17
   - A004-MSG-E-09
   - A004-BAT-01
+  - A004-AC-FN20-04
 - id: A004-FN-21
   type: FN
   name: Ad-free holdout cohort (5% of new installs) to measure BR-05
@@ -1818,6 +1820,8 @@
   - A004-ITEM-SCR10-04
   - A004-ITEM-SCR10-05
   - A004-ITEM-SCR10-06
+  - A004-EVT-SCR10-05
+  - A004-ITEM-SCR10-07
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -1910,6 +1914,12 @@
   - A004-ITEM-SCR13-03
   - A004-ITEM-SCR13-04
   - A004-ITEM-SCR13-05
+  - A004-ITEM-SCR13-06
+  - A004-ITEM-SCR13-07
+  - A004-ITEM-SCR13-08
+  - A004-ITEM-SCR13-09
+  - A004-ITEM-SCR13-10
+  - A004-ITEM-SCR13-11
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -1936,6 +1946,8 @@
   - A004-ITEM-SCR14-02
   - A004-ITEM-SCR14-03
   - A004-ITEM-SCR14-04
+  - A004-MSG-W-08
+  - A004-EVT-SCR14-03
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -1949,6 +1961,9 @@
   - A004-FN-12
   children:
   - A004-EVT-SCR15-01
+  - A004-ITEM-SCR15-01
+  - A004-ITEM-SCR15-02
+  - A004-ITEM-SCR15-03
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -1964,6 +1979,9 @@
   - A004-EVT-SCR16-01
   - A004-EVT-SCR16-02
   - A004-AD-04
+  - A004-ITEM-SCR16-01
+  - A004-ITEM-SCR16-02
+  - A004-ITEM-SCR16-03
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -1993,6 +2011,13 @@
   - A004-ITEM-SCR17-02
   - A004-ITEM-SCR17-03
   - A004-ITEM-SCR17-04
+  - A004-MSG-W-06
+  - A004-MSG-W-07
+  - A004-MSG-V-03
+  - A004-EVT-SCR17-04
+  - A004-EVT-SCR17-05
+  - A004-ITEM-SCR17-05
+  - A004-ITEM-SCR17-06
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -2004,7 +2029,10 @@
   uses: STD-SCR-05@1
   parents:
   - A004-FN-19
-  children: []
+  children:
+  - A004-EVT-SCR18-01
+  - A004-ITEM-SCR18-01
+  - A004-ITEM-SCR18-02
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -2043,7 +2071,12 @@
   uses: STD-SCR-11@1
   parents:
   - A004-FN-11
-  children: []
+  children:
+  - A004-EVT-SCR20-01
+  - A004-EVT-SCR20-02
+  - A004-ITEM-SCR20-01
+  - A004-ITEM-SCR20-02
+  - A004-ITEM-SCR20-03
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -2057,6 +2090,7 @@
   - A004-FN-22
   children:
   - A004-EVT-SCR21-01
+  - A004-ITEM-SCR21-01
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -2197,6 +2231,8 @@
   parents:
   - A004-EVT-SCR13-02
   - A004-EVT-SCR13-07
+  - A004-EVT-SCR20-01
+  - A004-EVT-SCR20-02
   children:
   - A004-REPO-SETTINGS-R
   - A004-REPO-ENTRY-R
@@ -2244,6 +2280,8 @@
   - A004-EVT-SCR17-01
   - A004-EVT-SCR17-02
   - A004-EVT-SCR17-03
+  - A004-EVT-SCR17-04
+  - A004-EVT-SCR17-05
   children:
   - A004-REPO-ENTRY-R
   - A004-REPO-ENTRY-W
@@ -2718,7 +2756,6 @@
   doc: 37_messages
   parents:
   - A004-EVT-SCR09-02
-  - A004-EVT-SCR19-02
   children: []
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
@@ -3011,13 +3048,14 @@
     W8: Standard control for this action
     W10: Wrong defaults everywhere
     H1: Calls SVC-01; next 04
-    H5: AC FN19-01
+    H5: 'AC FN19-04 (mode part); gss_onboarding_step{step: mode}'
   parents:
   - A004-SCR-04
   children:
   - A004-SVC-01
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
+  cr: A004-CR-006
 - id: A004-EVT-SCR04-02
   type: EVT
   name: Save profile
@@ -3601,7 +3639,7 @@
   trigger: Pick time
   svc: SVC-08
   msg: ''
-  next: '20'
+  next: time picker, then 20 if permission missing
   local_only: true
   doc: 31_events
   rationale:
@@ -3619,6 +3657,7 @@
   - A004-SVC-08
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
+  cr: A004-CR-006
 - id: A004-EVT-SCR13-03
   type: EVT
   name: Privacy options
@@ -3672,7 +3711,7 @@
 - id: A004-EVT-SCR13-05
   type: EVT
   name: Do not sell or share my info
-  trigger: Toggle (US or GPC)
+  trigger: Inside the Privacy options form (US or GPC)
   svc: SVC-12
   msg: MSG-I-06
   next: —
@@ -3694,6 +3733,7 @@
   - A004-MSG-I-06
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
+  cr: A004-CR-006
 - id: A004-EVT-SCR13-06
   type: EVT
   name: Open Remove ads
@@ -3921,7 +3961,7 @@
   name: Delete now
   trigger: Tap Delete now + confirm
   svc: SVC-02
-  msg: MSG-W-03
+  msg: MSG-W-05
   next: —
   local_only: true
   doc: 31_events
@@ -3933,14 +3973,15 @@
     W8: Standard control for this action
     W10: Data kept against will
     H1: Calls SVC-02; next —
-    H5: AC TR-01
+    H5: AC TR-03
   parents:
   - A004-SCR-19
   children:
   - A004-SVC-02
-  - A004-MSG-W-03
+  - A004-MSG-W-05
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
+  cr: A004-CR-006
 - id: A004-EVT-SCR21-01
   type: EVT
   name: Review sheet
@@ -5446,6 +5487,7 @@
   doc: 37_messages
   parents:
   - A004-SCR-19
+  - A004-EVT-SCR19-02
   children: []
   label: PROVISIONAL
   source: P4 W0 2026-12-11
@@ -5637,7 +5679,7 @@
     W6: Main
     W8: Plain sentence + clear search link
     W10: Looks broken
-    H5: —
+    H5: AC FN09-03
     W2: '"No pages yet" / "No pages match"'
     H1: —
   parents:
@@ -5675,7 +5717,7 @@
   name: Day grid
   control: 7×6 grid
   required: —
-  format: day number; mood colour fill + word on tap; today ring
+  format: day number; mood colour fill + word on tap; today ring; level symbol 1–5 on each cell when Settings > Accessibility > Mood symbols is on (or system high contrast)
   default: —
   source_data: SVC-06 calendar (RULE-03)
   editable: tap → day
@@ -5688,7 +5730,7 @@
     W8: Colour fill + text on tap (never colour alone)
     W10: Mood pattern invisible
     H5: AC FN17-01
-    W2: day number; mood colour fill + word on tap; today ring
+    W2: day number; mood colour fill + word on tap; today ring; level symbol 1–5 on each cell when Settings > Accessibility > Mood symbols is on (or system high contrast)
     H1: tap → day
   parents:
   - A004-SCR-11
@@ -5712,7 +5754,7 @@
     W6: Under grid
     W8: Legend uses words, not just colours (AA)
     W10: Colours meaningless to new users
-    H5: AC FN06-03
+    H5: AC FN17-03
     W2: mood words for current mode
     H1: —
   parents:
@@ -5825,7 +5867,7 @@
   name: Best streak
   control: stat tile
   required: —
-  format: '"Best streak: 12 days"'
+  format: '"Best streak: 12 days" (ICU plural); streak = consecutive days with ≥ 1 page, 1 missed day allowed per 7 days (SK-010)'
   default: —
   source_data: SVC-06
   editable: 'no'
@@ -5838,7 +5880,7 @@
     W8: Single number, positive framing
     W10: Less motivation
     H5: D7 retention
-    W2: '"Best streak: 12 days"'
+    W2: '"Best streak: 12 days" (ICU plural); streak = consecutive days with ≥ 1 page, 1 missed day allowed per 7 days (SK-010)'
     H1: 'no'
   parents:
   - A004-SCR-12
@@ -5912,7 +5954,7 @@
     W6: Main
     W8: Days-left makes the 30-day rule visible
     W10: Users don't know pages expire
-    H5: AC TR-01
+    H5: AC TR-02
     W2: page cards + "{n} days left"
     H1: —
   parents:
@@ -5962,7 +6004,7 @@
     W6: On each card
     W8: Confirm because it can't be undone
     W10: Data kept against the user's will
-    H5: —
+    H5: AC TR-03
     W2: '"Delete now" + confirm MSG-W-05'
     H1: EVT-SCR19-02
   parents:
@@ -6000,7 +6042,7 @@
   name: Streak count
   control: text
   required: —
-  format: '"4-day streak" or "Start today"'
+  format: '"4-day streak" or "Start today" (ICU plural; streak rule as SCR-12 ITEM-04, SK-010)'
   default: —
   source_data: SVC-06 (BAT-04)
   editable: —
@@ -6013,7 +6055,7 @@
     W8: Number only, never entry text (RULE-07)
     W10: No reason to tap
     H5: AC FN11-03
-    W2: '"4-day streak" or "Start today"'
+    W2: '"4-day streak" or "Start today" (ICU plural; streak rule as SCR-12 ITEM-04, SK-010)'
     H1: —
   parents:
   - A004-SCR-22
@@ -6698,7 +6740,7 @@
     W1: Start in the mode that fits
     W3: New users
     W6: Card 1
-    W8: Preview shows the real difference (P-017 W8)
+    W8: Preview shows the real difference between modes
     W10: Wrong mode, day-1 churn
     H5: AC FN19-04
     W2: Work / Personal, each with a mini page preview
@@ -6775,7 +6817,7 @@
     W6: Bottom
     W8: Second card ends with the core action
     W10: Users do not reach Today
-    H5: AC FN19-05
+    H5: NFR-PER-05
     W2: '"Next" then "Start writing"'
     H1: EVT-SCR04-02
   parents:
@@ -6805,6 +6847,762 @@
     H1: EVT-SCR04-03
   parents:
   - A004-SCR-04
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-AC-TR-03
+  type: AC
+  given: A page is in Trash
+  when: User taps Delete now and confirms MSG-W-05
+  then: Page and its photos and voice files are deleted at once; Cancel changes nothing
+  label: PROVISIONAL
+  source: P4 review RV-010 2026-12-11
+  doc: 25_acceptance-criteria
+  cr: A004-CR-006
+  parents:
+  - A004-FN-01
+  children: []
+- id: A004-AC-FN20-04
+  type: AC
+  given: Any data exists
+  when: User taps Delete all data, confirms MSG-W-07 and types DELETE
+  then: All pages, media, settings, keys and purchases cache are erased; app restarts at SCR-02; a wrong typed word keeps the button disabled
+  label: PROVISIONAL
+  source: P4 review RV-010 2026-12-11
+  doc: 25_acceptance-criteria
+  cr: A004-CR-006
+  parents:
+  - A004-FN-20
+  children: []
+- id: A004-MSG-W-06
+  type: MSG
+  text_en: This file isn't protected. Anyone who opens it can read your pages.
+  doc: 37_messages
+  parents:
+  - A004-SCR-17
+  - A004-EVT-SCR17-04
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-MSG-W-07
+  type: MSG
+  text_en: Delete all pages, photos and settings? This can't be undone.
+  doc: 37_messages
+  parents:
+  - A004-SCR-17
+  - A004-EVT-SCR17-05
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-MSG-W-08
+  type: MSG
+  text_en: Discard changes to your profile?
+  doc: 37_messages
+  parents:
+  - A004-SCR-14
+  - A004-EVT-SCR14-03
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-MSG-V-03
+  type: MSG
+  text_en: Passwords don't match.
+  doc: 37_messages
+  parents:
+  - A004-SCR-17
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-EVT-SCR10-05
+  type: EVT
+  name: Write first page
+  trigger: Tap Write your first page
+  svc: —
+  msg: ''
+  next: '06'
+  local_only: true
+  doc: 31_events
+  source: P4 W0 review
+  rationale:
+    W1: Turn an empty History into the first entry
+    W2: Write first page
+    W3: Users on SCR-10
+    W6: Tap Write your first page
+    W8: Standard control for this action
+    W10: Dead end on first visit
+    H1: Calls —; next 06
+    H5: AC FN09-03
+  parents:
+  - A004-SCR-10
+  children: []
+  label: PROVISIONAL
+- id: A004-EVT-SCR17-04
+  type: EVT
+  name: Export as text
+  trigger: Tap Export as text, confirm MSG-W-06
+  svc: SVC-11
+  msg: MSG-W-06
+  next: share sheet
+  local_only: true
+  doc: 31_events
+  source: P4 W0 review
+  rationale:
+    W1: Open-format export (STD-SCR-10)
+    W2: Export as text
+    W3: Users on SCR-17
+    W6: Tap Export as text, confirm MSG-W-06
+    W8: Standard control for this action
+    W10: Lock-in
+    H1: Calls SVC-11; next share sheet
+    H5: AC FN20-03
+  parents:
+  - A004-SCR-17
+  children:
+  - A004-SVC-11
+  - A004-MSG-W-06
+  label: PROVISIONAL
+- id: A004-EVT-SCR17-05
+  type: EVT
+  name: Delete all data
+  trigger: Tap Delete all data, confirm MSG-W-07 + type DELETE
+  svc: SVC-11
+  msg: MSG-W-07
+  next: SCR-02 (fresh start)
+  local_only: true
+  doc: 31_events
+  source: P4 W0 review
+  rationale:
+    W1: Erase everything on request
+    W2: Delete all data
+    W3: Users on SCR-17
+    W6: Tap Delete all data, confirm MSG-W-07 + type DELETE
+    W8: Standard control for this action
+    W10: No in-app erasure
+    H1: Calls SVC-11; next SCR-02 (fresh start)
+    H5: AC FN20-04
+  parents:
+  - A004-SCR-17
+  children:
+  - A004-SVC-11
+  - A004-MSG-W-07
+  label: PROVISIONAL
+- id: A004-EVT-SCR18-01
+  type: EVT
+  name: Open legal text
+  trigger: Tap a legal row
+  svc: —
+  msg: ''
+  next: text view
+  local_only: true
+  doc: 31_events
+  source: P4 W0 review
+  rationale:
+    W1: Read terms offline
+    W2: Open legal text
+    W3: Users on SCR-18
+    W6: Tap a legal row
+    W8: Standard control for this action
+    W10: Legal texts unreachable
+    H1: Calls —; next text view
+    H5: AC —
+  parents:
+  - A004-SCR-18
+  children: []
+  label: PROVISIONAL
+- id: A004-EVT-SCR20-01
+  type: EVT
+  name: Allow notifications
+  trigger: Tap Allow
+  svc: SVC-08
+  msg: ''
+  next: system prompt
+  local_only: true
+  doc: 31_events
+  source: P4 W0 review
+  rationale:
+    W1: Reach the system prompt after explanation
+    W2: Allow notifications
+    W3: Users on SCR-20
+    W6: Tap Allow
+    W8: Standard control for this action
+    W10: Cold permission prompt
+    H1: Calls SVC-08; next system prompt
+    H5: AC FN11-01
+  parents:
+  - A004-SCR-20
+  children:
+  - A004-SVC-08
+  label: PROVISIONAL
+- id: A004-EVT-SCR20-02
+  type: EVT
+  name: Not now
+  trigger: Tap Not now
+  svc: SVC-08
+  msg: ''
+  next: '13'
+  local_only: true
+  doc: 31_events
+  source: P4 W0 review
+  rationale:
+    W1: Respect a no; reminder stays off
+    W2: Not now
+    W3: Users on SCR-20
+    W6: Tap Not now
+    W8: Standard control for this action
+    W10: Forced permission
+    H1: Calls SVC-08; next 13
+    H5: AC FN11-02
+  parents:
+  - A004-SCR-20
+  children:
+  - A004-SVC-08
+  label: PROVISIONAL
+- id: A004-EVT-SCR14-03
+  type: EVT
+  name: Leave with unsaved changes
+  trigger: Back with changes
+  svc: —
+  msg: MSG-W-08
+  next: prev
+  local_only: true
+  doc: 31_events
+  source: P4 W0 review
+  rationale:
+    W1: Prevent silent loss of edits
+    W2: Leave with unsaved changes
+    W3: Users on SCR-14
+    W6: Back with changes
+    W8: Standard control for this action
+    W10: Edits lost
+    H1: Calls —; next prev
+    H5: AC FN08-01
+  parents:
+  - A004-SCR-14
+  children:
+  - A004-MSG-W-08
+  label: PROVISIONAL
+- id: A004-ITEM-SCR10-07
+  type: ITEM
+  name: Write first page button
+  control: button 48 dp
+  required: —
+  format: '"Write your first page", only when there are no pages'
+  default: hidden
+  source_data: —
+  editable: EVT-SCR10-05 → SCR-06
+  parent_fn: FN-09
+  doc: 40_screen-specs/SCR-10
+  rationale:
+    W1: Turn an empty History into the first entry
+    W3: New users
+    W6: Empty state
+    W8: 'Primary button: the one useful action here'
+    W10: Dead end on first visit
+    H5: AC FN09-03
+    W2: '"Write your first page", only when there are no pages'
+    H1: EVT-SCR10-05 → SCR-06
+  parents:
+  - A004-SCR-10
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR13-06
+  type: ITEM
+  name: Privacy options row
+  control: row 48 dp
+  required: —
+  format: '"Privacy options"; opens the UMP privacy options form (includes ''Do not sell or share'' for US/GPC)'
+  default: —
+  source_data: IF-UMP
+  editable: EVT-SCR13-03
+  parent_fn: FN-19
+  doc: 40_screen-specs/SCR-13
+  rationale:
+    W1: Change ad consent any time
+    W3: All users
+    W6: Privacy group
+    W8: One entry for all consent choices, the CMP form itself (AC FN19-03, FN19-05)
+    W10: 'Consent cannot be withdrawn: unlawful in EEA'
+    H5: AC FN19-03
+    W2: '"Privacy options"; opens the UMP privacy options form (includes ''Do not sell or share'' for US/GPC)'
+    H1: EVT-SCR13-03
+  parents:
+  - A004-SCR-13
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR13-07
+  type: ITEM
+  name: Mood symbols switch
+  control: switch row 56 dp
+  required: —
+  format: '"Mood symbols" shows 1–5 on calendar cells'
+  default: off (on if system high contrast)
+  source_data: TBL-07.mood_symbols
+  editable: 'yes'
+  parent_fn: FN-17
+  doc: 40_screen-specs/SCR-13
+  rationale:
+    W1: Mood readable without colour
+    W3: Colour-blind users
+    W6: Accessibility group
+    W8: 'Switch: binary'
+    W10: Calendar unreadable for colour-blind users
+    H5: AC FN17-03
+    W2: '"Mood symbols" shows 1–5 on calendar cells'
+    H1: 'yes'
+  parents:
+  - A004-SCR-13
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR13-08
+  type: ITEM
+  name: Remove ads row
+  control: row 48 dp
+  required: —
+  format: '"Remove ads"; hidden under 13 and after purchase'
+  default: shown
+  source_data: TBL-08
+  editable: → SCR-15
+  parent_fn: FN-12
+  doc: 40_screen-specs/SCR-13
+  rationale:
+    W1: Offer the ad-free option
+    W3: Users 13+ without purchase
+    W6: Purchases group
+    W8: Plain row, no banner-style upsell
+    W10: No way to pay instead of seeing ads
+    H5: AC FN12-04
+    W2: '"Remove ads"; hidden under 13 and after purchase'
+    H1: → SCR-15
+  parents:
+  - A004-SCR-13
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR13-09
+  type: ITEM
+  name: Restore purchases row
+  control: row 48 dp
+  required: —
+  format: '"Restore purchases"'
+  default: —
+  source_data: IF-BILLING
+  editable: EVT-SCR13-04
+  parent_fn: FN-12
+  doc: 40_screen-specs/SCR-13
+  rationale:
+    W1: Get the purchase back after reinstall
+    W3: Users 13+
+    W6: Purchases group
+    W8: Required by Play for one-time products
+    W10: Paid users see ads again
+    H5: AC FN12-03
+    W2: '"Restore purchases"'
+    H1: EVT-SCR13-04
+  parents:
+  - A004-SCR-13
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR13-10
+  type: ITEM
+  name: Legal and about row
+  control: row 48 dp
+  required: —
+  format: '"Legal and about"'
+  default: —
+  source_data: —
+  editable: → SCR-18
+  parent_fn: FN-19
+  doc: 40_screen-specs/SCR-13
+  rationale:
+    W1: Reach terms, privacy policy, licences
+    W3: All users
+    W6: About group
+    W8: One row; details in SCR-18
+    W10: Legal texts unreachable (store policy)
+    H5: —
+    W2: '"Legal and about"'
+    H1: → SCR-18
+  parents:
+  - A004-SCR-13
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR13-11
+  type: ITEM
+  name: Version
+  control: text
+  required: —
+  format: '"Version 1.0.0 (100)"'
+  default: —
+  source_data: package info
+  editable: 'no'
+  parent_fn: FN-19
+  doc: 40_screen-specs/SCR-13
+  rationale:
+    W1: 'Support: know the build'
+    W3: All users
+    W6: About group, last line
+    W8: Plain caption
+    W10: Support cannot identify builds
+    H5: —
+    W2: '"Version 1.0.0 (100)"'
+    H1: 'no'
+  parents:
+  - A004-SCR-13
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR15-01
+  type: ITEM
+  name: Benefits
+  control: 2 lines with glyphs
+  required: —
+  format: '"No ads, ever" · "Supports Pagebloom"'
+  default: —
+  source_data: —
+  editable: 'no'
+  parent_fn: FN-12
+  doc: 40_screen-specs/SCR-15
+  rationale:
+    W1: Say exactly what is bought
+    W3: Users 13+ without purchase
+    W6: Top
+    W8: Two short facts, no dark patterns (STD-SCR-06)
+    W10: Users unsure what they pay for
+    H5: AC FN12-01
+    W2: '"No ads, ever" · "Supports Pagebloom"'
+    H1: 'no'
+  parents:
+  - A004-SCR-15
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR15-02
+  type: ITEM
+  name: Buy button
+  control: button 48 dp
+  required: —
+  format: '"Remove ads for {price}", price from Play'
+  default: —
+  source_data: IF-BILLING
+  editable: EVT-SCR15-01
+  parent_fn: FN-12
+  doc: 40_screen-specs/SCR-15
+  rationale:
+    W1: Start the one-time purchase
+    W3: Users 13+ without purchase
+    W6: Bottom
+    W8: 'Price inside the button: no surprise at checkout'
+    W10: No purchase path
+    H5: AC FN12-01, FN12-02
+    W2: '"Remove ads for {price}", price from Play'
+    H1: EVT-SCR15-01
+  parents:
+  - A004-SCR-15
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR15-03
+  type: ITEM
+  name: Close
+  control: icon button 48 dp
+  required: —
+  format: close glyph, label "Close"
+  default: —
+  source_data: —
+  editable: back
+  parent_fn: FN-12
+  doc: 40_screen-specs/SCR-15
+  rationale:
+    W1: Leave without buying
+    W3: All visitors
+    W6: Top left
+    W8: 'Always visible: no forced upsell'
+    W10: Feels like a trap
+    H5: —
+    W2: close glyph, label "Close"
+    H1: back
+  parents:
+  - A004-SCR-15
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR16-01
+  type: ITEM
+  name: Pack preview
+  control: 3 frame thumbnails
+  required: —
+  format: frames of the locked pack
+  default: —
+  source_data: TBL-05 / bundled assets
+  editable: 'no'
+  parent_fn: FN-13
+  doc: 40_screen-specs/SCR-16
+  rationale:
+    W1: Show value before asking (STD-SCR-07)
+    W3: Users who tapped a locked pack
+    W6: Top
+    W8: Real frames, not a promo image
+    W10: Users watch an ad blind
+    H5: AC FN13-01
+    W2: frames of the locked pack
+    H1: 'no'
+  parents:
+  - A004-SCR-16
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR16-02
+  type: ITEM
+  name: Watch an ad
+  control: button 48 dp
+  required: —
+  format: '"Watch an ad"'
+  default: —
+  source_data: IF-ADMOB AD-04
+  editable: EVT-SCR16-01
+  parent_fn: FN-13
+  doc: 40_screen-specs/SCR-16
+  rationale:
+    W1: Free unlock by choice
+    W3: Users 13+
+    W6: Primary
+    W8: User-initiated rewarded only (RULE-06)
+    W10: No free path to packs
+    H5: AC FN13-01, FN13-02
+    W2: '"Watch an ad"'
+    H1: EVT-SCR16-01
+  parents:
+  - A004-SCR-16
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR16-03
+  type: ITEM
+  name: Remove ads instead
+  control: text button 48 dp
+  required: —
+  format: '"Remove ads instead", hidden under 13'
+  default: shown
+  source_data: —
+  editable: EVT-SCR16-02
+  parent_fn: FN-12
+  doc: 40_screen-specs/SCR-16
+  rationale:
+    W1: Paid alternative
+    W3: Users 13+
+    W6: Under primary
+    W8: 'Secondary style: not pushed'
+    W10: No paid alternative
+    H5: AC FN12-04
+    W2: '"Remove ads instead", hidden under 13'
+    H1: EVT-SCR16-02
+  parents:
+  - A004-SCR-16
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR17-05
+  type: ITEM
+  name: Export as text
+  control: row 48 dp
+  required: —
+  format: '"Export as text" + "Plain text, no password." → MSG-W-06 confirm → share sheet'
+  default: —
+  source_data: SVC-11
+  editable: EVT-SCR17-04
+  parent_fn: FN-20
+  doc: 40_screen-specs/SCR-17
+  rationale:
+    W1: Data portability in an open format (STD-SCR-10)
+    W3: All users
+    W6: Under backup file
+    W8: Separate from the password file; warns the file is readable
+    W10: Users locked into the app
+    H5: AC FN20-03
+    W2: '"Export as text" + "Plain text, no password." → MSG-W-06 confirm → share sheet'
+    H1: EVT-SCR17-04
+  parents:
+  - A004-SCR-17
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR17-06
+  type: ITEM
+  name: Delete all data
+  control: text button 48 dp, red
+  required: —
+  format: '"Delete all data" → MSG-W-07 confirm, type DELETE'
+  default: —
+  source_data: SVC-11
+  editable: EVT-SCR17-05
+  parent_fn: FN-20
+  doc: 40_screen-specs/SCR-17
+  rationale:
+    W1: User right to erase everything (STD-SCR-10)
+    W3: All users
+    W6: Last row
+    W8: 'Red text + typed confirm: cannot be undone'
+    W10: No in-app erase; GDPR erasure request by email
+    H5: AC FN20-04
+    W2: '"Delete all data" → MSG-W-07 confirm, type DELETE'
+    H1: EVT-SCR17-05
+  parents:
+  - A004-SCR-17
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR18-01
+  type: ITEM
+  name: Legal rows
+  control: 4 rows 48 dp
+  required: —
+  format: Terms · Privacy policy · Licences · Contact
+  default: —
+  source_data: bundled HTML/text
+  editable: EVT-SCR18-01
+  parent_fn: FN-19
+  doc: 40_screen-specs/SCR-18
+  rationale:
+    W1: Reach required legal texts offline
+    W3: All users
+    W6: List
+    W8: 'Bundled copies: work offline, no WebView JS'
+    W10: Store policy breach; users cannot read terms
+    H5: Q-P4-08
+    W2: Terms · Privacy policy · Licences · Contact
+    H1: EVT-SCR18-01
+  parents:
+  - A004-SCR-18
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR18-02
+  type: ITEM
+  name: Version
+  control: text
+  required: —
+  format: '"Version {version}"'
+  default: —
+  source_data: package info
+  editable: 'no'
+  parent_fn: FN-19
+  doc: 40_screen-specs/SCR-18
+  rationale:
+    W1: 'Support: know the build'
+    W3: All users
+    W6: Bottom
+    W8: Plain caption
+    W10: Support cannot identify builds
+    H5: —
+    W2: '"Version {version}"'
+    H1: 'no'
+  parents:
+  - A004-SCR-18
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR20-01
+  type: ITEM
+  name: Explanation
+  control: title + one line
+  required: —
+  format: '"Get a gentle nudge at {time}" + "Only the time is shown, never your pages."'
+  default: —
+  source_data: TBL-07.reminder_time
+  editable: 'no'
+  parent_fn: FN-11
+  doc: 40_screen-specs/SCR-20
+  rationale:
+    W1: Explain before the system asks (RULE-09)
+    W3: Users turning on a reminder
+    W6: Top
+    W8: Plain promise matches RULE-07
+    W10: Users deny the system prompt
+    H5: AC FN11-02
+    W2: '"Get a gentle nudge at {time}" + "Only the time is shown, never your pages."'
+    H1: 'no'
+  parents:
+  - A004-SCR-20
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR20-02
+  type: ITEM
+  name: Allow
+  control: button 48 dp
+  required: —
+  format: '"Allow" → system POST_NOTIFICATIONS prompt'
+  default: —
+  source_data: system
+  editable: EVT-SCR20-01
+  parent_fn: FN-11
+  doc: 40_screen-specs/SCR-20
+  rationale:
+    W1: Move to the system prompt
+    W3: Same
+    W6: Bottom
+    W8: Our button only opens the system prompt
+    W10: —
+    H5: AC FN11-01
+    W2: '"Allow" → system POST_NOTIFICATIONS prompt'
+    H1: EVT-SCR20-01
+  parents:
+  - A004-SCR-20
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR20-03
+  type: ITEM
+  name: Not now
+  control: text button 48 dp
+  required: —
+  format: '"Not now" → reminder stays off'
+  default: —
+  source_data: —
+  editable: EVT-SCR20-02
+  parent_fn: FN-11
+  doc: 40_screen-specs/SCR-20
+  rationale:
+    W1: Respect a no
+    W3: Same
+    W6: Bottom
+    W8: Equal weight with Allow (no dark pattern)
+    W10: Forced permission
+    H5: AC FN11-02
+    W2: '"Not now" → reminder stays off'
+    H1: EVT-SCR20-02
+  parents:
+  - A004-SCR-20
+  children: []
+  label: PROVISIONAL
+  source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR21-01
+  type: ITEM
+  name: Review sheet
+  control: system sheet
+  required: —
+  format: Play In-App Review, drawn by Google
+  default: —
+  source_data: IF-REVIEW
+  editable: EVT-SCR21-01
+  parent_fn: FN-22
+  doc: 40_screen-specs/SCR-21
+  rationale:
+    W1: Ask for a rating at a good moment (CR-001)
+    W3: Engaged users
+    W6: After an eligible save
+    W8: System sheet only; we never ask 'Do you like us?' first
+    W10: No ratings, lower store rank
+    H5: AC FN22-01
+    W2: Play In-App Review, drawn by Google
+    H1: EVT-SCR21-01
+  parents:
+  - A004-SCR-21
   children: []
   label: PROVISIONAL
   source: P4 W0 2026-12-11

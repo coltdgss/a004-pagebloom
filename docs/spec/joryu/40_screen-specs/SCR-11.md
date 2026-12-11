@@ -2,7 +2,7 @@
 
 | Item | Content |
 |---|---|
-| Version / date | 0.1 / 2026-12-11 (P4 wave W0) |
+| Version / date | 0.2 / 2026-12-11 (P4 wave W1) |
 | Input documents | 21_use-cases, 30_screens-transitions, 31_events, 37_messages, style sample v2 |
 | Purpose | FN-17 see moods across the month at a glance (DEC-03) |
 | Actors / permissions | User (single actor); Lock applies (SCR-01) |
@@ -26,7 +26,7 @@ Header: segment (shared with History), month title, arrows · Content: grid, leg
 | ID | Name | Control | Required | Format | Default | Data source | Editable |
 |---|---|---|---|---|---|---|---|
 | ITEM-SCR11-01 | Month header | title + arrows 48 dp | — | "December 2026", prev/next | current month | — | tap arrows |
-| ITEM-SCR11-02 | Day grid | 7×6 grid | — | day number; mood colour fill + word on tap; today ring | — | SVC-06 calendar (RULE-03) | tap → day |
+| ITEM-SCR11-02 | Day grid | 7×6 grid | — | day number; mood colour fill + word on tap; today ring; level symbol 1–5 on each cell when Settings > Accessibility > Mood symbols is on (or system high contrast) | — | SVC-06 calendar (RULE-03) | tap → day |
 | ITEM-SCR11-03 | Legend | 5 labelled dots | — | mood words for current mode | — | CODE-MOOD | — |
 | ITEM-SCR11-04 | Day sheet | bottom sheet | — | pages of that day or "Write for this day" | — | REPO-ENTRY-R | tap → SCR-09 / SCR-06 |
 
@@ -35,7 +35,7 @@ Header: segment (shared with History), month title, arrows · Content: grid, leg
 |---|---|---|---|---|---|---|---|
 | ITEM-SCR11-01 | FN-17 | Move between months | All users | Top | Arrows + swipe | Only one month visible | — |
 | ITEM-SCR11-02 | FN-17 | See moods across the month | All users | Main | Colour fill + text on tap (never colour alone) | Mood pattern invisible | AC FN17-01 |
-| ITEM-SCR11-03 | FN-17 | Read the colours | All users | Under grid | Legend uses words, not just colours (AA) | Colours meaningless to new users | AC FN06-03 |
+| ITEM-SCR11-03 | FN-17 | Read the colours | All users | Under grid | Legend uses words, not just colours (AA) | Colours meaningless to new users | AC FN17-03 |
 | ITEM-SCR11-04 | FN-17 | Act on a chosen day | All users | After tap on a day | Sheet keeps month in view | Calendar is read-only decoration | AC FN17-02 |
 
 ## 4. Events
@@ -68,7 +68,7 @@ Several pages in a day → highest mood colour (RULE-03), sheet lists all · Tim
 Month render ≤ 200 ms; TalkBack reads 'December 11, Good, 2 pages'
 
 ## 10. Acceptance criteria
-Inherited from P2/CR for: FN-17 (see 25_acceptance-criteria / registry). Test viewpoints: display, input, events, permissions, exceptions, non-functional.
+Applies: AC-FN17-01, AC-FN17-02, AC-FN17-03 (texts in 25_acceptance-criteria / registry). Test viewpoints per AC: display, input, events, permissions, exceptions, non-functional.
 
 ## 10a. Ads
 None (keeps the mood overview calm).
@@ -95,4 +95,5 @@ None
 ## Revision history
 | Version | Date | Content |
 |---|---|---|
-| 0.1 | 2026-12-11 | First draft, wave W0 |
+| 0.1 | 2026-12-11 | First draft, wave W1 |
+| 0.2 | 2026-12-11 | Review fixes (RV-010) |

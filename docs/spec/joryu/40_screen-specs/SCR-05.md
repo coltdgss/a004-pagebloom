@@ -2,7 +2,7 @@
 
 | Item | Content |
 |---|---|
-| Version / date | 0.1 / 2026-12-11 (P4 wave W0) |
+| Version / date | 0.2 / 2026-12-11 (P4 wave W0) |
 | Input documents | 21_use-cases, 30_screens-transitions, 31_events, 37_messages, style sample v2 |
 | Purpose | FN-09 daily home: write today's page fast and see the streak (BR-01, BR-03) |
 | Actors / permissions | User (single actor); Lock applies (SCR-01) |
@@ -30,7 +30,7 @@ Header: greeting, avatar · Status: streak chip, mode switch · Content: today's
 | ITEM-SCR05-01 | Greeting + name | text | — | "Hi, {name}" / "Hi there" if empty, 1 line | from profile | TBL-06.display_name | no |
 | ITEM-SCR05-02 | Avatar button | image button 48 dp, label "Profile" | — | circle | system avatar 1 | TBL-06.avatar_ref | tap → SCR-14 |
 | ITEM-SCR05-03 | Streak chip | chip | — | "{n}-day streak"; skip day badge "1 skip day used" | 0 hidden | SVC-06 (RULE-02) | no |
-| ITEM-SCR05-04 | Mode switch | segmented 2 | — | Work | Personal | profile.main_mode | TBL-06.main_mode | yes |
+| ITEM-SCR05-04 | Mode switch | segmented 2 | — | Work \| Personal | profile.main_mode | TBL-06.main_mode | yes |
 | ITEM-SCR05-05 | Today's pages list | list of cards | — | card: time, mood chip (colour+word), first line, media icons | empty | REPO-ENTRY-R today | tap → SCR-09 |
 | ITEM-SCR05-06 | Empty state | illustration + text | — | "Your page for today is waiting." + arrow to + | shown when 0 today | — | no |
 | ITEM-SCR05-09 | Retry (error state) | text button 48 dp | — | "Retry" | shown on MSG-E-11 | — | tap → reload |
@@ -94,7 +94,7 @@ Double tap + → one editor (debounce 500 ms) · Back on Today → app backgroun
 Open ≤ 300 ms from tab; cold start to Today ≤ 2 s (NFR-PER-01) · 360×640 dp, font 200% wraps greeting to 2 lines · TalkBack: cards read 'mood, time, first line' · dark mode tokens
 
 ## 10. Acceptance criteria
-Inherited from P2/CR for: FN-01, FN-08, FN-09, FN-11 (see 25_acceptance-criteria / registry). Test viewpoints: display, input, events, permissions, exceptions, non-functional.
+Applies: AC-FN01-01, AC-FN01-02, AC-FN01-03, AC-TR-01, AC-TR-02, AC-TR-03, AC-FN08-01, AC-FN08-02, AC-FN08-03, AC-FN09-01, AC-FN09-02, AC-FN09-03, AC-FN11-01, AC-FN11-02, AC-FN11-03 (texts in 25_acceptance-criteria / registry). Test viewpoints per AC: display, input, events, permissions, exceptions, non-functional.
 
 ## 10a. Ads
 None. RULE-04 (home of the core action; keep it calm).
@@ -122,3 +122,4 @@ No mascot (FN-16 Won't)
 | Version | Date | Content |
 |---|---|---|
 | 0.1 | 2026-12-11 | First draft, wave W0 |
+| 0.2 | 2026-12-11 | Review fixes (RV-010) |

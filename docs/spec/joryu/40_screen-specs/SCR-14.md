@@ -2,7 +2,7 @@
 
 | Item | Content |
 |---|---|
-| Version / date | 0.1 / 2026-12-11 (P4 wave W0) |
+| Version / date | 0.2 / 2026-12-11 (P4 wave W2) |
 | Input documents | 21_use-cases, 30_screens-transitions, 31_events, 37_messages, style sample v2 |
 | Purpose | FN-08 personal profile with own or system avatar (Owner scope) |
 | Actors / permissions | User (single actor); Lock applies (SCR-01) |
@@ -17,7 +17,7 @@
 | Action | Destination |
 |---|---|
 | Save | back |
-| Back with changes | MSG-W-02 variant |
+| Back with unsaved changes | MSG-W-08 confirm |
 
 ## 2. Layout
 Avatar large preview, avatar grid with family tabs, 'Use my photo', name field, main mode, Save.
@@ -27,7 +27,7 @@ Avatar large preview, avatar grid with family tabs, 'Use my photo', name field, 
 |---|---|---|---|---|---|---|---|
 | ITEM-SCR14-01 | Avatar picker | grid + photo button | — | system avatar families (6 × 4) + "Use my photo" | current | TBL-06 | yes |
 | ITEM-SCR14-02 | Name field | text 48 dp | no | max 24 chars, emoji allowed | empty | TBL-06.display_name | yes |
-| ITEM-SCR14-03 | Main mode | segmented 2 | — | Work | Personal | current | TBL-06.main_mode | yes |
+| ITEM-SCR14-03 | Main mode | segmented 2 | — | Work \| Personal | current | TBL-06.main_mode | yes |
 | ITEM-SCR14-04 | Save | button 48 dp | — | "Save" | — | — | EVT-SCR14-02 |
 
 ## 3a. Element rationale (§0.0)
@@ -43,6 +43,7 @@ Avatar large preview, avatar grid with family tabs, 'Use my photo', name field, 
 |---|---|---|---|---|
 | EVT-SCR14-01 | Tap avatar | SVC-01 | — | — |
 | EVT-SCR14-02 | Tap Save | SVC-01 | — | prev |
+| EVT-SCR14-03 | Back with changes | — | MSG-W-08 | prev |
 
 ## 5. States
 | State | Display |
@@ -70,7 +71,7 @@ Large photo → cropped to 512 px square, ≤ 300 KB, encrypted
 Avatar grid lazy-loads; all avatars bundled (offline)
 
 ## 10. Acceptance criteria
-Inherited from P2/CR for: FN-08 (see 25_acceptance-criteria / registry). Test viewpoints: display, input, events, permissions, exceptions, non-functional.
+Applies: AC-FN08-01, AC-FN08-02, AC-FN08-03 (texts in 25_acceptance-criteria / registry). Test viewpoints per AC: display, input, events, permissions, exceptions, non-functional.
 
 ## 10a. Ads
 None.
@@ -98,4 +99,5 @@ Avatars are not a mascot (no states, no animation)
 ## Revision history
 | Version | Date | Content |
 |---|---|---|
-| 0.1 | 2026-12-11 | First draft, wave W0 |
+| 0.1 | 2026-12-11 | First draft, wave W2 |
+| 0.2 | 2026-12-11 | Review fixes (RV-010) |

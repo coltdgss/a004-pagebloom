@@ -2,7 +2,7 @@
 
 | Item | Content |
 |---|---|
-| Version / date | 0.1 / 2026-12-11 (P4 wave W0) |
+| Version / date | 0.2 / 2026-12-11 (P4 wave W3) |
 | Input documents | 21_use-cases, 30_screens-transitions, 31_events, 37_messages, style sample v2 |
 | Purpose | FN-10 keep diary private on a shared or lost phone (BR-02 trust) |
 | Actors / permissions | User (single actor); Lock applies (SCR-01) |
@@ -65,7 +65,9 @@ PIN 4–6 digits; check on the 4th digit if the stored PIN has 4, and so on (len
 |---|---|---|---|
 | lock.enterPin | Enter your PIN | 20 | plain |
 | lock.forgot | Forgot PIN? | 16 | plain |
-| lock.forgotBody | Your PIN can't be recovered because your pages never leave this phone. If you can use your fingerprint or face, unlock with it and set a new PIN. Otherwise you can clear the app's data in system settings and restore a backup file. | 240 | plain |
+| lock.forgotBody | Your PIN can't be recovered because your pages never leave this phone. | 120 | plain |
+| lock.forgotBiometric | If you can use your fingerprint or face, unlock with it and set a new PIN. | 120 | plain |
+| lock.forgotReset | Otherwise, clear the app's data in system settings, then import your backup file. | 120 | plain |
 
 ## 8. What-ifs
 5 wrong PINs → 30 s, then doubling up to 5 min (MSG-E-10) · Biometric changed in system → PIN required once · App killed during lockout → countdown persists (TBL-07.lockout_until)
@@ -74,7 +76,7 @@ PIN 4–6 digits; check on the 4th digit if the stored PIN has 4, and so on (len
 Unlock to first frame ≤ 1 s (NFR-PER-01); keypad keys 64 dp; works at 200% font (dots scale, keypad stays 3×4)
 
 ## 10. Acceptance criteria
-Inherited from P2/CR for: FN-10 (see 25_acceptance-criteria / registry). Test viewpoints: display, input, events, permissions, exceptions, non-functional.
+Applies: AC-FN10-01, AC-FN10-02, AC-FN10-03 (texts in 25_acceptance-criteria / registry). Test viewpoints per AC: display, input, events, permissions, exceptions, non-functional.
 
 ## 10a. Ads
 None. No ad SDK calls before unlock.
@@ -97,9 +99,10 @@ None
 ## 11. Open questions
 | Q | Question | Default in use |
 |---|---|---|
-| Q-P4-09 | Forgot PIN: offer an in-app 'Erase and start over'? | No. Info sheet only (lock.forgotBody); erase is done in system settings, so no destructive button in the app |
+| Q-P4-09 | Forgot PIN: offer an in-app 'Erase and start over'? | No. Info sheet only (lock.forgotBody, lock.forgotBiometric, lock.forgotReset); erase is done in system settings, so no destructive button in the app |
 
 ## Revision history
 | Version | Date | Content |
 |---|---|---|
-| 0.1 | 2026-12-11 | First draft, wave W0 |
+| 0.1 | 2026-12-11 | First draft, wave W3 |
+| 0.2 | 2026-12-11 | Review fixes (RV-010) |

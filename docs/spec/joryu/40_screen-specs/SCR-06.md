@@ -2,7 +2,7 @@
 
 | Item | Content |
 |---|---|
-| Version / date | 0.1 / 2026-12-11 (P4 wave W0) |
+| Version / date | 0.2 / 2026-12-11 (P4 wave W0) |
 | Input documents | 21_use-cases, 30_screens-transitions, 31_events, 37_messages, style sample v2 |
 | Purpose | Core action: create or edit one page (FN-01..06, BR-03) |
 | Actors / permissions | User (single actor); Lock applies (SCR-01) |
@@ -116,7 +116,7 @@ Single: mood required (MSG-V-01); text ≤ 10,000 chars (counter at 9,500); phot
 Keystroke latency < 16 ms; save ≤ 1 s (AC FN01-01) · font 200%: toolbar grows to 2 lines, no text cut (AC FN05-03) · keyboard does not cover toolbar (insets) · all targets ≥ 48 dp
 
 ## 10. Acceptance criteria
-Inherited from P2/CR for: FN-01..06 (see 25_acceptance-criteria / registry). Test viewpoints: display, input, events, permissions, exceptions, non-functional.
+Applies: — (texts in 25_acceptance-criteria / registry). Test viewpoints per AC: display, input, events, permissions, exceptions, non-functional.
 
 ## 10a. Ads
 None (RULE-04).
@@ -145,3 +145,4 @@ None
 | Version | Date | Content |
 |---|---|---|
 | 0.1 | 2026-12-11 | First draft, wave W0 |
+| 0.2 | 2026-12-11 | Review fixes (RV-010) |

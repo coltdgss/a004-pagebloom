@@ -37,3 +37,7 @@
 | MSG-W-05 | Delete this page for good? This can't be undone. |
 | MSG-E-15 | You're offline. Try again when you're connected. |
 | MSG-E-16 | This backup is from a newer Pagebloom. Update the app to open it. |
+| MSG-W-06 | This file isn't protected. Anyone who opens it can read your pages. |
+| MSG-W-07 | Delete all pages, photos and settings? This can't be undone. |
+| MSG-W-08 | Discard changes to your profile? |
+| MSG-V-03 | Passwords don't match. |

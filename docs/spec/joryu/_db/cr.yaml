@@ -35,3 +35,12 @@
   decider: Owner
   decided: Owner 2026-12-11 (J3 card)
 - {id: A004-CR-005, change: "RULE-11 + AC FN13-03: under 13 gets no ads at all and free packs (P-022); AC FN02-01 reworded to 'hold the record button in the voice panel'; AC FN01-02 quotes MSG-V-01 'Pick a mood to save.'; RULE-05 clarified to the shared page's mood (P-021)", reason: "P4 W0 independent review findings 1, 2, 7, 11", impact: "RULE-05, RULE-11, AC FN13-03, AC FN02-01, AC FN01-02, SCR-07, SCR-09, AD-03, AD-04", size: S, requested_by: "brain (P4 review)", status: proposed, decider: Owner}
+- id: A004-CR-006
+  title: P4 review corrections to J3-approved elements (RV-010)
+  requester: AI (independent review)
+  status: proposed
+  content: "EVT-SCR19-02 uses MSG-W-05 (was MSG-W-03); EVT-SCR13-05 'Do not sell' moves inside the Privacy options form (AC FN19-05); EVT-SCR13-02 order is time picker then SCR-20; EVT-SCR04-01 measure corrected; new AC TR-03, FN20-03, FN20-04 for STD-SCR-10 rows shown in SCR-17."
+  impact: "SCR-13, SCR-17, SCR-19, SCR-04 specs; 3 AC; no table or SDK change"
+  size: S
+  proposal: accept
+  applied_in_p4_draft: true

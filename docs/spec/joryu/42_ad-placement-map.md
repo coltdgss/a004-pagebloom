@@ -7,9 +7,9 @@
 
 | AD | Screen | Format | Unit | Position | Cap | Consent / under 18 | No fill / offline | Space |
 |---|---|---|---|---|---|---|---|---|
-| AD-01 | SCR-10 History | native | A004_native_history | inline card after every 8th entry; never first position | max 1 per 8 entries; none if < 8 entries | non-personalised without consent or under 18 | collapse, never block | inline card |
-| AD-02 | SCR-12 Stats | banner (adaptive, fixed 50 dp) | A004_banner_stats | inside scroll under the charts, never sticky | 1 per screen view; refresh 60 s per AdMob default | non-personalised without consent or under 18 | collapse, never block | 50 dp in scroll |
-| AD-03 | SCR-09 Page view | interstitial | A004_interstitial_export | after a share target was chosen (EVT-SCR09-04) | 1 per 5 min, 3 per day (TBL-07 ad_last_interstitial_at, ad_interstitials_today) | non-personalised without consent or under 18 | collapse, never block | full screen |
-| AD-04 | SCR-16 Unlock frame pack | rewarded | A004_rewarded_framepack | only when the user taps 'Watch an ad to unlock' | user-initiated; no cap beyond AdMob | non-personalised without consent or under 18 | collapse, never block | full screen, user-started |
+| AD-01 | SCR-10 History | native | A004_native_history | inline card after every 8th entry; never first position | max 1 per 8 entries; none if < 8 entries | EEA/UK/CH: no request until canRequestAds(); personalised only with consent; under 18 or US opt-out/GPC: non-personalised | collapse, never block | inline card |
+| AD-02 | SCR-12 Stats | banner (adaptive, fixed 50 dp) | A004_banner_stats | inside scroll under the charts, never sticky | 1 per screen view; refresh 60 s per AdMob default | EEA/UK/CH: no request until canRequestAds(); personalised only with consent; under 18 or US opt-out/GPC: non-personalised | collapse, never block | 50 dp in scroll |
+| AD-03 | SCR-09 Page view | interstitial | A004_interstitial_export | after a share target was chosen (EVT-SCR09-04) | 1 per 5 min, 3 per day (TBL-07 ad_last_interstitial_at, ad_interstitials_today) | EEA/UK/CH: no request until canRequestAds(); personalised only with consent; under 18 or US opt-out/GPC: non-personalised | collapse, never block | full screen |
+| AD-04 | SCR-16 Unlock frame pack | rewarded | A004_rewarded_framepack | only when the user taps 'Watch an ad to unlock' | user-initiated; no cap beyond AdMob | EEA/UK/CH: no request until canRequestAds(); personalised only with consent; under 18 or US opt-out/GPC: non-personalised | collapse, never block | full screen, user-started |
 
 Acceptance criteria: AC-AD01-01..03, AC-AD02-01..03, AC-AD03-01..03, AC-AD04-01..03 in the registry.

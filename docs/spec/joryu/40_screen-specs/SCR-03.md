@@ -2,7 +2,7 @@
 
 | Item | Content |
 |---|---|
-| Version / date | 0.1 / 2026-12-11 (P4 wave W0) |
+| Version / date | 0.2 / 2026-12-11 (P4 wave W3) |
 | Input documents | 21_use-cases, 30_screens-transitions, 31_events, 37_messages, style sample v2 |
 | Purpose |  |
 | Actors / permissions | User (single actor); Lock applies (SCR-01) |
@@ -20,7 +20,7 @@
 | Form closed | SCR-04 or back |
 
 ## 2. Layout
-Uses STD-SCR-01@1: the Google UMP form is drawn by the SDK; nothing of our own. Outside consent regions the step is skipped.
+Uses STD-SCR-01@1: the Google UMP form is drawn by the SDK; nothing of our own. Outside consent regions the step is skipped. Mockup: none, system UI.
 
 ## 3. Item definitions
 | ID | Name | Control | Required | Format | Default | Data source | Editable |
@@ -41,7 +41,7 @@ Uses STD-SCR-01@1: the Google UMP form is drawn by the SDK; nothing of our own. 
 | State | Display |
 |---|---|
 | Not required | skipped |
-| Form failed to load | continue with non-personalised ads, retry next start |
+| Form failed to load | no ad requests until canRequestAds() is true; retry at next start (AC FN19-01) |
 
 ## 6. Input validation
 None.
@@ -57,13 +57,13 @@ Offline on first run → skip, ads stay off until consent can be gathered
 Inherited
 
 ## 10. Acceptance criteria
-Inherited from P2/CR for: FN-19 (see 25_acceptance-criteria / registry). Test viewpoints: display, input, events, permissions, exceptions, non-functional.
+Applies: AC-FN19-01, AC-FN19-02, AC-FN19-03, AC-FN19-04, AC-FN19-05 (texts in 25_acceptance-criteria / registry). Test viewpoints per AC: display, input, events, permissions, exceptions, non-functional.
 
 ## 10a. Ads
 Ads load only after canRequestAds() is true.
 
 ## 10b. Consent, age, permissions
-UMP; under 13 → no form, child-directed tag (RULE-11)
+UMP; under 13 → no form; ad behaviour per RULE-11 as amended by CR-005 (pending Owner)
 
 ## 10c. Offline, devices, localization
 Skipped offline.
@@ -84,4 +84,5 @@ None
 ## Revision history
 | Version | Date | Content |
 |---|---|---|
-| 0.1 | 2026-12-11 | First draft, wave W0 |
+| 0.1 | 2026-12-11 | First draft, wave W3 |
+| 0.2 | 2026-12-11 | Review fixes (RV-010) |

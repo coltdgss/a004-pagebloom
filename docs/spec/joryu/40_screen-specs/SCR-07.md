@@ -2,7 +2,7 @@
 
 | Item | Content |
 |---|---|
-| Version / date | 0.1 / 2026-12-11 (P4 wave W0) |
+| Version / date | 0.2 / 2026-12-11 (P4 wave W0) |
 | Input documents | 21_use-cases, 30_screens-transitions, 31_events, 37_messages, style sample v2 |
 | Purpose | FN-05/06: change the look of a page without leaving it (Owner scope: frames per mode) |
 | Actors / permissions | User (single actor); Lock applies (SCR-01) |
@@ -80,7 +80,7 @@ Change layout with content → content kept, overflow into Notes (AC FN05-02) ·
 Apply ≤ 1 s (AC FN05-01) · grid 2-3 cols at 360 dp; 200% font labels wrap
 
 ## 10. Acceptance criteria
-Inherited from P2/CR for: FN-05, FN-06, FN-13 (see 25_acceptance-criteria / registry). Test viewpoints: display, input, events, permissions, exceptions, non-functional.
+Applies: AC-FN05-01, AC-FN05-02, AC-FN05-03, AC-FN06-01, AC-FN06-02, AC-FN06-03, AC-FN13-01, AC-FN13-02, AC-FN13-03 (texts in 25_acceptance-criteria / registry). Test viewpoints per AC: display, input, events, permissions, exceptions, non-functional.
 
 ## 10a. Ads
 No ad on this sheet; 'Ad' badge only labels the rewarded path (STD-SCR-07).
@@ -109,3 +109,4 @@ None
 | Version | Date | Content |
 |---|---|---|
 | 0.1 | 2026-12-11 | First draft, wave W0 |
+| 0.2 | 2026-12-11 | Review fixes (RV-010) |

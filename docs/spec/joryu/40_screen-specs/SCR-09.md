@@ -2,7 +2,7 @@
 
 | Item | Content |
 |---|---|
-| Version / date | 0.1 / 2026-12-11 (P4 wave W0) |
+| Version / date | 0.2 / 2026-12-11 (P4 wave W0) |
 | Input documents | 21_use-cases, 30_screens-transitions, 31_events, 37_messages, style sample v2 |
 | Purpose | FN-07 read a saved page and export it as an image (Owner scope) |
 | Actors / permissions | User (single actor); Lock applies (SCR-01) |
@@ -78,7 +78,7 @@ Double tap Share → one export · Share sheet dismissed without a target → no
 PNG 1080 px wide; export ≤ 2 s on low-end (NFR-PER) · Work pages export without avatar (AC FN08-03)
 
 ## 10. Acceptance criteria
-Inherited from P2/CR for: FN-07, FN-01 (see 25_acceptance-criteria / registry). Test viewpoints: display, input, events, permissions, exceptions, non-functional.
+Applies: AC-FN07-01, AC-FN07-02, AC-FN07-03, AC-FN01-01, AC-FN01-02, AC-FN01-03, AC-TR-01, AC-TR-02, AC-TR-03, AD-03 (texts in 25_acceptance-criteria / registry). Test viewpoints per AC: display, input, events, permissions, exceptions, non-functional.
 
 ## 10a. Ads
 AD-03 A004_interstitial_export after EVT-SCR09-04. Check order: holdout → Remove ads → under 13 → mood of the SHARED page is 1-2 → 5-min cap → 3/day cap → online → ad loaded. Any no = no ad, no delay.
@@ -107,3 +107,4 @@ None
 | Version | Date | Content |
 |---|---|---|
 | 0.1 | 2026-12-11 | First draft, wave W0 |
+| 0.2 | 2026-12-11 | Review fixes (RV-010) |

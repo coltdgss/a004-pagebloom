@@ -2,7 +2,7 @@
 
 | Item | Content |
 |---|---|
-| Version / date | 0.1 / 2026-12-11 (P4 wave W0) |
+| Version / date | 0.2 / 2026-12-11 (P4 wave W0) |
 | Input documents | 21_use-cases, 30_screens-transitions, 31_events, 37_messages, style sample v2 |
 | Purpose | FN-02 capture thoughts by voice when typing is slow (BR-03) |
 | Actors / permissions | User (single actor); Lock applies (SCR-01) |
@@ -76,7 +76,7 @@ Phone call during recording → stop and keep · App backgrounded → stop and k
 Start recording ≤ 200 ms after press; AAC 64 kbps mono (~1.4 MB per 3 min)
 
 ## 10. Acceptance criteria
-Inherited from P2/CR for: FN-02 (see 25_acceptance-criteria / registry). Test viewpoints: display, input, events, permissions, exceptions, non-functional.
+Applies: AC-FN02-01, AC-FN02-02, AC-FN02-03 (texts in 25_acceptance-criteria / registry). Test viewpoints per AC: display, input, events, permissions, exceptions, non-functional.
 
 ## 10a. Ads
 None (RULE-04).
@@ -104,3 +104,4 @@ None
 | Version | Date | Content |
 |---|---|---|
 | 0.1 | 2026-12-11 | First draft, wave W0 |
+| 0.2 | 2026-12-11 | Review fixes (RV-010) |

@@ -2,7 +2,7 @@
 
 | Item | Content |
 |---|---|
-| Version / date | 0.1 / 2026-12-11 (P4 wave W0) |
+| Version / date | 0.2 / 2026-12-11 (P4 wave W2) |
 | Input documents | 21_use-cases, 30_screens-transitions, 31_events, 37_messages, style sample v2 |
 | Purpose | User control over lock, reminder, privacy, purchases, backup (STD-SCR-04 + FN-10/11/12/19/20) |
 | Actors / permissions | User (single actor); Lock applies (SCR-01) |
@@ -18,7 +18,7 @@
 |---|---|
 | Profile card | SCR-14 |
 | Lock | SCR-01 setup |
-| Reminder | SCR-20 then time picker |
+| Reminder | time picker, then SCR-20 if permission is missing |
 | Backup | SCR-17 |
 | Trash | SCR-19 |
 | Remove ads | SCR-15 (hidden under 13) |
@@ -26,7 +26,7 @@
 | Legal | SCR-18 |
 
 ## 2. Layout
-Uses STD-SCR-04@1 (theme, language, notifications, privacy options, legal, restore purchases, version). Deviation: profile card on top; groups Privacy (Lock, Privacy options, Do not sell or share – US/GPC only), Habits (Reminder), Data (Backup, Trash), Purchases (Remove ads, Restore), About (Legal, Version).
+Uses STD-SCR-04@1 (theme, language, notifications, privacy options, legal, restore purchases, version). Deviation: profile card on top; groups Privacy (Lock, Privacy options), Accessibility (Mood symbols), Habits (Reminder), Data (Backup, Trash), Purchases (Remove ads, Restore), About (Legal and about, Version). 'Do not sell or share' lives inside the Privacy options form (UMP US-states message), not as a Settings row (AC FN19-05).
 
 ## 3. Item definitions
 | ID | Name | Control | Required | Format | Default | Data source | Editable |
@@ -36,6 +36,12 @@ Uses STD-SCR-04@1 (theme, language, notifications, privacy options, legal, resto
 | ITEM-SCR13-03 | Reminder row | row + time | — | "Daily reminder" + time | off | TBL-07.reminder_time | yes → time picker → SCR-20 |
 | ITEM-SCR13-04 | Backup row | row | — | "Backup and restore" + last backup date | — | — | → SCR-17 |
 | ITEM-SCR13-05 | Trash row | row | — | "Trash" + count | — | REPO-ENTRY-R | → SCR-19 |
+| ITEM-SCR13-06 | Privacy options row | row 48 dp | — | "Privacy options"; opens the UMP privacy options form (includes 'Do not sell or share' for US/GPC) | — | IF-UMP | EVT-SCR13-03 |
+| ITEM-SCR13-07 | Mood symbols switch | switch row 56 dp | — | "Mood symbols" shows 1–5 on calendar cells | off (on if system high contrast) | TBL-07.mood_symbols | yes |
+| ITEM-SCR13-08 | Remove ads row | row 48 dp | — | "Remove ads"; hidden under 13 and after purchase | shown | TBL-08 | → SCR-15 |
+| ITEM-SCR13-09 | Restore purchases row | row 48 dp | — | "Restore purchases" | — | IF-BILLING | EVT-SCR13-04 |
+| ITEM-SCR13-10 | Legal and about row | row 48 dp | — | "Legal and about" | — | — | → SCR-18 |
+| ITEM-SCR13-11 | Version | text | — | "Version 1.0.0 (100)" | — | package info | no |
 
 ## 3a. Element rationale (§0.0)
 | Element | Parent | W1 Purpose | W3 User | W6 Moment | W8 Why this form | W10 Without it | H5 Measure |
@@ -45,15 +51,21 @@ Uses STD-SCR-04@1 (theme, language, notifications, privacy options, legal, resto
 | ITEM-SCR13-03 | FN-11 | Habit support | All users | Habits group | Time shown in the row | No reminder | AC FN11-01 |
 | ITEM-SCR13-04 | FN-20 | Protect data on phone change | All users | Data group | Date shows backup freshness | Data loss on device change | AC FN20-01 |
 | ITEM-SCR13-05 | FN-01 | Reach deleted pages | All users | Data group | Count hints there is something to recover | Trash unreachable | AC TR-02 |
+| ITEM-SCR13-06 | FN-19 | Change ad consent any time | All users | Privacy group | One entry for all consent choices, the CMP form itself (AC FN19-03, FN19-05) | Consent cannot be withdrawn: unlawful in EEA | AC FN19-03 |
+| ITEM-SCR13-07 | FN-17 | Mood readable without colour | Colour-blind users | Accessibility group | Switch: binary | Calendar unreadable for colour-blind users | AC FN17-03 |
+| ITEM-SCR13-08 | FN-12 | Offer the ad-free option | Users 13+ without purchase | Purchases group | Plain row, no banner-style upsell | No way to pay instead of seeing ads | AC FN12-04 |
+| ITEM-SCR13-09 | FN-12 | Get the purchase back after reinstall | Users 13+ | Purchases group | Required by Play for one-time products | Paid users see ads again | AC FN12-03 |
+| ITEM-SCR13-10 | FN-19 | Reach terms, privacy policy, licences | All users | About group | One row; details in SCR-18 | Legal texts unreachable (store policy) | — |
+| ITEM-SCR13-11 | FN-19 | Support: know the build | All users | About group, last line | Plain caption | Support cannot identify builds | — |
 
 ## 4. Events
 | EVT | Trigger | Service | Message | Next |
 |---|---|---|---|---|
 | EVT-SCR13-01 | Switch Lock | SVC-07 | — | 01 setup |
-| EVT-SCR13-02 | Pick time | SVC-08 | — | 20 |
+| EVT-SCR13-02 | Pick time | SVC-08 | — | time picker, then 20 if permission missing |
 | EVT-SCR13-03 | Tap Privacy options | SVC-12 | — | 03 |
 | EVT-SCR13-04 | Tap Restore | SVC-09 | MSG-I-03 | — |
-| EVT-SCR13-05 | Toggle (US or GPC) | SVC-12 | MSG-I-06 | — |
+| EVT-SCR13-05 | Inside the Privacy options form (US or GPC) | SVC-12 | MSG-I-06 | — |
 | EVT-SCR13-06 | Tap Remove ads row (hidden for under 13) | — | — | 15 |
 | EVT-SCR13-07 | Notification permission denied | SVC-08 | MSG-I-07 | system settings |
 
@@ -62,7 +74,7 @@ Uses STD-SCR-04@1 (theme, language, notifications, privacy options, legal, resto
 |---|---|
 | Remove ads owned | row shows 'Ads removed' check |
 | Under 13 | Purchases group hidden |
-| Not US and no GPC | Do not sell row hidden |
+| Privacy options form unavailable | row opens MSG-E-15 when offline |
 
 ## 6. Input validation
 None.
@@ -78,23 +90,30 @@ None.
 | settings.adsRemoved | Ads removed | 16 | plain |
 | settings.restore | Restore purchases | 24 | plain |
 | settings.privacyOptions | Privacy options | 20 | plain |
-| settings.doNotSell | Do not sell or share my info | 32 | plain |
+| settings.moodSymbols | Mood symbols | 20 | plain |
+| settings.version | Version {version} | 24 | plain |
+| settings.groupPrivacy | Privacy | 16 | plain |
+| settings.groupAccessibility | Accessibility | 20 | plain |
+| settings.groupHabits | Habits | 16 | plain |
+| settings.groupData | Data | 16 | plain |
+| settings.groupPurchases | Purchases | 16 | plain |
+| settings.groupAbout | About | 16 | plain |
 | settings.legal | Legal and about | 20 | plain |
 
 ## 8. What-ifs
-Restore purchases offline → MSG-I-04-like 'Try again when online' (MSG-E-15) · Lock turned off → asks PIN/biometric first
+Restore purchases or Privacy options offline → MSG-E-15 · Lock turned off → asks PIN/biometric first
 
 ## 9. UI non-functional
 All rows ≥ 56 dp; TalkBack reads switch state
 
 ## 10. Acceptance criteria
-Inherited from P2/CR for: FN-10, FN-11, FN-12, FN-19, FN-20 (see 25_acceptance-criteria / registry). Test viewpoints: display, input, events, permissions, exceptions, non-functional.
+Applies: AC-FN10-01, AC-FN10-02, AC-FN10-03, AC-FN11-01, AC-FN11-02, AC-FN11-03, AC-FN12-01, AC-FN12-02, AC-FN12-03, AC-FN12-04, AC-FN19-01, AC-FN19-02, AC-FN19-03, AC-FN19-04, AC-FN19-05, AC-FN20-01, AC-FN20-02, AC-FN20-03, AC-FN20-04 (texts in 25_acceptance-criteria / registry). Test viewpoints per AC: display, input, events, permissions, exceptions, non-functional.
 
 ## 10a. Ads
 None.
 
 ## 10b. Consent, age, permissions
-Privacy options always reachable (≤ 2 taps, STD-SCR-01 AC); Do not sell shown for US/GPC (AC FN19-05).
+Privacy options always reachable (≤ 2 taps, STD-SCR-01 AC); 'Do not sell or share' appears inside that form for US users or when GPC is on (AC FN19-05).
 
 ## 10c. Offline, devices, localization
 All except Restore purchases and Privacy options form. ARB settings.*
@@ -115,4 +134,5 @@ None
 ## Revision history
 | Version | Date | Content |
 |---|---|---|
-| 0.1 | 2026-12-11 | First draft, wave W0 |
+| 0.1 | 2026-12-11 | First draft, wave W2 |
+| 0.2 | 2026-12-11 | Review fixes (RV-010) |

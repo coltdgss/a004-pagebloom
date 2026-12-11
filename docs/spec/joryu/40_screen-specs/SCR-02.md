@@ -2,7 +2,7 @@
 
 | Item | Content |
 |---|---|
-| Version / date | 0.1 / 2026-12-11 (P4 wave W0) |
+| Version / date | 0.2 / 2026-12-11 (P4 wave W3) |
 | Input documents | 21_use-cases, 30_screens-transitions, 31_events, 37_messages, style sample v2 |
 | Purpose |  |
 | Actors / permissions | User (single actor); Lock applies (SCR-01) |
@@ -60,7 +60,7 @@ Inherited · Changing age later is not offered (STD-SCR-02); reinstall asks agai
 Inherited
 
 ## 10. Acceptance criteria
-Inherited from P2/CR for: FN-19 (see 25_acceptance-criteria / registry). Test viewpoints: display, input, events, permissions, exceptions, non-functional.
+Applies: AC-FN19-01, AC-FN19-02, AC-FN19-03, AC-FN19-04, AC-FN19-05 (texts in 25_acceptance-criteria / registry). Test viewpoints per AC: display, input, events, permissions, exceptions, non-functional.
 
 ## 10a. Ads
 None.
@@ -72,10 +72,10 @@ Under 13 → RULE-11 (P-022 pending); 13–17 → non-personalised ads, analytic
 Offline. ARB age.*
 
 ## 10d. Measurement (GIC)
-gss_onboarding_step{step: age}; band only, never the year
+gss_onboarding_step{step: age}; band only (CODE-AGE), never the year
 
 ## 10e. Security
-Only the band (u13/13-17/18+) is stored
+Only the band is stored: u13, 13_15, 16_17 or 18p (CODE-AGE, AC FN19-04)
 
 ## 10f. Mascot & motion
 None
@@ -88,4 +88,5 @@ None
 ## Revision history
 | Version | Date | Content |
 |---|---|---|
-| 0.1 | 2026-12-11 | First draft, wave W0 |
+| 0.1 | 2026-12-11 | First draft, wave W3 |
+| 0.2 | 2026-12-11 | Review fixes (RV-010) |
