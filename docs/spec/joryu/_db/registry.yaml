@@ -2494,6 +2494,27 @@
   - A004-CODE-MOOD
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
+  crud:
+    C:
+    - A004-FN-01
+    - A004-FN-02
+    - A004-FN-03
+    - A004-FN-04
+    R:
+    - A004-FN-01
+    - A004-FN-07
+    - A004-FN-09
+    - A004-FN-17
+    - A004-FN-20
+    U:
+    - A004-FN-01
+    - A004-FN-05
+    - A004-FN-06
+    D:
+    - A004-FN-01
+    - A004-FN-20
+  personal: true
+  crud_source: P4 v4.10 check 2026-12-11; D via FN-01 (Trash/Delete now) and FN-20 (Delete all data, AC FN20-04)
 - id: A004-TBL-02
   type: TBL
   name: media_item
@@ -2510,6 +2531,22 @@
   - A004-CODE-MEDIA
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
+  crud:
+    C:
+    - A004-FN-02
+    - A004-FN-03
+    - A004-FN-04
+    R:
+    - A004-FN-07
+    - A004-FN-09
+    - A004-FN-20
+    U:
+    - A004-FN-04
+    D:
+    - A004-FN-01
+    - A004-FN-20
+  personal: true
+  crud_source: P4 v4.10 check 2026-12-11; D via FN-01 (Trash/Delete now) and FN-20 (Delete all data, AC FN20-04)
 - id: A004-TBL-03
   type: TBL
   name: tag
@@ -2525,6 +2562,20 @@
   children: []
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
+  crud:
+    C:
+    - A004-FN-01
+    R:
+    - A004-FN-01
+    - A004-FN-09
+    - A004-FN-20
+    U:
+    - A004-FN-01
+    D:
+    - A004-FN-01
+    - A004-FN-20
+  personal: true
+  crud_source: P4 v4.10 check 2026-12-11; D via FN-01 (Trash/Delete now) and FN-20 (Delete all data, AC FN20-04)
 - id: A004-TBL-04
   type: TBL
   name: entry_tag
@@ -2540,6 +2591,20 @@
   children: []
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
+  crud:
+    C:
+    - A004-FN-01
+    R:
+    - A004-FN-01
+    - A004-FN-09
+    - A004-FN-20
+    U:
+    - A004-FN-01
+    D:
+    - A004-FN-01
+    - A004-FN-20
+  personal: true
+  crud_source: P4 v4.10 check 2026-12-11; D via FN-01 (Trash/Delete now) and FN-20 (Delete all data, AC FN20-04)
 - id: A004-TBL-05
   type: TBL
   name: template_state
@@ -2556,6 +2621,19 @@
   - A004-CODE-UNLOCK
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
+  crud:
+    C:
+    - A004-FN-13
+    R:
+    - A004-FN-05
+    - A004-FN-06
+    - A004-FN-20
+    U:
+    - A004-FN-13
+    D:
+    - A004-FN-20
+  personal: false
+  crud_source: P4 v4.10 check 2026-12-11; D via FN-01 (Trash/Delete now) and FN-20 (Delete all data, AC FN20-04)
 - id: A004-TBL-06
   type: TBL
   name: profile
@@ -2573,6 +2651,20 @@
   - A004-CODE-AVATAR
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
+  crud:
+    C:
+    - A004-FN-08
+    - A004-FN-19
+    R:
+    - A004-FN-08
+    - A004-FN-09
+    - A004-FN-20
+    U:
+    - A004-FN-08
+    D:
+    - A004-FN-20
+  personal: true
+  crud_source: P4 v4.10 check 2026-12-11; D via FN-01 (Trash/Delete now) and FN-20 (Delete all data, AC FN20-04)
 - id: A004-TBL-07
   type: TBL
   name: settings
@@ -2589,6 +2681,24 @@
   - A004-CODE-AGE
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
+  crud:
+    C:
+    - A004-FN-19
+    R:
+    - A004-FN-10
+    - A004-FN-11
+    - A004-FN-19
+    - A004-FN-21
+    - A004-FN-22
+    U:
+    - A004-FN-10
+    - A004-FN-11
+    - A004-FN-19
+    - A004-FN-22
+    D:
+    - A004-FN-20
+  personal: true
+  crud_source: P4 v4.10 check 2026-12-11; D via FN-01 (Trash/Delete now) and FN-20 (Delete all data, AC FN20-04)
 - id: A004-TBL-08
   type: TBL
   name: entitlement
@@ -2604,6 +2714,19 @@
   children: []
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
+  crud:
+    C:
+    - A004-FN-12
+    - A004-FN-13
+    R:
+    - A004-FN-12
+    - A004-FN-13
+    U:
+    - A004-FN-12
+    D:
+    - A004-FN-20
+  personal: false
+  crud_source: P4 v4.10 check 2026-12-11; D via FN-01 (Trash/Delete now) and FN-20 (Delete all data, AC FN20-04)
 - id: A004-TBL-FILE-01
   type: TBL
   name: media files (app-private, AES-GCM, not in device gallery)
@@ -2617,6 +2740,25 @@
   children: []
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
+  crud:
+    C:
+    - A004-FN-02
+    - A004-FN-03
+    - A004-FN-04
+    - A004-FN-08
+    R:
+    - A004-FN-07
+    - A004-FN-09
+    - A004-FN-20
+    U:
+    - A004-FN-04
+    - A004-FN-08
+    D:
+    - A004-FN-01
+    - A004-FN-08
+    - A004-FN-20
+  personal: true
+  crud_source: P4 v4.10 check 2026-12-11; D via FN-01 (Trash/Delete now) and FN-20 (Delete all data, AC FN20-04)
 - id: A004-CODE-MODE
   type: CODE
   name: MODE

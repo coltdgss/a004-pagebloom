@@ -32,3 +32,6 @@
   metrics: {elements: 417, validate_p4: "0/0/8", gic: "0/0/0", scan_copy_mockup: "0 (16 files)", scan_copy_arb_minor: 10 (placeholder metadata ignored by scanner), reviewer_findings: 14, rework_rounds: 1, tool_errors: 3 (quote escaping in generator patches)}
   skill_feedback: "scan_copy ignores ARB @key.placeholders metadata (false minor); validate_db does not check spec-vs-registry message IDs (reviewer found EVT-SCR19-02 MSG mismatch); no check that view docs (31_events) are in sync with the registry"
   next: "J4 approval per group W0-W3 + CR-005/006 + Q-P4 list; then P5 (traceability to TC, task breakdown, release checklist)"
+- date: 2026-12-11
+  work: "Re-checked with skill v4.10 (GSS-11 applied A004 proposals 1-4): scan_copy ARB 0 findings (was 10 false minor); validate_db flagged 18 major = missing CRUD matrix on 9 tables (rule since v4.7) -> crud C/R/U/D + personal added; now 0/0/8"
+  metrics: {elements: 417, validate_p4: "0/0/8", scan_copy_arb: "0", skill_version: 4.10.0}
