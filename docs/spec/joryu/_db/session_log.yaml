@@ -17,3 +17,10 @@
   work: "Re-ran checks with skill v4.1: validate_db --phase P2 critical 0 / major 0 / minor 4; gic_check critical 0 / minor 4; scan_copy --mode mockup 1 critical = sheet subtitle (not app copy) on style sample"
   metrics: {tool_errors: 0, machine_found_gaps: 0, gate_cards_before_validation: 1 (J2 card sent before first validate run)}
   next: "J2 approval, then P3"
+- date: 2026-12-11
+  work: "J2 approved (DEC-06). P3 draft: 22 SCR (9 via STD-SCR library), 37 EVT, 13 SVC, 10 REPO, 9 TBL, 4 BAT, 16 MSG, 6 CODE, 4 AD with scr_id; docs 30-39, 52; CR-001..003 from P3 findings (rating FN-22, backup quota/keys, ML Kit scanner permission)"
+  metrics: {tool_errors: 0, machine_found_gaps: 2 (orphans SVC-13, REPO-PROFILE-R; fixed), gate_cards_before_validation: 0, rework_rounds: 1, web_checks: 2 (ML Kit doc scanner, Auto Backup)}
+  next: "independent review, P3 doc, J3 card"
+- date: 2026-12-11
+  work: "Independent review (RV-006, 11 findings, all fixed); P3 v1.1: 264 elements; validate_db --phase P3 critical 0 major 0 minor 8 (Could/Won't FN); gic_check 0; CR-001..004 proposed for J3"
+  metrics: {tool_errors: 2 (generator replace collisions), reviewer_findings: 11, rework_rounds: 2}

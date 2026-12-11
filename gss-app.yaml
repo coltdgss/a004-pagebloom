@@ -20,11 +20,11 @@ admob:
   app_id_ios: null
   firebase_linked: true
   impression_level_revenue: true
-  ad_units:                            # PROVISIONAL, from skeleton L4 (A004-AD-01..04); scr_id assigned at P3
-    - {name: A004_native_history, format: native, placement: history, scr_id: NEEDS-CONFIRMATION}
-    - {name: A004_banner_stats, format: banner, placement: stats, scr_id: NEEDS-CONFIRMATION}
-    - {name: A004_interstitial_export, format: interstitial, placement: export, scr_id: NEEDS-CONFIRMATION}
-    - {name: A004_rewarded_framepack, format: rewarded, placement: framepack, scr_id: NEEDS-CONFIRMATION}
+  ad_units:                            # PROVISIONAL, from skeleton L4 (A004-AD-01..04); scr_id assigned at P3 (2026-12-11)
+    - {name: A004_native_history, format: native, placement: history, scr_id: A004-SCR-10}
+    - {name: A004_banner_stats, format: banner, placement: stats, scr_id: A004-SCR-12}
+    - {name: A004_interstitial_export, format: interstitial, placement: export, scr_id: A004-SCR-09}
+    - {name: A004_rewarded_framepack, format: rewarded, placement: framepack, scr_id: A004-SCR-16}
 core_action: entry_saved       # one saved entry = user got value; FN-01
 iap_skus: [remove_ads_lifetime]
 markets:

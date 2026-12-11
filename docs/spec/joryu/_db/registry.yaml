@@ -26,6 +26,7 @@
   - A004-FN-06
   - A004-FN-10
   - A004-FN-20
+  - A004-FN-22
 - id: A004-BR-03
   type: BR
   name: Entries per active user per week >= 4 within 90 days
@@ -80,6 +81,12 @@
   - A004-AC-FN01-03
   - A004-RULE-01
   - A004-RULE-07
+  - A004-AC-TR-01
+  - A004-AC-TR-02
+  - A004-SCR-05
+  - A004-SCR-06
+  - A004-SCR-19
+  - A004-BAT-02
 - id: A004-FN-02
   type: FN
   name: Ghi âm gắn vào trang, tối đa 3 phút
@@ -98,6 +105,8 @@
   - A004-AC-FN02-03
   - A004-RULE-09
   - A004-RULE-10
+  - A004-SCR-06
+  - A004-SCR-08
 - id: A004-FN-03
   type: FN
   name: Chụp hoặc scan trang giấy thành ảnh
@@ -116,6 +125,7 @@
   - A004-AC-FN03-03
   - A004-RULE-09
   - A004-IF-MLKIT
+  - A004-SCR-06
 - id: A004-FN-04
   type: FN
   name: Thêm tối đa 6 ảnh vào khung
@@ -133,6 +143,7 @@
   - A004-AC-FN04-02
   - A004-AC-FN04-03
   - A004-RULE-10
+  - A004-SCR-06
 - id: A004-FN-05
   type: FN
   name: 'Chế độ Công việc: 6 bố cục'
@@ -149,6 +160,8 @@
   - A004-AC-FN05-01
   - A004-AC-FN05-02
   - A004-AC-FN05-03
+  - A004-SCR-06
+  - A004-SCR-07
 - id: A004-FN-06
   type: FN
   name: 'Chế độ Cá nhân: 10 họ khung, màu, sticker'
@@ -166,6 +179,8 @@
   - A004-AC-FN06-01
   - A004-AC-FN06-02
   - A004-AC-FN06-03
+  - A004-SCR-06
+  - A004-SCR-07
 - id: A004-FN-07
   type: FN
   name: Xuất hoặc chia sẻ trang thành ảnh
@@ -184,6 +199,7 @@
   - A004-AC-FN07-03
   - A004-RULE-05
   - A004-IF-SHARE
+  - A004-SCR-09
 - id: A004-FN-08
   type: FN
   name: 'Hồ sơ: tên, avatar riêng hoặc của hệ thống'
@@ -200,6 +216,8 @@
   - A004-AC-FN08-01
   - A004-AC-FN08-02
   - A004-AC-FN08-03
+  - A004-SCR-04
+  - A004-SCR-14
 - id: A004-FN-09
   type: FN
   name: Hôm nay, Lịch sử, chuỗi ngày, Thống kê 7/30 ngày
@@ -219,6 +237,9 @@
   - A004-RULE-01
   - A004-RULE-02
   - A004-RULE-06
+  - A004-SCR-05
+  - A004-SCR-10
+  - A004-SCR-12
 - id: A004-FN-10
   type: FN
   name: Khóa app bằng sinh trắc học hoặc PIN
@@ -235,6 +256,8 @@
   - A004-AC-FN10-01
   - A004-AC-FN10-02
   - A004-AC-FN10-03
+  - A004-SCR-01
+  - A004-SCR-13
 - id: A004-FN-11
   type: FN
   name: Nhắc viết mỗi ngày và widget
@@ -252,6 +275,13 @@
   - A004-AC-FN11-03
   - A004-RULE-07
   - A004-RULE-09
+  - A004-SCR-05
+  - A004-SCR-13
+  - A004-SCR-20
+  - A004-SCR-22
+  - A004-MSG-I-05
+  - A004-BAT-03
+  - A004-BAT-04
 - id: A004-FN-12
   type: FN
   name: Gói Bỏ quảng cáo mua một lần
@@ -270,6 +300,9 @@
   - A004-AC-FN12-03
   - A004-RULE-11
   - A004-IF-BILLING
+  - A004-SCR-13
+  - A004-SCR-15
+  - A004-AC-FN12-04
 - id: A004-FN-13
   type: FN
   name: Mở gói khung, sticker bằng quảng cáo thưởng
@@ -287,6 +320,8 @@
   - A004-AC-FN13-03
   - A004-RULE-04
   - A004-IF-ADMOB
+  - A004-SCR-07
+  - A004-SCR-16
 - id: A004-FN-14
   type: FN
   name: Nhận dạng chữ viết tay
@@ -337,6 +372,7 @@
   - A004-AC-FN17-03
   - A004-RULE-01
   - A004-RULE-03
+  - A004-SCR-11
 - id: A004-FN-18
   type: FN
   name: Lấy cuộc họp từ lịch điện thoại
@@ -371,6 +407,11 @@
   - A004-RULE-11
   - A004-IF-UMP
   - A004-IF-AGE
+  - A004-SCR-02
+  - A004-SCR-03
+  - A004-SCR-04
+  - A004-SCR-13
+  - A004-SCR-18
 - id: A004-FN-20
   type: FN
   name: 'Sao lưu: Auto Backup và xuất/nhập file có mật khẩu'
@@ -388,6 +429,10 @@
   - A004-AC-FN20-02
   - A004-AC-FN20-03
   - A004-IF-BACKUP
+  - A004-SCR-13
+  - A004-SCR-17
+  - A004-MSG-E-09
+  - A004-BAT-01
 - id: A004-FN-21
   type: FN
   name: Ad-free holdout cohort (5% of new installs) to measure BR-05
@@ -401,6 +446,8 @@
   children:
   - A004-AC-FN21-01
   - A004-IF-ADMOB
+  - A004-IF-RC
+  - A004-SVC-10
 - id: A004-UC-01
   type: UC
   name: 'Mở app lần đầu: tuổi, đồng ý quyền riêng tư, chọn chế độ, hồ sơ'
@@ -1187,6 +1234,7 @@
   doc: 33_interfaces
   parents:
   - A004-FN-19
+  - A004-SVC-12
   children: []
 - id: A004-IF-AGE
   type: IF
@@ -1199,6 +1247,7 @@
   doc: 33_interfaces
   parents:
   - A004-FN-19
+  - A004-SVC-12
   children: []
 - id: A004-IF-ADMOB
   type: IF
@@ -1212,6 +1261,11 @@
   parents:
   - A004-FN-13
   - A004-FN-21
+  - A004-SVC-10
+  - A004-AD-01
+  - A004-AD-02
+  - A004-AD-03
+  - A004-AD-04
   children: []
 - id: A004-IF-BILLING
   type: IF
@@ -1224,6 +1278,7 @@
   doc: 33_interfaces
   parents:
   - A004-FN-12
+  - A004-SVC-09
   children: []
 - id: A004-IF-CRASH
   type: IF
@@ -1234,7 +1289,8 @@
   label: PROVISIONAL
   source: P2 doc §IF
   doc: 33_interfaces
-  parents: []
+  parents:
+  - A004-SVC-13
   children: []
 - id: A004-IF-ANALYTICS
   type: IF
@@ -1245,7 +1301,8 @@
   label: NEEDS-CONFIRMATION
   source: P2 doc §IF
   doc: 33_interfaces
-  parents: []
+  parents:
+  - A004-SVC-13
   children: []
 - id: A004-IF-MLKIT
   type: IF
@@ -1258,6 +1315,7 @@
   doc: 33_interfaces
   parents:
   - A004-FN-03
+  - A004-SVC-03
   children: []
 - id: A004-IF-BACKUP
   type: IF
@@ -1270,6 +1328,7 @@
   doc: 33_interfaces
   parents:
   - A004-FN-20
+  - A004-SVC-11
   children: []
 - id: A004-IF-SHARE
   type: IF
@@ -1282,6 +1341,7 @@
   doc: 33_interfaces
   parents:
   - A004-FN-07
+  - A004-SVC-05
   children: []
 - id: A004-NFR-AVL-01
   type: NFR
@@ -1383,3 +1443,2556 @@
   doc: 13_nonfunctional-requirements
   parents: []
   children: []
+- id: A004-FN-22
+  type: FN
+  name: Rating prompt after a success moment (store in-app review)
+  moscow: Should
+  release: MVP
+  doc: 22_functions
+  cr: A004-CR-001
+  parents:
+  - A004-BR-02
+  children:
+  - A004-AC-FN22-01
+  - A004-AC-FN22-02
+  - A004-AC-FN22-03
+  - A004-SCR-21
+  - A004-IF-REVIEW
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-AC-FN22-01
+  type: AC
+  given: User saved >= 5 pages on >= 3 days, last save just succeeded
+  when: Save completes
+  then: In-app review sheet may show (store decides), max once per 60 days
+  doc: 25_acceptance-criteria
+  cr: A004-CR-001
+  parents:
+  - A004-FN-22
+  children: []
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-AC-FN22-02
+  type: AC
+  given: Last action was an error, an ad, or a mood 1-2 entry
+  when: Any trigger
+  then: No rating prompt
+  doc: 25_acceptance-criteria
+  cr: A004-CR-001
+  parents:
+  - A004-FN-22
+  children: []
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-AC-FN22-03
+  type: AC
+  given: Offline
+  when: Trigger met
+  then: Nothing shown; retried at next eligible save
+  doc: 25_acceptance-criteria
+  cr: A004-CR-001
+  parents:
+  - A004-FN-22
+  children: []
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-AC-TR-01
+  type: AC
+  given: A page is in Trash for more than 30 days
+  when: Daily purge job runs
+  then: Page, its photos and voice files are deleted for good
+  doc: 25_acceptance-criteria
+  cr: A004-CR-002
+  parents:
+  - A004-FN-01
+  children: []
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-AC-TR-02
+  type: AC
+  given: A page is in Trash
+  when: User taps Restore
+  then: Page returns to History on its original date with all media
+  doc: 25_acceptance-criteria
+  cr: A004-CR-002
+  parents:
+  - A004-FN-01
+  children: []
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-SCR-01
+  type: SCR
+  name: Lock
+  kind: full-screen gate
+  doc: 30_screens-transitions
+  rationale:
+    W1: FN-10 keep diary private on a shared or lost phone (BR-02 trust)
+    W2: PIN pad or biometric prompt; shows no entry text, no name
+    W3: Users who turned the lock on
+    W6: Every cold start and after 60 s in background
+    W8: System BiometricPrompt + 4-6 digit PIN fallback; no custom biometrics
+    W10: Anyone holding an unlocked phone reads the diary
+    H1: 5 wrong PINs = 30 s wait; biometric cancel falls back to PIN
+    H5: AC FN10-01..03; NFR-PER-01 unlock < 1 s
+  parents:
+  - A004-FN-10
+  children:
+  - A004-EVT-SCR01-01
+  - A004-EVT-SCR01-02
+  - A004-EVT-SCR01-03
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-SCR-02
+  type: SCR
+  name: Age check
+  kind: ''
+  doc: 30_screens-transitions
+  uses: STD-SCR-02@1
+  parents:
+  - A004-FN-19
+  children:
+  - A004-EVT-SCR02-01
+  - A004-EVT-SCR02-02
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-SCR-03
+  type: SCR
+  name: Privacy consent
+  kind: ''
+  doc: 30_screens-transitions
+  uses: STD-SCR-01@1
+  parents:
+  - A004-FN-19
+  children:
+  - A004-EVT-SCR03-01
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-SCR-04
+  type: SCR
+  name: 'Welcome: mode and profile'
+  kind: 'deviation: 2 cards (mode, name+avatar), skippable'
+  doc: 30_screens-transitions
+  uses: STD-SCR-03@1
+  rationale:
+    W1: 'FN-19/FN-08: start in the right mode and feel the diary is yours (BR-01 D1)'
+    W2: Card 1 Work or Personal (both previewed); card 2 display name + avatar (own photo or system); Skip on both
+    W3: New users, once
+    W6: First run after age and consent
+    W8: '2 cards instead of 3: value in < 60 s (STD-SCR-03 AC); mode picked first because it changes every template'
+    W10: Users land in a mode that does not fit and leave on day 1
+    H1: Skip = Personal mode, name empty, system avatar 1
+    H5: gss_onboarding_step x4; time to first entry median <= 30 s (NFR-PER-05)
+  parents:
+  - A004-FN-19
+  - A004-FN-08
+  children:
+  - A004-EVT-SCR04-01
+  - A004-EVT-SCR04-02
+  - A004-EVT-SCR04-03
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-SCR-05
+  type: SCR
+  name: Today
+  kind: tab 1 (home)
+  doc: 30_screens-transitions
+  rationale:
+    W1: 'FN-09 daily home: write today''s page fast and see the streak (BR-01, BR-03)'
+    W2: Greeting with name, streak, today's entries, big + button; no ads (RULE-04)
+    W3: All users
+    W6: Default tab after unlock
+    W8: Single primary action (+) bottom-right within thumb reach; streak as small chip not a banner
+    W10: No obvious place to start a page; streak hook lost
+    H1: Empty state invites first page; offline works fully
+    H5: Taps on + per DAU; AC FN01-01, FN09-01
+  parents:
+  - A004-FN-09
+  - A004-FN-01
+  - A004-FN-11
+  children:
+  - A004-EVT-SCR05-01
+  - A004-EVT-SCR05-02
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-SCR-06
+  type: SCR
+  name: Editor
+  kind: full screen
+  doc: 30_screens-transitions
+  rationale:
+    W1: 'Core action: create or edit one page (FN-01..06, BR-03)'
+    W2: 'Mood row (5 levels), text, #tags, toolbar Voice/Photo/Scan/Layout; never ads (RULE-04)'
+    W3: All users
+    W6: From + on Today, Calendar day, History item
+    W8: 'Mood first: one tap captures the day even with no text; toolbar icons + labels'
+    W10: 'Nothing can be written: the app has no purpose'
+    H1: Autosave draft every 2 s; Save disabled until mood picked (AC FN01-02)
+    H5: gss_core_action entry_saved; median save time <= 30 s
+  parents:
+  - A004-FN-01
+  - A004-FN-02
+  - A004-FN-03
+  - A004-FN-04
+  - A004-FN-05
+  - A004-FN-06
+  children:
+  - A004-EVT-SCR06-01
+  - A004-EVT-SCR06-02
+  - A004-EVT-SCR06-08
+  - A004-EVT-SCR06-03
+  - A004-EVT-SCR06-04
+  - A004-EVT-SCR06-05
+  - A004-EVT-SCR06-06
+  - A004-EVT-SCR06-07
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-SCR-07
+  type: SCR
+  name: Layout and frame picker
+  kind: bottom sheet
+  doc: 30_screens-transitions
+  rationale:
+    W1: 'FN-05/06: change the look of a page without leaving it (Owner scope: frames per mode)'
+    W2: 'Work: 6 layouts; Personal: 10 frame families + colour + stickers; locked packs show ''Watch an ad'' badge'
+    W3: All users in Editor
+    W6: On Layout tap in Editor
+    W8: Bottom sheet keeps the page visible behind for preview
+    W10: Users cannot reach the Owner-requested frames
+    H1: 'Offline: locked packs greyed with reason (AC FN06-02)'
+    H5: Layout changes per entry; AC FN05-01..03, FN06-01..03
+  parents:
+  - A004-FN-05
+  - A004-FN-06
+  - A004-FN-13
+  children:
+  - A004-EVT-SCR07-01
+  - A004-EVT-SCR07-02
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-SCR-08
+  type: SCR
+  name: Voice recorder
+  kind: inline panel in Editor
+  doc: 30_screens-transitions
+  rationale:
+    W1: FN-02 capture thoughts by voice when typing is slow (BR-03)
+    W2: Hold-to-record button, timer to 3:00, waveform; no transcription in MVP (FN-15 release 2)
+    W3: Users who allow the microphone
+    W6: Inside Editor after Voice tap
+    W8: Hold-to-record avoids accidental long recordings; inline keeps context
+    W10: Voice capture (Owner scope) missing
+    H1: Permission asked on first tap only (RULE-09); auto-stop at 3:00 (AC FN02-02)
+    H5: AC FN02-01..03
+  parents:
+  - A004-FN-02
+  children:
+  - A004-EVT-SCR08-01
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-SCR-09
+  type: SCR
+  name: Page view and export
+  kind: full screen
+  doc: 30_screens-transitions
+  rationale:
+    W1: FN-07 read a saved page and export it as an image (Owner scope)
+    W2: Rendered page, Edit, Share/Export PNG, Delete (to Trash)
+    W3: All users
+    W6: From History, Calendar, Today
+    W8: Export renders exactly what is seen (WYSIWYG) at 1080 px width
+    W10: Owner-requested export missing
+    H1: After export success, interstitial may show per RULE-05 (never after mood 1-2)
+    H5: AC FN07-01..03; exports per WAU
+  parents:
+  - A004-FN-07
+  children:
+  - A004-EVT-SCR09-01
+  - A004-EVT-SCR09-02
+  - A004-EVT-SCR09-03
+  - A004-AD-03
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-SCR-10
+  type: SCR
+  name: History
+  kind: tab 2 (list | calendar)
+  doc: 30_screens-transitions
+  rationale:
+    W1: FN-09 look back over past pages (BR-01)
+    W2: Segmented control List | Calendar; list by day with mood chip, search, tag filter; native ad max 1 per 8 items (RULE-06)
+    W3: All users
+    W6: Tab 2
+    W8: 'List and Calendar share one tab: both answer ''look back''; keeps 4 tabs'
+    W10: Users cannot find old pages, diary value drops after week 1
+    H1: Empty state when no entries; search works offline
+    H5: AC FN09-01..03
+  parents:
+  - A004-FN-09
+  children:
+  - A004-EVT-SCR10-01
+  - A004-EVT-SCR10-02
+  - A004-EVT-SCR10-03
+  - A004-AD-01
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-SCR-11
+  type: SCR
+  name: Calendar month
+  kind: segment of tab 2
+  doc: 30_screens-transitions
+  rationale:
+    W1: FN-17 see moods across the month at a glance (DEC-03)
+    W2: Month grid, each day coloured by highest mood (RULE-03) plus word on tap; tap day opens that day
+    W3: All users
+    W6: History tab, Calendar segment
+    W8: Colour + text label (RULE-01, WCAG AA) not colour alone
+    W10: Pattern of moods invisible; Owner-approved calendar missing
+    H1: Days with no entry stay blank; future days disabled
+    H5: AC FN17-01..03
+  parents:
+  - A004-FN-17
+  children:
+  - A004-EVT-SCR11-01
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-SCR-12
+  type: SCR
+  name: Stats
+  kind: tab 3
+  doc: 30_screens-transitions
+  rationale:
+    W1: FN-09 show 7 / 30-day mood trends and streak (BR-01 retention hook)
+    W2: Mood distribution, entries per week, best streak; 50 dp banner inside scroll (SK-008)
+    W3: All users
+    W6: Tab 3
+    W8: Simple bars, no scores or judgements about mood
+    W10: No feedback loop to keep writing
+    H1: '< 3 entries: shows ''Write 3 pages to see trends'''
+    H5: AC FN09-02; stats tab views per WAU
+  parents:
+  - A004-FN-09
+  children:
+  - A004-EVT-SCR12-01
+  - A004-AD-02
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-SCR-13
+  type: SCR
+  name: Settings
+  kind: 'tab 4; deviation: profile card on top, Lock, Reminder, Backup rows'
+  doc: 30_screens-transitions
+  uses: STD-SCR-04@1
+  rationale:
+    W1: User control over lock, reminder, privacy, purchases, backup (STD-SCR-04 + FN-10/11/12/19/20)
+    W2: 'Deviation: profile card on top; rows Lock, Reminder, Backup, Trash added to the standard list'
+    W3: All users
+    W6: Tab 4
+    W8: Profile on top because Settings is also 'Me' (saves a 5th tab)
+    W10: Lock/backup/trash unreachable
+    H1: Rows work offline except Restore purchases
+    H5: Settings opens per WAU; AC FN10-03, FN11-02
+  parents:
+  - A004-FN-10
+  - A004-FN-11
+  - A004-FN-12
+  - A004-FN-19
+  - A004-FN-20
+  children:
+  - A004-EVT-SCR13-01
+  - A004-EVT-SCR13-02
+  - A004-EVT-SCR13-03
+  - A004-EVT-SCR13-04
+  - A004-EVT-SCR13-05
+  - A004-EVT-SCR13-06
+  - A004-EVT-SCR13-07
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-SCR-14
+  type: SCR
+  name: Profile and avatar
+  kind: full screen
+  doc: 30_screens-transitions
+  rationale:
+    W1: FN-08 personal profile with own or system avatar (Owner scope)
+    W2: Name, avatar (photo via Photo Picker or system avatar families), main mode
+    W3: All users
+    W6: From Settings profile card or Welcome
+    W8: 'Photo Picker: no storage permission; system avatars are original GSS art (copyright-safe)'
+    W10: Personalisation the Owner asked for is missing
+    H1: Photo stays encrypted in app storage
+    H5: AC FN08-01..03
+  parents:
+  - A004-FN-08
+  children:
+  - A004-EVT-SCR14-01
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-SCR-15
+  type: SCR
+  name: Remove ads
+  kind: ''
+  doc: 30_screens-transitions
+  uses: STD-SCR-06@1
+  parents:
+  - A004-FN-12
+  children:
+  - A004-EVT-SCR15-01
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-SCR-16
+  type: SCR
+  name: Unlock frame pack
+  kind: ''
+  doc: 30_screens-transitions
+  uses: STD-SCR-07@1
+  parents:
+  - A004-FN-13
+  children:
+  - A004-EVT-SCR16-01
+  - A004-EVT-SCR16-02
+  - A004-AD-04
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-SCR-17
+  type: SCR
+  name: Backup and restore
+  kind: 'deviation: password-protected file + Google backup status'
+  doc: 30_screens-transitions
+  uses: STD-SCR-10@1
+  rationale:
+    W1: 'Deviation of STD-SCR-10: portable password backup (FN-20, CR-002)'
+    W2: Google backup status line + Export file + Import file; delete-all stays from standard
+    W3: Users changing phones
+    W6: Settings > Backup
+    W8: Password file because Google backup can't carry photos/voice (25 MB) or Keystore keys
+    W10: Device change loses photos and voice notes
+    H1: Wrong password never overwrites data (AC FN20-02)
+    H5: AC FN20-01..03
+  parents:
+  - A004-FN-20
+  children:
+  - A004-EVT-SCR17-01
+  - A004-EVT-SCR17-02
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-SCR-18
+  type: SCR
+  name: Legal and about
+  kind: ''
+  doc: 30_screens-transitions
+  uses: STD-SCR-05@1
+  parents:
+  - A004-FN-19
+  children: []
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-SCR-19
+  type: SCR
+  name: Trash
+  kind: full screen
+  doc: 30_screens-transitions
+  rationale:
+    W1: Recover pages deleted by mistake for 30 days (A004-DEC-05)
+    W2: Deleted pages with days left, Restore, Delete now
+    W3: Users who deleted a page
+    W6: From Settings > Trash
+    W8: Time-limited trash is a familiar pattern; delete-now needs confirm
+    W10: An accidental delete loses a diary page forever
+    H1: Purge job deletes after 30 days (BAT-02)
+    H5: AC CR-002 TR-01..02
+  parents:
+  - A004-FN-01
+  children:
+  - A004-EVT-SCR19-01
+  - A004-EVT-SCR19-02
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-SCR-20
+  type: SCR
+  name: Reminder permission pre-prompt
+  kind: ''
+  doc: 30_screens-transitions
+  uses: STD-SCR-11@1
+  parents:
+  - A004-FN-11
+  children: []
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-SCR-21
+  type: SCR
+  name: Rating prompt
+  kind: system in-app review sheet
+  doc: 30_screens-transitions
+  uses: STD-SCR-09@1
+  parents:
+  - A004-FN-22
+  children:
+  - A004-EVT-SCR21-01
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-SCR-22
+  type: SCR
+  name: Home-screen widget
+  kind: Android app widget
+  doc: 30_screens-transitions
+  rationale:
+    W1: FN-11 one-tap start of today's page from the home screen (BR-01)
+    W2: Streak count and + button only; never entry text (RULE-07, AC FN11-03)
+    W3: Users who add the widget
+    W6: Home screen
+    W8: 'Minimal 2x1 widget: low battery cost'
+    W10: Fewer daily returns for users who add widgets
+    H1: Tap + opens Lock (if on) then Editor
+    H5: Widget taps per DAU
+  parents:
+  - A004-FN-11
+  children:
+  - A004-EVT-SCR22-01
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-SVC-01
+  type: SVC
+  name: OnboardingService
+  does: age, consent hand-off, mode, profile
+  doc: 32_svc-repo
+  parents:
+  - A004-EVT-SCR04-01
+  - A004-EVT-SCR04-02
+  - A004-EVT-SCR04-03
+  - A004-EVT-SCR14-01
+  children:
+  - A004-REPO-PROFILE-R
+  - A004-REPO-PROFILE-W
+  - A004-REPO-SETTINGS-W
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-SVC-02
+  type: SVC
+  name: EntryService
+  does: create, update, delete to trash, restore, purge
+  doc: 32_svc-repo
+  parents:
+  - A004-EVT-SCR06-02
+  - A004-EVT-SCR06-07
+  - A004-EVT-SCR09-02
+  - A004-EVT-SCR19-01
+  - A004-EVT-SCR19-02
+  children:
+  - A004-REPO-ENTRY-R
+  - A004-REPO-ENTRY-W
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-SVC-03
+  type: SVC
+  name: MediaService
+  does: record voice, import photo (compress <= 300 KB), scan via IF-MLKIT, encrypt files
+  doc: 32_svc-repo
+  parents:
+  - A004-EVT-SCR06-03
+  - A004-EVT-SCR06-04
+  - A004-EVT-SCR06-05
+  - A004-EVT-SCR08-01
+  children:
+  - A004-REPO-ENTRY-W
+  - A004-IF-MLKIT
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-SVC-04
+  type: SVC
+  name: TemplateService
+  does: list layouts/frames by mode, apply, unlock state
+  doc: 32_svc-repo
+  parents:
+  - A004-EVT-SCR07-01
+  children:
+  - A004-REPO-TEMPLATE-R
+  - A004-REPO-TEMPLATE-W
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-SVC-05
+  type: SVC
+  name: ExportService
+  does: render page to PNG 1080 px, hand to share sheet, delete temp file after share, notify AdService with last entry mood
+  doc: 32_svc-repo
+  parents:
+  - A004-EVT-SCR09-01
+  children:
+  - A004-REPO-ENTRY-R
+  - A004-IF-SHARE
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-SVC-06
+  type: SVC
+  name: InsightService
+  does: streak (RULE-02), stats 7/30, calendar colours (RULE-03), search, rating eligibility (FN-22)
+  doc: 32_svc-repo
+  parents:
+  - A004-EVT-SCR06-08
+  - A004-EVT-SCR10-01
+  - A004-EVT-SCR10-02
+  - A004-EVT-SCR12-01
+  children:
+  - A004-REPO-ENTRY-R
+  - A004-IF-REVIEW
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-SVC-07
+  type: SVC
+  name: LockService
+  does: PIN hash (Argon2id), lockout counter (30 s after 5 wrong, doubling), biometric via BiometricPrompt, relock 60 s, FLAG_SECURE while Lock is on (AC FN10-03)
+  doc: 32_svc-repo
+  parents:
+  - A004-EVT-SCR01-01
+  - A004-EVT-SCR01-02
+  - A004-EVT-SCR01-03
+  - A004-EVT-SCR13-01
+  children:
+  - A004-REPO-SETTINGS-R
+  - A004-REPO-SETTINGS-W
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-SVC-08
+  type: SVC
+  name: ReminderService
+  does: schedule daily reminder (re-armed on boot and time-zone change), update widget
+  doc: 32_svc-repo
+  parents:
+  - A004-EVT-SCR13-02
+  - A004-EVT-SCR13-07
+  children:
+  - A004-REPO-SETTINGS-R
+  - A004-REPO-ENTRY-R
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-SVC-09
+  type: SVC
+  name: PurchaseService
+  does: buy/restore remove_ads_lifetime via IF-BILLING, cache entitlement; hidden when age_group=u13 (RULE-11)
+  doc: 32_svc-repo
+  parents:
+  - A004-EVT-SCR13-04
+  - A004-EVT-SCR15-01
+  children:
+  - A004-REPO-ENTITLEMENT-R
+  - A004-REPO-ENTITLEMENT-W
+  - A004-REPO-SETTINGS-R
+  - A004-IF-BILLING
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-SVC-10
+  type: SVC
+  name: AdService (gss_core)
+  does: load/show per RULE-04..06; ExportService passes last entry mood (no interstitial after mood 1-2); caps 1/5 min and 3/day in ad_frequency; NPA/child flags; holdout FN-21
+  doc: 32_svc-repo
+  parents:
+  - A004-EVT-SCR16-01
+  - A004-FN-21
+  children:
+  - A004-REPO-ENTITLEMENT-R
+  - A004-REPO-SETTINGS-R
+  - A004-REPO-SETTINGS-W
+  - A004-IF-ADMOB
+  - A004-IF-RC
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-SVC-11
+  type: SVC
+  name: BackupService
+  does: password export/import of TBL-01..08 + media (AES-GCM, Argon2id m=64 MiB t=3 p=1, password >= 8 chars); import replaces after confirm; consent, age, holdout, PIN never restored (asked again); temp files deleted after
+    share
+  doc: 32_svc-repo
+  parents:
+  - A004-EVT-SCR17-01
+  - A004-EVT-SCR17-02
+  children:
+  - A004-REPO-ENTRY-R
+  - A004-REPO-ENTRY-W
+  - A004-REPO-PROFILE-R
+  - A004-REPO-PROFILE-W
+  - A004-REPO-TEMPLATE-R
+  - A004-REPO-TEMPLATE-W
+  - A004-REPO-SETTINGS-R
+  - A004-REPO-SETTINGS-W
+  - A004-IF-BACKUP
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-SVC-12
+  type: SVC
+  name: PrivacyService (gss_core)
+  does: age group (store signal, else birth year), UMP, GPC/Do-not-sell; ads and analytics SDKs start only after age + consent known (analytics consent mode default denied)
+  doc: 32_svc-repo
+  parents:
+  - A004-EVT-SCR02-01
+  - A004-EVT-SCR02-02
+  - A004-EVT-SCR03-01
+  - A004-EVT-SCR13-03
+  - A004-EVT-SCR13-05
+  children:
+  - A004-REPO-SETTINGS-R
+  - A004-REPO-SETTINGS-W
+  - A004-IF-UMP
+  - A004-IF-AGE
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-SVC-13
+  type: SVC
+  name: AnalyticsService (gss_core)
+  does: 'gss_* events, no content (RULE-07), off under 13; Crashlytics: no custom keys with content, exception messages scrubbed of SQL, paths and user text'
+  doc: 32_svc-repo
+  parents:
+  - A004-EVT-SCR06-02
+  children:
+  - A004-REPO-SETTINGS-R
+  - A004-IF-ANALYTICS
+  - A004-IF-CRASH
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-REPO-ENTRY-R
+  type: REPO
+  name: Entry aggregate read (entry, media_item, tag, entry_tag)
+  doc: 32_svc-repo
+  parents:
+  - A004-SVC-02
+  - A004-SVC-05
+  - A004-SVC-06
+  - A004-SVC-08
+  - A004-SVC-11
+  children:
+  - A004-TBL-01
+  - A004-TBL-02
+  - A004-TBL-03
+  - A004-TBL-04
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-REPO-ENTRY-W
+  type: REPO
+  name: Entry aggregate write
+  doc: 32_svc-repo
+  parents:
+  - A004-SVC-02
+  - A004-SVC-03
+  - A004-SVC-11
+  children:
+  - A004-TBL-01
+  - A004-TBL-02
+  - A004-TBL-03
+  - A004-TBL-04
+  - A004-TBL-FILE-01
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-REPO-TEMPLATE-R
+  type: REPO
+  name: Template catalogue (bundled JSON) + unlock state
+  doc: 32_svc-repo
+  parents:
+  - A004-SVC-04
+  - A004-SVC-11
+  children:
+  - A004-TBL-05
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-REPO-TEMPLATE-W
+  type: REPO
+  name: Unlock state write
+  doc: 32_svc-repo
+  parents:
+  - A004-SVC-04
+  - A004-SVC-11
+  children:
+  - A004-TBL-05
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-REPO-PROFILE-R
+  type: REPO
+  name: Profile read
+  doc: 32_svc-repo
+  parents:
+  - A004-SVC-01
+  - A004-SVC-11
+  children:
+  - A004-TBL-06
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-REPO-PROFILE-W
+  type: REPO
+  name: Profile write
+  doc: 32_svc-repo
+  parents:
+  - A004-SVC-01
+  - A004-SVC-11
+  children:
+  - A004-TBL-06
+  - A004-TBL-FILE-01
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-REPO-SETTINGS-R
+  type: REPO
+  name: Settings read
+  doc: 32_svc-repo
+  parents:
+  - A004-SVC-07
+  - A004-SVC-08
+  - A004-SVC-09
+  - A004-SVC-10
+  - A004-SVC-11
+  - A004-SVC-12
+  - A004-SVC-13
+  children:
+  - A004-TBL-07
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-REPO-SETTINGS-W
+  type: REPO
+  name: Settings write
+  doc: 32_svc-repo
+  parents:
+  - A004-SVC-01
+  - A004-SVC-07
+  - A004-SVC-10
+  - A004-SVC-11
+  - A004-SVC-12
+  children:
+  - A004-TBL-07
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-REPO-ENTITLEMENT-R
+  type: REPO
+  name: Entitlement cache read
+  doc: 32_svc-repo
+  parents:
+  - A004-SVC-09
+  - A004-SVC-10
+  children:
+  - A004-TBL-08
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-REPO-ENTITLEMENT-W
+  type: REPO
+  name: Entitlement cache write
+  doc: 32_svc-repo
+  parents:
+  - A004-SVC-09
+  children:
+  - A004-TBL-08
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-IF-REVIEW
+  type: IF
+  name: Play In-App Review API
+  doc: 33_interfaces
+  parents:
+  - A004-FN-22
+  - A004-SVC-06
+  - A004-EVT-SCR21-01
+  children: []
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-AC-FN12-04
+  type: AC
+  given: Age group is under 13
+  when: User opens Settings or a locked frame pack
+  then: No Remove ads row, no purchase button and SCR-15 cannot be opened (RULE-11)
+  doc: 25_acceptance-criteria
+  cr: A004-CR-004
+  parents:
+  - A004-FN-12
+  children: []
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-TBL-01
+  type: TBL
+  name: entry
+  columns: id TEXT PK (UUIDv7), created_at, local_date, mode CODE-MODE, mood INT 1-5, body TEXT, layout_id, frame_id, colour, sticker_json, deleted_at NULL, updated_at
+  indexes: idx(local_date), idx(deleted_at)
+  storage: DB (SQLCipher)
+  retention: Trash 30 days then purge
+  owner: user (on device)
+  doc: 35_table-definitions
+  parents:
+  - A004-REPO-ENTRY-R
+  - A004-REPO-ENTRY-W
+  children:
+  - A004-CODE-MODE
+  - A004-CODE-MOOD
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-TBL-02
+  type: TBL
+  name: media_item
+  columns: id PK, entry_id FK, kind CODE-MEDIA, file_name, duration_ms, bytes, slot
+  indexes: idx(entry_id)
+  storage: DB
+  retention: With entry
+  owner: user (on device)
+  doc: 35_table-definitions
+  parents:
+  - A004-REPO-ENTRY-R
+  - A004-REPO-ENTRY-W
+  children:
+  - A004-CODE-MEDIA
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-TBL-03
+  type: TBL
+  name: tag
+  columns: id PK, name UNIQUE
+  indexes: unique(name)
+  storage: DB
+  retention: Hidden when unused
+  owner: user (on device)
+  doc: 35_table-definitions
+  parents:
+  - A004-REPO-ENTRY-R
+  - A004-REPO-ENTRY-W
+  children: []
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-TBL-04
+  type: TBL
+  name: entry_tag
+  columns: entry_id, tag_id PK(both)
+  indexes: idx(tag_id)
+  storage: DB
+  retention: With entry
+  owner: user (on device)
+  doc: 35_table-definitions
+  parents:
+  - A004-REPO-ENTRY-R
+  - A004-REPO-ENTRY-W
+  children: []
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-TBL-05
+  type: TBL
+  name: template_state
+  columns: template_id PK, pack_id, unlocked_at, source CODE-UNLOCK
+  indexes: —
+  storage: DB
+  retention: Until uninstall
+  owner: user (on device)
+  doc: 35_table-definitions
+  parents:
+  - A004-REPO-TEMPLATE-R
+  - A004-REPO-TEMPLATE-W
+  children:
+  - A004-CODE-UNLOCK
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-TBL-06
+  type: TBL
+  name: profile
+  columns: id=1, display_name, avatar_kind CODE-AVATAR, avatar_ref, main_mode
+  indexes: —
+  storage: DB
+  retention: Until uninstall
+  owner: user (on device)
+  doc: 35_table-definitions
+  parents:
+  - A004-REPO-PROFILE-R
+  - A004-REPO-PROFILE-W
+  children:
+  - A004-CODE-MODE
+  - A004-CODE-AVATAR
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-TBL-07
+  type: TBL
+  name: settings
+  columns: key PK, value (lock_enabled, pin_hash, pin_fail_count, lockout_until, reminder_time, age_group, consent_state, us_opt_out, holdout_cohort, ad_last_interstitial_at, ad_interstitials_today, schema_version)
+  indexes: —
+  storage: DB
+  retention: Until uninstall
+  owner: user (on device)
+  doc: 35_table-definitions
+  parents:
+  - A004-REPO-SETTINGS-R
+  - A004-REPO-SETTINGS-W
+  children:
+  - A004-CODE-AGE
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-TBL-08
+  type: TBL
+  name: entitlement
+  columns: sku PK, state, purchase_token_hash, verified_at
+  indexes: —
+  storage: DB
+  retention: Re-checked with Play on start
+  owner: user (on device)
+  doc: 35_table-definitions
+  parents:
+  - A004-REPO-ENTITLEMENT-R
+  - A004-REPO-ENTITLEMENT-W
+  children: []
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-TBL-FILE-01
+  type: TBL
+  name: media files (app-private, AES-GCM, not in device gallery)
+  storage: files/media/
+  retention: with entry
+  owner: user
+  doc: 35_table-definitions
+  parents:
+  - A004-REPO-ENTRY-W
+  - A004-REPO-PROFILE-W
+  children: []
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-CODE-MODE
+  type: CODE
+  name: MODE
+  values: work, personal
+  doc: 36_code-definitions
+  parents:
+  - A004-TBL-01
+  - A004-TBL-06
+  children: []
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-CODE-MOOD
+  type: CODE
+  name: MOOD
+  values: 1 Rough/Drained, 2 Low/Stuck, 3 Okay/Steady, 4 Good/Productive, 5 Great/Great (RULE-01)
+  doc: 36_code-definitions
+  parents:
+  - A004-TBL-01
+  children: []
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-CODE-MEDIA
+  type: CODE
+  name: MEDIA
+  values: photo, scan, voice
+  doc: 36_code-definitions
+  parents:
+  - A004-TBL-02
+  children: []
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-CODE-AVATAR
+  type: CODE
+  name: AVATAR
+  values: own_photo, system
+  doc: 36_code-definitions
+  parents:
+  - A004-TBL-06
+  children: []
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-CODE-UNLOCK
+  type: CODE
+  name: UNLOCK
+  values: bundled, rewarded, purchase
+  doc: 36_code-definitions
+  parents:
+  - A004-TBL-05
+  children: []
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-CODE-AGE
+  type: CODE
+  name: AGE
+  values: u13, 13_15, 16_17, 18p (LEG-001)
+  doc: 36_code-definitions
+  parents:
+  - A004-TBL-07
+  children: []
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-MSG-E-01
+  type: MSG
+  text_en: Wrong PIN. Try again.
+  doc: 37_messages
+  parents:
+  - A004-EVT-SCR01-02
+  children: []
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-MSG-V-01
+  type: MSG
+  text_en: Pick a mood to save.
+  doc: 37_messages
+  parents:
+  - A004-EVT-SCR06-02
+  children: []
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-MSG-I-01
+  type: MSG
+  text_en: 3-minute limit reached.
+  doc: 37_messages
+  parents:
+  - A004-EVT-SCR08-01
+  children: []
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-MSG-I-02
+  type: MSG
+  text_en: Microphone access lets you add voice notes. You can still type.
+  doc: 37_messages
+  parents:
+  - A004-EVT-SCR06-03
+  children: []
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-MSG-E-03
+  type: MSG
+  text_en: Up to 6 photos per page.
+  doc: 37_messages
+  parents:
+  - A004-EVT-SCR06-04
+  children: []
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-MSG-E-04
+  type: MSG
+  text_en: Scanner isn't available on this device. Add a photo instead.
+  doc: 37_messages
+  parents:
+  - A004-EVT-SCR06-05
+  children: []
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-MSG-E-05
+  type: MSG
+  text_en: Couldn't create the image. Try again.
+  doc: 37_messages
+  parents:
+  - A004-EVT-SCR09-01
+  children: []
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-MSG-W-02
+  type: MSG
+  text_en: Discard this page? Your changes will be lost.
+  doc: 37_messages
+  parents:
+  - A004-EVT-SCR06-07
+  children: []
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-MSG-W-03
+  type: MSG
+  text_en: Move this page to Trash? You can restore it for 30 days.
+  doc: 37_messages
+  parents:
+  - A004-EVT-SCR09-02
+  - A004-EVT-SCR19-02
+  children: []
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-MSG-I-03
+  type: MSG
+  text_en: Purchases restored.
+  doc: 37_messages
+  parents:
+  - A004-EVT-SCR13-04
+  children: []
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-MSG-I-04
+  type: MSG
+  text_en: No ad available right now. Try again later.
+  doc: 37_messages
+  parents:
+  - A004-EVT-SCR16-01
+  children: []
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-MSG-E-06
+  type: MSG
+  text_en: Purchase didn't go through. You weren't charged.
+  doc: 37_messages
+  parents:
+  - A004-EVT-SCR15-01
+  children: []
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-MSG-E-07
+  type: MSG
+  text_en: Couldn't create the backup file. Try again.
+  doc: 37_messages
+  parents:
+  - A004-EVT-SCR17-01
+  children: []
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-MSG-E-08
+  type: MSG
+  text_en: Wrong password or damaged file. Nothing was changed.
+  doc: 37_messages
+  parents:
+  - A004-EVT-SCR17-02
+  children: []
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-MSG-E-09
+  type: MSG
+  text_en: We couldn't finish updating your journal. Your pages are untouched. Export a backup, then contact us.
+  doc: 37_messages
+  parents:
+  - A004-FN-20
+  children: []
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-MSG-I-05
+  type: MSG
+  text_en: Time for today's page
+  doc: 37_messages
+  parents:
+  - A004-FN-11
+  children: []
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-MSG-E-10
+  type: MSG
+  text_en: Too many tries. Try again in {seconds} seconds.
+  doc: 37_messages
+  parents:
+  - A004-EVT-SCR01-03
+  children: []
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-MSG-I-06
+  type: MSG
+  text_en: Ads here won't use your personal info.
+  doc: 37_messages
+  parents:
+  - A004-EVT-SCR13-05
+  children: []
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-MSG-I-07
+  type: MSG
+  text_en: Turn on notifications in Settings to get reminders.
+  doc: 37_messages
+  parents:
+  - A004-EVT-SCR13-07
+  children: []
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-MSG-I-08
+  type: MSG
+  text_en: No purchases to restore.
+  doc: 37_messages
+  parents:
+  - A004-EVT-SCR13-04
+  children: []
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-MSG-I-09
+  type: MSG
+  text_en: Your purchase is pending. It will unlock when payment completes.
+  doc: 37_messages
+  parents:
+  - A004-EVT-SCR15-01
+  children: []
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-MSG-W-04
+  type: MSG
+  text_en: Importing replaces everything in Pagebloom on this phone. Continue?
+  doc: 37_messages
+  parents:
+  - A004-EVT-SCR17-02
+  children: []
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-MSG-V-02
+  type: MSG
+  text_en: Use at least 8 characters.
+  doc: 37_messages
+  parents:
+  - A004-EVT-SCR17-01
+  children: []
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-EVT-SCR01-01
+  type: EVT
+  name: Unlock with biometric
+  trigger: Screen shown
+  svc: SVC-07
+  msg: ''
+  next: '05'
+  local_only: true
+  doc: 31_events
+  rationale:
+    W1: Fast private unlock
+    W2: Unlock with biometric
+    W3: Users on SCR-01
+    W6: Screen shown
+    W8: Standard control for this action
+    W10: PIN-only users wait longer
+    H1: Calls SVC-07; next 05
+    H5: AC FN10-01
+  parents:
+  - A004-SCR-01
+  children:
+  - A004-SVC-07
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-EVT-SCR01-02
+  type: EVT
+  name: Enter PIN
+  trigger: 4-6 digits typed
+  svc: SVC-07
+  msg: MSG-E-01
+  next: '05'
+  local_only: true
+  doc: 31_events
+  rationale:
+    W1: Fallback when biometric fails
+    W2: Enter PIN
+    W3: Users on SCR-01
+    W6: 4-6 digits typed
+    W8: Standard control for this action
+    W10: Locked out when biometric unavailable
+    H1: Calls SVC-07; next 05
+    H5: AC FN10-01
+  parents:
+  - A004-SCR-01
+  children:
+  - A004-SVC-07
+  - A004-MSG-E-01
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-EVT-SCR01-03
+  type: EVT
+  name: Lockout after 5 wrong PINs
+  trigger: 6th attempt within lockout
+  svc: SVC-07
+  msg: MSG-E-10
+  next: —
+  local_only: true
+  doc: 31_events
+  rationale:
+    W1: Slow down guessing without deleting data
+    W2: Lockout after 5 wrong PINs
+    W3: Users on SCR-01
+    W6: 6th attempt within lockout
+    W8: Standard control for this action
+    W10: Brute force on a lost phone
+    H1: Calls SVC-07; next —
+    H5: AC FN10-02
+  parents:
+  - A004-SCR-01
+  children:
+  - A004-SVC-07
+  - A004-MSG-E-10
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-EVT-SCR02-01
+  type: EVT
+  name: Read store age signal
+  trigger: Screen opened
+  svc: SVC-12
+  msg: ''
+  next: '03'
+  local_only: true
+  doc: 31_events
+  rationale:
+    W1: Use store signal first (LEG-001)
+    W2: Read store age signal
+    W3: Users on SCR-02
+    W6: Screen opened
+    W8: Standard control for this action
+    W10: Asking every user their age
+    H1: Calls SVC-12; next 03
+    H5: AC FN19-02
+  parents:
+  - A004-SCR-02
+  children:
+  - A004-SVC-12
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-EVT-SCR02-02
+  type: EVT
+  name: Enter birth year
+  trigger: No signal; year picked
+  svc: SVC-12
+  msg: ''
+  next: '03'
+  local_only: true
+  doc: 31_events
+  rationale:
+    W1: Fallback self-declared age, 4 groups
+    W2: Enter birth year
+    W3: Users on SCR-02
+    W6: No signal; year picked
+    W8: Standard control for this action
+    W10: Unknown age, unsafe ads
+    H1: Calls SVC-12; next 03
+    H5: AC FN19-04
+  parents:
+  - A004-SCR-02
+  children:
+  - A004-SVC-12
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-EVT-SCR03-01
+  type: EVT
+  name: Consent result
+  trigger: UMP form closed or not required
+  svc: SVC-12
+  msg: ''
+  next: '04'
+  local_only: true
+  doc: 31_events
+  rationale:
+    W1: Start ads/analytics only after age + consent known
+    W2: Consent result
+    W3: Users on SCR-03
+    W6: UMP form closed or not required
+    W8: Standard control for this action
+    W10: SDK runs before consent (LEG-003)
+    H1: Calls SVC-12; next 04
+    H5: AC FN19-01
+  parents:
+  - A004-SCR-03
+  children:
+  - A004-SVC-12
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-EVT-SCR04-01
+  type: EVT
+  name: Pick mode
+  trigger: Tap Work or Personal
+  svc: SVC-01
+  msg: ''
+  next: '04'
+  local_only: true
+  doc: 31_events
+  rationale:
+    W1: Mode drives templates
+    W2: Pick mode
+    W3: Users on SCR-04
+    W6: Tap Work or Personal
+    W8: Standard control for this action
+    W10: Wrong defaults everywhere
+    H1: Calls SVC-01; next 04
+    H5: AC FN19-01
+  parents:
+  - A004-SCR-04
+  children:
+  - A004-SVC-01
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-EVT-SCR04-02
+  type: EVT
+  name: Save profile
+  trigger: Tap Continue
+  svc: SVC-01
+  msg: ''
+  next: '05'
+  local_only: true
+  doc: 31_events
+  rationale:
+    W1: Personal feel on day 1
+    W2: Save profile
+    W3: Users on SCR-04
+    W6: Tap Continue
+    W8: Standard control for this action
+    W10: Anonymous diary, weaker D1
+    H1: Calls SVC-01; next 05
+    H5: AC FN08-01
+  parents:
+  - A004-SCR-04
+  children:
+  - A004-SVC-01
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-EVT-SCR04-03
+  type: EVT
+  name: Skip
+  trigger: Tap Skip
+  svc: SVC-01
+  msg: ''
+  next: '05'
+  local_only: true
+  doc: 31_events
+  rationale:
+    W1: No forced setup (< 60 s to value)
+    W2: Skip
+    W3: Users on SCR-04
+    W6: Tap Skip
+    W8: Standard control for this action
+    W10: Drop-off in onboarding
+    H1: Calls SVC-01; next 05
+    H5: AC FN08-02
+  parents:
+  - A004-SCR-04
+  children:
+  - A004-SVC-01
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-EVT-SCR05-01
+  type: EVT
+  name: New page
+  trigger: Tap +
+  svc: —
+  msg: ''
+  next: '06'
+  local_only: true
+  doc: 31_events
+  rationale:
+    W1: Start the core action
+    W2: New page
+    W3: Users on SCR-05
+    W6: Tap +
+    W8: Standard control for this action
+    W10: No entry point
+    H1: Calls —; next 06
+    H5: AC FN01-01
+  parents:
+  - A004-SCR-05
+  children: []
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-EVT-SCR05-02
+  type: EVT
+  name: Open entry
+  trigger: Tap entry card
+  svc: —
+  msg: ''
+  next: 09
+  local_only: true
+  doc: 31_events
+  rationale:
+    W1: Re-read today's page
+    W2: Open entry
+    W3: Users on SCR-05
+    W6: Tap entry card
+    W8: Standard control for this action
+    W10: Can't reopen
+    H1: Calls —; next 09
+    H5: AC FN09-01
+  parents:
+  - A004-SCR-05
+  children: []
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-EVT-SCR06-01
+  type: EVT
+  name: Pick mood
+  trigger: Tap 1 of 5 moods
+  svc: —
+  msg: ''
+  next: —
+  local_only: true
+  doc: 31_events
+  rationale:
+    W1: Minimum valid entry
+    W2: Pick mood
+    W3: Users on SCR-06
+    W6: Tap 1 of 5 moods
+    W8: Standard control for this action
+    W10: Save impossible
+    H1: Calls —; next —
+    H5: AC FN01-01
+  parents:
+  - A004-SCR-06
+  children: []
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-EVT-SCR06-02
+  type: EVT
+  name: Save
+  trigger: Tap Save
+  svc: SVC-02
+  msg: MSG-V-01
+  next: '05'
+  local_only: true
+  doc: 31_events
+  rationale:
+    W1: Persist the page
+    W2: Save
+    W3: Users on SCR-06
+    W6: Tap Save
+    W8: Standard control for this action
+    W10: Content lost
+    H1: Calls SVC-02; next 05
+    H5: AC FN01-01
+  parents:
+  - A004-SCR-06
+  children:
+  - A004-SVC-02
+  - A004-MSG-V-01
+  - A004-SVC-13
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-EVT-SCR06-08
+  type: EVT
+  name: Rating check after save
+  trigger: Save succeeded
+  svc: SVC-06
+  msg: ''
+  next: '21'
+  local_only: true
+  doc: 31_events
+  rationale:
+    W1: Ask happy users to rate (BR-02)
+    W2: Rating check after save
+    W3: Users on SCR-06
+    W6: Save succeeded
+    W8: Standard control for this action
+    W10: No rating prompt
+    H1: Calls SVC-06; next 21
+    H5: AC FN22-01
+  parents:
+  - A004-SCR-06
+  children:
+  - A004-SVC-06
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-EVT-SCR06-03
+  type: EVT
+  name: Add voice
+  trigger: Tap Voice
+  svc: SVC-03
+  msg: MSG-I-02
+  next: 08
+  local_only: true
+  doc: 31_events
+  rationale:
+    W1: Voice capture
+    W2: Add voice
+    W3: Users on SCR-06
+    W6: Tap Voice
+    W8: Standard control for this action
+    W10: Feature unreachable
+    H1: Calls SVC-03; next 08
+    H5: AC FN02-01
+  parents:
+  - A004-SCR-06
+  children:
+  - A004-SVC-03
+  - A004-MSG-I-02
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-EVT-SCR06-04
+  type: EVT
+  name: Add photo
+  trigger: Tap Photo
+  svc: SVC-03
+  msg: MSG-E-03
+  next: —
+  local_only: true
+  doc: 31_events
+  rationale:
+    W1: Photo via Photo Picker or camera intent
+    W2: Add photo
+    W3: Users on SCR-06
+    W6: Tap Photo
+    W8: Standard control for this action
+    W10: Photos unreachable
+    H1: Calls SVC-03; next —
+    H5: AC FN04-01
+  parents:
+  - A004-SCR-06
+  children:
+  - A004-SVC-03
+  - A004-MSG-E-03
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-EVT-SCR06-05
+  type: EVT
+  name: Scan paper page
+  trigger: Tap Scan
+  svc: SVC-03
+  msg: MSG-E-04
+  next: —
+  local_only: true
+  doc: 31_events
+  rationale:
+    W1: Scan handwritten page (IF-MLKIT)
+    W2: Scan paper page
+    W3: Users on SCR-06
+    W6: Tap Scan
+    W8: Standard control for this action
+    W10: Scan unreachable
+    H1: Calls SVC-03; next —
+    H5: AC FN03-01
+  parents:
+  - A004-SCR-06
+  children:
+  - A004-SVC-03
+  - A004-MSG-E-04
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-EVT-SCR06-06
+  type: EVT
+  name: Change layout
+  trigger: Tap Layout
+  svc: —
+  msg: ''
+  next: '07'
+  local_only: true
+  doc: 31_events
+  rationale:
+    W1: Open picker
+    W2: Change layout
+    W3: Users on SCR-06
+    W6: Tap Layout
+    W8: Standard control for this action
+    W10: Frames unreachable
+    H1: Calls —; next 07
+    H5: AC FN05-01
+  parents:
+  - A004-SCR-06
+  children: []
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-EVT-SCR06-07
+  type: EVT
+  name: Discard draft
+  trigger: Back with unsaved changes
+  svc: SVC-02
+  msg: MSG-W-02
+  next: prev
+  local_only: true
+  doc: 31_events
+  rationale:
+    W1: Avoid accidental loss
+    W2: Discard draft
+    W3: Users on SCR-06
+    W6: Back with unsaved changes
+    W8: Standard control for this action
+    W10: Silent data loss
+    H1: Calls SVC-02; next prev
+    H5: AC FN01-02
+  parents:
+  - A004-SCR-06
+  children:
+  - A004-SVC-02
+  - A004-MSG-W-02
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-EVT-SCR07-01
+  type: EVT
+  name: Apply layout/frame
+  trigger: Tap item
+  svc: SVC-04
+  msg: ''
+  next: '06'
+  local_only: true
+  doc: 31_events
+  rationale:
+    W1: Restyle page
+    W2: Apply layout/frame
+    W3: Users on SCR-07
+    W6: Tap item
+    W8: Standard control for this action
+    W10: No restyle
+    H1: Calls SVC-04; next 06
+    H5: AC FN06-01
+  parents:
+  - A004-SCR-07
+  children:
+  - A004-SVC-04
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-EVT-SCR07-02
+  type: EVT
+  name: Unlock pack
+  trigger: Tap locked pack
+  svc: —
+  msg: ''
+  next: '16'
+  local_only: true
+  doc: 31_events
+  rationale:
+    W1: Rewarded unlock path
+    W2: Unlock pack
+    W3: Users on SCR-07
+    W6: Tap locked pack
+    W8: Standard control for this action
+    W10: Packs never unlock
+    H1: Calls —; next 16
+    H5: AC FN13-01
+  parents:
+  - A004-SCR-07
+  children: []
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-EVT-SCR08-01
+  type: EVT
+  name: Record
+  trigger: Hold button
+  svc: SVC-03
+  msg: MSG-I-01
+  next: —
+  local_only: true
+  doc: 31_events
+  rationale:
+    W1: Capture audio
+    W2: Record
+    W3: Users on SCR-08
+    W6: Hold button
+    W8: Standard control for this action
+    W10: No voice
+    H1: Calls SVC-03; next —
+    H5: AC FN02-01
+  parents:
+  - A004-SCR-08
+  children:
+  - A004-SVC-03
+  - A004-MSG-I-01
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-EVT-SCR09-01
+  type: EVT
+  name: Export/share image
+  trigger: Tap Share
+  svc: SVC-05
+  msg: MSG-E-05
+  next: share sheet
+  local_only: true
+  doc: 31_events
+  rationale:
+    W1: Owner scope export
+    W2: Export/share image
+    W3: Users on SCR-09
+    W6: Tap Share
+    W8: Standard control for this action
+    W10: No export
+    H1: Calls SVC-05; next share sheet
+    H5: AC FN07-01
+  parents:
+  - A004-SCR-09
+  children:
+  - A004-SVC-05
+  - A004-MSG-E-05
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-EVT-SCR09-02
+  type: EVT
+  name: Delete page
+  trigger: Tap Delete + confirm
+  svc: SVC-02
+  msg: MSG-W-03
+  next: prev
+  local_only: true
+  doc: 31_events
+  rationale:
+    W1: Move to Trash
+    W2: Delete page
+    W3: Users on SCR-09
+    W6: Tap Delete + confirm
+    W8: Standard control for this action
+    W10: Cannot remove pages
+    H1: Calls SVC-02; next prev
+    H5: AC TR-01
+  parents:
+  - A004-SCR-09
+  children:
+  - A004-SVC-02
+  - A004-MSG-W-03
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-EVT-SCR09-03
+  type: EVT
+  name: Edit
+  trigger: Tap Edit
+  svc: —
+  msg: ''
+  next: '06'
+  local_only: true
+  doc: 31_events
+  rationale:
+    W1: Fix a page
+    W2: Edit
+    W3: Users on SCR-09
+    W6: Tap Edit
+    W8: Standard control for this action
+    W10: Read-only diary
+    H1: Calls —; next 06
+    H5: AC FN01-01
+  parents:
+  - A004-SCR-09
+  children: []
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-EVT-SCR10-01
+  type: EVT
+  name: Search
+  trigger: Type in search
+  svc: SVC-06
+  msg: ''
+  next: —
+  local_only: true
+  doc: 31_events
+  rationale:
+    W1: Find old pages
+    W2: Search
+    W3: Users on SCR-10
+    W6: Type in search
+    W8: Standard control for this action
+    W10: Pages lost in long lists
+    H1: Calls SVC-06; next —
+    H5: AC FN09-03
+  parents:
+  - A004-SCR-10
+  children:
+  - A004-SVC-06
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-EVT-SCR10-02
+  type: EVT
+  name: Filter by tag
+  trigger: Tap tag chip
+  svc: SVC-06
+  msg: ''
+  next: —
+  local_only: true
+  doc: 31_events
+  rationale:
+    W1: Group by topic
+    W2: Filter by tag
+    W3: Users on SCR-10
+    W6: Tap tag chip
+    W8: Standard control for this action
+    W10: Tags useless
+    H1: Calls SVC-06; next —
+    H5: AC FN09-03
+  parents:
+  - A004-SCR-10
+  children:
+  - A004-SVC-06
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-EVT-SCR10-03
+  type: EVT
+  name: Switch to calendar
+  trigger: Tap Calendar segment
+  svc: —
+  msg: ''
+  next: '11'
+  local_only: true
+  doc: 31_events
+  rationale:
+    W1: Month view
+    W2: Switch to calendar
+    W3: Users on SCR-10
+    W6: Tap Calendar segment
+    W8: Standard control for this action
+    W10: Calendar unreachable
+    H1: Calls —; next 11
+    H5: AC FN17-01
+  parents:
+  - A004-SCR-10
+  children: []
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-EVT-SCR11-01
+  type: EVT
+  name: Open day
+  trigger: Tap day
+  svc: —
+  msg: ''
+  next: 09/06
+  local_only: true
+  doc: 31_events
+  rationale:
+    W1: Read or write that day
+    W2: Open day
+    W3: Users on SCR-11
+    W6: Tap day
+    W8: Standard control for this action
+    W10: Calendar is decoration only
+    H1: Calls —; next 09/06
+    H5: AC FN17-02
+  parents:
+  - A004-SCR-11
+  children: []
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-EVT-SCR12-01
+  type: EVT
+  name: Change range
+  trigger: Tap 7 / 30 days
+  svc: SVC-06
+  msg: ''
+  next: —
+  local_only: true
+  doc: 31_events
+  rationale:
+    W1: Short vs month trend
+    W2: Change range
+    W3: Users on SCR-12
+    W6: Tap 7 / 30 days
+    W8: Standard control for this action
+    W10: One fixed view
+    H1: Calls SVC-06; next —
+    H5: AC FN09-02
+  parents:
+  - A004-SCR-12
+  children:
+  - A004-SVC-06
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-EVT-SCR13-01
+  type: EVT
+  name: Toggle lock
+  trigger: Switch Lock
+  svc: SVC-07
+  msg: ''
+  next: 01 setup
+  local_only: true
+  doc: 31_events
+  rationale:
+    W1: Turn privacy on/off
+    W2: Toggle lock
+    W3: Users on SCR-13
+    W6: Switch Lock
+    W8: Standard control for this action
+    W10: Lock unreachable
+    H1: Calls SVC-07; next 01 setup
+    H5: AC FN10-01
+  parents:
+  - A004-SCR-13
+  children:
+  - A004-SVC-07
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-EVT-SCR13-02
+  type: EVT
+  name: Set reminder
+  trigger: Pick time
+  svc: SVC-08
+  msg: ''
+  next: '20'
+  local_only: true
+  doc: 31_events
+  rationale:
+    W1: Daily habit
+    W2: Set reminder
+    W3: Users on SCR-13
+    W6: Pick time
+    W8: Standard control for this action
+    W10: No reminder
+    H1: Calls SVC-08; next 20
+    H5: AC FN11-01
+  parents:
+  - A004-SCR-13
+  children:
+  - A004-SVC-08
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-EVT-SCR13-03
+  type: EVT
+  name: Privacy options
+  trigger: Tap Privacy options
+  svc: SVC-12
+  msg: ''
+  next: '03'
+  local_only: true
+  doc: 31_events
+  rationale:
+    W1: Change consent (LEG-003)
+    W2: Privacy options
+    W3: Users on SCR-13
+    W6: Tap Privacy options
+    W8: Standard control for this action
+    W10: Legal breach
+    H1: Calls SVC-12; next 03
+    H5: AC FN19-03
+  parents:
+  - A004-SCR-13
+  children:
+  - A004-SVC-12
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-EVT-SCR13-04
+  type: EVT
+  name: Restore purchases
+  trigger: Tap Restore
+  svc: SVC-09
+  msg: MSG-I-03
+  next: —
+  local_only: true
+  doc: 31_events
+  rationale:
+    W1: Recover Remove ads
+    W2: Restore purchases
+    W3: Users on SCR-13
+    W6: Tap Restore
+    W8: Standard control for this action
+    W10: Lost purchase
+    H1: Calls SVC-09; next —
+    H5: AC FN12-03
+  parents:
+  - A004-SCR-13
+  children:
+  - A004-SVC-09
+  - A004-MSG-I-03
+  - A004-MSG-I-08
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-EVT-SCR13-05
+  type: EVT
+  name: Do not sell or share my info
+  trigger: Toggle (US or GPC)
+  svc: SVC-12
+  msg: MSG-I-06
+  next: —
+  local_only: true
+  doc: 31_events
+  rationale:
+    W1: US opt-out right (LEG-003)
+    W2: Do not sell or share my info
+    W3: Users on SCR-13
+    W6: Toggle (US or GPC)
+    W8: Standard control for this action
+    W10: Legal breach in US states
+    H1: Calls SVC-12; next —
+    H5: AC FN19-05
+  parents:
+  - A004-SCR-13
+  children:
+  - A004-SVC-12
+  - A004-MSG-I-06
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-EVT-SCR13-06
+  type: EVT
+  name: Open Remove ads
+  trigger: Tap Remove ads row (hidden for under 13)
+  svc: —
+  msg: ''
+  next: '15'
+  local_only: true
+  doc: 31_events
+  rationale:
+    W1: Path to IAP
+    W2: Open Remove ads
+    W3: Users on SCR-13
+    W6: Tap Remove ads row (hidden for under 13)
+    W8: Standard control for this action
+    W10: No purchase path
+    H1: Calls —; next 15
+    H5: AC FN12-04
+  parents:
+  - A004-SCR-13
+  children: []
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-EVT-SCR13-07
+  type: EVT
+  name: Turn on reminder notifications
+  trigger: Notification permission denied
+  svc: SVC-08
+  msg: MSG-I-07
+  next: system settings
+  local_only: true
+  doc: 31_events
+  rationale:
+    W1: Explain and link to settings
+    W2: Turn on reminder notifications
+    W3: Users on SCR-13
+    W6: Notification permission denied
+    W8: Standard control for this action
+    W10: User stuck without reminders
+    H1: Calls SVC-08; next system settings
+    H5: AC FN11-02
+  parents:
+  - A004-SCR-13
+  children:
+  - A004-SVC-08
+  - A004-MSG-I-07
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-EVT-SCR14-01
+  type: EVT
+  name: Pick avatar
+  trigger: Tap avatar
+  svc: SVC-01
+  msg: ''
+  next: —
+  local_only: true
+  doc: 31_events
+  rationale:
+    W1: Own photo or system avatar
+    W2: Pick avatar
+    W3: Users on SCR-14
+    W6: Tap avatar
+    W8: Standard control for this action
+    W10: No personalisation
+    H1: Calls SVC-01; next —
+    H5: AC FN08-02
+  parents:
+  - A004-SCR-14
+  children:
+  - A004-SVC-01
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-EVT-SCR15-01
+  type: EVT
+  name: Buy Remove ads
+  trigger: Tap price button
+  svc: SVC-09
+  msg: MSG-E-06
+  next: prev
+  local_only: true
+  doc: 31_events
+  rationale:
+    W1: One-time IAP (BR-04)
+    W2: Buy Remove ads
+    W3: Users on SCR-15
+    W6: Tap price button
+    W8: Standard control for this action
+    W10: No IAP revenue
+    H1: Calls SVC-09; next prev
+    H5: AC FN12-01
+  parents:
+  - A004-SCR-15
+  children:
+  - A004-SVC-09
+  - A004-MSG-E-06
+  - A004-MSG-I-09
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-EVT-SCR16-01
+  type: EVT
+  name: Watch ad to unlock
+  trigger: Tap Watch
+  svc: SVC-10
+  msg: MSG-I-04
+  next: '07'
+  local_only: true
+  doc: 31_events
+  rationale:
+    W1: Rewarded unlock (BR-04)
+    W2: Watch ad to unlock
+    W3: Users on SCR-16
+    W6: Tap Watch
+    W8: Standard control for this action
+    W10: Packs never unlock
+    H1: Calls SVC-10; next 07
+    H5: AC FN13-01
+  parents:
+  - A004-SCR-16
+  children:
+  - A004-SVC-10
+  - A004-MSG-I-04
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-EVT-SCR16-02
+  type: EVT
+  name: Open Remove ads
+  trigger: Tap Remove ads instead
+  svc: —
+  msg: ''
+  next: '15'
+  local_only: true
+  doc: 31_events
+  rationale:
+    W1: Alternative to watching ads
+    W2: Open Remove ads
+    W3: Users on SCR-16
+    W6: Tap Remove ads instead
+    W8: Standard control for this action
+    W10: No IAP path from packs
+    H1: Calls —; next 15
+    H5: AC FN12-01
+  parents:
+  - A004-SCR-16
+  children: []
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-EVT-SCR17-01
+  type: EVT
+  name: Export backup file
+  trigger: Tap Export + password
+  svc: SVC-11
+  msg: MSG-E-07
+  next: share sheet
+  local_only: true
+  doc: 31_events
+  rationale:
+    W1: Full portable backup
+    W2: Export backup file
+    W3: Users on SCR-17
+    W6: Tap Export + password
+    W8: Standard control for this action
+    W10: Data lost on device change
+    H1: Calls SVC-11; next share sheet
+    H5: AC FN20-01
+  parents:
+  - A004-SCR-17
+  children:
+  - A004-SVC-11
+  - A004-MSG-E-07
+  - A004-MSG-V-02
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-EVT-SCR17-02
+  type: EVT
+  name: Import backup file
+  trigger: Pick file + password, confirm replace
+  svc: SVC-11
+  msg: MSG-W-04
+  next: '05'
+  local_only: true
+  doc: 31_events
+  rationale:
+    W1: Restore on new phone (replaces current data)
+    W2: Import backup file
+    W3: Users on SCR-17
+    W6: Pick file + password, confirm replace
+    W8: Standard control for this action
+    W10: No restore
+    H1: Calls SVC-11; next 05
+    H5: AC FN20-02
+  parents:
+  - A004-SCR-17
+  children:
+  - A004-SVC-11
+  - A004-MSG-W-04
+  - A004-MSG-E-08
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-EVT-SCR19-01
+  type: EVT
+  name: Restore page
+  trigger: Tap Restore
+  svc: SVC-02
+  msg: ''
+  next: —
+  local_only: true
+  doc: 31_events
+  rationale:
+    W1: Undo delete
+    W2: Restore page
+    W3: Users on SCR-19
+    W6: Tap Restore
+    W8: Standard control for this action
+    W10: Permanent mistakes
+    H1: Calls SVC-02; next —
+    H5: AC TR-02
+  parents:
+  - A004-SCR-19
+  children:
+  - A004-SVC-02
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-EVT-SCR19-02
+  type: EVT
+  name: Delete now
+  trigger: Tap Delete now + confirm
+  svc: SVC-02
+  msg: MSG-W-03
+  next: —
+  local_only: true
+  doc: 31_events
+  rationale:
+    W1: User control over data
+    W2: Delete now
+    W3: Users on SCR-19
+    W6: Tap Delete now + confirm
+    W8: Standard control for this action
+    W10: Data kept against will
+    H1: Calls SVC-02; next —
+    H5: AC TR-01
+  parents:
+  - A004-SCR-19
+  children:
+  - A004-SVC-02
+  - A004-MSG-W-03
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-EVT-SCR21-01
+  type: EVT
+  name: Review sheet
+  trigger: Eligibility met (AC FN22-01)
+  svc: IF-REVIEW
+  msg: ''
+  next: prev
+  local_only: true
+  doc: 31_events
+  rationale:
+    W1: Store in-app review
+    W2: Review sheet
+    W3: Users on SCR-21
+    W6: Eligibility met (AC FN22-01)
+    W8: Standard control for this action
+    W10: Rating never asked
+    H1: Calls IF-REVIEW; next prev
+    H5: AC FN22-01
+  parents:
+  - A004-SCR-21
+  children:
+  - A004-IF-REVIEW
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-EVT-SCR22-01
+  type: EVT
+  name: Widget +
+  trigger: Tap +
+  svc: —
+  msg: ''
+  next: 01/06
+  local_only: true
+  doc: 31_events
+  rationale:
+    W1: Start page from home screen
+    W2: Widget +
+    W3: Users on SCR-22
+    W6: Tap +
+    W8: Standard control for this action
+    W10: Widget has no use
+    H1: Calls —; next 01/06
+    H5: AC FN11-03
+  parents:
+  - A004-SCR-22
+  children: []
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-IF-RC
+  type: IF
+  name: Firebase Remote Config (holdout cohort flag)
+  label: NEEDS-CONFIRMATION
+  data: new data row needed
+  doc: 33_interfaces
+  cr: null
+  parents:
+  - A004-FN-21
+  - A004-SVC-10
+  children: []
+  source: P3 basic design 2026-12-11
+- id: A004-BAT-01
+  type: BAT
+  name: App start jobs
+  schedule: Each cold start
+  does: DB migration (NFR-MIG-01), entitlement refresh (IF-BILLING), consent refresh (IF-UMP)
+  error_rerun: Retry next start; migration failure = keep old DB untouched, show MSG-E-09 with Export backup action
+  monitoring: Crashlytics non-fatal + gss_feature_use
+  doc: 34_batches
+  parents:
+  - A004-FN-20
+  children: []
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-BAT-02
+  type: BAT
+  name: Trash purge
+  schedule: Daily WorkManager periodic job, no device constraints
+  does: Delete entries where now - deleted_at > 30 days, and their files
+  error_rerun: Idempotent; rerun next day
+  monitoring: Crashlytics non-fatal + gss_feature_use
+  doc: 34_batches
+  parents:
+  - A004-FN-01
+  children: []
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-BAT-03
+  type: BAT
+  name: Daily reminder
+  schedule: AlarmManager inexact at reminder_time; re-armed on BOOT_COMPLETED and TIMEZONE_CHANGED
+  does: Post notification if no entry today (fixed text, RULE-07)
+  error_rerun: Missed alarm skipped; never stacked
+  monitoring: Crashlytics non-fatal + gss_feature_use
+  doc: 34_batches
+  parents:
+  - A004-FN-11
+  children: []
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-BAT-04
+  type: BAT
+  name: Widget refresh
+  schedule: On entry save; WorkManager one-off at next local midnight
+  does: Update streak count
+  error_rerun: Next save refreshes
+  monitoring: Crashlytics non-fatal + gss_feature_use
+  doc: 34_batches
+  parents:
+  - A004-FN-11
+  children: []
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-AD-01
+  type: AD
+  unit: A004_native_history
+  format: native
+  rule: max 1 per 8 items, labelled Ad (RULE-06)
+  doc: 42_ad-placement-map
+  rationale:
+    W1: Ad revenue BR-04 at a natural break
+    W2: max 1 per 8 items, labelled Ad (RULE-06)
+    W3: Users without Remove ads, not in holdout (FN-21)
+    W6: SCR-10
+    W8: native chosen per GSS-10
+    W10: Revenue model has no inventory on this screen
+    H1: Consent/age/no-fill/offline behaviour in P4 ad map
+    H5: fill_by_placement, D1 vs holdout (BR-05)
+  parents:
+  - A004-SCR-10
+  children:
+  - A004-IF-ADMOB
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-AD-02
+  type: AD
+  unit: A004_banner_stats
+  format: banner
+  rule: 50 dp inside scroll, below charts
+  doc: 42_ad-placement-map
+  rationale:
+    W1: Ad revenue BR-04 at a natural break
+    W2: 50 dp inside scroll, below charts
+    W3: Users without Remove ads, not in holdout (FN-21)
+    W6: SCR-12
+    W8: banner chosen per GSS-10
+    W10: Revenue model has no inventory on this screen
+    H1: Consent/age/no-fill/offline behaviour in P4 ad map
+    H5: fill_by_placement, D1 vs holdout (BR-05)
+  parents:
+  - A004-SCR-12
+  children:
+  - A004-IF-ADMOB
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-AD-03
+  type: AD
+  unit: A004_interstitial_export
+  format: interstitial
+  rule: after export success; 1/5 min, 3/day; never after mood 1-2 (RULE-05)
+  doc: 42_ad-placement-map
+  rationale:
+    W1: Ad revenue BR-04 at a natural break
+    W2: after export success; 1/5 min, 3/day; never after mood 1-2 (RULE-05)
+    W3: Users without Remove ads, not in holdout (FN-21)
+    W6: SCR-09
+    W8: interstitial chosen per GSS-10
+    W10: Revenue model has no inventory on this screen
+    H1: Consent/age/no-fill/offline behaviour in P4 ad map
+    H5: fill_by_placement, D1 vs holdout (BR-05)
+  parents:
+  - A004-SCR-09
+  children:
+  - A004-IF-ADMOB
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11
+- id: A004-AD-04
+  type: AD
+  unit: A004_rewarded_framepack
+  format: rewarded
+  rule: user-initiated only (STD-SCR-07)
+  doc: 42_ad-placement-map
+  rationale:
+    W1: Ad revenue BR-04 at a natural break
+    W2: user-initiated only (STD-SCR-07)
+    W3: Users without Remove ads, not in holdout (FN-21)
+    W6: SCR-16
+    W8: rewarded chosen per GSS-10
+    W10: Revenue model has no inventory on this screen
+    H1: Consent/age/no-fill/offline behaviour in P4 ad map
+    H5: fill_by_placement, D1 vs holdout (BR-05)
+  parents:
+  - A004-SCR-16
+  children:
+  - A004-IF-ADMOB
+  label: PROVISIONAL
+  source: P3 basic design 2026-12-11

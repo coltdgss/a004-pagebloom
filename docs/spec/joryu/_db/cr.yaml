@@ -1,1 +1,32 @@
-[]
+- id: A004-CR-004
+  change: 'AC FN20-03 reworded: nothing goes to GSS or ad/analytics partners; system backup only with client-side encryption (ADR-0001 amended); AC FN12-04 added: under 13 the Remove ads row and SCR-15 are hidden (RULE-11)'
+  reason: Independent P3 review findings 1 and 3
+  impact: FN-12, FN-20, ADR-0001
+  size: S
+  requested_by: brain (P3 finding)
+  status: proposed
+  decider: Owner
+- id: A004-CR-001
+  change: Add FN-22 rating prompt (Should, BR-02) using STD-SCR-09
+  reason: BR-02 (rating >= 4.5) had no FN that asks happy users to rate
+  impact: FN-22, SCR-21, AC FN22-01..03
+  size: S
+  requested_by: brain (P3 finding)
+  status: proposed
+  decider: Owner
+- id: A004-CR-002
+  change: 'FN-20 backup: Google Auto Backup holds text/mood DB only (25 MB cap, client-side encrypted, Android 9+); photos and voice only in the password file and device-to-device transfer; add Trash AC TR-01/02'
+  reason: 'Platform facts found in P3: 25 MB Auto Backup quota; Keystore keys don''t travel with backups; requireFlags blocks backup on Android 8.x'
+  impact: FN-20, AC FN20-01..03, SCR-17, SCR-19, BAT-02, ADR-0002
+  size: M
+  requested_by: brain (P3 finding)
+  status: proposed
+  decider: Owner
+- id: A004-CR-003
+  change: 'FN-03 scan via ML Kit Document Scanner: no CAMERA permission; AC FN03-03 becomes ''scanner unavailable -> add photo instead'''
+  reason: Scanner runs in Google Play services with its own camera permission; fewer permissions for a diary app
+  impact: FN-03, AC FN03-02/03, IF-MLKIT, PERM table
+  size: S
+  requested_by: brain (P3 finding)
+  status: proposed
+  decider: Owner

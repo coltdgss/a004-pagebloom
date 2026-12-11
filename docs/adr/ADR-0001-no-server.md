@@ -7,7 +7,7 @@
   1. Local only, with Android Auto Backup and password-protected file export.
   2. Our own cloud sync.
   3. A third-party sync SDK.
-- Decision: Option 1. The app sends no diary content to any GSS or third-party server. Only these leave the device: the ad ID and consent state (AdMob/UMP), purchases (Play Billing), crash reports and gss_* events that carry no content (Firebase).
+- Decision: Option 1. The app sends no diary content to any GSS or third-party server. Only these leave the device: the ad ID and consent state (AdMob/UMP), purchases (Play Billing), crash reports and gss_* events that carry no content (Firebase). The Android system backup also leaves the device: the encrypted DB goes to the user's own Google account, end-to-end encrypted (ADR-0002, CR-002/CR-004).
 - Consequences:
   - Data safety can declare that diary content is not collected.
   - The app has no cross-device sync in the MVP.
