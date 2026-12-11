@@ -1,7 +1,7 @@
 # ADR-0002: Encryption keys and backup
 
 - Date: 2026-12-11
-- Status: Proposed (P-018, CR-002). It is approved at J3.
+- Status: Accepted (J3, A004-DEC-07).
 - Context: Entries are encrypted at rest (NFR-SEC-02). Android Keystore keys never leave the device, so on its own a backed-up encrypted DB cannot be read on a new phone. Google Auto Backup also has these limits:
   - It stores at most 25 MB per app.
   - It can require client-side encryption (end-to-end with the screen lock) via `requireFlags` or `disableIfNoEncryptionCapabilities`.

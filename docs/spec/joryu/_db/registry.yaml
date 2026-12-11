@@ -414,7 +414,7 @@
   - A004-SCR-18
 - id: A004-FN-20
   type: FN
-  name: 'Sao lưu: Auto Backup và xuất/nhập file có mật khẩu'
+  name: 'Backup: password file (full) + Android system backup (text and moods only, Android 9+)'
   moscow: Must
   release: MVP
   label: PROVISIONAL
@@ -626,24 +626,26 @@
   type: AC
   given: Không tìm thấy mép trang
   when: Chụp
-  then: Giữ ảnh gốc và cho kéo 4 góc bằng tay
+  then: Scanner UI lets the user crop manually; the original photo is kept if no edge is found
   label: PROVISIONAL
   source: P2 doc §AC
   doc: 25_acceptance-criteria
   parents:
   - A004-FN-03
   children: []
+  cr: A004-CR-003
 - id: A004-AC-FN03-03
   type: AC
-  given: Quyền camera bị từ chối
-  when: Bấm Photo/Scan
-  then: Cho chọn từ thư viện ảnh bằng Photo Picker, không xin quyền đọc toàn bộ ảnh
+  given: ML Kit scanner unavailable (no Play services module or unsupported device)
+  when: User taps Scan
+  then: MSG-E-04 shown and Photo opens instead; the app never requests CAMERA
   label: PROVISIONAL
   source: P2 doc §AC
   doc: 25_acceptance-criteria
   parents:
   - A004-FN-03
   children: []
+  cr: A004-CR-003
 - id: A004-AC-FN04-01
   type: AC
   given: Trang có khung 3 ô ảnh
@@ -978,13 +980,14 @@
   type: AC
   given: Xuất file sao lưu với mật khẩu
   when: Nhập file đó trên máy mới
-  then: Toàn bộ mục, ảnh, ghi âm trở lại đủ
+  then: All entries, photos, voice notes, profile, unlocks and settings return (except consent, age, PIN; asked again)
   label: PROVISIONAL
   source: P2 doc §AC
   doc: 25_acceptance-criteria
   parents:
   - A004-FN-20
   children: []
+  cr: A004-CR-002
 - id: A004-AC-FN20-02
   type: AC
   given: Sai mật khẩu
@@ -1000,13 +1003,14 @@
   type: AC
   given: Bất kỳ
   when: Kiểm tra luồng mạng khi sao lưu
-  then: Không gửi gì tới server của GSS hay bên thứ ba
+  then: Nothing is sent to GSS, ad or analytics partners; only the Android system backup leaves the device, end-to-end encrypted (ADR-0002)
   label: PROVISIONAL
   source: P2 doc §AC
   doc: 25_acceptance-criteria
   parents:
   - A004-FN-20
   children: []
+  cr: A004-CR-004
 - id: A004-AC-FN11-01
   type: AC
   given: Reminder set for 20:00 and no entry today
@@ -1229,8 +1233,8 @@
   when: Lần mở đầu và Privacy options
   offline: Dùng trạng thái đã lưu; chưa có thì chưa tải QC
   data: DATA-04
-  label: PROVISIONAL
-  source: P2 doc §IF
+  label: CONFIRMED
+  source: P2 doc §IF; approved J3 A004-DEC-07
   doc: 33_interfaces
   parents:
   - A004-FN-19
@@ -1255,8 +1259,8 @@
   when: Tải và hiện QC theo RULE-04..06
   offline: Không chặn luồng, không để khoảng trống
   data: DATA-04
-  label: PROVISIONAL
-  source: P2 doc §IF
+  label: CONFIRMED
+  source: P2 doc §IF; approved J3 A004-DEC-07
   doc: 33_interfaces
   parents:
   - A004-FN-13
@@ -1273,8 +1277,8 @@
   when: Mua và khôi phục Bỏ QC
   offline: Báo lỗi, không đổi trạng thái
   data: Không có dữ liệu mới (Google xử lý thanh toán)
-  label: PROVISIONAL
-  source: P2 doc §IF
+  label: CONFIRMED
+  source: P2 doc §IF; approved J3 A004-DEC-07
   doc: 33_interfaces
   parents:
   - A004-FN-12
@@ -1286,8 +1290,8 @@
   when: Khi app lỗi
   offline: Gửi sau khi có mạng
   data: DATA-05
-  label: PROVISIONAL
-  source: P2 doc §IF
+  label: CONFIRMED
+  source: P2 doc §IF; approved J3 A004-DEC-07
   doc: 33_interfaces
   parents:
   - A004-SVC-13
@@ -1310,8 +1314,8 @@
   when: Khi scan
   offline: Chạy offline; mô-đun tải qua Play
   data: Không rời máy; kiểm lại ở P3
-  label: PROVISIONAL
-  source: P2 doc §IF
+  label: CONFIRMED
+  source: P2 doc §IF; approved J3 A004-DEC-07
   doc: 33_interfaces
   parents:
   - A004-FN-03
@@ -1323,8 +1327,8 @@
   when: Hệ điều hành tự chạy
   offline: —
   data: DATA-06
-  label: PROVISIONAL
-  source: P2 doc §IF
+  label: CONFIRMED
+  source: P2 doc §IF; approved J3 A004-DEC-07
   doc: 33_interfaces
   parents:
   - A004-FN-20
@@ -1336,8 +1340,8 @@
   when: Khi xuất trang
   offline: —
   data: Do người dùng chủ động
-  label: PROVISIONAL
-  source: P2 doc §IF
+  label: CONFIRMED
+  source: P2 doc §IF; approved J3 A004-DEC-07
   doc: 33_interfaces
   parents:
   - A004-FN-07
@@ -1540,8 +1544,8 @@
   - A004-EVT-SCR01-01
   - A004-EVT-SCR01-02
   - A004-EVT-SCR01-03
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-SCR-02
   type: SCR
   name: Age check
@@ -1553,8 +1557,8 @@
   children:
   - A004-EVT-SCR02-01
   - A004-EVT-SCR02-02
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-SCR-03
   type: SCR
   name: Privacy consent
@@ -1565,8 +1569,8 @@
   - A004-FN-19
   children:
   - A004-EVT-SCR03-01
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-SCR-04
   type: SCR
   name: 'Welcome: mode and profile'
@@ -1589,8 +1593,8 @@
   - A004-EVT-SCR04-01
   - A004-EVT-SCR04-02
   - A004-EVT-SCR04-03
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-SCR-05
   type: SCR
   name: Today
@@ -1612,8 +1616,8 @@
   children:
   - A004-EVT-SCR05-01
   - A004-EVT-SCR05-02
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-SCR-06
   type: SCR
   name: Editor
@@ -1644,8 +1648,8 @@
   - A004-EVT-SCR06-05
   - A004-EVT-SCR06-06
   - A004-EVT-SCR06-07
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-SCR-07
   type: SCR
   name: Layout and frame picker
@@ -1667,8 +1671,8 @@
   children:
   - A004-EVT-SCR07-01
   - A004-EVT-SCR07-02
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-SCR-08
   type: SCR
   name: Voice recorder
@@ -1687,8 +1691,8 @@
   - A004-FN-02
   children:
   - A004-EVT-SCR08-01
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-SCR-09
   type: SCR
   name: Page view and export
@@ -1710,8 +1714,8 @@
   - A004-EVT-SCR09-02
   - A004-EVT-SCR09-03
   - A004-AD-03
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-SCR-10
   type: SCR
   name: History
@@ -1733,8 +1737,8 @@
   - A004-EVT-SCR10-02
   - A004-EVT-SCR10-03
   - A004-AD-01
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-SCR-11
   type: SCR
   name: Calendar month
@@ -1753,8 +1757,8 @@
   - A004-FN-17
   children:
   - A004-EVT-SCR11-01
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-SCR-12
   type: SCR
   name: Stats
@@ -1774,8 +1778,8 @@
   children:
   - A004-EVT-SCR12-01
   - A004-AD-02
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-SCR-13
   type: SCR
   name: Settings
@@ -1805,8 +1809,8 @@
   - A004-EVT-SCR13-05
   - A004-EVT-SCR13-06
   - A004-EVT-SCR13-07
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-SCR-14
   type: SCR
   name: Profile and avatar
@@ -1825,8 +1829,8 @@
   - A004-FN-08
   children:
   - A004-EVT-SCR14-01
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-SCR-15
   type: SCR
   name: Remove ads
@@ -1837,8 +1841,8 @@
   - A004-FN-12
   children:
   - A004-EVT-SCR15-01
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-SCR-16
   type: SCR
   name: Unlock frame pack
@@ -1851,8 +1855,8 @@
   - A004-EVT-SCR16-01
   - A004-EVT-SCR16-02
   - A004-AD-04
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-SCR-17
   type: SCR
   name: Backup and restore
@@ -1873,8 +1877,8 @@
   children:
   - A004-EVT-SCR17-01
   - A004-EVT-SCR17-02
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-SCR-18
   type: SCR
   name: Legal and about
@@ -1884,8 +1888,8 @@
   parents:
   - A004-FN-19
   children: []
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-SCR-19
   type: SCR
   name: Trash
@@ -1905,8 +1909,8 @@
   children:
   - A004-EVT-SCR19-01
   - A004-EVT-SCR19-02
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-SCR-20
   type: SCR
   name: Reminder permission pre-prompt
@@ -1916,8 +1920,8 @@
   parents:
   - A004-FN-11
   children: []
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-SCR-21
   type: SCR
   name: Rating prompt
@@ -1928,8 +1932,8 @@
   - A004-FN-22
   children:
   - A004-EVT-SCR21-01
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-SCR-22
   type: SCR
   name: Home-screen widget
@@ -1948,8 +1952,8 @@
   - A004-FN-11
   children:
   - A004-EVT-SCR22-01
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-SVC-01
   type: SVC
   name: OnboardingService
@@ -1964,8 +1968,8 @@
   - A004-REPO-PROFILE-R
   - A004-REPO-PROFILE-W
   - A004-REPO-SETTINGS-W
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-SVC-02
   type: SVC
   name: EntryService
@@ -1980,8 +1984,8 @@
   children:
   - A004-REPO-ENTRY-R
   - A004-REPO-ENTRY-W
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-SVC-03
   type: SVC
   name: MediaService
@@ -1995,8 +1999,8 @@
   children:
   - A004-REPO-ENTRY-W
   - A004-IF-MLKIT
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-SVC-04
   type: SVC
   name: TemplateService
@@ -2007,8 +2011,8 @@
   children:
   - A004-REPO-TEMPLATE-R
   - A004-REPO-TEMPLATE-W
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-SVC-05
   type: SVC
   name: ExportService
@@ -2019,8 +2023,8 @@
   children:
   - A004-REPO-ENTRY-R
   - A004-IF-SHARE
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-SVC-06
   type: SVC
   name: InsightService
@@ -2034,8 +2038,8 @@
   children:
   - A004-REPO-ENTRY-R
   - A004-IF-REVIEW
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-SVC-07
   type: SVC
   name: LockService
@@ -2049,8 +2053,8 @@
   children:
   - A004-REPO-SETTINGS-R
   - A004-REPO-SETTINGS-W
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-SVC-08
   type: SVC
   name: ReminderService
@@ -2062,8 +2066,8 @@
   children:
   - A004-REPO-SETTINGS-R
   - A004-REPO-ENTRY-R
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-SVC-09
   type: SVC
   name: PurchaseService
@@ -2077,8 +2081,8 @@
   - A004-REPO-ENTITLEMENT-W
   - A004-REPO-SETTINGS-R
   - A004-IF-BILLING
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-SVC-10
   type: SVC
   name: AdService (gss_core)
@@ -2093,8 +2097,8 @@
   - A004-REPO-SETTINGS-W
   - A004-IF-ADMOB
   - A004-IF-RC
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-SVC-11
   type: SVC
   name: BackupService
@@ -2114,8 +2118,8 @@
   - A004-REPO-SETTINGS-R
   - A004-REPO-SETTINGS-W
   - A004-IF-BACKUP
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-SVC-12
   type: SVC
   name: PrivacyService (gss_core)
@@ -2132,8 +2136,8 @@
   - A004-REPO-SETTINGS-W
   - A004-IF-UMP
   - A004-IF-AGE
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-SVC-13
   type: SVC
   name: AnalyticsService (gss_core)
@@ -2145,8 +2149,8 @@
   - A004-REPO-SETTINGS-R
   - A004-IF-ANALYTICS
   - A004-IF-CRASH
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-REPO-ENTRY-R
   type: REPO
   name: Entry aggregate read (entry, media_item, tag, entry_tag)
@@ -2162,8 +2166,8 @@
   - A004-TBL-02
   - A004-TBL-03
   - A004-TBL-04
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-REPO-ENTRY-W
   type: REPO
   name: Entry aggregate write
@@ -2178,8 +2182,8 @@
   - A004-TBL-03
   - A004-TBL-04
   - A004-TBL-FILE-01
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-REPO-TEMPLATE-R
   type: REPO
   name: Template catalogue (bundled JSON) + unlock state
@@ -2189,8 +2193,8 @@
   - A004-SVC-11
   children:
   - A004-TBL-05
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-REPO-TEMPLATE-W
   type: REPO
   name: Unlock state write
@@ -2200,8 +2204,8 @@
   - A004-SVC-11
   children:
   - A004-TBL-05
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-REPO-PROFILE-R
   type: REPO
   name: Profile read
@@ -2211,8 +2215,8 @@
   - A004-SVC-11
   children:
   - A004-TBL-06
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-REPO-PROFILE-W
   type: REPO
   name: Profile write
@@ -2223,8 +2227,8 @@
   children:
   - A004-TBL-06
   - A004-TBL-FILE-01
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-REPO-SETTINGS-R
   type: REPO
   name: Settings read
@@ -2239,8 +2243,8 @@
   - A004-SVC-13
   children:
   - A004-TBL-07
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-REPO-SETTINGS-W
   type: REPO
   name: Settings write
@@ -2253,8 +2257,8 @@
   - A004-SVC-12
   children:
   - A004-TBL-07
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-REPO-ENTITLEMENT-R
   type: REPO
   name: Entitlement cache read
@@ -2264,8 +2268,8 @@
   - A004-SVC-10
   children:
   - A004-TBL-08
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-REPO-ENTITLEMENT-W
   type: REPO
   name: Entitlement cache write
@@ -2274,8 +2278,8 @@
   - A004-SVC-09
   children:
   - A004-TBL-08
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-IF-REVIEW
   type: IF
   name: Play In-App Review API
@@ -2285,8 +2289,8 @@
   - A004-SVC-06
   - A004-EVT-SCR21-01
   children: []
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-AC-FN12-04
   type: AC
   given: Age group is under 13
@@ -2314,8 +2318,8 @@
   children:
   - A004-CODE-MODE
   - A004-CODE-MOOD
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-TBL-02
   type: TBL
   name: media_item
@@ -2330,8 +2334,8 @@
   - A004-REPO-ENTRY-W
   children:
   - A004-CODE-MEDIA
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-TBL-03
   type: TBL
   name: tag
@@ -2345,8 +2349,8 @@
   - A004-REPO-ENTRY-R
   - A004-REPO-ENTRY-W
   children: []
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-TBL-04
   type: TBL
   name: entry_tag
@@ -2360,8 +2364,8 @@
   - A004-REPO-ENTRY-R
   - A004-REPO-ENTRY-W
   children: []
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-TBL-05
   type: TBL
   name: template_state
@@ -2376,8 +2380,8 @@
   - A004-REPO-TEMPLATE-W
   children:
   - A004-CODE-UNLOCK
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-TBL-06
   type: TBL
   name: profile
@@ -2393,8 +2397,8 @@
   children:
   - A004-CODE-MODE
   - A004-CODE-AVATAR
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-TBL-07
   type: TBL
   name: settings
@@ -2409,8 +2413,8 @@
   - A004-REPO-SETTINGS-W
   children:
   - A004-CODE-AGE
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-TBL-08
   type: TBL
   name: entitlement
@@ -2424,8 +2428,8 @@
   - A004-REPO-ENTITLEMENT-R
   - A004-REPO-ENTITLEMENT-W
   children: []
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-TBL-FILE-01
   type: TBL
   name: media files (app-private, AES-GCM, not in device gallery)
@@ -2437,8 +2441,8 @@
   - A004-REPO-ENTRY-W
   - A004-REPO-PROFILE-W
   children: []
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-CODE-MODE
   type: CODE
   name: MODE
@@ -2448,8 +2452,8 @@
   - A004-TBL-01
   - A004-TBL-06
   children: []
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-CODE-MOOD
   type: CODE
   name: MOOD
@@ -2458,8 +2462,8 @@
   parents:
   - A004-TBL-01
   children: []
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-CODE-MEDIA
   type: CODE
   name: MEDIA
@@ -2468,8 +2472,8 @@
   parents:
   - A004-TBL-02
   children: []
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-CODE-AVATAR
   type: CODE
   name: AVATAR
@@ -2478,8 +2482,8 @@
   parents:
   - A004-TBL-06
   children: []
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-CODE-UNLOCK
   type: CODE
   name: UNLOCK
@@ -2488,8 +2492,8 @@
   parents:
   - A004-TBL-05
   children: []
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-CODE-AGE
   type: CODE
   name: AGE
@@ -2498,8 +2502,8 @@
   parents:
   - A004-TBL-07
   children: []
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-MSG-E-01
   type: MSG
   text_en: Wrong PIN. Try again.
@@ -2507,8 +2511,8 @@
   parents:
   - A004-EVT-SCR01-02
   children: []
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-MSG-V-01
   type: MSG
   text_en: Pick a mood to save.
@@ -2516,8 +2520,8 @@
   parents:
   - A004-EVT-SCR06-02
   children: []
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-MSG-I-01
   type: MSG
   text_en: 3-minute limit reached.
@@ -2525,8 +2529,8 @@
   parents:
   - A004-EVT-SCR08-01
   children: []
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-MSG-I-02
   type: MSG
   text_en: Microphone access lets you add voice notes. You can still type.
@@ -2534,8 +2538,8 @@
   parents:
   - A004-EVT-SCR06-03
   children: []
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-MSG-E-03
   type: MSG
   text_en: Up to 6 photos per page.
@@ -2543,8 +2547,8 @@
   parents:
   - A004-EVT-SCR06-04
   children: []
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-MSG-E-04
   type: MSG
   text_en: Scanner isn't available on this device. Add a photo instead.
@@ -2552,8 +2556,8 @@
   parents:
   - A004-EVT-SCR06-05
   children: []
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-MSG-E-05
   type: MSG
   text_en: Couldn't create the image. Try again.
@@ -2561,8 +2565,8 @@
   parents:
   - A004-EVT-SCR09-01
   children: []
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-MSG-W-02
   type: MSG
   text_en: Discard this page? Your changes will be lost.
@@ -2570,8 +2574,8 @@
   parents:
   - A004-EVT-SCR06-07
   children: []
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-MSG-W-03
   type: MSG
   text_en: Move this page to Trash? You can restore it for 30 days.
@@ -2580,8 +2584,8 @@
   - A004-EVT-SCR09-02
   - A004-EVT-SCR19-02
   children: []
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-MSG-I-03
   type: MSG
   text_en: Purchases restored.
@@ -2589,8 +2593,8 @@
   parents:
   - A004-EVT-SCR13-04
   children: []
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-MSG-I-04
   type: MSG
   text_en: No ad available right now. Try again later.
@@ -2598,8 +2602,8 @@
   parents:
   - A004-EVT-SCR16-01
   children: []
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-MSG-E-06
   type: MSG
   text_en: Purchase didn't go through. You weren't charged.
@@ -2607,8 +2611,8 @@
   parents:
   - A004-EVT-SCR15-01
   children: []
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-MSG-E-07
   type: MSG
   text_en: Couldn't create the backup file. Try again.
@@ -2616,8 +2620,8 @@
   parents:
   - A004-EVT-SCR17-01
   children: []
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-MSG-E-08
   type: MSG
   text_en: Wrong password or damaged file. Nothing was changed.
@@ -2625,8 +2629,8 @@
   parents:
   - A004-EVT-SCR17-02
   children: []
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-MSG-E-09
   type: MSG
   text_en: We couldn't finish updating your journal. Your pages are untouched. Export a backup, then contact us.
@@ -2634,8 +2638,8 @@
   parents:
   - A004-FN-20
   children: []
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-MSG-I-05
   type: MSG
   text_en: Time for today's page
@@ -2643,8 +2647,8 @@
   parents:
   - A004-FN-11
   children: []
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-MSG-E-10
   type: MSG
   text_en: Too many tries. Try again in {seconds} seconds.
@@ -2652,8 +2656,8 @@
   parents:
   - A004-EVT-SCR01-03
   children: []
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-MSG-I-06
   type: MSG
   text_en: Ads here won't use your personal info.
@@ -2661,8 +2665,8 @@
   parents:
   - A004-EVT-SCR13-05
   children: []
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-MSG-I-07
   type: MSG
   text_en: Turn on notifications in Settings to get reminders.
@@ -2670,8 +2674,8 @@
   parents:
   - A004-EVT-SCR13-07
   children: []
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-MSG-I-08
   type: MSG
   text_en: No purchases to restore.
@@ -2679,8 +2683,8 @@
   parents:
   - A004-EVT-SCR13-04
   children: []
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-MSG-I-09
   type: MSG
   text_en: Your purchase is pending. It will unlock when payment completes.
@@ -2688,8 +2692,8 @@
   parents:
   - A004-EVT-SCR15-01
   children: []
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-MSG-W-04
   type: MSG
   text_en: Importing replaces everything in Pagebloom on this phone. Continue?
@@ -2697,8 +2701,8 @@
   parents:
   - A004-EVT-SCR17-02
   children: []
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-MSG-V-02
   type: MSG
   text_en: Use at least 8 characters.
@@ -2706,8 +2710,8 @@
   parents:
   - A004-EVT-SCR17-01
   children: []
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-EVT-SCR01-01
   type: EVT
   name: Unlock with biometric
@@ -2730,8 +2734,8 @@
   - A004-SCR-01
   children:
   - A004-SVC-07
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-EVT-SCR01-02
   type: EVT
   name: Enter PIN
@@ -2755,8 +2759,8 @@
   children:
   - A004-SVC-07
   - A004-MSG-E-01
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-EVT-SCR01-03
   type: EVT
   name: Lockout after 5 wrong PINs
@@ -2780,8 +2784,8 @@
   children:
   - A004-SVC-07
   - A004-MSG-E-10
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-EVT-SCR02-01
   type: EVT
   name: Read store age signal
@@ -2804,8 +2808,8 @@
   - A004-SCR-02
   children:
   - A004-SVC-12
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-EVT-SCR02-02
   type: EVT
   name: Enter birth year
@@ -2828,8 +2832,8 @@
   - A004-SCR-02
   children:
   - A004-SVC-12
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-EVT-SCR03-01
   type: EVT
   name: Consent result
@@ -2852,8 +2856,8 @@
   - A004-SCR-03
   children:
   - A004-SVC-12
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-EVT-SCR04-01
   type: EVT
   name: Pick mode
@@ -2876,8 +2880,8 @@
   - A004-SCR-04
   children:
   - A004-SVC-01
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-EVT-SCR04-02
   type: EVT
   name: Save profile
@@ -2900,8 +2904,8 @@
   - A004-SCR-04
   children:
   - A004-SVC-01
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-EVT-SCR04-03
   type: EVT
   name: Skip
@@ -2924,8 +2928,8 @@
   - A004-SCR-04
   children:
   - A004-SVC-01
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-EVT-SCR05-01
   type: EVT
   name: New page
@@ -2947,8 +2951,8 @@
   parents:
   - A004-SCR-05
   children: []
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-EVT-SCR05-02
   type: EVT
   name: Open entry
@@ -2970,8 +2974,8 @@
   parents:
   - A004-SCR-05
   children: []
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-EVT-SCR06-01
   type: EVT
   name: Pick mood
@@ -2993,8 +2997,8 @@
   parents:
   - A004-SCR-06
   children: []
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-EVT-SCR06-02
   type: EVT
   name: Save
@@ -3019,8 +3023,8 @@
   - A004-SVC-02
   - A004-MSG-V-01
   - A004-SVC-13
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-EVT-SCR06-08
   type: EVT
   name: Rating check after save
@@ -3043,8 +3047,8 @@
   - A004-SCR-06
   children:
   - A004-SVC-06
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-EVT-SCR06-03
   type: EVT
   name: Add voice
@@ -3068,8 +3072,8 @@
   children:
   - A004-SVC-03
   - A004-MSG-I-02
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-EVT-SCR06-04
   type: EVT
   name: Add photo
@@ -3093,8 +3097,8 @@
   children:
   - A004-SVC-03
   - A004-MSG-E-03
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-EVT-SCR06-05
   type: EVT
   name: Scan paper page
@@ -3118,8 +3122,8 @@
   children:
   - A004-SVC-03
   - A004-MSG-E-04
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-EVT-SCR06-06
   type: EVT
   name: Change layout
@@ -3141,8 +3145,8 @@
   parents:
   - A004-SCR-06
   children: []
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-EVT-SCR06-07
   type: EVT
   name: Discard draft
@@ -3166,8 +3170,8 @@
   children:
   - A004-SVC-02
   - A004-MSG-W-02
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-EVT-SCR07-01
   type: EVT
   name: Apply layout/frame
@@ -3190,8 +3194,8 @@
   - A004-SCR-07
   children:
   - A004-SVC-04
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-EVT-SCR07-02
   type: EVT
   name: Unlock pack
@@ -3213,8 +3217,8 @@
   parents:
   - A004-SCR-07
   children: []
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-EVT-SCR08-01
   type: EVT
   name: Record
@@ -3238,8 +3242,8 @@
   children:
   - A004-SVC-03
   - A004-MSG-I-01
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-EVT-SCR09-01
   type: EVT
   name: Export/share image
@@ -3263,8 +3267,8 @@
   children:
   - A004-SVC-05
   - A004-MSG-E-05
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-EVT-SCR09-02
   type: EVT
   name: Delete page
@@ -3288,8 +3292,8 @@
   children:
   - A004-SVC-02
   - A004-MSG-W-03
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-EVT-SCR09-03
   type: EVT
   name: Edit
@@ -3311,8 +3315,8 @@
   parents:
   - A004-SCR-09
   children: []
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-EVT-SCR10-01
   type: EVT
   name: Search
@@ -3335,8 +3339,8 @@
   - A004-SCR-10
   children:
   - A004-SVC-06
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-EVT-SCR10-02
   type: EVT
   name: Filter by tag
@@ -3359,8 +3363,8 @@
   - A004-SCR-10
   children:
   - A004-SVC-06
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-EVT-SCR10-03
   type: EVT
   name: Switch to calendar
@@ -3382,8 +3386,8 @@
   parents:
   - A004-SCR-10
   children: []
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-EVT-SCR11-01
   type: EVT
   name: Open day
@@ -3405,8 +3409,8 @@
   parents:
   - A004-SCR-11
   children: []
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-EVT-SCR12-01
   type: EVT
   name: Change range
@@ -3429,8 +3433,8 @@
   - A004-SCR-12
   children:
   - A004-SVC-06
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-EVT-SCR13-01
   type: EVT
   name: Toggle lock
@@ -3453,8 +3457,8 @@
   - A004-SCR-13
   children:
   - A004-SVC-07
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-EVT-SCR13-02
   type: EVT
   name: Set reminder
@@ -3477,8 +3481,8 @@
   - A004-SCR-13
   children:
   - A004-SVC-08
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-EVT-SCR13-03
   type: EVT
   name: Privacy options
@@ -3501,8 +3505,8 @@
   - A004-SCR-13
   children:
   - A004-SVC-12
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-EVT-SCR13-04
   type: EVT
   name: Restore purchases
@@ -3527,8 +3531,8 @@
   - A004-SVC-09
   - A004-MSG-I-03
   - A004-MSG-I-08
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-EVT-SCR13-05
   type: EVT
   name: Do not sell or share my info
@@ -3552,8 +3556,8 @@
   children:
   - A004-SVC-12
   - A004-MSG-I-06
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-EVT-SCR13-06
   type: EVT
   name: Open Remove ads
@@ -3575,8 +3579,8 @@
   parents:
   - A004-SCR-13
   children: []
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-EVT-SCR13-07
   type: EVT
   name: Turn on reminder notifications
@@ -3600,8 +3604,8 @@
   children:
   - A004-SVC-08
   - A004-MSG-I-07
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-EVT-SCR14-01
   type: EVT
   name: Pick avatar
@@ -3624,8 +3628,8 @@
   - A004-SCR-14
   children:
   - A004-SVC-01
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-EVT-SCR15-01
   type: EVT
   name: Buy Remove ads
@@ -3650,8 +3654,8 @@
   - A004-SVC-09
   - A004-MSG-E-06
   - A004-MSG-I-09
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-EVT-SCR16-01
   type: EVT
   name: Watch ad to unlock
@@ -3675,8 +3679,8 @@
   children:
   - A004-SVC-10
   - A004-MSG-I-04
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-EVT-SCR16-02
   type: EVT
   name: Open Remove ads
@@ -3698,8 +3702,8 @@
   parents:
   - A004-SCR-16
   children: []
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-EVT-SCR17-01
   type: EVT
   name: Export backup file
@@ -3724,8 +3728,8 @@
   - A004-SVC-11
   - A004-MSG-E-07
   - A004-MSG-V-02
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-EVT-SCR17-02
   type: EVT
   name: Import backup file
@@ -3750,8 +3754,8 @@
   - A004-SVC-11
   - A004-MSG-W-04
   - A004-MSG-E-08
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-EVT-SCR19-01
   type: EVT
   name: Restore page
@@ -3774,8 +3778,8 @@
   - A004-SCR-19
   children:
   - A004-SVC-02
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-EVT-SCR19-02
   type: EVT
   name: Delete now
@@ -3799,8 +3803,8 @@
   children:
   - A004-SVC-02
   - A004-MSG-W-03
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-EVT-SCR21-01
   type: EVT
   name: Review sheet
@@ -3823,8 +3827,8 @@
   - A004-SCR-21
   children:
   - A004-IF-REVIEW
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-EVT-SCR22-01
   type: EVT
   name: Widget +
@@ -3846,8 +3850,8 @@
   parents:
   - A004-SCR-22
   children: []
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-IF-RC
   type: IF
   name: Firebase Remote Config (holdout cohort flag)
@@ -3871,8 +3875,8 @@
   parents:
   - A004-FN-20
   children: []
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-BAT-02
   type: BAT
   name: Trash purge
@@ -3884,8 +3888,8 @@
   parents:
   - A004-FN-01
   children: []
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-BAT-03
   type: BAT
   name: Daily reminder
@@ -3897,8 +3901,8 @@
   parents:
   - A004-FN-11
   children: []
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-BAT-04
   type: BAT
   name: Widget refresh
@@ -3910,8 +3914,8 @@
   parents:
   - A004-FN-11
   children: []
-  label: PROVISIONAL
-  source: P3 basic design 2026-12-11
+  label: CONFIRMED
+  source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
 - id: A004-AD-01
   type: AD
   unit: A004_native_history

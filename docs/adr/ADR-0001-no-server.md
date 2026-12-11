@@ -1,7 +1,7 @@
 # ADR-0001: No backend server
 
 - Date: 2026-12-11
-- Status: Proposed. It is approved together with gate J2.
+- Status: Accepted (J2 A004-DEC-06; amended at J3 A004-DEC-07).
 - Context: Pagebloom stores diary text, mood, photos and voice notes, which users treat as sensitive personal data. GSS governance asks for local-first apps. Adding a server requires an RFC and Owner approval.
 - Options:
   1. Local only, with Android Auto Backup and password-protected file export.
