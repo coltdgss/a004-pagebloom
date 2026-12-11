@@ -1,0 +1,5 @@
+- {id: RV-001, date: 2026-12-11, tool: validate_db.py v4.0, severity: critical, target: A004-BR-05, finding: "BR-05 has no FN", fix: "FN-21 added (P-016)", status: fixed}
+- {id: RV-002, date: 2026-12-11, tool: validate_db.py v4.0, severity: major, target: "A004-FN-11, A004-FN-13", finding: "Should FN without AC", fix: "6 AC added", status: fixed}
+- {id: RV-003, date: 2026-12-11, tool: validate_db.py v4.0, severity: critical, target: "FN-01,02,04,05,06,08,09,10,17", finding: "Must FN without SCR/BAT/IF child", fix: "P3 screen list", status: deferred-P3}
+- {id: RV-004, date: 2026-12-11, tool: gic_check.py v4.0, severity: critical, target: "4 ad units", finding: "scr_id NEEDS-CONFIRMATION", fix: "P3/P4 ad map", status: deferred-P3}
+- {id: RV-005, date: 2026-12-11, tool: scan_copy.py v4.0, severity: info, target: "style sample mock", finding: "4 hits are intended ⟦…⟧ notes and sheet caption in a design sheet, not app copy; AC copy clean (7 strings)", status: accepted}

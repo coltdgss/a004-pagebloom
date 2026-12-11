@@ -1,0 +1,1385 @@
+# A004 Pagebloom registry — built 2026-12-11 from P2 doc https://claude.ai/artifact/VJnaEc3wXps8JuyjBhcpcz (docs-first; store synced after the fact)
+- id: A004-BR-01
+  type: BR
+  name: Retention D1/D7/D30 35%/15%/7% within 90 days of soft launch
+  label: CONFIRMED
+  source: J1 doc L1
+  doc: 10_business-requirements
+  parents: []
+  children:
+  - A004-FN-01
+  - A004-FN-05
+  - A004-FN-06
+  - A004-FN-07
+  - A004-FN-08
+  - A004-FN-09
+  - A004-FN-11
+  - A004-FN-17
+- id: A004-BR-02
+  type: BR
+  name: Store rating >= 4.5 within 90 days of soft launch
+  label: CONFIRMED
+  source: J1 doc L1
+  doc: 10_business-requirements
+  parents: []
+  children:
+  - A004-FN-06
+  - A004-FN-10
+  - A004-FN-20
+- id: A004-BR-03
+  type: BR
+  name: Entries per active user per week >= 4 within 90 days
+  label: PROVISIONAL
+  source: J1 doc L1
+  doc: 10_business-requirements
+  parents: []
+  children:
+  - A004-FN-01
+  - A004-FN-02
+  - A004-FN-03
+  - A004-FN-04
+  - A004-FN-14
+  - A004-FN-15
+  - A004-FN-18
+- id: A004-BR-04
+  type: BR
+  name: Ad revenue ARPDAU target set at Money gate
+  label: NEEDS-CONFIRMATION
+  source: J1 doc L1
+  doc: 10_business-requirements
+  parents: []
+  children:
+  - A004-FN-12
+  - A004-FN-13
+  - A004-FN-19
+- id: A004-BR-05
+  type: BR
+  name: 'Ads do not lower D1: D1 with ads >= D1 ads-off - 2 pts (soft launch A/B)'
+  label: PROVISIONAL
+  source: J1 doc L1
+  doc: 10_business-requirements
+  parents: []
+  children:
+  - A004-FN-21
+- id: A004-FN-01
+  type: FN
+  name: 'Ghi mục: chữ, tâm trạng 5 mức, #tag'
+  moscow: Must
+  release: MVP
+  label: PROVISIONAL
+  source: P2 doc §FN
+  doc: 22_functions
+  measure_event: 'gss_core_action{action: entry_saved}'
+  parents:
+  - A004-BR-01
+  - A004-BR-03
+  children:
+  - A004-UC-02
+  - A004-AC-FN01-01
+  - A004-AC-FN01-02
+  - A004-AC-FN01-03
+  - A004-RULE-01
+  - A004-RULE-07
+- id: A004-FN-02
+  type: FN
+  name: Ghi âm gắn vào trang, tối đa 3 phút
+  moscow: Must
+  release: MVP
+  label: PROVISIONAL
+  source: P2 doc §FN
+  doc: 22_functions
+  measure_event: 'gss_feature_use{fn_id: FN-02}'
+  parents:
+  - A004-BR-03
+  children:
+  - A004-UC-03
+  - A004-AC-FN02-01
+  - A004-AC-FN02-02
+  - A004-AC-FN02-03
+  - A004-RULE-09
+  - A004-RULE-10
+- id: A004-FN-03
+  type: FN
+  name: Chụp hoặc scan trang giấy thành ảnh
+  moscow: Must
+  release: MVP
+  label: PROVISIONAL
+  source: P2 doc §FN
+  doc: 22_functions
+  measure_event: 'gss_feature_use{fn_id: FN-03}'
+  parents:
+  - A004-BR-03
+  children:
+  - A004-UC-04
+  - A004-AC-FN03-01
+  - A004-AC-FN03-02
+  - A004-AC-FN03-03
+  - A004-RULE-09
+  - A004-IF-MLKIT
+- id: A004-FN-04
+  type: FN
+  name: Thêm tối đa 6 ảnh vào khung
+  moscow: Must
+  release: MVP
+  label: PROVISIONAL
+  source: P2 doc §FN
+  doc: 22_functions
+  measure_event: 'gss_feature_use{fn_id: FN-04}'
+  parents:
+  - A004-BR-03
+  children:
+  - A004-UC-04
+  - A004-AC-FN04-01
+  - A004-AC-FN04-02
+  - A004-AC-FN04-03
+  - A004-RULE-10
+- id: A004-FN-05
+  type: FN
+  name: 'Chế độ Công việc: 6 bố cục'
+  moscow: Must
+  release: MVP
+  label: PROVISIONAL
+  source: P2 doc §FN
+  doc: 22_functions
+  measure_event: 'gss_feature_use{fn_id: FN-05}'
+  parents:
+  - A004-BR-01
+  children:
+  - A004-UC-05
+  - A004-AC-FN05-01
+  - A004-AC-FN05-02
+  - A004-AC-FN05-03
+- id: A004-FN-06
+  type: FN
+  name: 'Chế độ Cá nhân: 10 họ khung, màu, sticker'
+  moscow: Must
+  release: MVP
+  label: PROVISIONAL
+  source: P2 doc §FN
+  doc: 22_functions
+  measure_event: 'gss_feature_use{fn_id: FN-06}'
+  parents:
+  - A004-BR-01
+  - A004-BR-02
+  children:
+  - A004-UC-05
+  - A004-AC-FN06-01
+  - A004-AC-FN06-02
+  - A004-AC-FN06-03
+- id: A004-FN-07
+  type: FN
+  name: Xuất hoặc chia sẻ trang thành ảnh
+  moscow: Must
+  release: MVP
+  label: PROVISIONAL
+  source: P2 doc §FN
+  doc: 22_functions
+  measure_event: 'gss_feature_use{fn_id: FN-07}'
+  parents:
+  - A004-BR-01
+  children:
+  - A004-UC-07
+  - A004-AC-FN07-01
+  - A004-AC-FN07-02
+  - A004-AC-FN07-03
+  - A004-RULE-05
+  - A004-IF-SHARE
+- id: A004-FN-08
+  type: FN
+  name: 'Hồ sơ: tên, avatar riêng hoặc của hệ thống'
+  moscow: Must
+  release: MVP
+  label: PROVISIONAL
+  source: P2 doc §FN
+  doc: 22_functions
+  measure_event: 'gss_feature_use{fn_id: FN-08}'
+  parents:
+  - A004-BR-01
+  children:
+  - A004-UC-01
+  - A004-AC-FN08-01
+  - A004-AC-FN08-02
+  - A004-AC-FN08-03
+- id: A004-FN-09
+  type: FN
+  name: Hôm nay, Lịch sử, chuỗi ngày, Thống kê 7/30 ngày
+  moscow: Must
+  release: MVP
+  label: PROVISIONAL
+  source: P2 doc §FN
+  doc: 22_functions
+  measure_event: 'gss_feature_use{fn_id: FN-09}'
+  parents:
+  - A004-BR-01
+  children:
+  - A004-UC-06
+  - A004-AC-FN09-01
+  - A004-AC-FN09-02
+  - A004-AC-FN09-03
+  - A004-RULE-01
+  - A004-RULE-02
+  - A004-RULE-06
+- id: A004-FN-10
+  type: FN
+  name: Khóa app bằng sinh trắc học hoặc PIN
+  moscow: Must
+  release: MVP
+  label: PROVISIONAL
+  source: P2 doc §FN
+  doc: 22_functions
+  measure_event: 'gss_feature_use{fn_id: FN-10}'
+  parents:
+  - A004-BR-02
+  children:
+  - A004-UC-08
+  - A004-AC-FN10-01
+  - A004-AC-FN10-02
+  - A004-AC-FN10-03
+- id: A004-FN-11
+  type: FN
+  name: Nhắc viết mỗi ngày và widget
+  moscow: Should
+  release: MVP
+  label: PROVISIONAL
+  source: P2 doc §FN
+  doc: 22_functions
+  parents:
+  - A004-BR-01
+  children:
+  - A004-UC-09
+  - A004-AC-FN11-01
+  - A004-AC-FN11-02
+  - A004-AC-FN11-03
+  - A004-RULE-07
+  - A004-RULE-09
+- id: A004-FN-12
+  type: FN
+  name: Gói Bỏ quảng cáo mua một lần
+  moscow: Must
+  release: MVP
+  label: PROVISIONAL
+  source: P2 doc §FN
+  doc: 22_functions
+  measure_event: 'gss_feature_use{fn_id: FN-12}'
+  parents:
+  - A004-BR-04
+  children:
+  - A004-UC-10
+  - A004-AC-FN12-01
+  - A004-AC-FN12-02
+  - A004-AC-FN12-03
+  - A004-RULE-11
+  - A004-IF-BILLING
+- id: A004-FN-13
+  type: FN
+  name: Mở gói khung, sticker bằng quảng cáo thưởng
+  moscow: Should
+  release: MVP
+  label: PROVISIONAL
+  source: P2 doc §FN
+  doc: 22_functions
+  parents:
+  - A004-BR-04
+  children:
+  - A004-UC-05
+  - A004-AC-FN13-01
+  - A004-AC-FN13-02
+  - A004-AC-FN13-03
+  - A004-RULE-04
+  - A004-IF-ADMOB
+- id: A004-FN-14
+  type: FN
+  name: Nhận dạng chữ viết tay
+  moscow: Could
+  release: Bản 2
+  label: PROVISIONAL
+  source: P2 doc §FN
+  doc: 22_functions
+  parents:
+  - A004-BR-03
+  children: []
+- id: A004-FN-15
+  type: FN
+  name: Chuyển giọng nói thành chữ
+  moscow: Could
+  release: Bản 2
+  label: PROVISIONAL
+  source: P2 doc §FN
+  doc: 22_functions
+  parents:
+  - A004-BR-03
+  children: []
+- id: A004-FN-16
+  type: FN
+  name: Bạn đồng hành (linh vật)
+  moscow: Won't
+  release: Chờ Owner
+  label: PROVISIONAL
+  source: P2 doc §FN
+  doc: 22_functions
+  parents: []
+  children: []
+- id: A004-FN-17
+  type: FN
+  name: Lịch tháng tô màu tâm trạng
+  moscow: Must
+  release: MVP
+  label: PROVISIONAL
+  source: P2 doc §FN
+  doc: 22_functions
+  measure_event: 'gss_feature_use{fn_id: FN-17}'
+  parents:
+  - A004-BR-01
+  children:
+  - A004-UC-06
+  - A004-AC-FN17-01
+  - A004-AC-FN17-02
+  - A004-AC-FN17-03
+  - A004-RULE-01
+  - A004-RULE-03
+- id: A004-FN-18
+  type: FN
+  name: Lấy cuộc họp từ lịch điện thoại
+  moscow: Could
+  release: Bản 2
+  label: PROVISIONAL
+  source: P2 doc §FN
+  doc: 22_functions
+  parents:
+  - A004-BR-03
+  children: []
+- id: A004-FN-19
+  type: FN
+  name: 'Mở app lần đầu: tuổi, UMP, chọn chế độ; mục Quyền riêng tư trong Cài đặt'
+  moscow: Must
+  release: MVP
+  label: PROVISIONAL
+  source: P2 doc §FN
+  doc: 22_functions
+  measure_event: gss_onboarding_step
+  parents:
+  - A004-BR-04
+  children:
+  - A004-UC-01
+  - A004-UC-10
+  - A004-AC-FN19-01
+  - A004-AC-FN19-02
+  - A004-AC-FN19-03
+  - A004-AC-FN19-04
+  - A004-AC-FN19-05
+  - A004-RULE-08
+  - A004-RULE-11
+  - A004-IF-UMP
+  - A004-IF-AGE
+- id: A004-FN-20
+  type: FN
+  name: 'Sao lưu: Auto Backup và xuất/nhập file có mật khẩu'
+  moscow: Must
+  release: MVP
+  label: PROVISIONAL
+  source: P2 doc §FN
+  doc: 22_functions
+  measure_event: 'gss_feature_use{fn_id: FN-20}'
+  parents:
+  - A004-BR-02
+  children:
+  - A004-UC-10
+  - A004-AC-FN20-01
+  - A004-AC-FN20-02
+  - A004-AC-FN20-03
+  - A004-IF-BACKUP
+- id: A004-FN-21
+  type: FN
+  name: Ad-free holdout cohort (5% of new installs) to measure BR-05
+  moscow: Should
+  release: Soft launch
+  label: PROVISIONAL
+  source: P2 doc §FN
+  doc: 22_functions
+  parents:
+  - A004-BR-05
+  children:
+  - A004-AC-FN21-01
+  - A004-IF-ADMOB
+- id: A004-UC-01
+  type: UC
+  name: 'Mở app lần đầu: tuổi, đồng ý quyền riêng tư, chọn chế độ, hồ sơ'
+  label: PROVISIONAL
+  source: P2 doc §UC
+  doc: 21_use-cases
+  parents:
+  - A004-FN-08
+  - A004-FN-19
+  children: []
+- id: A004-UC-02
+  type: UC
+  name: Ghi một mục mới (chữ, tâm trạng, tag)
+  label: PROVISIONAL
+  source: P2 doc §UC
+  doc: 21_use-cases
+  parents:
+  - A004-FN-01
+  children: []
+- id: A004-UC-03
+  type: UC
+  name: Thêm ghi âm vào trang
+  label: PROVISIONAL
+  source: P2 doc §UC
+  doc: 21_use-cases
+  parents:
+  - A004-FN-02
+  children: []
+- id: A004-UC-04
+  type: UC
+  name: Chụp hoặc scan trang giấy, thêm ảnh vào khung
+  label: PROVISIONAL
+  source: P2 doc §UC
+  doc: 21_use-cases
+  parents:
+  - A004-FN-03
+  - A004-FN-04
+  children: []
+- id: A004-UC-05
+  type: UC
+  name: Chọn bố cục Công việc hoặc khung Cá nhân, trang trí
+  label: PROVISIONAL
+  source: P2 doc §UC
+  doc: 21_use-cases
+  parents:
+  - A004-FN-05
+  - A004-FN-06
+  - A004-FN-13
+  children: []
+- id: A004-UC-06
+  type: UC
+  name: 'Xem lại: hôm nay, lịch sử, lịch tháng, thống kê'
+  label: PROVISIONAL
+  source: P2 doc §UC
+  doc: 21_use-cases
+  parents:
+  - A004-FN-09
+  - A004-FN-17
+  children: []
+- id: A004-UC-07
+  type: UC
+  name: Xuất hoặc chia sẻ trang thành ảnh
+  label: PROVISIONAL
+  source: P2 doc §UC
+  doc: 21_use-cases
+  parents:
+  - A004-FN-07
+  children: []
+- id: A004-UC-08
+  type: UC
+  name: Khóa và mở app
+  label: PROVISIONAL
+  source: P2 doc §UC
+  doc: 21_use-cases
+  parents:
+  - A004-FN-10
+  children: []
+- id: A004-UC-09
+  type: UC
+  name: Nhận nhắc viết, dùng widget
+  label: PROVISIONAL
+  source: P2 doc §UC
+  doc: 21_use-cases
+  parents:
+  - A004-FN-11
+  children: []
+- id: A004-UC-10
+  type: UC
+  name: Mua Bỏ quảng cáo, sao lưu và khôi phục, đổi quyền riêng tư
+  label: PROVISIONAL
+  source: P2 doc §UC
+  doc: 21_use-cases
+  parents:
+  - A004-FN-12
+  - A004-FN-20
+  - A004-FN-19
+  children: []
+- id: A004-AC-FN01-01
+  type: AC
+  given: Đang ở Hôm nay, máy ở chế độ máy bay
+  when: Bấm +, chọn tâm trạng, gõ 1 dòng, bấm Lưu
+  then: Mục xuất hiện đầu Hôm nay trong ≤ 1 giây, chuỗi ngày +1, ghi sự kiện gss_core_action
+  label: PROVISIONAL
+  source: P2 doc §AC
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-01
+  children: []
+- id: A004-AC-FN01-02
+  type: AC
+  given: Đang soạn, chưa chọn tâm trạng
+  when: Bấm Lưu
+  then: Không lưu, hàng tâm trạng rung nhẹ và hiện nhắc "Pick a mood"
+  label: PROVISIONAL
+  source: P2 doc §AC
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-01
+  children: []
+- id: A004-AC-FN01-03
+  type: AC
+  given: Mục đã lưu
+  when: Kiểm tra file DB và log
+  then: Nội dung được mã hóa; log và Crashlytics không chứa chữ của mục
+  label: PROVISIONAL
+  source: P2 doc §AC
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-01
+  children: []
+- id: A004-AC-FN02-01
+  type: AC
+  given: Quyền micro đã cấp
+  when: Giữ nút Voice rồi thả
+  then: Đoạn ghi gắn vào trang, hiện thời lượng, phát lại được
+  label: PROVISIONAL
+  source: P2 doc §AC
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-02
+  children: []
+- id: A004-AC-FN02-02
+  type: AC
+  given: Đang ghi
+  when: Chạm mốc 3 phút
+  then: Tự dừng, giữ phần đã ghi, báo "3-minute limit"
+  label: PROVISIONAL
+  source: P2 doc §AC
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-02
+  children: []
+- id: A004-AC-FN02-03
+  type: AC
+  given: Quyền micro bị từ chối
+  when: Bấm Voice
+  then: Hiện giải thích và lối mở Cài đặt; viết chữ vẫn dùng bình thường
+  label: PROVISIONAL
+  source: P2 doc §AC
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-02
+  children: []
+- id: A004-AC-FN03-01
+  type: AC
+  given: Quyền camera đã cấp
+  when: Chụp một trang giấy
+  then: Ảnh được cắt góc, làm phẳng, gắn nhãn "Scan" và ngày
+  label: PROVISIONAL
+  source: P2 doc §AC
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-03
+  children: []
+- id: A004-AC-FN03-02
+  type: AC
+  given: Không tìm thấy mép trang
+  when: Chụp
+  then: Giữ ảnh gốc và cho kéo 4 góc bằng tay
+  label: PROVISIONAL
+  source: P2 doc §AC
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-03
+  children: []
+- id: A004-AC-FN03-03
+  type: AC
+  given: Quyền camera bị từ chối
+  when: Bấm Photo/Scan
+  then: Cho chọn từ thư viện ảnh bằng Photo Picker, không xin quyền đọc toàn bộ ảnh
+  label: PROVISIONAL
+  source: P2 doc §AC
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-03
+  children: []
+- id: A004-AC-FN04-01
+  type: AC
+  given: Trang có khung 3 ô ảnh
+  when: Chọn 3 ảnh
+  then: Mỗi ảnh vào một ô, nén còn ≤ 300 KB
+  label: PROVISIONAL
+  source: P2 doc §AC
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-04
+  children: []
+- id: A004-AC-FN04-02
+  type: AC
+  given: Trang đã có 6 ảnh
+  when: Thêm ảnh thứ 7
+  then: Từ chối và báo "Up to 6 photos per page"
+  label: PROVISIONAL
+  source: P2 doc §AC
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-04
+  children: []
+- id: A004-AC-FN04-03
+  type: AC
+  given: Bất kỳ
+  when: Thêm ảnh
+  then: Ảnh lưu trong vùng riêng của app, mã hóa, không xuất hiện trong thư viện ảnh của máy
+  label: PROVISIONAL
+  source: P2 doc §AC
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-04
+  children: []
+- id: A004-AC-FN05-01
+  type: AC
+  given: Chế độ Công việc
+  when: Mở danh sách bố cục
+  then: Thấy đủ 6 bố cục, chọn một cái được trang mới trong ≤ 1 giây
+  label: PROVISIONAL
+  source: P2 doc §AC
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-05
+  children: []
+- id: A004-AC-FN05-02
+  type: AC
+  given: Trang Công việc đã có nội dung
+  when: Đổi sang bố cục khác
+  then: Nội dung được giữ; phần không vừa đưa vào mục Notes, không mất chữ
+  label: PROVISIONAL
+  source: P2 doc §AC
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-05
+  children: []
+- id: A004-AC-FN05-03
+  type: AC
+  given: Cỡ chữ hệ thống 200%
+  when: Mở bất kỳ bố cục nào
+  then: Không có chữ bị cắt, vùng chạm ≥ 48 dp
+  label: PROVISIONAL
+  source: P2 doc §AC
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-05
+  children: []
+- id: A004-AC-FN06-01
+  type: AC
+  given: Chế độ Cá nhân
+  when: Chọn họ khung, đổi màu, thêm sticker
+  then: Trang đổi ngay, lưu cùng mục, mở lại y nguyên
+  label: PROVISIONAL
+  source: P2 doc §AC
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-06
+  children: []
+- id: A004-AC-FN06-02
+  type: AC
+  given: Gói khung chưa tải, máy offline
+  when: Chọn khung trong gói
+  then: Báo cần mạng; 10 họ khung có sẵn vẫn dùng được
+  label: PROVISIONAL
+  source: P2 doc §AC
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-06
+  children: []
+- id: A004-AC-FN06-03
+  type: AC
+  given: Bất kỳ
+  when: Màu tâm trạng hiển thị
+  then: Luôn kèm chữ, tương phản đạt WCAG AA
+  label: PROVISIONAL
+  source: P2 doc §AC
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-06
+  children: []
+- id: A004-AC-FN07-01
+  type: AC
+  given: Một trang đã lưu
+  when: Bấm Export hoặc Share page
+  then: Tạo ảnh PNG 1080 px chiều ngang và mở share sheet
+  label: PROVISIONAL
+  source: P2 doc §AC
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-07
+  children: []
+- id: A004-AC-FN07-02
+  type: AC
+  given: Trang có ghi âm
+  when: Xuất ảnh
+  then: Ảnh ghi "voice 0:32" thay cho file âm; không kèm file âm
+  label: PROVISIONAL
+  source: P2 doc §AC
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-07
+  children: []
+- id: A004-AC-FN07-03
+  type: AC
+  given: Người dùng chưa mua Bỏ QC
+  when: Xuất xong và quay lại
+  then: Có thể hiện interstitial theo RULE-05; không bao giờ hiện trước khi xuất xong
+  label: PROVISIONAL
+  source: P2 doc §AC
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-07
+  children: []
+- id: A004-AC-FN08-01
+  type: AC
+  given: Đang mở app lần đầu
+  when: Chọn avatar hệ thống
+  then: Avatar hiện ở Hôm nay và trên trang Cá nhân
+  label: PROVISIONAL
+  source: P2 doc §AC
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-08
+  children: []
+- id: A004-AC-FN08-02
+  type: AC
+  given: Người dùng bỏ qua
+  when: Bấm Skip
+  then: Dùng avatar mặc định, sửa được trong Cài đặt
+  label: PROVISIONAL
+  source: P2 doc §AC
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-08
+  children: []
+- id: A004-AC-FN08-03
+  type: AC
+  given: Người dùng dùng ảnh riêng
+  when: Chọn ảnh
+  then: Ảnh chỉ lưu trên máy; trang Công việc xuất ra không có avatar
+  label: PROVISIONAL
+  source: P2 doc §AC
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-08
+  children: []
+- id: A004-AC-FN09-01
+  type: AC
+  given: Có mục trong 30 ngày
+  when: Mở Thống kê
+  then: Biểu đồ 7 và 30 ngày đúng số mục theo từng mức tâm trạng
+  label: PROVISIONAL
+  source: P2 doc §AC
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-09
+  children: []
+- id: A004-AC-FN09-02
+  type: AC
+  given: Bỏ lỡ đúng 1 ngày
+  when: Mở Hôm nay
+  then: Chuỗi giữ nguyên và hiện "1 skip day used" (RULE-02)
+  label: PROVISIONAL
+  source: P2 doc §AC
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-09
+  children: []
+- id: A004-AC-FN09-03
+  type: AC
+  given: Chưa có mục nào
+  when: Mở Lịch sử
+  then: Trạng thái rỗng có nút viết mục đầu, không có quảng cáo
+  label: PROVISIONAL
+  source: P2 doc §AC
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-09
+  children: []
+- id: A004-AC-FN10-01
+  type: AC
+  given: Khóa đang bật
+  when: Mở app hoặc quay lại sau 1 phút
+  then: Hiện màn khóa; mở bằng sinh trắc học hoặc PIN
+  label: PROVISIONAL
+  source: P2 doc §AC
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-10
+  children: []
+- id: A004-AC-FN10-02
+  type: AC
+  given: Nhập sai PIN 5 lần
+  when: Nhập lần thứ 6
+  then: Chờ 30 giây, tăng dần; không xóa dữ liệu
+  label: PROVISIONAL
+  source: P2 doc §AC
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-10
+  children: []
+- id: A004-AC-FN10-03
+  type: AC
+  given: Khóa đang bật
+  when: Mở danh sách app gần đây
+  then: Ảnh xem trước của app bị che (FLAG_SECURE)
+  label: PROVISIONAL
+  source: P2 doc §AC
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-10
+  children: []
+- id: A004-AC-FN12-01
+  type: AC
+  given: Chưa mua
+  when: Mua Bỏ quảng cáo thành công
+  then: Mọi quảng cáo biến mất ngay, không cần mở lại app
+  label: PROVISIONAL
+  source: P2 doc §AC
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-12
+  children: []
+- id: A004-AC-FN12-02
+  type: AC
+  given: Thanh toán lỗi hoặc bị hủy
+  when: Quay lại app
+  then: Không thay đổi gì, báo lỗi ngắn
+  label: PROVISIONAL
+  source: P2 doc §AC
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-12
+  children: []
+- id: A004-AC-FN12-03
+  type: AC
+  given: Đã mua, cài lại app
+  when: Bấm Restore purchase
+  then: Quyền Bỏ QC được khôi phục từ Play
+  label: PROVISIONAL
+  source: P2 doc §AC
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-12
+  children: []
+- id: A004-AC-FN17-01
+  type: AC
+  given: Có mục trong tháng
+  when: Mở Lịch
+  then: Mỗi ngày có mục được tô màu của mức tâm trạng cao nhất trong ngày
+  label: PROVISIONAL
+  source: P2 doc §AC
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-17
+  children: []
+- id: A004-AC-FN17-02
+  type: AC
+  given: Ngày không có mục
+  when: Chạm vào ô
+  then: Mở trình soạn cho ngày đó (ghi bù)
+  label: PROVISIONAL
+  source: P2 doc §AC
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-17
+  children: []
+- id: A004-AC-FN17-03
+  type: AC
+  given: Người dùng mù màu
+  when: Xem Lịch
+  then: Mỗi ô có ký hiệu mức (1–5) khi bật chế độ tiếp cận
+  label: PROVISIONAL
+  source: P2 doc §AC
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-17
+  children: []
+- id: A004-AC-FN19-01
+  type: AC
+  given: Người dùng ở EEA/UK/CH
+  when: Mở app lần đầu
+  then: Form UMP hiện trước khi khởi tạo SDK quảng cáo
+  label: PROVISIONAL
+  source: P2 doc §AC
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-19
+  children: []
+- id: A004-AC-FN19-02
+  type: AC
+  given: Tín hiệu tuổi hoặc tự khai < 18
+  when: Bất kỳ lần hiện quảng cáo
+  then: Chỉ quảng cáo không cá nhân hóa, nội dung tối đa PG
+  label: PROVISIONAL
+  source: P2 doc §AC
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-19
+  children: []
+- id: A004-AC-FN19-03
+  type: AC
+  given: Bất kỳ
+  when: Mở Cài đặt
+  then: Có mục Privacy options mở lại form UMP
+  label: PROVISIONAL
+  source: P2 doc §AC
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-19
+  children: []
+- id: A004-AC-FN20-01
+  type: AC
+  given: Xuất file sao lưu với mật khẩu
+  when: Nhập file đó trên máy mới
+  then: Toàn bộ mục, ảnh, ghi âm trở lại đủ
+  label: PROVISIONAL
+  source: P2 doc §AC
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-20
+  children: []
+- id: A004-AC-FN20-02
+  type: AC
+  given: Sai mật khẩu
+  when: Nhập file
+  then: Từ chối, không ghi đè dữ liệu hiện có
+  label: PROVISIONAL
+  source: P2 doc §AC
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-20
+  children: []
+- id: A004-AC-FN20-03
+  type: AC
+  given: Bất kỳ
+  when: Kiểm tra luồng mạng khi sao lưu
+  then: Không gửi gì tới server của GSS hay bên thứ ba
+  label: PROVISIONAL
+  source: P2 doc §AC
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-20
+  children: []
+- id: A004-AC-FN11-01
+  type: AC
+  given: Reminder set for 20:00 and no entry today
+  when: Device clock reaches 20:00
+  then: A local notification shows a fixed prompt ("Time for today's page") with no diary text, mood or tag
+  label: PROVISIONAL
+  source: P2 doc §AC
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-11
+  children: []
+- id: A004-AC-FN11-02
+  type: AC
+  given: Notification permission denied
+  when: User turns on the reminder
+  then: Explanation plus a link to system settings; the app keeps working without reminders
+  label: PROVISIONAL
+  source: P2 doc §AC
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-11
+  children: []
+- id: A004-AC-FN11-03
+  type: AC
+  given: Home-screen widget added and device locked
+  when: Widget is shown
+  then: Widget shows only the streak count and a + button, never entry text (RULE-07)
+  label: PROVISIONAL
+  source: P2 doc §AC
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-11
+  children: []
+- id: A004-AC-FN13-01
+  type: AC
+  given: Online, ad consent resolved, frame pack locked
+  when: User taps 'Watch an ad to unlock' and finishes the rewarded ad
+  then: Pack unlocks permanently, Entitlement saved, gss_feature_use logged
+  label: PROVISIONAL
+  source: P2 doc §AC
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-13
+  children: []
+- id: A004-AC-FN13-02
+  type: AC
+  given: Offline or no fill
+  when: User taps unlock
+  then: Message 'No ad available right now', no empty ad space, pack stays locked, the 10 built-in frame families stay usable
+  label: PROVISIONAL
+  source: P2 doc §AC
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-13
+  children: []
+- id: A004-AC-FN13-03
+  type: AC
+  given: User aged 13-17 or under 13
+  when: A rewarded ad is requested
+  then: Request is non-personalized (13-17) or child-directed (under 13) per RULE-08/RULE-11
+  label: PROVISIONAL
+  source: P2 doc §AC
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-13
+  children: []
+- id: A004-AC-FN21-01
+  type: AC
+  given: New install assigned to the ad-free holdout cohort
+  when: User uses the app for 7 days
+  then: No ad is requested; cohort flag (not user content) is attached to gss_* events so D1 can be compared
+  label: PROVISIONAL
+  source: P2 doc §AC
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-21
+  children: []
+- id: A004-AC-FN19-04
+  type: AC
+  given: No age signal from the store
+  when: First app open
+  then: Ask birth year with a neutral question and place the user in 1 of 4 age groups
+  label: PROVISIONAL
+  source: P2 doc §AC
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-19
+  children: []
+- id: A004-AC-FN19-05
+  type: AC
+  given: User in the US or device sends GPC
+  when: Open Privacy options
+  then: '''Do not sell or share my info'' button shown and ads switch to non-personalized'
+  label: PROVISIONAL
+  source: P2 doc §AC
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-19
+  children: []
+- id: A004-RULE-01
+  type: RULE
+  name: Thang tâm trạng 5 mức chung cho 2 chế độ; chỉ khác chữ (Rough/Low/Okay/Good/Great; Drained/Stuck/Steady/Productive/Great)
+  why: Thống kê so được giữa Công việc và Cá nhân
+  label: PROVISIONAL
+  source: P2 doc §RULE
+  doc: 23_business-rules
+  parents:
+  - A004-FN-01
+  - A004-FN-09
+  - A004-FN-17
+  children: []
+- id: A004-RULE-02
+  type: RULE
+  name: Chuỗi ngày +1 khi có ít nhất 1 mục trong ngày theo giờ máy; được bỏ 1 ngày mỗi 7 ngày mà không mất chuỗi
+  why: Giữ động lực, không trách móc
+  label: PROVISIONAL
+  source: P2 doc §RULE
+  doc: 23_business-rules
+  parents:
+  - A004-FN-09
+  children: []
+- id: A004-RULE-03
+  type: RULE
+  name: Màu tâm trạng một ngày trên Lịch = mức cao nhất trong ngày
+  why: Đơn giản, dễ đoán; sẽ xem lại ở CR nếu người dùng muốn trung bình
+  label: PROVISIONAL
+  source: P2 doc §RULE
+  doc: 23_business-rules
+  parents:
+  - A004-FN-17
+  children: []
+- id: A004-RULE-04
+  type: RULE
+  name: Không có quảng cáo ở trình soạn, màn khóa, onboarding, trạng thái rỗng
+  why: Không cắt ngang khi viết, tránh bấm nhầm
+  label: PROVISIONAL
+  source: P2 doc §RULE
+  doc: 23_business-rules
+  parents:
+  - A004-FN-13
+  children: []
+- id: A004-RULE-05
+  type: RULE
+  name: Interstitial chỉ sau Export/Share thành công; tối đa 1 mỗi 5 phút, 3 mỗi ngày; không sau mục có tâm trạng mức 1–2
+  why: Điểm nghỉ tự nhiên; tôn trọng lúc người dùng buồn
+  label: PROVISIONAL
+  source: P2 doc §RULE
+  doc: 23_business-rules
+  parents:
+  - A004-FN-07
+  children: []
+- id: A004-RULE-06
+  type: RULE
+  name: Native trong Lịch sử tối đa 1 mỗi 8 mục và ghi rõ "Ad"
+  why: Không trà trộn với nội dung
+  label: PROVISIONAL
+  source: P2 doc §RULE
+  doc: 23_business-rules
+  parents:
+  - A004-FN-09
+  children: []
+- id: A004-RULE-07
+  type: RULE
+  name: Nội dung nhật ký không bao giờ dùng cho quảng cáo, analytics, log, thông báo trên màn khóa
+  why: Riêng tư, giữ Data safety "không thu thập"
+  label: PROVISIONAL
+  source: P2 doc §RULE
+  doc: 23_business-rules
+  parents:
+  - A004-FN-01
+  - A004-FN-11
+  children: []
+- id: A004-RULE-08
+  type: RULE
+  name: 'Dưới 18 tuổi: quảng cáo không cá nhân hóa; dưới 13: analytics tắt (GIC-6)'
+  why: LEG-001..007
+  label: PROVISIONAL
+  source: P2 doc §RULE
+  doc: 23_business-rules
+  parents:
+  - A004-FN-19
+  children: []
+- id: A004-RULE-09
+  type: RULE
+  name: Xin quyền ngay lúc dùng, có giải thích trước; thông báo chỉ xin sau mục thứ 2
+  why: Không xin "phòng khi"
+  label: PROVISIONAL
+  source: P2 doc §RULE
+  doc: 23_business-rules
+  parents:
+  - A004-FN-02
+  - A004-FN-03
+  - A004-FN-11
+  children: []
+- id: A004-RULE-10
+  type: RULE
+  name: 'Giới hạn media: ghi âm 3 phút, ảnh ≤ 300 KB sau nén, 6 ảnh mỗi trang'
+  why: Giữ dung lượng máy và file sao lưu nhỏ
+  label: PROVISIONAL
+  source: P2 doc §RULE
+  doc: 23_business-rules
+  parents:
+  - A004-FN-02
+  - A004-FN-04
+  children: []
+- id: A004-RULE-11
+  type: RULE
+  name: 'Under 13: child-directed flag for AdMob, purchases hidden, analytics off'
+  why: LEG-002; safe if under-13 users arrive
+  label: PROVISIONAL
+  source: P2 doc §RULE
+  doc: 23_business-rules
+  parents:
+  - A004-FN-19
+  - A004-FN-12
+  children: []
+- id: A004-IF-UMP
+  type: IF
+  name: Google UMP
+  when: Lần mở đầu và Privacy options
+  offline: Dùng trạng thái đã lưu; chưa có thì chưa tải QC
+  data: DATA-04
+  label: PROVISIONAL
+  source: P2 doc §IF
+  doc: 33_interfaces
+  parents:
+  - A004-FN-19
+  children: []
+- id: A004-IF-AGE
+  type: IF
+  name: Tín hiệu tuổi của Play
+  when: Lần mở đầu, định kỳ
+  offline: Mặc định coi như dưới 18
+  data: NEEDS-CONFIRMATION (API còn mới)
+  label: NEEDS-CONFIRMATION
+  source: P2 doc §IF
+  doc: 33_interfaces
+  parents:
+  - A004-FN-19
+  children: []
+- id: A004-IF-ADMOB
+  type: IF
+  name: AdMob + mediation
+  when: Tải và hiện QC theo RULE-04..06
+  offline: Không chặn luồng, không để khoảng trống
+  data: DATA-04
+  label: PROVISIONAL
+  source: P2 doc §IF
+  doc: 33_interfaces
+  parents:
+  - A004-FN-13
+  - A004-FN-21
+  children: []
+- id: A004-IF-BILLING
+  type: IF
+  name: Play Billing
+  when: Mua và khôi phục Bỏ QC
+  offline: Báo lỗi, không đổi trạng thái
+  data: Không có dữ liệu mới (Google xử lý thanh toán)
+  label: PROVISIONAL
+  source: P2 doc §IF
+  doc: 33_interfaces
+  parents:
+  - A004-FN-12
+  children: []
+- id: A004-IF-CRASH
+  type: IF
+  name: Firebase Crashlytics
+  when: Khi app lỗi
+  offline: Gửi sau khi có mạng
+  data: DATA-05
+  label: PROVISIONAL
+  source: P2 doc §IF
+  doc: 33_interfaces
+  parents: []
+  children: []
+- id: A004-IF-ANALYTICS
+  type: IF
+  name: Firebase Analytics (GIC-3)
+  when: Sự kiện gss_*, không chứa nội dung
+  offline: Xếp hàng và gửi sau
+  data: DATA-07 mới, NEEDS-CONFIRMATION
+  label: NEEDS-CONFIRMATION
+  source: P2 doc §IF
+  doc: 33_interfaces
+  parents: []
+  children: []
+- id: A004-IF-MLKIT
+  type: IF
+  name: ML Kit chạy trên máy (quét tài liệu)
+  when: Khi scan
+  offline: Chạy offline; mô-đun tải qua Play
+  data: Không rời máy; kiểm lại ở P3
+  label: PROVISIONAL
+  source: P2 doc §IF
+  doc: 33_interfaces
+  parents:
+  - A004-FN-03
+  children: []
+- id: A004-IF-BACKUP
+  type: IF
+  name: Android Auto Backup
+  when: Hệ điều hành tự chạy
+  offline: —
+  data: DATA-06
+  label: PROVISIONAL
+  source: P2 doc §IF
+  doc: 33_interfaces
+  parents:
+  - A004-FN-20
+  children: []
+- id: A004-IF-SHARE
+  type: IF
+  name: Share sheet của máy
+  when: Khi xuất trang
+  offline: —
+  data: Do người dùng chủ động
+  label: PROVISIONAL
+  source: P2 doc §IF
+  doc: 33_interfaces
+  parents:
+  - A004-FN-07
+  children: []
+- id: A004-NFR-AVL-01
+  type: NFR
+  name: Mọi FN Must chạy ở chế độ máy bay (trừ tải gói khung, mua hàng)
+  measure: Chạy bộ test AC với mạng tắt
+  test_level: ST
+  label: PROVISIONAL
+  source: P2 doc §NFR
+  doc: 13_nonfunctional-requirements
+  parents: []
+  children: []
+- id: A004-NFR-AVL-02
+  type: NFR
+  name: Crash < 1,09%, ANR < 0,47%
+  measure: Android vitals 28 ngày
+  test_level: Vận hành
+  label: PROVISIONAL
+  source: P2 doc §NFR
+  doc: 13_nonfunctional-requirements
+  parents: []
+  children: []
+- id: A004-NFR-PER-01
+  type: NFR
+  name: Mở app ≤ 2 giây trên máy chuẩn cấu hình thấp
+  measure: Macrobenchmark
+  test_level: ST
+  label: PROVISIONAL
+  source: P2 doc §NFR
+  doc: 13_nonfunctional-requirements
+  parents: []
+  children: []
+- id: A004-NFR-PER-05
+  type: NFR
+  name: Mở app tới lúc lưu một mục ≤ 30 giây
+  measure: Test 5 người dùng, trung vị
+  test_level: UAT
+  label: PROVISIONAL
+  source: P2 doc §NFR
+  doc: 13_nonfunctional-requirements
+  parents: []
+  children: []
+- id: A004-NFR-PER-03
+  type: NFR
+  name: Tải về ≤ 40 MB
+  measure: Play Console
+  test_level: ST
+  label: PROVISIONAL
+  source: P2 doc §NFR
+  doc: 13_nonfunctional-requirements
+  parents: []
+  children: []
+- id: A004-NFR-MIG-01
+  type: NFR
+  name: Không mất dữ liệu từ bản N-1, N-2
+  measure: Test migration DB
+  test_level: IT
+  label: PROVISIONAL
+  source: P2 doc §NFR
+  doc: 13_nonfunctional-requirements
+  parents: []
+  children: []
+- id: A004-NFR-SEC-02
+  type: NFR
+  name: Mã hóa dữ liệu khi lưu, không log dữ liệu cá nhân
+  measure: Review code + kiểm file trên máy
+  test_level: IT
+  label: PROVISIONAL
+  source: P2 doc §NFR
+  doc: 13_nonfunctional-requirements
+  parents: []
+  children: []
+- id: A004-NFR-ENV-01
+  type: NFR
+  name: Android 8.0 trở lên, màn ≥ 360×640 dp, target API theo yêu cầu Play hiện hành
+  measure: Ma trận thiết bị
+  test_level: ST
+  label: PROVISIONAL
+  source: P2 doc §NFR
+  doc: 13_nonfunctional-requirements
+  parents: []
+  children: []
+- id: A004-NFR-ENV-02
+  type: NFR
+  name: Cỡ chữ 200%, tương phản AA, nhãn đọc màn hình, chạm ≥ 48 dp
+  measure: Accessibility Scanner
+  test_level: ST
+  label: PROVISIONAL
+  source: P2 doc §NFR
+  doc: 13_nonfunctional-requirements
+  parents: []
+  children: []
+- id: A004-NFR-ENV-03
+  type: NFR
+  name: Mọi chuỗi qua ARB, không chữ tiếng Việt hay ⟦…⟧ trong bản build
+  measure: CI quét chuỗi
+  test_level: CI
+  label: PROVISIONAL
+  source: P2 doc §NFR
+  doc: 13_nonfunctional-requirements
+  parents: []
+  children: []

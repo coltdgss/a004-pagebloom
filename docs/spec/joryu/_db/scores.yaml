@@ -1,0 +1,2 @@
+- {date: 2026-12-11, phase: P2, score_est: 87, method: manual, note: "before machine check"}
+- {date: 2026-12-11, phase: P2, validate_db: {elements: 117, critical: 9, major: 9, minor: 0}, gic: {critical: 4}, note: "all remaining critical are P3-scope (no SCR yet); P2-scope gaps fixed"}

@@ -1,0 +1,43 @@
+# GIC-1 · gss-app.yaml for A004 Pagebloom — draft from joryu P0/P1 (2026-12-11). Moves to repo root when a004-pagebloom exists.
+gic_version: 1
+app_code: A004                 # CONFIRMED (Owner 2026-12-11)
+slug: pagebloom                # CONFIRMED
+name: "Pagebloom: Diary with Lock"   # PROVISIONAL, MKT-03 (≤30 chars)
+archetype: A5
+store_category: Lifestyle      # PROVISIONAL (alt: Productivity) — MKT-04
+strategic: false
+package:
+  android: com.gsslabs.pagebloom
+  ios: com.gsslabs.pagebloom   # iOS later
+repo: a004-pagebloom           # not created; Owner approval list
+firebase:
+  project_id: gsslabs-a004-pagebloom   # NEEDS-CONFIRMATION: follows G-001 template pattern
+  ga4_property_id: NEEDS-CONFIRMATION
+  bigquery_dataset: NEEDS-CONFIRMATION
+  bigquery_export: daily
+admob:
+  app_id_android: NEEDS-CONFIRMATION   # Owner creates AdMob app
+  app_id_ios: null
+  firebase_linked: true
+  impression_level_revenue: true
+  ad_units:                            # PROVISIONAL, from skeleton L4 (A004-AD-01..04); scr_id assigned at P3
+    - {name: A004_native_history, format: native, placement: history, scr_id: NEEDS-CONFIRMATION}
+    - {name: A004_banner_stats, format: banner, placement: stats, scr_id: NEEDS-CONFIRMATION}
+    - {name: A004_interstitial_export, format: interstitial, placement: export, scr_id: NEEDS-CONFIRMATION}
+    - {name: A004_rewarded_framepack, format: rewarded, placement: framepack, scr_id: NEEDS-CONFIRMATION}
+core_action: entry_saved       # one saved entry = user got value; FN-01
+iap_skus: [remove_ads_lifetime]
+markets:
+  waves: [{wave: 1, countries: [US, CA, GB, AU, NZ, IE]}, {wave: 2, countries: [JP, DE]}]
+  vn_release_locked: true
+age_target: "13+"              # target 16-25; 13-17 non-personalized ads; not directed to under 13
+hypothesis:                    # KPI from Owner (BR-01); money values PROVISIONAL until Money gate
+  retention_d1: 0.35
+  retention_d7: 0.15
+  retention_d30: 0.07
+  ecpm_usd: NEEDS-CONFIRMATION
+  arpdau_usd: NEEDS-CONFIRMATION
+  revenue_d30_usd: NEEDS-CONFIRMATION
+  build_hours: NEEDS-CONFIRMATION
+cost_tag: a004
+owner: Owner

@@ -1,0 +1,19 @@
+- date: 2026-12-11
+  work: "P0 started: read skill v3.0, memory, wireframe 03-nhat-ky-v2; created _db; 10 statements; Q-000..Q-006"
+  open: [Q-000, Q-001, Q-002, Q-003, Q-004, Q-005, Q-006]
+  next: "G0 code confirmation, then P1 L1-L3"
+- {date: 2026-12-11, work: "Owner answered Q-001..005 (scope expanded); 10 logo concepts generated in Canva", next: "Owner picks logo + slug; then P1 L4-L9"}
+- {date: 2026-12-11, work: "Owner absolute rule: every UI element needs logic+meaning via 10W5H. Style sample v1 + rationale (E-01..E-29, F-01..F-06). Skill changes handed to thread GSS-11", next: "Owner picks name; style approval; P1 L4-L9"}
+- {date: 2026-12-11, work: "Name Pagebloom chosen; J1 skeleton doc https://claude.ai/artifact/NnCMGSt6Afvdq1XfGytov7 ; calendar proposal", next: "Owner answers Q-007..011, approves style v2, LEG status, mode"}
+- {date: 2026-12-11, work: "Skill v3.4 applied: gss-app.yaml draft (GIC-1), repo a004-pagebloom; MKT-01..03 in joryu/19_market-store.md and J1 doc", next: "Owner: Q-007..011, style v2, positioning/title, LEG status, mode"}
+- {date: 2026-12-11, work: "J1 approved (DEC-03), mode C (DEC-04). P2 doc written; P2 score ~84% (threshold 85); LEG-001..007 blocks J2", next: "Owner: LEG status, approve P2, analytics mood decision, create repo"}
+- {date: 2026-12-11, work: "LEG mapped into P2; P2 ~87%; repo creation refused by session (bound to configured repos)", next: "Owner approves J2; Owner creates repo a004-pagebloom on GitHub"}
+- date: 2026-12-11
+  work: "Skill v4.0 pilot: registry.yaml built from P2 doc (117 elements); validate_db/gic_check/scan_copy run; FN-21 + 7 AC added to doc and store; P-015 tier T2"
+  metrics: {minutes_total_thread: ~90 (14:15-15:45 UTC), minutes_this_step: ~15, tokens: n/a (not exposed in session), tool_errors_total: 4 (propose_skills too_large, docs find_none, repo create 403, gic scr_id placeholder), rework_rounds_total: 4 (style v0->v1->v2, P2 84->87, P2 patch after machine check), machine_found_real_gaps: 2}
+  open: [J2 card, repo a004-pagebloom (Owner), P-015, P-016]
+  next: "J2 approval then P3 using references/16 standard screens"
+- date: 2026-12-11
+  work: "Re-ran checks with skill v4.1: validate_db --phase P2 critical 0 / major 0 / minor 4; gic_check critical 0 / minor 4; scan_copy --mode mockup 1 critical = sheet subtitle (not app copy) on style sample"
+  metrics: {tool_errors: 0, machine_found_gaps: 0, gate_cards_before_validation: 1 (J2 card sent before first validate run)}
+  next: "J2 approval, then P3"
