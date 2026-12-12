@@ -21,5 +21,6 @@
   - `flutter analyze` and `flutter test test/app`
 - ARB: the master is `docs/spec/joryu/arb/app_en.arb`. Edit it there, then run `python3 tools/arb_sync.py`; it writes `lib/l10n/app_en.arb` with Dart keys (`today.greeting` -> `AppLocalizations.of(context).todayGreeting`). Generated code in `lib/l10n/gen/` is not committed.
 - Flavors: `flutter run --flavor dev` (id `com.gsslabs.pagebloom.dev`) or `--flavor prod`. minSdk 26. Release signing reads the Owner's `android/key.properties`, which is never committed.
+- Data: `lib/data/` (Drift on SQLCipher via `hooks.user_defines.sqlite3.source: sqlcipher`). Open the DB only with `openEncryptedDatabase` and the DEK from `SecureDataKeyStore`. After a table change: bump `schemaVersion`, add a migration step, run `dart run build_runner build -d`, then `dart run drift_dev schema dump lib/data/db/app_database.dart drift_schemas/` and `schema generate drift_schemas/ test/app/data/generated_migrations/`, and add tests from N-1 and N-2 (NFR-MIG-01). Generated `*.g.dart` files are committed. App code never calls print, debugPrint or log (RULE-07; AC FN01-03 test checks).
 - `events.yaml` is a vendored copy of the G-001 event catalogue; refresh it from the master, do not edit it here.
 - When building shows the spec is wrong, open a CR in `docs/spec/joryu/_db/cr.yaml`. Never let the code silently diverge from the spec.
