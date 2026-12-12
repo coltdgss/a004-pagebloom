@@ -36,6 +36,18 @@ class EntryReader {
     return q.map((r) => r.read(date)!).watch();
   }
 
+  /// Live pages and the number of distinct days with a page (FN-22 eligibility).
+  Future<({int pages, int days})> liveStats() async {
+    final row = await _db
+        .customSelect(
+          'SELECT COUNT(*) AS pages, COUNT(DISTINCT local_date) AS days '
+          'FROM entry WHERE deleted_at IS NULL',
+          readsFrom: {_db.entries},
+        )
+        .getSingle();
+    return (pages: row.read<int>('pages'), days: row.read<int>('days'));
+  }
+
   /// Live entries of one local day, newest first, watched.
   Stream<List<EntryRow>> watchByLocalDate(String localDate) =>
       (_db.select(_db.entries)

@@ -8,6 +8,7 @@ environment:
   sdk: ^3.14.3
 
 dependencies:
+  connectivity_plus: ^7.3.2
   cryptography: ^2.9.0
   drift: ^2.36.0
   flutter:
@@ -18,6 +19,7 @@ dependencies:
   google_mobile_ads: ^9.3.0
   image: ^4.13.1
   image_picker: ^1.2.4
+  in_app_review: ^2.0.12
   intl: any
   just_audio: ^0.10.6
   local_auth: ^3.0.3

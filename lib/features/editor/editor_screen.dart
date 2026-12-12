@@ -40,6 +40,7 @@ class EditorScreen extends StatefulWidget {
     this.initialDate,
     this.tools = const [],
     this.voice,
+    this.onSaveError,
     this.clock = DateTime.now,
     this.autosaveEvery = const Duration(seconds: 2),
   });
@@ -60,6 +61,9 @@ class EditorScreen extends StatefulWidget {
 
   /// Voice notes (T-012); null hides the Voice tool.
   final VoiceService? voice;
+
+  /// A save failed (the rating prompt then skips the next success, AC FN22-02).
+  final VoidCallback? onSaveError;
   final DateTime Function() clock;
   final Duration autosaveEvery;
 
@@ -379,6 +383,7 @@ class _EditorScreenState extends State<EditorScreen>
     } on Object {
       // MSG-E-12: the draft stays (autosave keeps running).
       _saving = false;
+      widget.onSaveError?.call();
       await _saveDraft();
       if (!mounted) return;
       setState(() {});
