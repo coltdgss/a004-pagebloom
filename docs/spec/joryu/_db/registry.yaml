@@ -38,6 +38,8 @@
   doc: 10_business-requirements
   parents: []
   children:
+  - A004-FN-26
+  - A004-FN-27
   - A004-FN-01
   - A004-FN-02
   - A004-FN-03
@@ -2059,6 +2061,7 @@
     H1: Autosave draft every 2 s; Save disabled until mood picked (AC FN01-02)
     H5: gss_core_action entry_saved; median save time <= 30 s
   parents:
+  - A004-FN-26
   - A004-FN-01
   - A004-FN-02
   - A004-FN-03
@@ -2172,6 +2175,7 @@
     H1: After export success, interstitial may show per RULE-05 (never after mood 1-2)
     H5: AC FN07-01..03; exports per WAU
   parents:
+  - A004-FN-26
   - A004-FN-07
   children:
   - A004-EVT-SCR09-01
@@ -2208,6 +2212,7 @@
     H1: Empty state when no entries; search works offline
     H5: AC FN09-01..03
   parents:
+  - A004-FN-27
   - A004-FN-09
   children:
   - A004-EVT-SCR10-01
@@ -11321,3 +11326,301 @@
   children: []
   label: CONFIRMED
   source: CR-017/CR-018 2026-12-12
+- id: A004-FN-26
+  type: FN
+  name: 'Handwriting block: draw or write with a finger or stylus inside a page; strokes kept as vector ink (points, pressure, time) in the encrypted page, smoothed, palm rejected when a stylus is present, exported as drawn; stylus writing into text fields uses the system handwriting input (Android 14+)'
+  moscow: Should
+  release: MVP
+  doc: 22_functions
+  measure_event: 'gss_feature_use{fn_id: FN-26}'
+  parents:
+  - A004-BR-03
+  children:
+  - A004-SCR-09
+  - A004-SCR-06
+  - A004-AC-FN26-01
+  - A004-AC-FN26-02
+  - A004-AC-FN26-03
+  - A004-AC-FN26-04
+  - A004-T-033
+  label: CONFIRMED
+  source: CR-019/CR-020 2026-12-12 (A004-DEC-20)
+  cr: A004-CR-019
+- id: A004-AC-FN26-01
+  type: AC
+  given: 'A page in the editor, finger or stylus'
+  when: 'The user adds a Handwriting block and draws 3 strokes, then saves and reopens the page'
+  then: 'The 3 strokes come back with the same shape (each point within 1 dp) and the block shows them in Page view and in the exported image'
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-26
+  children:
+  - A004-TC-FN26-01
+  label: CONFIRMED
+  source: CR-019/CR-020 2026-12-12 (A004-DEC-20)
+- id: A004-TC-FN26-01
+  type: TC
+  name: Verify AC-FN26-01
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: 'Given A page in the editor, finger or stylus; When The user adds a Handwriting block and draws 3 strokes, then saves and reopens the page'
+  expected: 'The 3 strokes come back with the same shape (each point within 1 dp) and the block shows them in Page view and in the exported image'
+  automation: test/acceptance/a004_fn_26_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN26-01
+  children: []
+  label: CONFIRMED
+  source: CR-019/CR-020 2026-12-12 (A004-DEC-20)
+- id: A004-AC-FN26-02
+  type: AC
+  given: 'A stylus is touching the block and a palm touches it too'
+  when: 'The user writes'
+  then: 'Only the stylus draws; touches marked as palm or as a finger while a stylus is down do not add strokes'
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-26
+  children:
+  - A004-TC-FN26-02
+  label: CONFIRMED
+  source: CR-019/CR-020 2026-12-12 (A004-DEC-20)
+- id: A004-TC-FN26-02
+  type: TC
+  name: Verify AC-FN26-02
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: 'Given A stylus is touching the block and a palm touches it too; When The user writes'
+  expected: 'Only the stylus draws; touches marked as palm or as a finger while a stylus is down do not add strokes'
+  automation: test/acceptance/a004_fn_26_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN26-02
+  children: []
+  label: CONFIRMED
+  source: CR-019/CR-020 2026-12-12 (A004-DEC-20)
+- id: A004-AC-FN26-03
+  type: AC
+  given: 'A block with 2,000 points'
+  when: 'The user keeps drawing'
+  then: 'Each new point is painted in the next frame (no full repaint of old strokes); Undo removes the last stroke and Clear asks first'
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-26
+  children:
+  - A004-TC-FN26-03
+  label: CONFIRMED
+  source: CR-019/CR-020 2026-12-12 (A004-DEC-20)
+- id: A004-TC-FN26-03
+  type: TC
+  name: Verify AC-FN26-03
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: 'Given A block with 2,000 points; When The user keeps drawing'
+  expected: 'Each new point is painted in the next frame (no full repaint of old strokes); Undo removes the last stroke and Clear asks first'
+  automation: test/acceptance/a004_fn_26_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN26-03
+  children: []
+  label: CONFIRMED
+  source: CR-019/CR-020 2026-12-12 (A004-DEC-20)
+- id: A004-AC-FN26-04
+  type: AC
+  given: 'Android 14 or later with a stylus and a keyboard that supports handwriting'
+  when: 'The user writes with the stylus in the page text field'
+  then: 'The text field accepts handwriting (stylusHandwritingEnabled stays on); with no such support the keyboard opens as before'
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-26
+  children:
+  - A004-TC-FN26-04
+  label: CONFIRMED
+  source: CR-019/CR-020 2026-12-12 (A004-DEC-20)
+- id: A004-TC-FN26-04
+  type: TC
+  name: Verify AC-FN26-04
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: 'Given Android 14 or later with a stylus and a keyboard that supports handwriting; When The user writes with the stylus in the page text field'
+  expected: 'The text field accepts handwriting (stylusHandwritingEnabled stays on); with no such support the keyboard opens as before'
+  automation: test/acceptance/a004_fn_26_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN26-04
+  children: []
+  label: CONFIRMED
+  source: CR-019/CR-020 2026-12-12 (A004-DEC-20)
+- id: A004-T-033
+  type: TASK
+  name: Handwriting block (ink) and stylus input
+  priority: P1
+  depends:
+  - A004-T-014
+  area: 'lib/features/ink, lib/data/page_blocks.dart, lib/features/page'
+  notes: CR-019
+  screens:
+  - A004-SCR-06
+  - A004-SCR-09
+  refs: []
+  acceptance:
+  - A004-AC-FN26-01
+  - A004-AC-FN26-02
+  - A004-AC-FN26-03
+  - A004-AC-FN26-04
+  nfr_tcs: []
+  branch: task/T-033
+  status: todo
+  doc: 55_task-breakdown
+  parents:
+  - A004-FN-26
+  children: []
+  label: CONFIRMED
+  source: CR-019/CR-020 2026-12-12 (A004-DEC-20)
+- id: A004-FN-27
+  type: FN
+  name: 'Line tree: History shows pages on a vertical tree (Year > Month > Day by default) and on user branches (name, colour, order, parent); pages can be moved between branches by drag or from the page menu; branches collapse; tags stay as they are'
+  moscow: Should
+  release: MVP
+  doc: 22_functions
+  measure_event: 'gss_feature_use{fn_id: FN-27}'
+  parents:
+  - A004-BR-03
+  children:
+  - A004-SCR-10
+  - A004-AC-FN27-01
+  - A004-AC-FN27-02
+  - A004-AC-FN27-03
+  - A004-AC-FN27-04
+  - A004-T-034
+  label: CONFIRMED
+  source: CR-019/CR-020 2026-12-12 (A004-DEC-20)
+  cr: A004-CR-020
+- id: A004-AC-FN27-01
+  type: AC
+  given: 'Pages on 3 days in 2 months'
+  when: 'The user opens History and picks Tree'
+  then: 'The tree shows the year, 2 months and 3 days in order, newest first, each day with its pages; months and years collapse and expand'
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-27
+  children:
+  - A004-TC-FN27-01
+  label: CONFIRMED
+  source: CR-019/CR-020 2026-12-12 (A004-DEC-20)
+- id: A004-TC-FN27-01
+  type: TC
+  name: Verify AC-FN27-01
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: 'Given Pages on 3 days in 2 months; When The user opens History and picks Tree'
+  expected: 'The tree shows the year, 2 months and 3 days in order, newest first, each day with its pages; months and years collapse and expand'
+  automation: test/acceptance/a004_fn_27_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN27-01
+  children: []
+  label: CONFIRMED
+  source: CR-019/CR-020 2026-12-12 (A004-DEC-20)
+- id: A004-AC-FN27-02
+  type: AC
+  given: 'No branches yet'
+  when: 'The user creates branch Work > Project A and moves a page into it'
+  then: 'The page shows under Project A on the tree and keeps its date; the branch name, colour and order are saved and come back after restart'
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-27
+  children:
+  - A004-TC-FN27-02
+  label: CONFIRMED
+  source: CR-019/CR-020 2026-12-12 (A004-DEC-20)
+- id: A004-TC-FN27-02
+  type: TC
+  name: Verify AC-FN27-02
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: 'Given No branches yet; When The user creates branch Work > Project A and moves a page into it'
+  expected: 'The page shows under Project A on the tree and keeps its date; the branch name, colour and order are saved and come back after restart'
+  automation: test/acceptance/a004_fn_27_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN27-02
+  children: []
+  label: CONFIRMED
+  source: CR-019/CR-020 2026-12-12 (A004-DEC-20)
+- id: A004-AC-FN27-03
+  type: AC
+  given: 'A branch with pages'
+  when: 'The user deletes the branch'
+  then: 'A confirm dialog says the pages stay; after it the pages move to No branch and no page is deleted'
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-27
+  children:
+  - A004-TC-FN27-03
+  label: CONFIRMED
+  source: CR-019/CR-020 2026-12-12 (A004-DEC-20)
+- id: A004-TC-FN27-03
+  type: TC
+  name: Verify AC-FN27-03
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: 'Given A branch with pages; When The user deletes the branch'
+  expected: 'A confirm dialog says the pages stay; after it the pages move to No branch and no page is deleted'
+  automation: test/acceptance/a004_fn_27_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN27-03
+  children: []
+  label: CONFIRMED
+  source: CR-019/CR-020 2026-12-12 (A004-DEC-20)
+- id: A004-AC-FN27-04
+  type: AC
+  given: 'An install with pages saved before the tree'
+  when: 'The app updates to the tree schema'
+  then: 'Every old page is kept and shows under its date with No branch (migration test from N-1 and N-2)'
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-27
+  children:
+  - A004-TC-FN27-04
+  label: CONFIRMED
+  source: CR-019/CR-020 2026-12-12 (A004-DEC-20)
+- id: A004-TC-FN27-04
+  type: TC
+  name: Verify AC-FN27-04
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: 'Given An install with pages saved before the tree; When The app updates to the tree schema'
+  expected: 'Every old page is kept and shows under its date with No branch (migration test from N-1 and N-2)'
+  automation: test/acceptance/a004_fn_27_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN27-04
+  children: []
+  label: CONFIRMED
+  source: CR-019/CR-020 2026-12-12 (A004-DEC-20)
+- id: A004-T-034
+  type: TASK
+  name: Line tree in History with custom branches
+  priority: P1
+  depends:
+  - A004-T-033
+  area: 'lib/features/tree, lib/data (TBL-09 branch, TBL-01 branch_id)'
+  notes: CR-020
+  screens:
+  - A004-SCR-10
+  refs: []
+  acceptance:
+  - A004-AC-FN27-01
+  - A004-AC-FN27-02
+  - A004-AC-FN27-03
+  - A004-AC-FN27-04
+  nfr_tcs: []
+  branch: task/T-034
+  status: todo
+  doc: 55_task-breakdown
+  parents:
+  - A004-FN-27
+  children: []
+  label: CONFIRMED
+  source: CR-019/CR-020 2026-12-12 (A004-DEC-20)
