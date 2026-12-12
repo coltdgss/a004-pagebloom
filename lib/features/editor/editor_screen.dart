@@ -83,6 +83,7 @@ class EditorScreen extends StatefulWidget {
   final StickerShop? stickers;
 
   static const stickerLayerKey = ValueKey('editor.stickers');
+  static const pageScrollKey = ValueKey('editor.page');
   static const pageBackgroundKey = ValueKey('editor.pageBackground');
   final DateTime Function() clock;
   final Duration autosaveEvery;
@@ -92,6 +93,7 @@ class EditorScreen extends StatefulWidget {
 
   static const closeKey = ValueKey('editor.close');
   static const saveKey = ValueKey('editor.save');
+  static const unsavedKey = ValueKey('editor.unsaved');
   static const dateKey = ValueKey('editor.date');
   static const textKey = ValueKey('editor.text');
   static const moodRowKey = ValueKey('editor.moods');
@@ -169,6 +171,10 @@ class _EditorScreenState extends State<EditorScreen>
 
   /// CR-016 sticker layer; placements use fractions of the page area.
   List<StickerPlacement> _stickers = const [];
+
+  /// CR-022: the page scrolls with its stickers; new ones land in view.
+  final _scroll = ScrollController();
+  Size _view = Size.zero;
   String? get _stickerJson =>
       _stickers.isEmpty ? null : StickerPlacement.encode(_stickers);
 
@@ -178,15 +184,19 @@ class _EditorScreenState extends State<EditorScreen>
     final id = await showStickerPicker(context, shop);
     if (!mounted || id == null) return;
     setState(() {
-      // New stickers land near the top, a little apart from the last one.
+      // New stickers land in the upper part of what is on screen now, a
+      // little apart from the last one.
       final n = _stickers.length % 5;
+      final w = _view.width;
+      final offset = _scroll.hasClients ? _scroll.offset : 0.0;
+      final top = w <= 0 ? 0.3 : (offset + _view.height * .2) / w;
       _stickers = [
         ..._stickers,
         StickerPlacement(
           id: 's${_newBlockId()}',
           stickerId: id,
           x: 0.3 + 0.1 * n,
-          y: 0.15 + 0.06 * n,
+          y: top + 0.08 * n,
         ),
       ];
       _dirty = true;
@@ -282,6 +292,7 @@ class _EditorScreenState extends State<EditorScreen>
     _autosave?.cancel();
     widget.voice?.stopPlaying();
     _text.dispose();
+    _scroll.dispose();
     _shake.dispose();
     super.dispose();
   }
@@ -688,7 +699,17 @@ class _EditorScreenState extends State<EditorScreen>
                         dimension: 20,
                         child: CircularProgressIndicator(strokeWidth: 2),
                       )
-                    : Text(l10n.editorSave),
+                    // CR-021: a dot while there are unsaved changes.
+                    : Badge(
+                        key: _dirty ? EditorScreen.unsavedKey : null,
+                        isLabelVisible: _dirty,
+                        smallSize: 8,
+                        offset: const Offset(6, -4),
+                        child: Semantics(
+                          value: _dirty ? l10n.editorUnsaved : null,
+                          child: Text(l10n.editorSave),
+                        ),
+                      ),
               ),
             ),
           ],
@@ -717,120 +738,143 @@ class _EditorScreenState extends State<EditorScreen>
               Expanded(
                 child: _Inked(
                   ink: _pageInk,
-                  child: Stack(
-                    children: [
-                      if (_pageBackground() case final bg?)
-                        Positioned.fill(
-                          key: EditorScreen.pageBackgroundKey,
-                          child: bg,
-                        ),
-                      Positioned.fill(
-                        child: ListView(
-                          padding: _frame == null
-                              ? const EdgeInsets.fromLTRB(16, 4, 16, 16)
-                              : const EdgeInsets.fromLTRB(24, 56, 24, 32),
-                          children: [
-                            // Voice chips sit above the text so a new clip stays in view
-                            // while the recorder panel covers the bottom of the page.
-                            if (_clips.isNotEmpty)
+                  // CR-022: background, blocks and stickers scroll as one
+                  // page, so a sticker stays where it was put.
+                  child: LayoutBuilder(
+                    builder: (context, view) {
+                      _view = view.biggest;
+                      return SingleChildScrollView(
+                        key: EditorScreen.pageScrollKey,
+                        controller: _scroll,
+                        child: ConstrainedBox(
+                          constraints: BoxConstraints(
+                            minHeight: view.maxHeight,
+                          ),
+                          child: Stack(
+                            children: [
+                              if (_pageBackground() case final bg?)
+                                Positioned.fill(
+                                  key: EditorScreen.pageBackgroundKey,
+                                  child: bg,
+                                ),
                               Padding(
-                                padding: const EdgeInsets.only(bottom: 12),
-                                child: Wrap(
-                                  spacing: 8,
-                                  runSpacing: 8,
+                                padding: _contentPadding(view.maxWidth),
+                                child: Column(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
                                   children: [
-                                    for (final c in _clips)
-                                      VoiceChip(
-                                        key: ValueKey(
-                                          'editor.voice.${c.fileName}',
+                                    // Voice chips sit above the text so a new clip stays in view
+                                    // while the recorder panel covers the bottom of the page.
+                                    if (_clips.isNotEmpty)
+                                      Padding(
+                                        padding: const EdgeInsets.only(
+                                          bottom: 12,
                                         ),
-                                        clip: c,
-                                        playing: _playing == c.fileName,
-                                        onPlay: () => _playClip(c),
-                                        onRemove: () => _removeClip(c),
+                                        child: Wrap(
+                                          spacing: 8,
+                                          runSpacing: 8,
+                                          children: [
+                                            for (final c in _clips)
+                                              VoiceChip(
+                                                key: ValueKey(
+                                                  'editor.voice.${c.fileName}',
+                                                ),
+                                                clip: c,
+                                                playing: _playing == c.fileName,
+                                                onPlay: () => _playClip(c),
+                                                onRemove: () => _removeClip(c),
+                                              ),
+                                          ],
+                                        ),
+                                      ),
+                                    BlockList(
+                                      blocks: _blocks,
+                                      leadId: _leadId,
+                                      enabled: _loaded,
+                                      onChanged: _onBlocks,
+                                      leadField: Container(
+                                        decoration: BoxDecoration(
+                                          // A framed page shows its art through.
+                                          color: _frame == null
+                                              ? theme
+                                                    .colorScheme
+                                                    .surfaceContainerLow
+                                              : theme
+                                                    .colorScheme
+                                                    .surfaceContainerLow
+                                                    .withValues(alpha: .72),
+                                          borderRadius: Brand.signature(16),
+                                        ),
+                                        padding: const EdgeInsets.fromLTRB(
+                                          16,
+                                          8,
+                                          16,
+                                          8,
+                                        ),
+                                        child: TextField(
+                                          key: EditorScreen.textKey,
+                                          controller: _text,
+                                          enabled: _loaded,
+                                          maxLines: null,
+                                          minLines: 8,
+                                          keyboardType: TextInputType.multiline,
+                                          textCapitalization:
+                                              TextCapitalization.sentences,
+                                          inputFormatters: [
+                                            LengthLimitingTextInputFormatter(
+                                              EditorScreen.maxChars,
+                                            ),
+                                          ],
+                                          style: theme.textTheme.bodyLarge,
+                                          decoration: InputDecoration(
+                                            border: InputBorder.none,
+                                            hintText: l10n.editorPlaceholder,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                    if (_tags.tags.isNotEmpty)
+                                      Padding(
+                                        padding: const EdgeInsets.only(top: 12),
+                                        child: Wrap(
+                                          spacing: 8,
+                                          runSpacing: 8,
+                                          children: [
+                                            for (final t in _tags.tags)
+                                              InputChip(
+                                                key: EditorScreen.tagKey(t),
+                                                label: Text(
+                                                  l10n.editorTagChip(t),
+                                                ),
+                                                deleteIcon: const GlyphIcon(
+                                                  GssGlyph.close,
+                                                  size: 18,
+                                                ),
+                                                onDeleted: () => _text.text =
+                                                    removeTag(_text.text, t),
+                                              ),
+                                          ],
+                                        ),
                                       ),
                                   ],
                                 ),
                               ),
-                            BlockList(
-                              blocks: _blocks,
-                              leadId: _leadId,
-                              enabled: _loaded,
-                              onChanged: _onBlocks,
-                              leadField: Container(
-                                decoration: BoxDecoration(
-                                  // A framed page shows its art through.
-                                  color: _frame == null
-                                      ? theme.colorScheme.surfaceContainerLow
-                                      : theme.colorScheme.surfaceContainerLow
-                                            .withValues(alpha: .72),
-                                  borderRadius: Brand.signature(16),
-                                ),
-                                padding: const EdgeInsets.fromLTRB(
-                                  16,
-                                  8,
-                                  16,
-                                  8,
-                                ),
-                                child: TextField(
-                                  key: EditorScreen.textKey,
-                                  controller: _text,
-                                  enabled: _loaded,
-                                  maxLines: null,
-                                  minLines: 8,
-                                  keyboardType: TextInputType.multiline,
-                                  textCapitalization:
-                                      TextCapitalization.sentences,
-                                  inputFormatters: [
-                                    LengthLimitingTextInputFormatter(
-                                      EditorScreen.maxChars,
-                                    ),
-                                  ],
-                                  style: theme.textTheme.bodyLarge,
-                                  decoration: InputDecoration(
-                                    border: InputBorder.none,
-                                    hintText: l10n.editorPlaceholder,
+                              if (_stickers.isNotEmpty)
+                                Positioned.fill(
+                                  child: StickerLayer(
+                                    key: EditorScreen.stickerLayerKey,
+                                    stickers: _stickers,
+                                    builder: (id) => stickerArt(id),
+                                    onChanged: _onStickers,
+                                    removeLabel: l10n.stickerRemoveHint,
+                                    label: l10n.stickerItem,
                                   ),
                                 ),
-                              ),
-                            ),
-                            if (_tags.tags.isNotEmpty)
-                              Padding(
-                                padding: const EdgeInsets.only(top: 12),
-                                child: Wrap(
-                                  spacing: 8,
-                                  runSpacing: 8,
-                                  children: [
-                                    for (final t in _tags.tags)
-                                      InputChip(
-                                        key: EditorScreen.tagKey(t),
-                                        label: Text(l10n.editorTagChip(t)),
-                                        deleteIcon: const GlyphIcon(
-                                          GssGlyph.close,
-                                          size: 18,
-                                        ),
-                                        onDeleted: () => _text.text = removeTag(
-                                          _text.text,
-                                          t,
-                                        ),
-                                      ),
-                                  ],
-                                ),
-                              ),
-                          ],
-                        ),
-                      ),
-                      if (_stickers.isNotEmpty)
-                        Positioned.fill(
-                          child: StickerLayer(
-                            key: EditorScreen.stickerLayerKey,
-                            stickers: _stickers,
-                            builder: (id) => stickerArt(id),
-                            onChanged: _onStickers,
-                            removeLabel: l10n.stickerRemoveHint,
+                            ],
                           ),
                         ),
-                    ],
+                      );
+                    },
                   ),
                 ),
               ),
@@ -858,6 +902,21 @@ class _EditorScreenState extends State<EditorScreen>
           ),
         ),
       ),
+    );
+  }
+
+  /// Text area of the page. A framed page keeps its text inside the
+  /// frame's content area, as Page view and export do (page_render), so
+  /// the frame art never covers the words.
+  EdgeInsets _contentPadding(double w) {
+    final i = _frame?.contentInsets;
+    if (i == null) return const EdgeInsets.fromLTRB(16, 4, 16, 16);
+    final h0 = w * 4 / 3;
+    return EdgeInsets.fromLTRB(
+      w * i.left,
+      h0 * i.top,
+      w * i.right,
+      h0 * i.bottom,
     );
   }
 

@@ -1964,5 +1964,50 @@
   "@treeUntitled": {
     "description": "SCR-10 Tree page row when the page has no text; max 20 chars; tone plain (CR-020)",
     "x-spec-key": "tree.untitled"
+  },
+  "pickerDone": "Done",
+  "@pickerDone": {
+    "description": "SCR-07 picker button that closes the sheet; max 10 chars; tone plain (CR-021)",
+    "x-spec-key": "picker.done"
+  },
+  "pickerHint": "Kept when you save the page",
+  "@pickerHint": {
+    "description": "SCR-07 picker note next to Done; max 32 chars; tone plain (CR-021)",
+    "x-spec-key": "picker.hint"
+  },
+  "editorUnsaved": "Unsaved changes",
+  "@editorUnsaved": {
+    "description": "SCR-06 Save button state read by TalkBack; max 20 chars; tone plain (CR-021)",
+    "x-spec-key": "editor.unsaved"
+  },
+  "treeMovedTo": "Moved to {name}",
+  "@treeMovedTo": {
+    "description": "SCR-09/10 snackbar after moving a page; name is the user branch name; max 40 chars; tone plain (CR-021)",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "tree.movedTo"
+  },
+  "treeMovedOut": "Moved to No branch",
+  "@treeMovedOut": {
+    "description": "SCR-09/10 snackbar after moving a page out of branches; max 24 chars; tone plain (CR-021)",
+    "x-spec-key": "tree.movedOut"
+  },
+  "treeDeleted": "Branch deleted. Pages kept.",
+  "@treeDeleted": {
+    "description": "SCR-10 snackbar after deleting a branch; max 32 chars; tone plain (CR-021)",
+    "x-spec-key": "tree.deleted"
+  },
+  "treeReordered": "Order changed",
+  "@treeReordered": {
+    "description": "SCR-10 snackbar after Move up / Move down; max 20 chars; tone plain (CR-021)",
+    "x-spec-key": "tree.reordered"
+  },
+  "treeUndo": "Undo",
+  "@treeUndo": {
+    "description": "SCR-09/10 snackbar action; max 8 chars; tone plain (CR-021)",
+    "x-spec-key": "tree.undo"
   }
 }

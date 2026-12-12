@@ -47,6 +47,7 @@ Tree view (CR-020): Header: segment · Bar: New branch + drag hint · Content: v
 | ITEM-SCR10-16 | Branch options | icon 48 dp + popup | — | Edit branch, Move up, Move down, Delete branch | — | TBL-09 | EVT-SCR10-08 |
 | ITEM-SCR10-17 | Branch dialog | dialog | name yes | name 1–40 chars, 7 page colours, Inside (top-level branches only) | next colour in turn, Top level | TBL-09 | EVT-SCR10-07 |
 | ITEM-SCR10-18 | Delete branch confirm | dialog | — | "Delete {name}?" + "Its pages stay. They move to No branch." | — | — | EVT-SCR10-08 |
+| ITEM-SCR10-19 | Undo bar | snack bar 5 s + Undo | — | "Moved to {name}" / "Moved to No branch" / "Branch deleted. Pages kept." / "Order changed" | — | TBL-01.branch_id, TBL-09 | Undo reverses the move, order or delete (CR-021, proposed) |
 
 ## 3a. Element rationale (§0.0)
 | Element | Parent | W1 Purpose | W3 User | W6 Moment | W8 Why this form | W10 Without it | H5 Measure |
@@ -69,6 +70,7 @@ Tree view (CR-020): Header: segment · Bar: New branch + drag hint · Content: v
 | ITEM-SCR10-16 | FN-27 | Rename, recolour, reorder, delete | Users with branches | Each branch row | Popup keeps rare actions aside | Mistakes cannot be fixed | AC FN27-02, FN27-03 |
 | ITEM-SCR10-17 | FN-27 | Name, colour and parent in one step | Users who sort pages | Over tree | Inside offers only top-level branches: two levels | Deep nesting overflows 360 dp | AC FN27-02 |
 | ITEM-SCR10-18 | FN-27 | Say pages are never deleted with a branch | Users with branches | Before delete | Plain dialog, Delete not red: nothing is lost | Fear or loss of pages | AC FN27-03 |
+| ITEM-SCR10-19 | FN-27 | Every tree change says what happened and can be undone | Users sorting pages | Screen bottom, 5 s | Undo instead of a confirm per drag | Wrong drop moves a page silently | Undo taps |
 
 ## 4. Events
 | EVT | Trigger | Service | Message | Next |
@@ -147,3 +149,4 @@ None
 | 0.1 | 2026-12-11 | First draft, wave W1 |
 | 0.2 | 2026-12-11 | Review fixes (RV-010) |
 | 0.3 | 2026-12-12 | CR-020: Tree view, branches, ITEM-08..18, EVT-06..10 (T-034) |
+| 0.4 | 2026-12-12 | CR-021 (proposed): ITEM-SCR10-19 Undo bar after move, reorder and delete |

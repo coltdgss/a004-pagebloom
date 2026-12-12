@@ -1,4 +1,6 @@
 // © 2026 G-SS CO.,LTD
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/db/app_database.dart';
@@ -16,6 +18,8 @@ abstract final class BranchKeys {
   static const nameField = ValueKey('branch.name');
   static const parentField = ValueKey('branch.parent');
   static const save = ValueKey('branch.save');
+  static const undoBar = ValueKey('branch.undoBar');
+  static const undo = ValueKey('branch.undo');
   static const deleteConfirm = ValueKey('branch.deleteConfirm');
   static const noBranch = ValueKey('branch.pick.none');
   static const newInSheet = ValueKey('branch.pick.new');
@@ -265,7 +269,61 @@ Future<bool> showMoveToBranch(
   }
   if (target == current) return false;
   await branches.moveEntry(entryId, target);
+  if (context.mounted) {
+    final name = all.where((b) => b.id == target).firstOrNull?.name;
+    await announceMove(
+      context,
+      branches: branches,
+      entryId: entryId,
+      from: current,
+      toName: target == null ? null : (name ?? ''),
+    );
+  }
   return true;
+}
+
+/// CR-021: how long the Undo bar stays after a tree change.
+const undoDuration = Duration(seconds: 5);
+
+/// CR-021: a short bar saying what changed, with Undo for 5 seconds.
+void showUndoBar(
+  BuildContext context, {
+  required String message,
+  required Future<void> Function() undo,
+}) {
+  final l10n = AppLocalizations.of(context);
+  ScaffoldMessenger.maybeOf(context)
+    ?..hideCurrentSnackBar()
+    ..showSnackBar(
+      SnackBar(
+        key: BranchKeys.undoBar,
+        content: Text(message),
+        duration: undoDuration,
+        persist: false,
+        action: SnackBarAction(
+          key: BranchKeys.undo,
+          label: l10n.treeUndo,
+          onPressed: () => unawaited(undo()),
+        ),
+      ),
+    );
+}
+
+/// CR-021: after a page moved to [toName] (null = No branch), offer Undo
+/// that puts it back in [from].
+Future<void> announceMove(
+  BuildContext context, {
+  required BranchRepository branches,
+  required String entryId,
+  required String? from,
+  required String? toName,
+}) async {
+  final l10n = AppLocalizations.of(context);
+  showUndoBar(
+    context,
+    message: toName == null ? l10n.treeMovedOut : l10n.treeMovedTo(toName),
+    undo: () => branches.moveEntry(entryId, from),
+  );
 }
 
 const _newBranch = '\u0000new';

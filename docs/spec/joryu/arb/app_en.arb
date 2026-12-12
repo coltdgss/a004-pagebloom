@@ -1607,5 +1607,42 @@
  "tree.untitled": "Untitled page",
  "@tree.untitled": {
   "description": "SCR-10 Tree page row when the page has no text; max 20 chars; tone plain (CR-020)"
+ },
+ "picker.done": "Done",
+ "@picker.done": {
+  "description": "SCR-07 picker button that closes the sheet; max 10 chars; tone plain (CR-021)"
+ },
+ "picker.hint": "Kept when you save the page",
+ "@picker.hint": {
+  "description": "SCR-07 picker note next to Done; max 32 chars; tone plain (CR-021)"
+ },
+ "editor.unsaved": "Unsaved changes",
+ "@editor.unsaved": {
+  "description": "SCR-06 Save button state read by TalkBack; max 20 chars; tone plain (CR-021)"
+ },
+ "tree.movedTo": "Moved to {name}",
+ "@tree.movedTo": {
+  "description": "SCR-09/10 snackbar after moving a page; name is the user branch name; max 40 chars; tone plain (CR-021)",
+  "placeholders": {
+   "name": {
+    "type": "String"
+   }
+  }
+ },
+ "tree.movedOut": "Moved to No branch",
+ "@tree.movedOut": {
+  "description": "SCR-09/10 snackbar after moving a page out of branches; max 24 chars; tone plain (CR-021)"
+ },
+ "tree.deleted": "Branch deleted. Pages kept.",
+ "@tree.deleted": {
+  "description": "SCR-10 snackbar after deleting a branch; max 32 chars; tone plain (CR-021)"
+ },
+ "tree.reordered": "Order changed",
+ "@tree.reordered": {
+  "description": "SCR-10 snackbar after Move up / Move down; max 20 chars; tone plain (CR-021)"
+ },
+ "tree.undo": "Undo",
+ "@tree.undo": {
+  "description": "SCR-09/10 snackbar action; max 8 chars; tone plain (CR-021)"
  }
 }

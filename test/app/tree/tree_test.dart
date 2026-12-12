@@ -235,6 +235,9 @@ void main() {
     await tester.tap(find.byKey(BranchKeys.pick(proj.id)));
     await tester.pumpAndSettle();
     expect((await h.reader.byId(a))!.branchId, proj.id);
+    // CR-021: the bar says where the page went, with Undo.
+    expect(find.text('Moved to Project A'), findsOneWidget);
+    expect(find.byKey(BranchKeys.undo), findsOneWidget);
 
     // Move by drag onto Work.
     final workNode = find.byKey(LineTreeSliver.nodeKey('b:${all.first.id}'));
@@ -247,6 +250,11 @@ void main() {
     await gesture.up();
     await tester.pumpAndSettle();
     expect((await h.reader.byId(b))!.branchId, all.first.id);
+    expect(find.text('Moved to Work'), findsOneWidget);
+    ScaffoldMessenger.of(
+      tester.element(find.byType(HistoryScreen)),
+    ).removeCurrentSnackBar();
+    await tester.pumpAndSettle();
 
     await expectLater(
       find.byType(HistoryScreen),
@@ -276,6 +284,19 @@ void main() {
     final live = (await tester.runAsync(() => h.reader.watchLive().first))!;
     expect(live, hasLength(3));
     expect(live.every((e) => e.branchId == null), isTrue);
+
+    // CR-021: Undo puts both branches and their pages back.
+    expect(find.text('Branch deleted. Pages kept.'), findsOneWidget);
+    await tester.tap(find.byKey(BranchKeys.undo));
+    await tester.pumpAndSettle();
+    await tester.runAsync(
+      () => Future.delayed(const Duration(milliseconds: 50)),
+    );
+    await tester.pumpAndSettle();
+    expect(await tester.runAsync(h.branches.all), hasLength(2));
+    final back = (await tester.runAsync(() => h.reader.watchLive().first))!;
+    expect(back.firstWhere((e) => e.id == a).branchId, proj.id);
+    expect(back.firstWhere((e) => e.id == b).branchId, all.first.id);
     await h.finish(tester);
   });
 

@@ -197,7 +197,9 @@ class PageRender extends StatelessWidget {
                     for (final s in data.stickers)
                       Positioned(
                         left: s.x * c.maxWidth - 48 * s.scale,
-                        top: s.y * c.maxHeight - 48 * s.scale,
+                        top:
+                            s.y * c.maxWidth -
+                            48 * s.scale, // CR-022: page widths
                         width: 96 * s.scale,
                         height: 96 * s.scale,
                         child: Transform.rotate(
