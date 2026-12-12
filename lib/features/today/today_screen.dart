@@ -11,7 +11,8 @@ import '../../data/repos/settings_repository.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../theme/brand.dart';
 import '../../theme/glyphs.dart';
-import '../insights/mood.dart';
+import '../entries/entry_card.dart';
+import '../insights/feature_use.dart';
 import '../insights/streak.dart';
 import '../profile/avatars.dart';
 import '../profile/profile_service.dart';
@@ -57,10 +58,7 @@ class TodayScreen extends StatefulWidget {
   static const newPageKey = ValueKey('today.newPage');
   static const loadingKey = ValueKey('today.loading');
   static ValueKey<String> modeKey(String mode) => ValueKey('today.mode.$mode');
-  static ValueKey<String> cardKey(String id) => ValueKey('today.card.$id');
-
-  /// TBL-07 key: last local date gss_feature_use FN-09 was sent (once per day).
-  static const featureUseKey = 'today.feature_use_date';
+  static ValueKey<String> cardKey(String id) => EntryCard.cardKey(id);
 
   @override
   State<TodayScreen> createState() => _TodayScreenState();
@@ -116,14 +114,12 @@ class _TodayScreenState extends State<TodayScreen> {
   }
 
   /// 10d: gss_feature_use{fn_id: FN-09} on the first open per day.
-  Future<void> _logFirstOpen() async {
-    final last = await widget.settings.read(TodayScreen.featureUseKey);
-    if (last == _today) return;
-    final sent = await widget.analytics.logEvent('gss_feature_use', {
-      'fn_id': 'A004-FN-09',
-    });
-    if (sent) await widget.settings.write(TodayScreen.featureUseKey, _today);
-  }
+  Future<void> _logFirstOpen() => logFeatureUseOncePerDay(
+    widget.settings,
+    widget.analytics,
+    'A004-FN-09',
+    _today,
+  );
 
   void _retry() => setState(_subscribe);
 
@@ -269,7 +265,7 @@ class _TodayScreenState extends State<TodayScreen> {
                   sliver: SliverList.separated(
                     itemCount: pages.length,
                     separatorBuilder: (_, _) => const SizedBox(height: 12),
-                    itemBuilder: (context, i) => _PageCard(
+                    itemBuilder: (context, i) => EntryCard(
                       entry: pages[i],
                       onTap: () => widget.onOpenEntry(pages[i].id),
                     ),
@@ -325,86 +321,6 @@ class _StreakRow extends StatelessWidget {
             scheme.onSurfaceVariant,
           ),
       ],
-    );
-  }
-}
-
-/// ITEM-SCR05-05 card: time, mood chip (colour + word, RULE-01), first line.
-class _PageCard extends StatelessWidget {
-  const _PageCard({required this.entry, required this.onTap});
-  final EntryRow entry;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final word = moodWord(AppLocalizations.of(context), entry.mode, entry.mood);
-    final time = MaterialLocalizations.of(context)
-        .formatTimeOfDay(TimeOfDay.fromDateTime(entry.createdAt.toLocal()));
-    final firstLine = entry.body.split('\n').first.trim();
-    final colour = Brand.mood(entry.mood);
-    return Semantics(
-      button: true,
-      label: [word, time, if (firstLine.isNotEmpty) firstLine].join(', '),
-      excludeSemantics: true,
-      child: Material(
-        color: theme.colorScheme.surfaceContainerLow,
-        shape: RoundedRectangleBorder(borderRadius: Brand.signature(16)),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          key: TodayScreen.cardKey(entry.id),
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 4,
-                      ),
-                      decoration: BoxDecoration(
-                        color: colour.withValues(alpha: 0.18),
-                        borderRadius: BorderRadius.circular(999),
-                        border: Border.all(color: colour),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Container(
-                            width: 10,
-                            height: 10,
-                            decoration: BoxDecoration(
-                              color: colour,
-                              shape: BoxShape.circle,
-                            ),
-                          ),
-                          const SizedBox(width: 6),
-                          Text(word, style: theme.textTheme.labelLarge),
-                        ],
-                      ),
-                    ),
-                    const Spacer(),
-                    Text(time, style: theme.textTheme.labelMedium),
-                  ],
-                ),
-                if (firstLine.isNotEmpty) ...[
-                  const SizedBox(height: 10),
-                  Text(
-                    firstLine,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.bodyLarge,
-                  ),
-                ],
-              ],
-            ),
-          ),
-        ),
-      ),
     );
   }
 }

@@ -43,6 +43,63 @@ class EntryReader {
             ..orderBy([(e) => OrderingTerm.desc(e.createdAt)]))
           .watch();
 
+  /// SVC-06 search (SCR-10): live entries whose text or a tag contains [query]
+  /// (case-insensitive for Latin letters, at least 2 characters, else ignored)
+  /// and that carry [tag] when given. Newest first, at most [limit]. Runs on
+  /// the encrypted DB only; nothing leaves the device.
+  Stream<List<EntryRow>> watchSearch({
+    String query = '',
+    String? tag,
+    int limit = 30,
+  }) {
+    final q = _db.select(_db.entries)..where((e) => e.deletedAt.isNull());
+    final text = query.trim();
+    if (text.length >= 2) {
+      final like = '%${_escapeLike(text)}%';
+      q.where(
+        (e) =>
+            e.body.like(like, escapeChar: r'\') |
+            existsQuery(
+              _tagLink(e)..where(_db.tags.name.like(like, escapeChar: r'\')),
+            ),
+      );
+    }
+    if (tag != null) {
+      q.where(
+        (e) => existsQuery(_tagLink(e)..where(_db.tags.name.equals(tag))),
+      );
+    }
+    q
+      ..orderBy([(e) => OrderingTerm.desc(e.createdAt)])
+      ..limit(limit);
+    return q.watch();
+  }
+
+  JoinedSelectStatement<HasResultSet, dynamic> _tagLink($EntriesTable e) =>
+      _db.selectOnly(_db.entryTags)
+        ..addColumns([_db.entryTags.entryId])
+        ..join([
+          innerJoin(_db.tags, _db.tags.id.equalsExp(_db.entryTags.tagId)),
+        ])
+        ..where(_db.entryTags.entryId.equalsExp(e.id));
+
+  static String _escapeLike(String s) =>
+      s.replaceAllMapped(RegExp(r'[\\%_]'), (m) => '\\${m[0]}');
+
+  /// Most used tags on live entries (SCR-10 ITEM-03), at most [limit].
+  Stream<List<String>> watchTopTags({int limit = 10}) => _db
+      .customSelect(
+        'SELECT t.name AS name, COUNT(*) AS uses FROM tag t '
+        'JOIN entry_tag et ON et.tag_id = t.id '
+        'JOIN entry e ON e.id = et.entry_id '
+        'WHERE e.deleted_at IS NULL '
+        'GROUP BY t.id ORDER BY uses DESC, t.name ASC LIMIT ?',
+        variables: [Variable.withInt(limit)],
+        readsFrom: {_db.tags, _db.entryTags, _db.entries},
+      )
+      .watch()
+      .map((rows) => [for (final r in rows) r.read<String>('name')]);
+
   Future<List<EntryRow>> trash() =>
       (_db.select(_db.entries)
             ..where((e) => e.deletedAt.isNotNull())
