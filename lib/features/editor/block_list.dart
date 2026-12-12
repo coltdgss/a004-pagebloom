@@ -8,6 +8,7 @@ import '../../data/page_blocks.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../theme/brand.dart';
 import '../../theme/glyphs.dart';
+import '../ink/ink_canvas.dart';
 
 /// Kinds the user can add from the Add block sheet (ITEM-SCR06-13). Photo and
 /// voice blocks come from their own tools; mood stays in the mood row.
@@ -16,6 +17,7 @@ const addableBlocks = [
   BlockKind.quote,
   BlockKind.checklist,
   BlockKind.divider,
+  BlockKind.ink,
 ];
 
 String blockLabel(AppLocalizations l, BlockKind k) => switch (k) {
@@ -27,6 +29,7 @@ String blockLabel(AppLocalizations l, BlockKind k) => switch (k) {
   BlockKind.photo => l.blockPhoto,
   BlockKind.voice => l.blockVoice,
   BlockKind.mood => l.blockMood,
+  BlockKind.ink => l.blockInk,
 };
 
 /// Shows the Add block sheet and returns the chosen kind.
@@ -279,6 +282,13 @@ class _BlockListState extends State<BlockList> {
         return Semantics(
           label: l10n.blockDivider,
           child: const SizedBox(height: 48, child: Divider(thickness: 2)),
+        );
+      case BlockKind.ink:
+        return InkCanvas(
+          key: BlockList.fieldKey(b.id),
+          strokes: b.strokes,
+          enabled: widget.enabled,
+          onChanged: (s) => _replace(i, b.copyWith(strokes: s)),
         );
       case BlockKind.photo:
       case BlockKind.voice:

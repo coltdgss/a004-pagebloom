@@ -143,6 +143,7 @@ bool _hasContent(PageBlock b) => switch (b.kind) {
   BlockKind.checklist => b.items.any((i) => i.text.trim().isNotEmpty),
   BlockKind.heading || BlockKind.divider => false,
   BlockKind.photo || BlockKind.voice || BlockKind.mood => true,
+  BlockKind.ink => b.strokes.isNotEmpty,
 };
 
 /// AC FN05-02: switching layout keeps every piece of content. The lead block

@@ -11,6 +11,7 @@ import '../../data/repos/entry_repository.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../theme/brand.dart';
 import '../../theme/glyphs.dart';
+import '../ink/ink_canvas.dart';
 import '../insights/mood.dart';
 import '../stickers/sticker_picker.dart';
 import '../templates/frames.dart';
@@ -306,6 +307,10 @@ class PageRender extends StatelessWidget {
           borderRadius: Brand.signature(12),
           child: Image.memory(bytes, fit: BoxFit.cover),
         );
+        yield gap;
+      case BlockKind.ink:
+        if (b.strokes.isEmpty) return;
+        yield InkView(strokes: b.strokes, ink: ink);
         yield gap;
       case BlockKind.mood:
         return; // the mood chip at the top already shows it

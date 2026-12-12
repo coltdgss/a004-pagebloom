@@ -1779,5 +1779,60 @@
   "@shareResize": {
     "description": "SCR-09 share preview: screen-reader label of the crop corner handle (CR-014); max 24 chars; tone plain",
     "x-spec-key": "share.resize"
+  },
+  "blockInk": "Handwriting",
+  "@blockInk": {
+    "description": "SCR-06 Add block sheet item and screen-reader name of the handwriting block; max 16 chars; tone plain (CR-019)",
+    "x-spec-key": "block.ink"
+  },
+  "inkUndo": "Undo stroke",
+  "@inkUndo": {
+    "description": "SCR-06 handwriting block button tooltip; max 20 chars; tone plain (CR-019)",
+    "x-spec-key": "ink.undo"
+  },
+  "inkClear": "Clear drawing",
+  "@inkClear": {
+    "description": "SCR-06 handwriting block button tooltip and confirm action; max 20 chars; tone plain (CR-019)",
+    "x-spec-key": "ink.clear"
+  },
+  "inkClearConfirm": "Clear this drawing? You can't undo this.",
+  "@inkClearConfirm": {
+    "description": "SCR-06 handwriting block confirm dialog; max 48 chars; tone plain (CR-019)",
+    "x-spec-key": "ink.clearConfirm"
+  },
+  "inkPenInk": "Ink",
+  "@inkPenInk": {
+    "description": "SCR-06 handwriting pen colour name (page ink colour); max 10 chars (CR-019)",
+    "x-spec-key": "ink.pen.ink"
+  },
+  "inkPenViolet": "Violet",
+  "@inkPenViolet": {
+    "description": "SCR-06 handwriting pen colour name; max 10 chars (CR-019)",
+    "x-spec-key": "ink.pen.violet"
+  },
+  "inkPenBlue": "Blue",
+  "@inkPenBlue": {
+    "description": "SCR-06 handwriting pen colour name; max 10 chars (CR-019)",
+    "x-spec-key": "ink.pen.blue"
+  },
+  "inkPenPink": "Pink",
+  "@inkPenPink": {
+    "description": "SCR-06 handwriting pen colour name; max 10 chars (CR-019)",
+    "x-spec-key": "ink.pen.pink"
+  },
+  "inkThin": "Thin pen",
+  "@inkThin": {
+    "description": "SCR-06 handwriting pen width name; max 12 chars (CR-019)",
+    "x-spec-key": "ink.thin"
+  },
+  "inkMedium": "Medium pen",
+  "@inkMedium": {
+    "description": "SCR-06 handwriting pen width name; max 12 chars (CR-019)",
+    "x-spec-key": "ink.medium"
+  },
+  "inkThick": "Thick pen",
+  "@inkThick": {
+    "description": "SCR-06 handwriting pen width name; max 12 chars (CR-019)",
+    "x-spec-key": "ink.thick"
   }
 }

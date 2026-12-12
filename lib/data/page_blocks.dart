@@ -2,8 +2,22 @@
 import 'dart:convert';
 import 'dart:math' as math;
 
+import 'ink.dart';
+
+export 'ink.dart';
+
 /// CR-016 block kinds. Stored by [name]; never rename a value.
-enum BlockKind { text, photo, voice, mood, checklist, quote, divider, heading }
+enum BlockKind {
+  text,
+  photo,
+  voice,
+  mood,
+  checklist,
+  quote,
+  divider,
+  heading,
+  ink,
+}
 
 /// One checklist line.
 class CheckItem {
@@ -33,6 +47,7 @@ class PageBlock {
     this.text = '',
     this.mediaId,
     this.items = const [],
+    this.strokes = const [],
   });
 
   final String id;
@@ -47,16 +62,24 @@ class PageBlock {
   /// Checklist lines.
   final List<CheckItem> items;
 
+  /// Handwriting strokes (CR-019).
+  final List<InkStroke> strokes;
+
   bool get isMedia => kind == BlockKind.photo || kind == BlockKind.voice;
 
-  PageBlock copyWith({String? text, String? mediaId, List<CheckItem>? items}) =>
-      PageBlock(
-        id: id,
-        kind: kind,
-        text: text ?? this.text,
-        mediaId: mediaId ?? this.mediaId,
-        items: items ?? this.items,
-      );
+  PageBlock copyWith({
+    String? text,
+    String? mediaId,
+    List<CheckItem>? items,
+    List<InkStroke>? strokes,
+  }) => PageBlock(
+    id: id,
+    kind: kind,
+    text: text ?? this.text,
+    mediaId: mediaId ?? this.mediaId,
+    items: items ?? this.items,
+    strokes: strokes ?? this.strokes,
+  );
 
   Map<String, Object?> toJson() => {
     'id': id,
@@ -64,6 +87,7 @@ class PageBlock {
     if (text.isNotEmpty) 't': text,
     if (mediaId != null) 'm': mediaId,
     if (items.isNotEmpty) 'i': [for (final i in items) i.toJson()],
+    if (strokes.isNotEmpty) 's': [for (final s in strokes) s.toJson()],
   };
 
   /// Unknown kinds from a newer app version are kept as empty text blocks
@@ -78,6 +102,10 @@ class PageBlock {
       items: [
         for (final i in (j['i'] as List<Object?>? ?? const []))
           CheckItem.fromJson((i as Map).cast<String, Object?>()),
+      ],
+      strokes: [
+        for (final s in (j['s'] as List<Object?>? ?? const []))
+          InkStroke.fromJson((s as Map).cast<String, Object?>()),
       ],
     );
   }
@@ -147,6 +175,7 @@ abstract final class PageBlocks {
         case BlockKind.photo:
         case BlockKind.voice:
         case BlockKind.mood:
+        case BlockKind.ink:
         case BlockKind.divider:
           break;
       }

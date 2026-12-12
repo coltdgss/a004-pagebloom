@@ -1457,5 +1457,49 @@
  "share.resize": "Resize the frame",
  "@share.resize": {
   "description": "SCR-09 share preview: screen-reader label of the crop corner handle (CR-014); max 24 chars; tone plain"
+ },
+ "block.ink": "Handwriting",
+ "@block.ink": {
+  "description": "SCR-06 Add block sheet item and screen-reader name of the handwriting block; max 16 chars; tone plain (CR-019)"
+ },
+ "ink.undo": "Undo stroke",
+ "@ink.undo": {
+  "description": "SCR-06 handwriting block button tooltip; max 20 chars; tone plain (CR-019)"
+ },
+ "ink.clear": "Clear drawing",
+ "@ink.clear": {
+  "description": "SCR-06 handwriting block button tooltip and confirm action; max 20 chars; tone plain (CR-019)"
+ },
+ "ink.clearConfirm": "Clear this drawing? You can't undo this.",
+ "@ink.clearConfirm": {
+  "description": "SCR-06 handwriting block confirm dialog; max 48 chars; tone plain (CR-019)"
+ },
+ "ink.pen.ink": "Ink",
+ "@ink.pen.ink": {
+  "description": "SCR-06 handwriting pen colour name (page ink colour); max 10 chars (CR-019)"
+ },
+ "ink.pen.violet": "Violet",
+ "@ink.pen.violet": {
+  "description": "SCR-06 handwriting pen colour name; max 10 chars (CR-019)"
+ },
+ "ink.pen.blue": "Blue",
+ "@ink.pen.blue": {
+  "description": "SCR-06 handwriting pen colour name; max 10 chars (CR-019)"
+ },
+ "ink.pen.pink": "Pink",
+ "@ink.pen.pink": {
+  "description": "SCR-06 handwriting pen colour name; max 10 chars (CR-019)"
+ },
+ "ink.thin": "Thin pen",
+ "@ink.thin": {
+  "description": "SCR-06 handwriting pen width name; max 12 chars (CR-019)"
+ },
+ "ink.medium": "Medium pen",
+ "@ink.medium": {
+  "description": "SCR-06 handwriting pen width name; max 12 chars (CR-019)"
+ },
+ "ink.thick": "Thick pen",
+ "@ink.thick": {
+  "description": "SCR-06 handwriting pen width name; max 12 chars (CR-019)"
  }
 }

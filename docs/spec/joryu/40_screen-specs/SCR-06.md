@@ -154,3 +154,4 @@ None
 |---|---|---|
 | 0.1 | 2026-12-11 | First draft, wave W0 |
 | 0.2 | 2026-12-11 | Review fixes (RV-010) |
+| 0.3 | 2026-12-12 | CR-019: Handwriting block in the Add block sheet (finger or stylus, vector ink in blocks_json, Undo, Clear with confirm, 4 pens, 3 widths, palm rejection after a stylus); text fields keep system stylus handwriting (T-033) |
