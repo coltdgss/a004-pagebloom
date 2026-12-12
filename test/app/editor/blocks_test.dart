@@ -87,6 +87,11 @@ void main() {
       final back = StickerPlacement.decode(StickerPlacement.encode([moved]));
       expect(back.single.stickerId, 'cat');
       expect(StickerPlacement.decode(null), isEmpty);
+      // CR-022: y is in page widths and may go far down a long page.
+      expect(s.copyWith(y: 3.5).y, 3.5);
+      // Pages saved before CR-022 kept y as a fraction of a 3:4 page.
+      final old = StickerPlacement.decode('[{"id":"a","s":"cat","y":0.3}]');
+      expect(old.single.y, closeTo(0.4, 1e-9));
     });
   });
 

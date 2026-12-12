@@ -163,3 +163,22 @@
   impact: "FN-27, AC FN27-01..04, T-034, SCR-10 view switch, SCR-09 menu item, TBL-09, TBL-01 branch_id, Drift schema v3, backup .pbk format (branches included), ARB tree.* keys"
   size: L
   proposal: accept
+- id: A004-CR-021
+  title: Explicit end to choices and Undo after tree changes
+  requester: Owner (2026-12-12 23:11 local, thread message)
+  status: proposed
+  date: '2026-12-12'
+  content: "Frames / Layouts sheet gets a Done button with the hint that the look is kept when the page is saved (ITEM-SCR07-06). Save shows a small unsaved dot while the page has changes (ITEM-SCR06-17). Every tree change (move a page by drag, by the sheet or from Page view, reorder a branch, delete a branch) shows a 5 s bar with Undo (ITEM-SCR10-19); delete still asks first and Undo restores the branches and their pages."
+  impact: "SCR-06, SCR-07, SCR-09, SCR-10, FN-27, BranchRepository (delete returns a snapshot, restore, branchOf), ARB picker.done, picker.hint, editor.unsaved, tree.movedTo, tree.movedOut, tree.deleted, tree.reordered, tree.undo"
+  size: S
+  proposal: accept (built as the recommended option while the Owner card is open)
+- id: A004-CR-022
+  title: Stickers stay on the page spot; Frames sheet shows more at once
+  requester: Owner (2026-12-12 23:19 and 23:20 local, thread messages)
+  status: approved
+  decided: A004-DEC-21
+  date: '2026-12-12'
+  content: "Stickers were drawn over the screen and stayed still while the page scrolled. Now background, blocks and stickers scroll as one page in the Editor; a sticker keeps the spot where it was put. Sticker x stays a fraction of page width; y becomes the distance from the page top in page widths (stored as yw; older y values are read as a fraction of a 3:4 page). Page view and export use the same units. A finger on a sticker moves the sticker, never the page; a new sticker lands in the part of the page on screen. The Frames sheet uses 3 columns so 9 of the 11 tiles (Plain + 10 families) show without scrolling and the next row peeks."
+  impact: "ITEM-SCR06-15, ITEM-SCR07-03, StickerPlacement JSON (yw), page_render, editor layout, goldens T-009, T-010, T-012, T-031"
+  size: S
+  proposal: accept

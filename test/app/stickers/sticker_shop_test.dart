@@ -241,4 +241,36 @@ void main() {
       await eh.finish(tester);
     },
   );
+
+  testWidgets('CR-022: a sticker scrolls with the page and stays on its spot', (
+    tester,
+  ) async {
+    phone(tester);
+    final eh = EditorHarness();
+    addTearDown(eh.db.close);
+    final h = ShopHarness();
+    await eh.pumpEditor(tester, eh.editor(stickers: h.shop));
+    await tester.tap(find.byKey(EditorScreen.moodKey(4)));
+    await tester.enterText(
+      find.byKey(EditorScreen.textKey),
+      List.filled(60, 'A long line').join('\n'),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Stickers'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(StickerPicker.tileKey('goofy.toast')));
+    await tester.pumpAndSettle();
+    final sticker = find.descendant(
+      of: find.byKey(EditorScreen.stickerLayerKey),
+      matching: find.byType(RawGestureDetector),
+    );
+    final before = tester.getCenter(sticker.first).dy;
+    // Typing left the page scrolled to its end. Scroll back up from the
+    // left edge, away from the sticker: the sticker goes down with the page.
+    await tester.dragFrom(const Offset(8, 400), const Offset(0, 200));
+    await tester.pumpAndSettle();
+    final after = tester.getCenter(sticker.first).dy;
+    expect(after - before, greaterThan(150));
+    await eh.finish(tester);
+  });
 }

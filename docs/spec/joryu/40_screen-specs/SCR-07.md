@@ -28,9 +28,10 @@ Sheet: handle, title, tabs (Layouts|Frames for Personal also Stickers), grid, co
 |---|---|---|---|---|---|---|---|
 | ITEM-SCR07-01 | Sheet handle + title | header | — | "Layouts" (Work) / "Frames" (Personal) | by mode | — | — |
 | ITEM-SCR07-02 | Layout grid (Work) | grid 3 cols | — | 6 layouts: Daily log, Meeting note, Checklist, Weekly plan, Project log, Blank grid | current | Template catalogue | tap → apply |
-| ITEM-SCR07-03 | Frame family grid (Personal) | grid 2 cols | — | 10 families with thumbnail; locked packs show 'Ad' badge | current | Template catalogue + TBL-05 | tap → apply / → SCR-16 |
+| ITEM-SCR07-03 | Frame family grid (Personal) | grid 3 cols | — | 10 families with thumbnail; locked packs show 'Ad' badge | current | Template catalogue + TBL-05 | tap → apply / → SCR-16 |
 | ITEM-SCR07-04 | Colour row | 7 swatches 48 dp, label = colour name | — | page colours Paper, Blush, Sky, Sage, Sand, Lilac, Night (separate from mood colours); Custom later (A004-CR-008) | frame default | TBL-01.colour | yes |
 | ITEM-SCR07-05 | Stickers tab | editor toolbar Stickers tool → sticker sheet (A004-CR-008, T-032) | — | original GSS sticker set | — | TBL-01.sticker_json | drag onto page |
+| ITEM-SCR07-06 | Done bar | hint + filled button 88×48 dp | — | "Kept when you save the page" / "Done" | — | — | Done closes the sheet (CR-021, proposed) |
 
 ## 3a. Element rationale (§0.0)
 | Element | Parent | W1 Purpose | W3 User | W6 Moment | W8 Why this form | W10 Without it | H5 Measure |
@@ -40,6 +41,7 @@ Sheet: handle, title, tabs (Layouts|Frames for Personal also Stickers), grid, co
 | ITEM-SCR07-03 | FN-06, FN-13 | Pick a personal frame family | Personal mode | Sheet body | Large thumbnails: style is visual | Personal styles unreachable | AC FN06-01, FN13-01 |
 | ITEM-SCR07-04 | FN-06 | Personal colour choice (Owner scope) | Personal mode | Under grid | Own page palette, not mood colours, so a page colour is never read as a mood | No colour personalisation | AC FN06-01 |
 | ITEM-SCR07-05 | FN-06 | Decorate pages (Gen Z expressive layer) | Personal mode | Second tab of sheet | Original art only (copyright rule) | Personal pages feel flat | Sticker use per entry |
+| ITEM-SCR07-06 | FN-05, FN-06 | Explicit end to the choice | Anyone picking a look | Sheet bottom | Hint says page Save keeps it: no second save | Unsure if the look is saved | Done vs swipe closes |
 
 ## 4. Events
 | EVT | Trigger | Service | Message | Next |
@@ -110,3 +112,4 @@ None
 |---|---|---|
 | 0.1 | 2026-12-11 | First draft, wave W0 |
 | 0.2 | 2026-12-11 | Review fixes (RV-010) |
+| 0.3 | 2026-12-12 | CR-022: frame grid 3 columns (9 of 11 tiles in view at 360x800); CR-021 (proposed): ITEM-SCR07-06 Done bar |

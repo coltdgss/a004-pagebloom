@@ -43,8 +43,9 @@ Top bar: Close, date/time, Save · Mood row · Canvas (layout/frame with text, s
 | ITEM-SCR06-10 | Voice chip | chip 48 dp, label "Voice note, 32 seconds, play" | no | play icon + "0:32" | — | TBL-02 voice | remove via long-press |
 | ITEM-SCR06-13 | Add block tool | toolbar button 56 dp + bottom sheet | no | "Add block" -> Text, Quote, Checklist, Divider | always on the toolbar | entry.blocks_json | adds a block at the end (CR-016) |
 | ITEM-SCR06-14 | Block handle and menu | long-press drag + 48 dp menu (Move up, Move down, Remove) | no | chevron right of each block | hidden with one block | blocks_json order | lead text block cannot be removed (CR-016) |
-| ITEM-SCR06-15 | Sticker layer | free layer; drag, pinch, twist (15° snap), long-press removes | no | positions as fractions of page size | empty | entry.sticker_json | placed from the Stickers tool (CR-016, T-032) |
+| ITEM-SCR06-15 | Sticker layer | free layer; drag, pinch, twist (15° snap), long-press removes | no | x in page widths, y from the page top in page widths; scrolls with the page (CR-022) | empty | entry.sticker_json | placed from the Stickers tool (CR-016, T-032) |
 | ITEM-SCR06-16 | Stickers tool | toolbar button; opens the sticker picker (packs, lock badges, "n of N collected") | no | sheet | free starter stickers usable | settings key stickers.wallet | locked sticker opens the unlock sheet: Watch a short video (13+, ads allowed, 3 a day) or Get the whole pack (store price); after a purchase one gift choice of up to 3, then one upgrade offer (CR-017, CR-018, RULE-15) |
+| ITEM-SCR06-17 | Unsaved dot | 8 dp badge on Save; screen reader value "Unsaved changes" | no | dot | hidden | editor state | shown while the page has changes not saved (CR-021, proposed) |
 
 ## 3a. Element rationale (§0.0)
 | Element | Parent | W1 Purpose | W3 User | W6 Moment | W8 Why this form | W10 Without it | H5 Measure |
@@ -63,8 +64,9 @@ Top bar: Close, date/time, Save · Mood row · Canvas (layout/frame with text, s
 | ITEM-SCR06-10 | FN-02 | Play back a voice note on the page | Users with voice notes | In canvas | Compact chip keeps text visible | Voice note not findable | AC FN02-01 |
 | ITEM-SCR06-13 | FN-01 | Build a page from parts | Every writer | Toolbar, first tool | Short list, no icons to learn | Too many blocks | AC FN01-04 |
 | ITEM-SCR06-14 | FN-01 | Free arrangement | All users incl. screen reader | Right edge of each block | Menu is the accessible twin of drag | Accidental drag, removing main text | AC FN01-04 |
-| ITEM-SCR06-15 | FN-01 | Stickers anywhere | Personal mode decorators | Over the page | Same look on every phone | Sticker covers text | T-032 |
+| ITEM-SCR06-15 | FN-01 | Stickers anywhere | Personal mode decorators | Over the page, scrolls with it | Stays on its spot; same look on every phone | Sticker covers text | T-032 |
 | ITEM-SCR06-16 | FN-25 | Decorate pages; earn from packs | All modes; under 13 sees owned only | Editor toolbar | Own art drawn in code, shared library | Store or ads offline: message, no dead buttons | T-032 |
+| ITEM-SCR06-17 | FN-01 | Show that changes are not kept until Save | Everyone writing | Corner of Save | Dot, not a dialog | User leaves believing it was saved | Save after edits |
 
 ## 4. Events
 | EVT | Trigger | Service | Message | Next |
@@ -155,3 +157,4 @@ None
 | 0.1 | 2026-12-11 | First draft, wave W0 |
 | 0.2 | 2026-12-11 | Review fixes (RV-010) |
 | 0.3 | 2026-12-12 | CR-019: Handwriting block in the Add block sheet (finger or stylus, vector ink in blocks_json, Undo, Clear with confirm, 4 pens, 3 widths, palm rejection after a stylus); text fields keep system stylus handwriting (T-033) |
+| 0.4 | 2026-12-12 | CR-022: sticker layer scrolls with the page (y in page widths); CR-021 (proposed): ITEM-SCR06-17 unsaved dot on Save |
