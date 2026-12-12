@@ -1,0 +1,102 @@
+import 'package:material_ui/material_ui.dart';
+
+/// GSS Glyphs used by Pagebloom so far (UI-1.1: own icon set on a 24 grid, 1.75 stroke,
+/// signature corner). Drawn in code, so no third-party icon font ships.
+enum GssGlyph { today, history, stats, settings }
+
+class GlyphIcon extends StatelessWidget {
+  const GlyphIcon(this.glyph, {super.key, this.size = 24, this.filled = false});
+
+  final GssGlyph glyph;
+  final double size;
+
+  /// Selected state: the main shape gets a soft fill.
+  final bool filled;
+
+  @override
+  Widget build(BuildContext context) {
+    final color =
+        IconTheme.of(context).color ??
+        DefaultTextStyle.of(context).style.color!;
+    return SizedBox.square(
+      dimension: size,
+      child: CustomPaint(painter: _GlyphPainter(glyph, color, filled)),
+    );
+  }
+}
+
+class _GlyphPainter extends CustomPainter {
+  _GlyphPainter(this.glyph, this.color, this.filled);
+
+  final GssGlyph glyph;
+  final Color color;
+  final bool filled;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.scale(size.width / 24);
+    final stroke = Paint()
+      ..color = color
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.75
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+    final fill = Paint()..color = color.withValues(alpha: 0.18);
+
+    RRect sig(Rect r, double rad) => RRect.fromRectAndCorners(
+      r,
+      topLeft: Radius.circular(rad),
+      topRight: Radius.circular(rad),
+      bottomRight: Radius.circular(rad),
+      bottomLeft: Radius.circular(rad / 3),
+    );
+
+    switch (glyph) {
+      case GssGlyph.today: // a page with two lines and a bloom dot
+        final page = sig(const Rect.fromLTWH(4, 3, 16, 18), 5);
+        if (filled) canvas.drawRRect(page, fill);
+        canvas.drawRRect(page, stroke);
+        canvas.drawLine(const Offset(8, 9), const Offset(16, 9), stroke);
+        canvas.drawLine(const Offset(8, 13), const Offset(13, 13), stroke);
+        canvas.drawCircle(
+          const Offset(15.5, 16.5),
+          1.2,
+          stroke..style = PaintingStyle.fill,
+        );
+        stroke.style = PaintingStyle.stroke;
+      case GssGlyph.history: // stacked pages
+        final back = sig(const Rect.fromLTWH(7, 3, 13, 14), 4);
+        final front = sig(const Rect.fromLTWH(4, 7, 13, 14), 4);
+        canvas.drawRRect(back, stroke);
+        if (filled) canvas.drawRRect(front, fill);
+        canvas.drawRRect(front, stroke);
+        canvas.drawLine(const Offset(7.5, 12), const Offset(13.5, 12), stroke);
+        canvas.drawLine(const Offset(7.5, 16), const Offset(11.5, 16), stroke);
+      case GssGlyph.stats: // three bars on a baseline
+        for (final (x, top) in [(6.0, 12.0), (12.0, 6.0), (18.0, 9.0)]) {
+          final bar = sig(Rect.fromLTRB(x - 2, top, x + 2, 19), 1.6);
+          if (filled) canvas.drawRRect(bar, fill);
+          canvas.drawRRect(bar, stroke);
+        }
+        canvas.drawLine(const Offset(3, 21), const Offset(21, 21), stroke);
+      case GssGlyph.settings: // two sliders
+        canvas.drawLine(const Offset(4, 8), const Offset(20, 8), stroke);
+        canvas.drawLine(const Offset(4, 16), const Offset(20, 16), stroke);
+        for (final c in [const Offset(9, 8), const Offset(15, 16)]) {
+          final knob = sig(
+            Rect.fromCenter(center: c, width: 6, height: 6),
+            2.4,
+          );
+          canvas.drawRRect(
+            knob,
+            Paint()..color = filled ? color : const Color(0x00000000),
+          );
+          canvas.drawRRect(knob, stroke);
+        }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_GlyphPainter old) =>
+      old.glyph != glyph || old.color != color || old.filled != filled;
+}
