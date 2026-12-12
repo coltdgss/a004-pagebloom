@@ -14,8 +14,8 @@ import '../insights/feature_use.dart';
 import '../insights/streak.dart';
 
 /// SCR-10 History (FN-09): search, tag chips, day-sectioned list, empty and
-/// no-results states. The Calendar segment (SCR-11, T-016) and the native ad
-/// slot (AD-01, T-024) are wired by their tasks; until then they are not shown.
+/// no-results states, and the List / Calendar segment (SCR-11). The native ad
+/// slot (AD-01, T-024) is wired by its task; until then it is not shown.
 class HistoryScreen extends StatefulWidget {
   const HistoryScreen({
     super.key,

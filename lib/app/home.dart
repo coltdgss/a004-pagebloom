@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../data/repos/profile_repository.dart';
+import '../features/calendar/calendar_screen.dart';
 import '../features/editor/editor_screen.dart';
 import '../features/history/history_screen.dart';
 import '../features/lock/lock_ports.dart';
@@ -45,11 +46,16 @@ class PagebloomHome extends StatelessWidget {
   }
 
   /// EVT-SCR05-01 → SCR-06 (new page in the switch mode).
-  Future<void> _newPage(BuildContext context, String mode) async {
+  Future<void> _newPage(
+    BuildContext context,
+    String mode, {
+    DateTime? day,
+  }) async {
     final id = await Navigator.of(context).push<String>(
       MaterialPageRoute(
         builder: (_) => EditorScreen(
           mode: mode,
+          initialDate: day,
           reader: services.entries,
           writer: services.writer,
           drafts: services.drafts,
@@ -64,6 +70,26 @@ class PagebloomHome extends StatelessWidget {
     // BAT-03: today's reminder is dropped once a page exists today.
     await services.reminder.rearm();
     await services.review.afterSave(id);
+  }
+
+  /// EVT-SCR10-03 → SCR-11; the List segment comes back.
+  Future<void> _openCalendar(BuildContext context) async {
+    final p = await services.profile.load();
+    final mode = p?.mainMode ?? profile.mainMode;
+    if (!context.mounted) return;
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (c) => CalendarScreen(
+          entries: services.entries,
+          settings: services.settings,
+          analytics: services.analytics,
+          mode: mode,
+          onOpenEntry: (_) {}, // SCR-09 page view arrives in T-014.
+          onWriteForDay: (day) => _newPage(c, mode, day: day),
+          onList: () => Navigator.of(c).pop(),
+        ),
+      ),
+    );
   }
 
   @override
@@ -92,6 +118,7 @@ class PagebloomHome extends StatelessWidget {
               _newPage(context, p?.mainMode ?? profile.mainMode);
             }
           },
+          onCalendar: () => _openCalendar(context),
         ),
         AppTab.settings: SettingsScreen(
           profiles: services.profile,

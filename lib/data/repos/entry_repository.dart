@@ -48,6 +48,17 @@ class EntryReader {
     return (pages: row.read<int>('pages'), days: row.read<int>('days'));
   }
 
+  /// Live entries with local dates in [from]..[to] (yyyy-MM-dd, inclusive),
+  /// watched (SVC-06 calendar month, RULE-03).
+  Stream<List<EntryRow>> watchDateRange(String from, String to) =>
+      (_db.select(_db.entries)
+            ..where(
+              (e) =>
+                  e.localDate.isBetweenValues(from, to) & e.deletedAt.isNull(),
+            )
+            ..orderBy([(e) => OrderingTerm.desc(e.createdAt)]))
+          .watch();
+
   /// Live entries of one local day, newest first, watched.
   Stream<List<EntryRow>> watchByLocalDate(String localDate) =>
       (_db.select(_db.entries)

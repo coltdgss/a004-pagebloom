@@ -807,5 +807,14 @@
  "msg.i07": "Turn on notifications in Settings to get reminders.",
  "@msg.i07": {
   "description": "MSG-I-07 (text in the registry; new key, CR-009)"
+ },
+ "calendar.dayPages": "{count, plural, =1{1 page} other{{count} pages}}",
+ "@calendar.dayPages": {
+  "description": "SCR-11 day cell screen-reader label part, e.g. 'December 11, Good, 2 pages' (9 UI non-functional; new key, CR-009); max 12 chars",
+  "placeholders": {
+   "count": {
+    "type": "int"
+   }
+  }
  }
 }
