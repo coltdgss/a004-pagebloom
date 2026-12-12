@@ -202,6 +202,8 @@ void main() {
       ],
     );
     await tester.scrollUntilVisible(find.byKey(SettingsScreen.legalKey), 100);
+    await tester.ensureVisible(find.byKey(SettingsScreen.legalKey));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(SettingsScreen.legalKey));
     await tester.pumpAndSettle();
     expect(find.byType(GssLegalScreen), findsOneWidget);

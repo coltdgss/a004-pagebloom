@@ -2183,6 +2183,9 @@
   - A004-ITEM-SCR09-01
   - A004-ITEM-SCR09-06
   - A004-ITEM-SCR09-02
+  - A004-ITEM-SCR09-08
+  - A004-ITEM-SCR09-09
+  - A004-ITEM-SCR09-10
   - A004-ITEM-SCR09-03
   - A004-ITEM-SCR09-04
   - A004-ITEM-SCR09-05
@@ -10412,6 +10415,84 @@
   label: CONFIRMED
   source: CR-012 2026-12-12 (BRM-03/04/06/07/08, A004-DEC-12)
   cr: A004-CR-012
+- id: A004-ITEM-SCR09-08
+  type: ITEM
+  name: Share preview crop frame
+  control: 'draggable frame over the page preview, 48 dp corner handle (Free)'
+  required: —
+  format: 'whole page'
+  default: —
+  source_data: —
+  editable: 'yes'
+  parent_fn: FN-07
+  doc: 40_screen-specs/SCR-09
+  rationale:
+    W1: 'Pick the part of the page to share (CR-014)'
+    W3: Users who share pages
+    W6: 'Share preview body'
+    W8: 'A frame the user drags; the page under it is exactly what gets shared'
+    W10: 'Only whole pages could be shared, private lines included'
+    H5: AC FN07-01
+    W2: drag frame
+    H1: drag
+  label: CONFIRMED
+  source: CR-014 2026-12-12 (A004-DEC-14)
+  cr: A004-CR-014
+  parents:
+  - A004-SCR-09
+  children: []
+- id: A004-ITEM-SCR09-09
+  type: ITEM
+  name: Crop shape chips
+  control: '4 choice chips 48 dp'
+  required: —
+  format: '"Whole page", "Square", "Story", "Free"'
+  default: —
+  source_data: —
+  editable: 'yes'
+  parent_fn: FN-07
+  doc: 40_screen-specs/SCR-09
+  rationale:
+    W1: 'Fit common share targets (feed square, story 9:16)'
+    W3: Users who share pages
+    W6: 'Under the preview'
+    W8: 'Chips name the shape in words; one tap sets it'
+    W10: 'Users crop by hand for every target'
+    H5: AC FN07-01
+    W2: choice
+    H1: tap
+  label: CONFIRMED
+  source: CR-014 2026-12-12 (A004-DEC-14)
+  cr: A004-CR-014
+  parents:
+  - A004-SCR-09
+  children: []
+- id: A004-ITEM-SCR09-10
+  type: ITEM
+  name: Confirm button
+  control: 'filled button 52 dp'
+  required: —
+  format: '"Confirm"'
+  default: —
+  source_data: —
+  editable: 'yes'
+  parent_fn: FN-07
+  doc: 40_screen-specs/SCR-09
+  rationale:
+    W1: 'Nothing leaves the phone before an explicit OK (CR-014)'
+    W3: Users who share pages
+    W6: 'Bottom of the preview'
+    W8: 'Primary button; progress while the image is built'
+    W10: 'The share sheet opens before the user checked the image'
+    H5: AC FN07-01
+    W2: button
+    H1: tap
+  label: CONFIRMED
+  source: CR-014 2026-12-12 (A004-DEC-14)
+  cr: A004-CR-014
+  parents:
+  - A004-SCR-09
+  children: []
 - id: A004-ITEM-SCR13-12
   type: ITEM
   name: Image details switch

@@ -1729,5 +1729,55 @@
       }
     },
     "x-spec-key": "editor.tagChip"
+  },
+  "pageVoiceNote": "voice {duration}",
+  "@pageVoiceNote": {
+    "description": "SCR-09 page render and export: stands in for a voice note, e.g. \"voice 0:32\" (AC FN07-02); max 14 chars; tone plain",
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "page.voiceNote"
+  },
+  "shareTitle": "Share page",
+  "@shareTitle": {
+    "description": "SCR-09 share preview title (CR-014); max 20 chars; tone plain",
+    "x-spec-key": "share.title"
+  },
+  "shareWhole": "Whole page",
+  "@shareWhole": {
+    "description": "SCR-09 share preview crop shape chip (CR-014); max 12 chars; tone plain",
+    "x-spec-key": "share.whole"
+  },
+  "shareSquare": "Square",
+  "@shareSquare": {
+    "description": "SCR-09 share preview crop shape chip (CR-014); max 12 chars; tone plain",
+    "x-spec-key": "share.square"
+  },
+  "shareStory": "Story",
+  "@shareStory": {
+    "description": "SCR-09 share preview crop shape chip, 9:16 (CR-014); max 12 chars; tone plain",
+    "x-spec-key": "share.story"
+  },
+  "shareFree": "Free",
+  "@shareFree": {
+    "description": "SCR-09 share preview crop shape chip, any size (CR-014); max 12 chars; tone plain",
+    "x-spec-key": "share.free"
+  },
+  "shareHint": "Drag the frame to choose what to share.",
+  "@shareHint": {
+    "description": "SCR-09 share preview helper line (CR-014); max 48 chars; tone friendly",
+    "x-spec-key": "share.hint"
+  },
+  "shareConfirm": "Confirm",
+  "@shareConfirm": {
+    "description": "SCR-09 share preview: builds the image and opens the share sheet (CR-014); max 12 chars; tone plain",
+    "x-spec-key": "share.confirm"
+  },
+  "shareResize": "Resize the frame",
+  "@shareResize": {
+    "description": "SCR-09 share preview: screen-reader label of the crop corner handle (CR-014); max 24 chars; tone plain",
+    "x-spec-key": "share.resize"
   }
 }
