@@ -36,6 +36,8 @@ Header: greeting, avatar · Status: streak chip, mode switch · Content: today's
 | ITEM-SCR05-09 | Retry (error state) | text button 48 dp | — | "Retry" | shown on MSG-E-11 | — | tap → reload |
 | ITEM-SCR05-07 | New page FAB | FAB 64 dp | — | + icon, label "New page" for TalkBack | — | — | tap → SCR-06 |
 | ITEM-SCR05-08 | Tab bar | nav bar 64 dp | — | Today / History / Stats / Settings, glyph + label | Today | — | — |
+| ITEM-SCR05-10 | Insight card | card | — | one insight sentence + optional action + "Why am I seeing this?" + close | hidden when none or insights off | SVC-14 | dismiss (14-day cooldown per kind) |
+| ITEM-SCR05-11 | Why sheet | bottom sheet | — | rule and data used + "Your words are never read…" + "Turn off insights" | — | SVC-14 | tap |
 
 ## 3a. Element rationale (§0.0)
 | Element | Parent | W1 Purpose | W3 User | W6 Moment | W8 Why this form | W10 Without it | H5 Measure |
@@ -49,6 +51,8 @@ Header: greeting, avatar · Status: streak chip, mode switch · Content: today's
 | ITEM-SCR05-09 | FN-09 | Recover from a read error | Users hitting a DB error | Error state only | Single retry; no error codes (STD-SCR-08) | User stuck on an error | Crash-free sessions |
 | ITEM-SCR05-07 | FN-01 | Start the core action in one tap | All users | Bottom right above tab bar | FAB in thumb zone; only primary action on screen | Core action buried | gss_core_action funnel |
 | ITEM-SCR05-08 | P-017 | Move between the 4 areas | All users | Bottom | Labels always shown (UI-1.5 64 dp) | Areas unreachable | Tab switches per session |
+| ITEM-SCR05-10 | FN-23 | Show one learned pattern that helps the habit | Users with enough pages | Below the mode switch, max 1 a day | Dismissible card; no badge or notification | Insights hidden in Stats | AC FN23-01..04 |
+| ITEM-SCR05-11 | FN-23 | Explain every inference (RULE-13) | Curious or worried users | From the card link | One-paragraph sheet | Insights feel creepy | AC FN23-05 |
 
 ## 4. Events
 | EVT | Trigger | Service | Message | Next |
@@ -86,6 +90,7 @@ None (no input).
 | tab.stats | Stats | 10 | plain |
 | tab.settings | Settings | 10 | plain |
 | today.profile | Profile | 12 | plain |
+| insight.* | see ARB (CR-013) | 70 | warm, positive or neutral |
 
 ## 8. What-ifs
 Double tap + → one editor (debounce 500 ms) · Back on Today → app background · Day changes at midnight while open → list refreshes · 200 entries in a day → lazy list
@@ -123,3 +128,4 @@ No mascot (FN-16 Won't)
 |---|---|---|
 | 0.1 | 2026-12-11 | First draft, wave W0 |
 | 0.2 | 2026-12-11 | Review fixes (RV-010) |
+| 0.3 | 2026-12-12 | CR-013: insight card and Why sheet (FN-23, RULE-13) |

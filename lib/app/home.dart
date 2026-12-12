@@ -7,6 +7,9 @@ import '../features/backup/backup_screen.dart';
 import '../features/calendar/calendar_screen.dart';
 import '../features/editor/editor_screen.dart';
 import '../features/history/history_screen.dart';
+import '../features/insights/feature_use.dart';
+import '../features/insights/insight_view.dart';
+import '../features/insights/streak.dart';
 import '../features/lock/lock_ports.dart';
 import '../features/profile/photo_source.dart';
 import '../features/profile/profile_screen.dart';
@@ -99,6 +102,33 @@ class PagebloomHome extends StatelessWidget {
     );
   }
 
+  /// FN-23 card actions.
+  InsightActions _insightActions(BuildContext context) => InsightActions(
+    moveReminder: (m) =>
+        services.reminder.enable(TimeOfDay(hour: m ~/ 60, minute: m % 60)),
+    openPage: (_) {}, // SCR-09 page view arrives in T-014.
+    pickTime: () async {
+      final now = await services.reminder.time();
+      if (!context.mounted) return;
+      final t = await showTimePicker(
+        context: context,
+        initialTime: now ?? SettingsScreen.defaultReminder,
+      );
+      if (t != null) await services.reminder.enable(t);
+    },
+    write: () async {
+      final p = await services.profile.load();
+      if (context.mounted) _newPage(context, p?.mainMode ?? profile.mainMode);
+    },
+  );
+
+  void _logInsightUse() => logFeatureUseOncePerDay(
+    services.settings,
+    services.analytics,
+    'FN-23',
+    localDateKey(DateTime.now()),
+  );
+
   @override
   Widget build(BuildContext context) {
     return WidgetLaunchListener(
@@ -121,6 +151,12 @@ class PagebloomHome extends StatelessWidget {
             // SCR-09 page view arrives in T-014.
             onOpenEntry: (_) {},
             onOpenProfile: (p) => _openProfile(context, p),
+            insight: TodayInsight(
+              service: services.insights,
+              actions: _insightActions(context),
+              onUsed: _logInsightUse,
+              changes: services.entries.watchLiveDates(),
+            ),
           ),
           AppTab.history: HistoryScreen(
             entries: services.entries,
@@ -140,6 +176,11 @@ class PagebloomHome extends StatelessWidget {
             settings: services.settings,
             analytics: services.analytics,
             mode: profile.mainMode,
+            insights: InsightsList(
+              service: services.insights,
+              actions: _insightActions(context),
+              onUsed: _logInsightUse,
+            ),
             // AD-02 banner slot arrives with T-024.
           ),
           AppTab.settings: SettingsScreen(
@@ -152,6 +193,7 @@ class PagebloomHome extends StatelessWidget {
             analytics: services.analytics,
             version: version,
             reminder: services.reminder,
+            insights: services.insights,
             onOpenBackup: () => Navigator.of(context).push(
               MaterialPageRoute<void>(
                 builder: (_) => BackupScreen(

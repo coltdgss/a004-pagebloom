@@ -26,6 +26,7 @@ import '../lock/pin_setup_screen.dart';
 import '../profile/avatars.dart';
 import '../profile/profile_service.dart';
 import '../reminder/notification_ports.dart';
+import '../insights/insights_service.dart';
 import '../reminder/reminder_service.dart';
 
 /// SCR-13 Settings (STD-SCR-04@1 with the deviations in the spec): profile card,
@@ -49,6 +50,7 @@ class SettingsScreen extends StatefulWidget {
     this.legalDocuments = const [],
     this.onMoreApps,
     this.reminder,
+    this.insights,
     this.onOpenBackup,
     this.pickTime,
     this.clock = DateTime.now,
@@ -79,6 +81,9 @@ class SettingsScreen extends StatefulWidget {
   /// SVC-08; no row when absent.
   final ReminderService? reminder;
 
+  /// ITEM-SCR13-13 Personal insights switch (FN-23). Null hides the row.
+  final InsightsService? insights;
+
   /// The time picker; tests inject one. Default: the Material dial.
   final Future<TimeOfDay?> Function(BuildContext context, TimeOfDay initial)?
   pickTime;
@@ -96,6 +101,7 @@ class SettingsScreen extends StatefulWidget {
   static const trashKey = ValueKey('settings.trash');
   static const legalKey = ValueKey('settings.legal');
   static const reminderKey = ValueKey('settings.reminder');
+  static const insightsKey = ValueKey('settings.insights');
   static const backupKey = ValueKey('settings.backup');
 
   /// Same TBL-07 key the backup screen writes (ITEM-SCR13-04).
@@ -112,6 +118,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   bool _lockOn = false;
   bool? _moodSymbols;
   TimeOfDay? _reminder;
+  bool _insightsOn = true;
   String? _lastBackup;
   bool _busy = false;
 
@@ -127,6 +134,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final lockOn = await widget.lock.isEnabled();
     final symbols = await widget.settings.read(SettingsScreen.moodSymbolsKey);
     final reminder = await widget.reminder?.time();
+    final insightsOn = await widget.insights?.enabled() ?? true;
     final lastBackup = await widget.settings.read(SettingsScreen.lastBackupKey);
     if (!mounted) return;
     setState(() {
@@ -135,6 +143,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       _lockOn = lockOn;
       _moodSymbols = symbols == null ? null : symbols == 'true';
       _reminder = reminder;
+      _insightsOn = insightsOn;
       _lastBackup = lastBackup;
     });
   }
@@ -419,6 +428,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
               title: l10n.settingsPrivacyOptions,
               onTap: _privacyOptions,
             ),
+            if (widget.insights != null)
+              GssSwitchRow(
+                key: SettingsScreen.insightsKey,
+                title: l10n.settingsInsights,
+                subtitle: l10n.settingsInsightsSub,
+                value: _insightsOn,
+                onChanged: (on) async {
+                  setState(() => _insightsOn = on);
+                  await widget.insights!.setEnabled(on);
+                },
+              ),
           ],
         ),
         GssSettingsGroup(

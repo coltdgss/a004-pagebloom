@@ -31,6 +31,7 @@ class TodayScreen extends StatefulWidget {
     required this.onNewPage,
     required this.onOpenEntry,
     required this.onOpenProfile,
+    this.insight,
     this.clock = DateTime.now,
   });
 
@@ -48,6 +49,9 @@ class TodayScreen extends StatefulWidget {
 
   /// Avatar: opens SCR-14 and returns the saved profile (null when cancelled).
   final Future<Profile?> Function(Profile current) onOpenProfile;
+
+  /// ITEM-SCR05-10 insight card (FN-23), below the mode switch.
+  final Widget? insight;
 
   final DateTime Function() clock;
 
@@ -252,6 +256,11 @@ class _TodayScreenState extends State<TodayScreen> {
                 ),
               ),
             ),
+            if (widget.insight != null)
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(20, 4, 20, 4),
+                sliver: SliverToBoxAdapter(child: widget.insight),
+              ),
             StreamBuilder<List<EntryRow>>(
               stream: _todayPages,
               builder: (context, snap) {

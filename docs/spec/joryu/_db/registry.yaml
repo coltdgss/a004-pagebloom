@@ -16,6 +16,7 @@
   - A004-FN-11
   - A004-FN-17
   - A004-TC-BR-01
+  - A004-FN-23
 - id: A004-BR-02
   type: BR
   name: Store rating >= 4.5 within 90 days of soft launch
@@ -45,6 +46,8 @@
   - A004-FN-15
   - A004-FN-18
   - A004-TC-BR-03
+  - A004-FN-23
+  - A004-FN-24
 - id: A004-BR-04
   type: BR
   name: Ad revenue ARPDAU target set at Money gate
@@ -310,6 +313,7 @@
   - A004-BAT-04
   - A004-T-021
   - A004-T-022
+  - A004-RULE-14
 - id: A004-FN-12
   type: FN
   name: Gói Bỏ quảng cáo mua một lần
@@ -1960,6 +1964,7 @@
   - A004-FN-09
   - A004-FN-01
   - A004-FN-11
+  - A004-FN-23
   children:
   - A004-EVT-SCR05-01
   - A004-EVT-SCR05-02
@@ -1974,6 +1979,8 @@
   - A004-ITEM-SCR05-09
   - A004-ITEM-SCR05-07
   - A004-ITEM-SCR05-08
+  - A004-ITEM-SCR05-10
+  - A004-ITEM-SCR05-11
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -2194,6 +2201,7 @@
     H5: AC FN09-02; stats tab views per WAU
   parents:
   - A004-FN-09
+  - A004-FN-23
   children:
   - A004-EVT-SCR12-01
   - A004-AD-02
@@ -2203,6 +2211,7 @@
   - A004-ITEM-SCR12-04
   - A004-ITEM-SCR12-05
   - A004-ITEM-SCR12-06
+  - A004-ITEM-SCR12-07
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -2248,6 +2257,7 @@
   - A004-ITEM-SCR13-10
   - A004-ITEM-SCR13-11
   - A004-ITEM-SCR13-12
+  - A004-ITEM-SCR13-13
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -10402,3 +10412,443 @@
   children: []
   label: CONFIRMED
   cr: A004-CR-012
+- id: A004-FN-23
+  type: FN
+  name: 'On-device insights and smart suggestions (rule-based statistics, no AI): writing time, weekly rhythm, week/month recap, mood by weekday/tag/mode/photos, reminder fit and back-off, on this day, milestones'
+  moscow: Should
+  release: MVP
+  doc: 22_functions
+  measure_event: 'gss_feature_use{fn_id: FN-23}'
+  parents:
+  - A004-BR-01
+  - A004-BR-03
+  children:
+  - A004-SVC-14
+  - A004-RULE-13
+  - A004-RULE-14
+  - A004-AC-FN23-01
+  - A004-AC-FN23-02
+  - A004-AC-FN23-03
+  - A004-AC-FN23-04
+  - A004-AC-FN23-05
+  - A004-AC-FN23-06
+  - A004-T-029
+  - A004-SCR-05
+  - A004-SCR-12
+  label: CONFIRMED
+  source: CR-013 2026-12-12 (A004-DEC-13)
+  cr: A004-CR-013
+- id: A004-FN-24
+  type: FN
+  name: App shortcuts on long-press of the launcher icon (Write today, Voice note); assistant hooks (Gemini AppFunctions, Siri App Intents) deferred until the APIs are open
+  moscow: Should
+  release: MVP
+  doc: 22_functions
+  measure_event: 'gss_feature_use{fn_id: FN-24}'
+  parents:
+  - A004-BR-03
+  children:
+  - A004-IF-SHORTCUTS
+  - A004-AC-FN24-01
+  - A004-T-030
+  label: CONFIRMED
+  source: CR-013 2026-12-12 (A004-DEC-13)
+  cr: A004-CR-013
+- id: A004-SVC-14
+  type: SVC
+  name: InsightsService
+  does: Computes insight candidates from entry timestamps, mood, mode, media kinds and tag ids only (never body text); picks at most one card per day by priority with a 14-day cooldown per kind; reminder back-off after 3 ignored days
+  doc: 32_svc-repo
+  parents:
+  - A004-FN-23
+  children:
+  - A004-REPO-SETTINGS-R
+  - A004-REPO-SETTINGS-W
+  label: CONFIRMED
+  source: CR-013 2026-12-12 (A004-DEC-13)
+  cr: A004-CR-013
+- id: A004-IF-SHORTCUTS
+  type: IF
+  name: Android ShortcutManager (static shortcuts.xml, deep links pagebloom://new and pagebloom://voice)
+  doc: 33_interfaces
+  parents:
+  - A004-FN-24
+  children: []
+  label: CONFIRMED
+  source: CR-013 2026-12-12 (A004-DEC-13)
+  cr: A004-CR-013
+- id: A004-RULE-13
+  type: RULE
+  name: Insights read only timestamps, mood, mode, media kinds and tag ids, never body text; run on device only; need minimum data (each kind states its threshold); wording is positive or neutral, never about low moods, never a diagnosis; at most one card a day on Today; every card has "Why am I seeing this?"; Personal insights can be turned off
+  why: RULE-07 privacy; users 13-17; no guilt or medical claims (GSS-12 mascot rules)
+  doc: 23_business-rules
+  parents:
+  - A004-FN-23
+  children: []
+  decided: A004-DEC-13
+  label: CONFIRMED
+  source: CR-013 2026-12-12 (A004-DEC-13)
+  cr: A004-CR-013
+- id: A004-RULE-14
+  type: RULE
+  name: 'Reminder back-off: a reminder day is ignored when no page is saved that day (a page before the reminder time cancels the reminder for that day); after 3 ignored days in a row reminders go to every other day and Today offers a new time; any saved page restores daily reminders'
+  why: Avoid notification fatigue and uninstalls
+  doc: 23_business-rules
+  parents:
+  - A004-FN-23
+  - A004-FN-11
+  children: []
+  decided: A004-DEC-13
+  label: CONFIRMED
+  source: CR-013 2026-12-12 (A004-DEC-13)
+  cr: A004-CR-013
+- id: A004-ITEM-SCR05-10
+  type: ITEM
+  name: Insight card
+  control: card
+  required: —
+  format: one insight sentence + optional action button + "Why am I seeing this?" link + close
+  default: hidden when none or insights off
+  source_data: SVC-11
+  editable: dismiss
+  parent_fn: FN-23
+  doc: 40_screen-specs/SCR-05
+  rationale:
+    W1: Show one thing the app learned that helps the user keep the habit
+    W3: Users with enough pages
+    W6: Below the mode switch, at most once a day
+    W8: Single dismissible card, no badge, no notification
+    W10: Insights stay hidden in Stats
+    H5: AC FN23-01..04
+    W2: card
+    H1: tap action / close
+  parents:
+  - A004-SCR-05
+  children: []
+  label: CONFIRMED
+  source: CR-013 2026-12-12 (A004-DEC-13)
+  cr: A004-CR-013
+- id: A004-ITEM-SCR05-11
+  type: ITEM
+  name: Why sheet
+  control: bottom sheet
+  required: —
+  format: plain explanation of the rule and data used ("Based on the times of your last 14 pages. Your words are never read.") + "Turn off insights"
+  default: —
+  source_data: SVC-11
+  editable: tap
+  parent_fn: FN-23
+  doc: 40_screen-specs/SCR-05
+  rationale:
+    W1: Explain every inference (RULE-13)
+    W3: Curious or worried users
+    W6: From the card link
+    W8: Bottom sheet, one paragraph
+    W10: Insights feel creepy
+    H5: AC FN23-05
+    W2: sheet
+    H1: tap
+  parents:
+  - A004-SCR-05
+  children: []
+  label: CONFIRMED
+  source: CR-013 2026-12-12 (A004-DEC-13)
+  cr: A004-CR-013
+- id: A004-ITEM-SCR12-07
+  type: ITEM
+  name: Insights list
+  control: card list
+  required: —
+  format: all current insights (recap, patterns, milestones) with Why links
+  default: '"Write a few more pages to see patterns." when none'
+  source_data: SVC-11
+  editable: 'no'
+  parent_fn: FN-23
+  doc: 40_screen-specs/SCR-12
+  rationale:
+    W1: One place to see every pattern
+    W3: Users who open Stats
+    W6: Under the charts
+    W8: Same card as Today, no limit
+    W10: Patterns only visible one a day
+    H5: AC FN23-03
+    W2: list
+    H1: scroll
+  parents:
+  - A004-SCR-12
+  children: []
+  label: CONFIRMED
+  source: CR-013 2026-12-12 (A004-DEC-13)
+  cr: A004-CR-013
+- id: A004-ITEM-SCR13-13
+  type: ITEM
+  name: Personal insights switch
+  control: switch row 48 dp
+  required: —
+  format: '"Personal insights"; subtitle "Patterns from dates and moods, on this phone only."'
+  default: 'on'
+  source_data: TBL-07 insights.enabled
+  editable: 'yes'
+  parent_fn: FN-23
+  doc: 40_screen-specs/SCR-13
+  rationale:
+    W1: Let users turn insights off (RULE-13)
+    W3: All users
+    W6: Privacy group
+    W8: Switch with plain subtitle
+    W10: No control over inferences
+    H5: AC FN23-05
+    W2: switch
+    H1: toggle
+  parents:
+  - A004-SCR-13
+  children: []
+  label: CONFIRMED
+  source: CR-013 2026-12-12 (A004-DEC-13)
+  cr: A004-CR-013
+- id: A004-AC-FN23-01
+  type: AC
+  given: The last 14 pages were saved around 22:00 and the reminder is set for 20:00
+  when: Today opens
+  then: The insight card offers to move the reminder to 22:00; accepting changes the reminder; with fewer than 5 pages no such card shows
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-23
+  children:
+  - A004-TC-FN23-01
+  label: CONFIRMED
+  source: CR-013 2026-12-12 (A004-DEC-13)
+  cr: A004-CR-013
+- id: A004-TC-FN23-01
+  type: TC
+  name: Verify AC-FN23-01
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given The last 14 pages were saved around 22:00 and the reminder is set for 20:00; When Today opens
+  expected: The insight card offers to move the reminder to 22:00; accepting changes the reminder; with fewer than 5 pages no such card shows
+  automation: test/acceptance/a004_fn_23_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN23-01
+  children: []
+  label: CONFIRMED
+  source: CR-013 2026-12-12 (A004-DEC-13)
+- id: A004-AC-FN23-02
+  type: AC
+  given: 4 weeks of pages where Fridays average at least 0.5 mood above the overall average with 3 or more Friday pages
+  when: Insights are computed
+  then: '"Fridays feel brighter" is a candidate; negative patterns (a weekday, tag or mode that feels worse) are never shown'
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-23
+  children:
+  - A004-TC-FN23-02
+  label: CONFIRMED
+  source: CR-013 2026-12-12 (A004-DEC-13)
+  cr: A004-CR-013
+- id: A004-TC-FN23-02
+  type: TC
+  name: Verify AC-FN23-02
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given 4 weeks of pages where Fridays average at least 0.5 mood above the overall average with 3 or more Friday pages; When Insights are computed
+  expected: '"Fridays feel brighter" is a candidate; negative patterns (a weekday, tag or mode that feels worse) are never shown'
+  automation: test/acceptance/a004_fn_23_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN23-02
+  children: []
+  label: CONFIRMED
+  source: CR-013 2026-12-12 (A004-DEC-13)
+- id: A004-AC-FN23-03
+  type: AC
+  given: It is the 1st to 3rd day of a month and the previous month has pages
+  when: Stats opens
+  then: The insights list shows the month recap with page count and best weekday group; week recap shows on Sunday and Monday
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-23
+  children:
+  - A004-TC-FN23-03
+  label: CONFIRMED
+  source: CR-013 2026-12-12 (A004-DEC-13)
+  cr: A004-CR-013
+- id: A004-TC-FN23-03
+  type: TC
+  name: Verify AC-FN23-03
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given It is the 1st to 3rd day of a month and the previous month has pages; When Stats opens
+  expected: The insights list shows the month recap with page count and best weekday group; week recap shows on Sunday and Monday
+  automation: test/acceptance/a004_fn_23_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN23-03
+  children: []
+  label: CONFIRMED
+  source: CR-013 2026-12-12 (A004-DEC-13)
+- id: A004-AC-FN23-04
+  type: AC
+  given: A page exists on the same date one year ago
+  when: Today opens
+  then: The "On this day" card shows and opens that page; a card the user closed does not return for 14 days
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-23
+  children:
+  - A004-TC-FN23-04
+  label: CONFIRMED
+  source: CR-013 2026-12-12 (A004-DEC-13)
+  cr: A004-CR-013
+- id: A004-TC-FN23-04
+  type: TC
+  name: Verify AC-FN23-04
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given A page exists on the same date one year ago; When Today opens
+  expected: The "On this day" card shows and opens that page; a card the user closed does not return for 14 days
+  automation: test/acceptance/a004_fn_23_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN23-04
+  children: []
+  label: CONFIRMED
+  source: CR-013 2026-12-12 (A004-DEC-13)
+- id: A004-AC-FN23-05
+  type: AC
+  given: Insight inputs and settings
+  when: The service runs, the Why sheet opens, or Personal insights is turned off
+  then: The service never reads entry body text (inputs are dates, moods, mode, media kinds, tag ids); the Why sheet names the data used; with the switch off no card shows and nothing is computed
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-23
+  children:
+  - A004-TC-FN23-05
+  label: CONFIRMED
+  source: CR-013 2026-12-12 (A004-DEC-13)
+  cr: A004-CR-013
+- id: A004-TC-FN23-05
+  type: TC
+  name: Verify AC-FN23-05
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Insight inputs and settings; When The service runs, the Why sheet opens, or Personal insights is turned off
+  expected: The service never reads entry body text (inputs are dates, moods, mode, media kinds, tag ids); the Why sheet names the data used; with the switch off no card shows and nothing is computed
+  automation: test/acceptance/a004_fn_23_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN23-05
+  children: []
+  label: CONFIRMED
+  source: CR-013 2026-12-12 (A004-DEC-13)
+- id: A004-AC-FN23-06
+  type: AC
+  given: Daily reminder on and no page saved for 3 days in a row
+  when: The next reminder is armed
+  then: Reminders go to every other day and Today offers a new time; saving any page restores daily reminders (RULE-14)
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-23
+  children:
+  - A004-TC-FN23-06
+  label: CONFIRMED
+  source: CR-013 2026-12-12 (A004-DEC-13)
+  cr: A004-CR-013
+- id: A004-TC-FN23-06
+  type: TC
+  name: Verify AC-FN23-06
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Daily reminder on and no page saved for 3 days in a row; When The next reminder is armed
+  expected: Reminders go to every other day and Today offers a new time; saving any page restores daily reminders (RULE-14)
+  automation: test/acceptance/a004_fn_23_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN23-06
+  children: []
+  label: CONFIRMED
+  source: CR-013 2026-12-12 (A004-DEC-13)
+- id: A004-AC-FN24-01
+  type: AC
+  given: The app is installed
+  when: The user long-presses the launcher icon and taps Write today or Voice note
+  then: Pagebloom opens a new page for today, with the voice recorder open for Voice note; the lock screen still applies
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-24
+  children:
+  - A004-TC-FN24-01
+  label: CONFIRMED
+  source: CR-013 2026-12-12 (A004-DEC-13)
+  cr: A004-CR-013
+- id: A004-TC-FN24-01
+  type: TC
+  name: Verify AC-FN24-01
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given The app is installed; When The user long-presses the launcher icon and taps Write today or Voice note
+  expected: Pagebloom opens a new page for today, with the voice recorder open for Voice note; the lock screen still applies
+  automation: test/acceptance/a004_fn_24_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN24-01
+  children: []
+  label: CONFIRMED
+  source: CR-013 2026-12-12 (A004-DEC-13)
+- id: A004-T-029
+  type: TASK
+  name: Insights and smart suggestions
+  priority: P1
+  depends:
+  - A004-T-017
+  - A004-T-021
+  area: lib/features/insights
+  notes: CR-013
+  screens:
+  - A004-SCR-05
+  - A004-SCR-12
+  - A004-SCR-13
+  refs:
+  - A004-SVC-14
+  - A004-RULE-13
+  - A004-RULE-14
+  acceptance:
+  - A004-AC-FN23-01
+  - A004-AC-FN23-02
+  - A004-AC-FN23-03
+  - A004-AC-FN23-04
+  - A004-AC-FN23-05
+  - A004-AC-FN23-06
+  nfr_tcs: []
+  branch: task/A004-T-029
+  status: todo
+  doc: 55_task-breakdown
+  parents:
+  - A004-FN-23
+  children: []
+  label: CONFIRMED
+  source: CR-013 2026-12-12 (A004-DEC-13)
+  cr: A004-CR-013
+- id: A004-T-030
+  type: TASK
+  name: App shortcuts
+  priority: P1
+  depends:
+  - A004-T-022
+  area: lib/features/shortcuts
+  notes: CR-013
+  screens: []
+  refs:
+  - A004-IF-SHORTCUTS
+  acceptance:
+  - A004-AC-FN24-01
+  nfr_tcs: []
+  branch: task/A004-T-030
+  status: todo
+  doc: 55_task-breakdown
+  parents:
+  - A004-FN-24
+  children: []
+  label: CONFIRMED
+  source: CR-013 2026-12-12 (A004-DEC-13)
+  cr: A004-CR-013

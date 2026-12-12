@@ -22,6 +22,7 @@ import '../features/backup/backup_service.dart';
 import '../features/editor/draft_store.dart';
 import '../features/lock/lock_service.dart';
 import '../features/profile/profile_service.dart';
+import '../features/insights/insights_service.dart';
 import '../features/reminder/notification_ports.dart';
 import '../features/reminder/reminder_service.dart';
 import '../features/review/review_trigger.dart';
@@ -75,6 +76,12 @@ class AppServices {
   late final HomeWidgetSync homeWidget = HomeWidgetSync(
     entries: entries,
     port: SystemHomeWidget(),
+  );
+  late final InsightsService insights = InsightsService(
+    facts: InsightFactsReader(db).load,
+    settings: settings,
+    reminderMinutes: reminder.minutes,
+    backoff: reminder.backedOff,
   );
   late final ReminderService reminder = ReminderService(
     settings: settings,

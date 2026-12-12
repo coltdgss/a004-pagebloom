@@ -876,5 +876,215 @@
  "settings.imageDetailsSub": "Only the app name and version. Never your words or location.",
  "@settings.imageDetailsSub": {
   "description": "SCR-13 ITEM-SCR13-12 subtitle (new key, CR-012)"
+ },
+ "insight.whyLink": "Why am I seeing this?",
+ "@insight.whyLink": {
+  "description": "SCR-05/12 insight card link to the Why sheet (CR-013) (new key, CR-013)"
+ },
+ "insight.close": "Close",
+ "@insight.close": {
+  "description": "Insight card close button label for TalkBack (CR-013) (new key, CR-013)"
+ },
+ "insight.turnOff": "Turn off insights",
+ "@insight.turnOff": {
+  "description": "Why sheet button (ITEM-SCR05-11, CR-013) (new key, CR-013)"
+ },
+ "insight.whyPrivacy": "Your words are never read. Everything stays on this phone.",
+ "@insight.whyPrivacy": {
+  "description": "Why sheet last line, shown for every insight (RULE-13, CR-013) (new key, CR-013)"
+ },
+ "insight.reminderTime": "You usually write around {time}. Move your reminder?",
+ "@insight.reminderTime": {
+  "description": "Insight: reminder fit (AC FN23-01). {time} is a formatted time (new key, CR-013)",
+  "placeholders": {
+   "time": {
+    "type": "String"
+   }
+  }
+ },
+ "insight.reminderTimeAction": "Move to {time}",
+ "@insight.reminderTimeAction": {
+  "description": "Insight action button (new key, CR-013)",
+  "placeholders": {
+   "time": {
+    "type": "String"
+   }
+  }
+ },
+ "insight.reminderTimeWhy": "Based on the times of your last 14 pages.",
+ "@insight.reminderTimeWhy": {
+  "description": "Why sheet text for reminder fit (new key, CR-013)"
+ },
+ "insight.weekdayQuiet": "{weekday}s are often quiet. A quick mood check counts too.",
+ "@insight.weekdayQuiet": {
+  "description": "Insight: weekly rhythm gap. {weekday} is a weekday name (new key, CR-013)",
+  "placeholders": {
+   "weekday": {
+    "type": "String"
+   }
+  }
+ },
+ "insight.weekdayQuietWhy": "Based on which days you wrote in the last 4 weeks.",
+ "@insight.weekdayQuietWhy": {
+  "description": "Why sheet text for weekly rhythm (new key, CR-013)"
+ },
+ "insight.weekRecap": "{count, plural, =1{This week: 1 page.} other{This week: {count} pages.}} Most often {mood}.",
+ "@insight.weekRecap": {
+  "description": "Insight: week recap, Sunday and Monday (AC FN23-03) (new key, CR-013)",
+  "placeholders": {
+   "count": {
+    "type": "int"
+   },
+   "mood": {
+    "type": "String"
+   }
+  }
+ },
+ "insight.monthRecap": "{month}: {count, plural, =1{1 page} other{{count} pages}}. Your best days were {days}.",
+ "@insight.monthRecap": {
+  "description": "Insight: month recap, 1st to 3rd of the month. {days} is \"weekdays\" or \"weekends\" or a weekday name (new key, CR-013)",
+  "placeholders": {
+   "month": {
+    "type": "String"
+   },
+   "count": {
+    "type": "int"
+   },
+   "days": {
+    "type": "String"
+   }
+  }
+ },
+ "insight.recapWhy": "Based on the dates and moods of your pages.",
+ "@insight.recapWhy": {
+  "description": "Why sheet text for recaps (new key, CR-013)"
+ },
+ "insight.daysWeekends": "weekends",
+ "@insight.daysWeekends": {
+  "description": "Value of {days} in month recap (new key, CR-013)"
+ },
+ "insight.daysWeekdays": "weekdays",
+ "@insight.daysWeekdays": {
+  "description": "Value of {days} in month recap (new key, CR-013)"
+ },
+ "insight.moodWeekday": "{weekday}s feel brighter.",
+ "@insight.moodWeekday": {
+  "description": "Insight: positive weekday mood pattern (AC FN23-02) (new key, CR-013)",
+  "placeholders": {
+   "weekday": {
+    "type": "String"
+   }
+  }
+ },
+ "insight.moodWeekdayWhy": "Based on your moods by weekday over the last 4 weeks or more.",
+ "@insight.moodWeekdayWhy": {
+  "description": "Why sheet text (new key, CR-013)"
+ },
+ "insight.moodTag": "Pages tagged #{tag} are mostly Good or Great.",
+ "@insight.moodTag": {
+  "description": "Insight: positive tag pattern. {tag} is the user tag name, shown only to the user (new key, CR-013)",
+  "placeholders": {
+   "tag": {
+    "type": "String"
+   }
+  }
+ },
+ "insight.moodTagWhy": "Based on the tags you added and the moods of those pages.",
+ "@insight.moodTagWhy": {
+  "description": "Why sheet text (new key, CR-013)"
+ },
+ "insight.moodPersonal": "Your Personal pages feel brighter than your Work pages.",
+ "@insight.moodPersonal": {
+  "description": "Insight: mode pattern (neutral) (new key, CR-013)"
+ },
+ "insight.moodWork": "Your Work pages feel brighter than your Personal pages.",
+ "@insight.moodWork": {
+  "description": "Insight: mode pattern (neutral) (new key, CR-013)"
+ },
+ "insight.moodModeWhy": "Based on the moods of your Work and Personal pages.",
+ "@insight.moodModeWhy": {
+  "description": "Why sheet text (new key, CR-013)"
+ },
+ "insight.moodPhotos": "Days with photos feel brighter.",
+ "@insight.moodPhotos": {
+  "description": "Insight: photo pattern (new key, CR-013)"
+ },
+ "insight.moodPhotosWhy": "Based on which pages have photos and their moods.",
+ "@insight.moodPhotosWhy": {
+  "description": "Why sheet text (new key, CR-013)"
+ },
+ "insight.onThisDay": "On this day last year, you wrote a page.",
+ "@insight.onThisDay": {
+  "description": "Insight: on this day (AC FN23-04) (new key, CR-013)"
+ },
+ "insight.onThisDayAction": "Open it",
+ "@insight.onThisDayAction": {
+  "description": "Insight action button (new key, CR-013)"
+ },
+ "insight.onThisDayWhy": "Based on the date of a page from one year ago.",
+ "@insight.onThisDayWhy": {
+  "description": "Why sheet text (new key, CR-013)"
+ },
+ "insight.milestonePages": "{count} pages written. Nice going!",
+ "@insight.milestonePages": {
+  "description": "Insight: milestone at 7, 30, 100, 365 pages (new key, CR-013)",
+  "placeholders": {
+   "count": {
+    "type": "int"
+   }
+  }
+ },
+ "insight.milestoneStreak": "New best streak: {count} days!",
+ "@insight.milestoneStreak": {
+  "description": "Insight: new best streak (new key, CR-013)",
+  "placeholders": {
+   "count": {
+    "type": "int"
+   }
+  }
+ },
+ "insight.milestoneWhy": "Based on how many pages and days you have written.",
+ "@insight.milestoneWhy": {
+  "description": "Why sheet text (new key, CR-013)"
+ },
+ "insight.backoff": "Reminders are now every other day. Pick a better time?",
+ "@insight.backoff": {
+  "description": "Insight: reminder back-off (AC FN23-06, RULE-14) (new key, CR-013)"
+ },
+ "insight.backoffAction": "Pick a time",
+ "@insight.backoffAction": {
+  "description": "Insight action button (new key, CR-013)"
+ },
+ "insight.backoffWhy": "Your last 3 reminders passed without a page, so we eased off.",
+ "@insight.backoffWhy": {
+  "description": "Why sheet text (new key, CR-013)"
+ },
+ "insight.writeAction": "Write now",
+ "@insight.writeAction": {
+  "description": "Insight action button that opens a new page (new key, CR-013)"
+ },
+ "stats.insightsTitle": "Patterns",
+ "@stats.insightsTitle": {
+  "description": "SCR-12 insights section title (ITEM-SCR12-07) (new key, CR-013)"
+ },
+ "stats.insightsEmpty": "Write a few more pages to see patterns.",
+ "@stats.insightsEmpty": {
+  "description": "SCR-12 insights empty state (new key, CR-013)"
+ },
+ "settings.insights": "Personal insights",
+ "@settings.insights": {
+  "description": "SCR-13 switch (ITEM-SCR13-13) (new key, CR-013)"
+ },
+ "settings.insightsSub": "Patterns from dates and moods, on this phone only.",
+ "@settings.insightsSub": {
+  "description": "SCR-13 switch subtitle (new key, CR-013)"
+ },
+ "shortcut.write": "Write today",
+ "@shortcut.write": {
+  "description": "Launcher shortcut label (FN-24); also in android strings.xml (new key, CR-013)"
+ },
+ "shortcut.voice": "Voice note",
+ "@shortcut.voice": {
+  "description": "Launcher shortcut label (FN-24); also in android strings.xml (new key, CR-013)"
  }
 }
