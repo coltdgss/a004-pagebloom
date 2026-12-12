@@ -55,3 +55,13 @@
   size: S
   proposal: accept
   applied: "2026-12-12: 41 AC translated (given/when/then), Vietnamese kept in text_vi; 25, 53, 52 and test/acceptance stubs regenerated (skill v4.11 ac_to_tests: one file per FN or AD parent, a004_ads_test.dart replaced by a004_ad_01..04)"
+- id: A004-CR-010
+  title: UI themes (Futuristic, Fairyland, K-pop pink) and Korean/Japanese word stickers
+  requester: Owner (2026-12-12 13:39 local)
+  status: approved
+  decided: A004-DEC-11
+  date: '2026-12-12'
+  content: "Three themes drawn in code (backdrop, surface, accent, ink), picked in Settings > Appearance and stored in TBL-07 key 'theme'; classic stays the default. 12 decorative word stickers (6 Korean, 6 Japanese) with English accessibility labels; subset fonts Black Han Sans (Korean) and Mochiy Pop One (Japanese), about 100 KB together. Concepts only from Canva AI images (A004 02_design); no Canva asset ships."
+  impact: "SCR-07 sticker tray, SCR-13 new row, TBL-07 key theme, ARB theme.* and sticker.word.* keys, ASSETS.md, NFR app size (+0.1 MB)"
+  size: M
+  proposal: accept
