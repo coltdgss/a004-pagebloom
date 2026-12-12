@@ -984,5 +984,15 @@
       }
     },
     "x-spec-key": "voice.chip"
+  },
+  "notifPrompt": "Time for today's page",
+  "@notifPrompt": {
+    "description": "BAT-03 reminder notification text, fixed (RULE-07, AC FN11-01 text; new key, CR-009); max 40 chars; tone warm",
+    "x-spec-key": "notif.prompt"
+  },
+  "msgI07": "Turn on notifications in Settings to get reminders.",
+  "@msgI07": {
+    "description": "MSG-I-07 (text in the registry; new key, CR-009)",
+    "x-spec-key": "msg.i07"
   }
 }

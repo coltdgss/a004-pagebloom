@@ -799,5 +799,13 @@
     "type": "int"
    }
   }
+ },
+ "notif.prompt": "Time for today's page",
+ "@notif.prompt": {
+  "description": "BAT-03 reminder notification text, fixed (RULE-07, AC FN11-01 text; new key, CR-009); max 40 chars; tone warm"
+ },
+ "msg.i07": "Turn on notifications in Settings to get reminders.",
+ "@msg.i07": {
+  "description": "MSG-I-07 (text in the registry; new key, CR-009)"
  }
 }

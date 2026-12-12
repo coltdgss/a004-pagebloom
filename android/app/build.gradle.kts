@@ -26,6 +26,8 @@ android {
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+        // flutter_local_notifications (daily reminder, BAT-03) needs java.time on API 26+.
+        isCoreLibraryDesugaringEnabled = true
     }
 
     defaultConfig {
@@ -94,4 +96,5 @@ flutter {
 dependencies {
     // Theme.AppCompat for the BiometricPrompt dialog (local_auth: crashes on Android 8 otherwise).
     implementation("androidx.appcompat:appcompat:1.7.0")
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }

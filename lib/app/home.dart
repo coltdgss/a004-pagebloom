@@ -60,7 +60,10 @@ class PagebloomHome extends StatelessWidget {
       ),
     );
     // EVT-SCR21-01: a successful save may lead to the store's review sheet.
-    if (id != null) await services.review.afterSave(id);
+    if (id == null) return;
+    // BAT-03: today's reminder is dropped once a page exists today.
+    await services.reminder.rearm();
+    await services.review.afterSave(id);
   }
 
   @override
@@ -99,6 +102,7 @@ class PagebloomHome extends StatelessWidget {
           entries: services.entries,
           analytics: services.analytics,
           version: version,
+          reminder: services.reminder,
           onOpenProfile: (p) => _openProfile(context, p),
           onOpenTrash: () => Navigator.of(context).push(
             MaterialPageRoute<void>(

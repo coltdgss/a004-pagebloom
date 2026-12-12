@@ -84,22 +84,50 @@ class GssSwitchRow extends StatelessWidget {
     required this.title,
     required this.value,
     required this.onChanged,
+    this.subtitle,
+    this.onTap,
   });
 
   final String title;
   final bool value;
   final ValueChanged<bool>? onChanged;
 
+  /// A second line, e.g. the reminder time.
+  final String? subtitle;
+
+  /// When set, tapping the row (outside the switch) runs this instead of
+  /// toggling, e.g. to change the reminder time.
+  final VoidCallback? onTap;
+
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final titleText = Text(title, style: theme.textTheme.bodyLarge);
+    final sub = subtitle == null
+        ? null
+        : Text(
+            subtitle!,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          );
     return ConstrainedBox(
       constraints: const BoxConstraints(minHeight: 56),
-      child: SwitchListTile(
-        contentPadding: const EdgeInsets.symmetric(horizontal: 20),
-        title: Text(title, style: Theme.of(context).textTheme.bodyLarge),
-        value: value,
-        onChanged: onChanged,
-      ),
+      child: onTap == null
+          ? SwitchListTile(
+              contentPadding: const EdgeInsets.symmetric(horizontal: 20),
+              title: titleText,
+              subtitle: sub,
+              value: value,
+              onChanged: onChanged,
+            )
+          : ListTile(
+              contentPadding: const EdgeInsets.symmetric(horizontal: 20),
+              title: titleText,
+              subtitle: sub,
+              onTap: onTap,
+              trailing: Switch(value: value, onChanged: onChanged),
+            ),
     );
   }
 }

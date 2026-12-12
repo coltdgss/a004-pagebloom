@@ -30,6 +30,6 @@ Generated from `docs/spec/joryu/_db/registry.yaml` at P5 (2026-12-12). One task 
 - [ ] T-028 Release hardening and store readiness (after T-005, T-006, T-008, T-009, T-010, T-011, T-012, T-013, T-014, T-015, T-016, T-017, T-018, T-019, T-020, T-023, T-024, T-025, T-026) · docs/tasks/T-028.md
 
 ## P1 (Should)
-- [ ] T-021 Daily reminder (after T-020) · docs/tasks/T-021.md
+- [x] T-021 Daily reminder (after T-020) · docs/tasks/T-021.md · in review: draft PR
 - [ ] T-022 Home-screen widget (after T-017, T-021) · docs/tasks/T-022.md
 - [ ] T-027 Rating prompt (after T-009) · docs/tasks/T-027.md · in review: draft PR
