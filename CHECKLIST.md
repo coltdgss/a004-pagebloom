@@ -6,7 +6,7 @@ Generated from `docs/spec/joryu/_db/registry.yaml` at P5 (2026-12-12). One task 
 - [ ] T-001 App scaffold, CI and copy guard (after —) · in review: draft PR · docs/tasks/T-001.md
 - [ ] T-002 gss_core: age band, consent, ads gate, billing, analytics (after T-001) · docs/tasks/T-002.md
 - [ ] T-003 Encrypted local database and repositories (after T-001) · in review: draft PR · docs/tasks/T-003.md
-- [ ] T-004 Encrypted media file store (after T-003) · docs/tasks/T-004.md
+- [ ] T-004 Encrypted media file store (after T-003) · in review: draft PR · docs/tasks/T-004.md
 - [ ] T-005 Entry gate: age check and consent (after T-002) · docs/tasks/T-005.md
 - [ ] T-006 Welcome and profile (after T-003, T-004, T-005) · docs/tasks/T-006.md
 - [ ] T-007 App shell, navigation and brand pack (after T-001) · docs/tasks/T-007.md
