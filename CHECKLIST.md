@@ -18,7 +18,7 @@ Generated from `docs/spec/joryu/_db/registry.yaml` at P5 (2026-12-12). One task 
 - [ ] T-013 Paper page scan (after T-011) · docs/tasks/T-013.md
 - [ ] T-014 Page view and image export (after T-010) · docs/tasks/T-014.md
 - [ ] T-015 History list and search (after T-008) · in review: draft PR · docs/tasks/T-015.md
-- [ ] T-016 Mood calendar (after T-009, T-015, T-020) · docs/tasks/T-016.md
+- [x] T-016 Mood calendar (after T-009, T-015, T-020) · docs/tasks/T-016.md · in review: draft PR
 - [ ] T-017 Stats and streak (after T-015) · docs/tasks/T-017.md
 - [ ] T-018 Trash and purge job (after T-009) · in review: draft PR · docs/tasks/T-018.md
 - [ ] T-019 App lock (after T-003, T-007) · in review: draft PR · docs/tasks/T-019.md
