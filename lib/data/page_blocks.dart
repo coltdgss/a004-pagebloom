@@ -193,8 +193,11 @@ abstract final class PageBlocks {
   }
 }
 
-/// One sticker on the free layer above the blocks (CR-016). Position is a
-/// fraction of the page width and height so it survives screen sizes.
+/// One sticker on the free layer above the blocks (CR-016). [x] is a
+/// fraction of the page width. [y] is the distance from the top of the page
+/// in page widths (CR-022), so a sticker stays glued to the spot on the page
+/// where it was put: it scrolls with the page and does not move when the
+/// page grows, on every screen size.
 class StickerPlacement {
   const StickerPlacement({
     required this.id,
@@ -207,6 +210,12 @@ class StickerPlacement {
 
   static const minScale = 0.5;
   static const maxScale = 3.0;
+
+  /// Lowest point a sticker may sit, in page widths (a very long page).
+  static const maxY = 40.0;
+
+  /// Old placements (before CR-022) stored [y] as a fraction of a 3:4 page.
+  static const legacyPageRatio = 4 / 3;
 
   final String id;
   final String stickerId;
@@ -226,7 +235,7 @@ class StickerPlacement {
     id: id,
     stickerId: stickerId,
     x: (x ?? this.x).clamp(0.0, 1.0),
-    y: (y ?? this.y).clamp(0.0, 1.0),
+    y: (y ?? this.y).clamp(0.0, maxY),
     scale: (scale ?? this.scale).clamp(minScale, maxScale),
     rotation: (rotation ?? this.rotation) % (2 * math.pi),
   );
@@ -235,7 +244,7 @@ class StickerPlacement {
     'id': id,
     's': stickerId,
     'x': x,
-    'y': y,
+    'yw': y,
     'z': scale,
     'r': rotation,
   };
@@ -244,7 +253,9 @@ class StickerPlacement {
     id: j['id'] as String? ?? '',
     stickerId: j['s'] as String? ?? '',
     x: (j['x'] as num?)?.toDouble() ?? 0.5,
-    y: (j['y'] as num?)?.toDouble() ?? 0.2,
+    y:
+        (j['yw'] as num?)?.toDouble() ??
+        ((j['y'] as num?)?.toDouble() ?? 0.15) * legacyPageRatio,
     scale: (j['z'] as num?)?.toDouble() ?? 1,
     rotation: (j['r'] as num?)?.toDouble() ?? 0,
   );

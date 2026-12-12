@@ -2099,6 +2099,7 @@
   - A004-ITEM-SCR06-14
   - A004-ITEM-SCR06-15
   - A004-ITEM-SCR06-16
+  - A004-ITEM-SCR06-17
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -2128,6 +2129,7 @@
   - A004-ITEM-SCR07-03
   - A004-ITEM-SCR07-04
   - A004-ITEM-SCR07-05
+  - A004-ITEM-SCR07-06
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -2246,6 +2248,7 @@
   - A004-ITEM-SCR10-16
   - A004-ITEM-SCR10-17
   - A004-ITEM-SCR10-18
+  - A004-ITEM-SCR10-19
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -5589,7 +5592,7 @@
   name: Sticker layer
   control: free layer above blocks; drag, pinch, twist (15 degree snap), long-press to remove
   required: 'no'
-  format: stickers placed by fraction of page size
+  format: x as a fraction of page width, y as distance from the page top in page widths; the layer scrolls with the page (CR-022)
   default: empty; shown once a sticker is placed from the Stickers tool (ITEM-SCR06-16)
   source_data: entry.sticker_json
   editable: move, scale 0.5-3x, rotate, remove
@@ -5599,7 +5602,7 @@
     W1: Stickers go anywhere on the page, not only between blocks (Owner 16:07)
     W3: Personal mode users decorating pages
     W6: Over the page content, under the toolbar
-    W8: 'Fractions of page size, so a page looks the same on every phone'
+    W8: 'Glued to the page, not the screen: scrolls with the content and keeps its spot when the page grows; page-width units look the same on every phone (CR-022, Owner 16:19Z)'
     W10: Sticker covers text (user moves it; long-press removes)
     H5: stickers per page, pack attach rate (CR-017)
     W2: sticker art from packs
@@ -5663,7 +5666,7 @@
 - id: A004-ITEM-SCR07-03
   type: ITEM
   name: Frame family grid (Personal)
-  control: grid 2 cols
+  control: grid 3 cols (CR-022, 9 of 11 tiles in view at 360x800)
   required: —
   format: 10 families with thumbnail; locked packs show 'Ad' badge
   default: current
@@ -12165,3 +12168,81 @@
     - A004-FN-20
   personal: true
   crud_source: T-034 2026-12-12; R/D by FN-20 backup, restore and delete all
+- id: A004-ITEM-SCR07-06
+  type: ITEM
+  name: Done bar
+  control: hint text + filled button 88x48 dp
+  required: —
+  format: '"Kept when you save the page" / "Done"'
+  default: —
+  source_data: —
+  editable: tap
+  parent_fn: FN-05, FN-06
+  doc: 40_screen-specs/SCR-07
+  rationale:
+    W1: Give every choice an explicit end; the look only sticks when the page is saved (Owner 12/12)
+    W3: Anyone picking a frame, colour or layout
+    W6: Bottom of the Frames / Layouts sheet
+    W8: Done closes; the hint says the page Save keeps it, so no second save step
+    W10: User thinks the look is already saved, or does not know how to close
+    H5: Sheet closes by Done vs by swipe
+    W2: button + hint
+    H1: tap Done
+  label: PROVISIONAL
+  source: CR-021 2026-12-12 (Owner message 16:11Z, proposed)
+  cr: A004-CR-021
+  parents:
+  - A004-SCR-07
+  children: []
+- id: A004-ITEM-SCR06-17
+  type: ITEM
+  name: Unsaved dot
+  control: 8 dp badge on Save, screen reader value "Unsaved changes"
+  required: —
+  format: dot
+  default: —
+  source_data: editor dirty state
+  editable: —
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Show that changes are not kept yet until Save (Owner 12/12)
+    W3: Everyone writing a page
+    W6: Top right corner of Save
+    W8: 'Small dot, not a dialog: informs without blocking writing; autosave draft still protects work'
+    W10: User closes believing the page was saved
+    H5: Save taps after edits
+    W2: badge
+    H1: read
+  label: PROVISIONAL
+  source: CR-021 2026-12-12 (Owner message 16:11Z, proposed)
+  cr: A004-CR-021
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR10-19
+  type: ITEM
+  name: Undo bar
+  control: snack bar 5 s with Undo action
+  required: —
+  format: '"Moved to {name}" / "Moved to No branch" / "Branch deleted. Pages kept." / "Order changed"'
+  default: —
+  source_data: TBL-01 branch_id, TBL-09
+  editable: tap Undo
+  parent_fn: FN-27
+  doc: 40_screen-specs/SCR-10
+  rationale:
+    W1: Every move, reorder or delete in the tree says what happened and can be taken back (Owner 12/12)
+    W3: People who sort pages on SCR-10 and SCR-09
+    W6: Bottom of the screen, 5 s
+    W8: 'Undo instead of a confirm before each drag: keeps sorting fast; delete still asks first'
+    W10: A wrong drop moves a page silently
+    H5: Undo taps per tree change
+    W2: snack bar
+    H1: tap Undo
+  label: PROVISIONAL
+  source: CR-021 2026-12-12 (Owner message 16:11Z, proposed)
+  cr: A004-CR-021
+  parents:
+  - A004-SCR-10
+  children: []

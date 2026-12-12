@@ -65,6 +65,7 @@ class TemplatePicker extends StatefulWidget {
 
   static const sheetKey = ValueKey('picker.sheet');
   static const closeKey = ValueKey('picker.close');
+  static const doneKey = ValueKey('picker.done');
   static const plainKey = ValueKey('picker.frame.none');
   static ValueKey<String> layoutKey(String id) => ValueKey('picker.layout.$id');
   static ValueKey<String> frameKey(String id) => ValueKey('picker.frame.$id');
@@ -120,8 +121,29 @@ class _TemplatePickerState extends State<TemplatePicker> {
             ),
             Flexible(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
                 child: work ? _layouts(l) : _frames(l, theme),
+              ),
+            ),
+            // CR-021: an explicit end to the choice. The look is kept with
+            // the page only when the page is saved.
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 8, 16, 12),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(l.pickerHint, style: theme.textTheme.bodySmall),
+                  ),
+                  const SizedBox(width: 12),
+                  FilledButton(
+                    key: TemplatePicker.doneKey,
+                    style: FilledButton.styleFrom(
+                      minimumSize: const Size(88, 48),
+                    ),
+                    onPressed: () => Navigator.of(context).pop(),
+                    child: Text(l.pickerDone),
+                  ),
+                ],
               ),
             ),
           ],
@@ -173,14 +195,15 @@ class _TemplatePickerState extends State<TemplatePicker> {
     ],
   );
 
-  /// ITEM-SCR07-03 + ITEM-SCR07-04: 2 columns of families, then page colours.
+  /// ITEM-SCR07-03 + ITEM-SCR07-04: 3 columns of families, then page colours.
+  /// CR-022: 3 columns so most of the 10 families show without scrolling.
   Widget _frames(AppLocalizations l, ThemeData theme) {
     final colour = colourById(_look.colour);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _Grid(
-          columns: 2,
+          columns: 3,
           children: [
             _Tile(
               key: TemplatePicker.plainKey,
