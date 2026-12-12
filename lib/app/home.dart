@@ -12,6 +12,7 @@ import '../features/profile/profile_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/stats/stats_screen.dart';
 import '../features/today/today_screen.dart';
+import '../features/widget/widget_launch.dart';
 import '../features/trash/trash_screen.dart';
 import 'bootstrap.dart';
 import 'restart.dart';
@@ -73,6 +74,7 @@ class PagebloomHome extends StatelessWidget {
     if (id == null) return;
     // BAT-03: today's reminder is dropped once a page exists today.
     await services.reminder.rearm();
+    await services.homeWidget.sync(); // BAT-04: the streak may have changed
     await services.review.afterSave(id);
   }
 
@@ -98,70 +100,81 @@ class PagebloomHome extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AppShell(
-      pages: {
-        AppTab.today: TodayScreen(
-          profile: profile,
-          profiles: services.profile,
-          entries: services.entries,
-          settings: services.settings,
-          analytics: services.analytics,
-          onNewPage: (mode) => _newPage(context, mode),
-          // SCR-09 page view arrives in T-014.
-          onOpenEntry: (_) {},
-          onOpenProfile: (p) => _openProfile(context, p),
-        ),
-        AppTab.history: HistoryScreen(
-          entries: services.entries,
-          settings: services.settings,
-          analytics: services.analytics,
-          onOpenEntry: (_) {}, // SCR-09 page view arrives in T-014.
-          onNewPage: () async {
-            final p = await services.profile.load();
-            if (context.mounted) {
-              _newPage(context, p?.mainMode ?? profile.mainMode);
-            }
-          },
-          onCalendar: () => _openCalendar(context),
-        ),
-        AppTab.stats: StatsScreen(
-          entries: services.entries,
-          settings: services.settings,
-          analytics: services.analytics,
-          mode: profile.mainMode,
-          // AD-02 banner slot arrives with T-024.
-        ),
-        AppTab.settings: SettingsScreen(
-          profiles: services.profile,
-          lock: services.lock,
-          biometrics: biometrics,
-          privacy: services.privacy,
-          settings: services.settings,
-          entries: services.entries,
-          analytics: services.analytics,
-          version: version,
-          reminder: services.reminder,
-          onOpenBackup: () => Navigator.of(context).push(
-            MaterialPageRoute<void>(
-              builder: (_) => BackupScreen(
-                backup: services.backup,
-                files: SystemBackupFiles(),
-                settings: services.settings,
-                analytics: services.analytics,
-                onRestart: () => RestartScope.restart(context),
+    return WidgetLaunchListener(
+      sync: services.homeWidget,
+      settings: services.settings,
+      analytics: services.analytics,
+      onNewPage: () async {
+        final p = await services.profile.load();
+        if (context.mounted) _newPage(context, p?.mainMode ?? profile.mainMode);
+      },
+      child: AppShell(
+        pages: {
+          AppTab.today: TodayScreen(
+            profile: profile,
+            profiles: services.profile,
+            entries: services.entries,
+            settings: services.settings,
+            analytics: services.analytics,
+            onNewPage: (mode) => _newPage(context, mode),
+            // SCR-09 page view arrives in T-014.
+            onOpenEntry: (_) {},
+            onOpenProfile: (p) => _openProfile(context, p),
+          ),
+          AppTab.history: HistoryScreen(
+            entries: services.entries,
+            settings: services.settings,
+            analytics: services.analytics,
+            onOpenEntry: (_) {}, // SCR-09 page view arrives in T-014.
+            onNewPage: () async {
+              final p = await services.profile.load();
+              if (context.mounted) {
+                _newPage(context, p?.mainMode ?? profile.mainMode);
+              }
+            },
+            onCalendar: () => _openCalendar(context),
+          ),
+          AppTab.stats: StatsScreen(
+            entries: services.entries,
+            settings: services.settings,
+            analytics: services.analytics,
+            mode: profile.mainMode,
+            // AD-02 banner slot arrives with T-024.
+          ),
+          AppTab.settings: SettingsScreen(
+            profiles: services.profile,
+            lock: services.lock,
+            biometrics: biometrics,
+            privacy: services.privacy,
+            settings: services.settings,
+            entries: services.entries,
+            analytics: services.analytics,
+            version: version,
+            reminder: services.reminder,
+            onOpenBackup: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => BackupScreen(
+                  backup: services.backup,
+                  files: SystemBackupFiles(),
+                  settings: services.settings,
+                  analytics: services.analytics,
+                  onRestart: () => RestartScope.restart(context),
+                ),
               ),
             ),
-          ),
-          onOpenProfile: (p) => _openProfile(context, p),
-          onOpenTrash: () => Navigator.of(context).push(
-            MaterialPageRoute<void>(
-              builder: (_) =>
-                  TrashScreen(entries: services.entries, trash: services.trash),
+            onOpenProfile: (p) => _openProfile(context, p),
+            onOpenTrash: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => TrashScreen(
+                  entries: services.entries,
+                  trash: services.trash,
+                ),
+              ),
             ),
+            // Terms and Privacy policy rows appear once LEG-004 texts are bundled.
           ),
-          // Terms and Privacy policy rows appear once LEG-004 texts are bundled.
-        ),
-      },
+        },
+      ),
     );
   }
 }

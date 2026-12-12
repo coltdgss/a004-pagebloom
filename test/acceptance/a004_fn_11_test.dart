@@ -5,6 +5,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:pagebloom/features/reminder/notification_ports.dart';
 
 import '../app/reminder/reminder_fakes.dart';
+import '../app/widget/widget_fakes.dart';
+
+import 'package:pagebloom/features/widget/home_widget_sync.dart';
 
 void main() {
   group('A004-FN-11 Nhắc viết mỗi ngày và widget', () {
@@ -58,7 +61,28 @@ void main() {
       // Given: Home-screen widget added and device locked
       // When:  Widget is shown
       // Then:  Widget shows only the streak count and a + button, never entry text (RULE-07)
-      fail('Not implemented: A004-AC-FN11-03');
+      // Implemented in A004-T-022: the widget shows only what BAT-04 stores,
+      // and its layout has one label and the + button.
+      final h = WidgetHarness();
+      addTearDown(h.db.close);
+      await h.addPage(daysAgo: 1, mood: 1, body: 'a very private line');
+      await h.addPage(mood: 2, body: 'another secret');
+      await h.sync.sync();
+      expect(h.port.saved[HomeWidgetSync.labelKey(0)], '2-day streak');
+      expect(h.port.saved[HomeWidgetSync.newPageKey], 'New page');
+      for (final v in h.port.saved.values) {
+        expect(v.contains('private'), isFalse);
+        expect(v.contains('secret'), isFalse);
+        expect(v.contains('Rough'), isFalse); // no mood word
+      }
+      expect(h.port.saved.keys.toSet(), {
+        HomeWidgetSync.dateKey,
+        HomeWidgetSync.labelKey(0),
+        HomeWidgetSync.labelKey(1),
+        HomeWidgetSync.labelKey(2),
+        HomeWidgetSync.startKey,
+        HomeWidgetSync.newPageKey,
+      });
     });
   });
 }
