@@ -16,6 +16,9 @@ class EditorDraft {
     this.removedMedia = const [],
     this.blocksJson,
     this.stickerJson,
+    this.layoutId,
+    this.frameId,
+    this.colour,
   });
 
   final String mode;
@@ -38,6 +41,11 @@ class EditorDraft {
   /// CR-016 sticker layer (StickerPlacement.encode); null when none.
   final String? stickerJson;
 
+  /// T-010 page look (TBL-01 layout_id, frame_id, colour); null = default.
+  final String? layoutId;
+  final String? frameId;
+  final String? colour;
+
   Map<String, Object?> toJson() => {
     'mode': mode,
     'body': body,
@@ -48,6 +56,9 @@ class EditorDraft {
     'removedMedia': removedMedia,
     if (blocksJson != null) 'blocks': blocksJson,
     if (stickerJson != null) 'stickers': stickerJson,
+    if (layoutId != null) 'layout': layoutId,
+    if (frameId != null) 'frame': frameId,
+    if (colour != null) 'colour': colour,
   };
 
   static EditorDraft? fromJson(String raw) {
@@ -69,6 +80,9 @@ class EditorDraft {
         ],
         blocksJson: m['blocks'] as String?,
         stickerJson: m['stickers'] as String?,
+        layoutId: m['layout'] as String?,
+        frameId: m['frame'] as String?,
+        colour: m['colour'] as String?,
       );
     } on Object {
       return null; // a broken draft is dropped, never shown

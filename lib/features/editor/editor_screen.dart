@@ -15,6 +15,9 @@ import '../insights/streak.dart';
 import '../insights/feature_use.dart';
 import '../insights/mood.dart';
 import '../stickers/sticker_picker.dart';
+import '../templates/frames.dart';
+import '../templates/template_catalog.dart';
+import '../templates/template_picker.dart';
 import '../voice/voice_panel.dart';
 import '../voice/voice_service.dart';
 import 'block_list.dart';
@@ -80,6 +83,7 @@ class EditorScreen extends StatefulWidget {
   final StickerShop? stickers;
 
   static const stickerLayerKey = ValueKey('editor.stickers');
+  static const pageBackgroundKey = ValueKey('editor.pageBackground');
   final DateTime Function() clock;
   final Duration autosaveEvery;
 
@@ -126,6 +130,42 @@ class _EditorScreenState extends State<EditorScreen>
   List<PageBlock> _blocks = const [PageBlock(id: 'lead', kind: BlockKind.text)];
   List<(int, PageBlock)> _mediaBlocks = const [];
   int _seq = 0;
+
+  /// T-010 page look (SCR-07): Work layout, Personal frame family and colour.
+  PageLook _look = const PageLook();
+
+  Future<void> _openTemplates() => showTemplatePicker(
+    context,
+    mode: _mode,
+    current: _look,
+    onApply: _applyLook,
+  );
+
+  /// EVT-SCR07-01: applies at once. A new Work layout rebuilds the sections and
+  /// keeps every piece of content (AC FN05-02).
+  void _applyLook(PageLook next) {
+    if (!mounted) return;
+    final l10n = AppLocalizations.of(context);
+    final locale = Localizations.localeOf(context).toLanguageTag();
+    setState(() {
+      final to = layoutById(next.layoutId);
+      if (to != null && next.layoutId != _look.layoutId) {
+        _blocks = switchLayout(
+          l: l10n,
+          blocks: [
+            for (final b in _blocks)
+              b.id == _leadId ? b.copyWith(text: _text.text) : b,
+          ],
+          leadId: _leadId,
+          to: to,
+          newId: _newBlockId,
+          locale: locale,
+        );
+      }
+      _look = next;
+      _dirty = true;
+    });
+  }
 
   /// CR-016 sticker layer; placements use fractions of the page area.
   List<StickerPlacement> _stickers = const [];
@@ -254,6 +294,11 @@ class _EditorScreenState extends State<EditorScreen>
         _mood = e.mood;
         _createdAt = e.createdAt.toLocal();
         _stickers = StickerPlacement.decode(e.stickerJson);
+        _look = PageLook(
+          layoutId: e.layoutId,
+          frameId: e.frameId,
+          colour: e.colour,
+        );
         final media = await widget.reader.media(widget.entryId!);
         _applyBlocks(
           PageBlocks.load(
@@ -273,6 +318,11 @@ class _EditorScreenState extends State<EditorScreen>
       if (draft.stickerJson != null) {
         _stickers = StickerPlacement.decode(draft.stickerJson);
       }
+      _look = PageLook(
+        layoutId: draft.layoutId,
+        frameId: draft.frameId,
+        colour: draft.colour,
+      );
       if (draft.blocksJson != null) {
         final media = _mediaBlocks;
         _applyBlocks(PageBlocks.decode(draft.blocksJson!));
@@ -428,6 +478,9 @@ class _EditorScreenState extends State<EditorScreen>
         body: _text.text,
         blocksJson: _blocksJson(),
         stickerJson: _stickerJson,
+        layoutId: _look.layoutId,
+        frameId: _look.frameId,
+        colour: _look.colour,
         createdAt: _createdAt,
         mood: _mood,
         entryId: widget.entryId,
@@ -500,6 +553,9 @@ class _EditorScreenState extends State<EditorScreen>
       body: _text.text,
       blocksJson: _blocksJson(),
       stickerJson: _stickerJson,
+      layoutId: _look.layoutId,
+      frameId: _look.frameId,
+      colour: _look.colour,
       tags: _tags.tags,
       createdAt: _createdAt,
       addMedia: [
@@ -585,6 +641,11 @@ class _EditorScreenState extends State<EditorScreen>
     final length = _text.text.length;
     final tools = [
       EditorTool((l) => l.blockAdd, GssGlyph.add, _addBlock),
+      EditorTool(
+        (l) => _mode == 'work' ? l.pickerLayouts : l.pickerFrames,
+        GssGlyph.layout,
+        _openTemplates,
+      ),
       if (widget.stickers != null)
         EditorTool((l) => l.stickerTool, GssGlyph.sticker, _addSticker),
       if (widget.voice != null)
@@ -654,102 +715,123 @@ class _EditorScreenState extends State<EditorScreen>
                 ),
               ),
               Expanded(
-                child: Stack(
-                  children: [
-                    Positioned.fill(
-                      child: ListView(
-                        padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
-                        children: [
-                          // Voice chips sit above the text so a new clip stays in view
-                          // while the recorder panel covers the bottom of the page.
-                          if (_clips.isNotEmpty)
-                            Padding(
-                              padding: const EdgeInsets.only(bottom: 12),
-                              child: Wrap(
-                                spacing: 8,
-                                runSpacing: 8,
-                                children: [
-                                  for (final c in _clips)
-                                    VoiceChip(
-                                      key: ValueKey(
-                                        'editor.voice.${c.fileName}',
+                child: _Inked(
+                  ink: _pageInk,
+                  child: Stack(
+                    children: [
+                      if (_pageBackground() case final bg?)
+                        Positioned.fill(
+                          key: EditorScreen.pageBackgroundKey,
+                          child: bg,
+                        ),
+                      Positioned.fill(
+                        child: ListView(
+                          padding: _frame == null
+                              ? const EdgeInsets.fromLTRB(16, 4, 16, 16)
+                              : const EdgeInsets.fromLTRB(24, 56, 24, 32),
+                          children: [
+                            // Voice chips sit above the text so a new clip stays in view
+                            // while the recorder panel covers the bottom of the page.
+                            if (_clips.isNotEmpty)
+                              Padding(
+                                padding: const EdgeInsets.only(bottom: 12),
+                                child: Wrap(
+                                  spacing: 8,
+                                  runSpacing: 8,
+                                  children: [
+                                    for (final c in _clips)
+                                      VoiceChip(
+                                        key: ValueKey(
+                                          'editor.voice.${c.fileName}',
+                                        ),
+                                        clip: c,
+                                        playing: _playing == c.fileName,
+                                        onPlay: () => _playClip(c),
+                                        onRemove: () => _removeClip(c),
                                       ),
-                                      clip: c,
-                                      playing: _playing == c.fileName,
-                                      onPlay: () => _playClip(c),
-                                      onRemove: () => _removeClip(c),
+                                  ],
+                                ),
+                              ),
+                            BlockList(
+                              blocks: _blocks,
+                              leadId: _leadId,
+                              enabled: _loaded,
+                              onChanged: _onBlocks,
+                              leadField: Container(
+                                decoration: BoxDecoration(
+                                  // A framed page shows its art through.
+                                  color: _frame == null
+                                      ? theme.colorScheme.surfaceContainerLow
+                                      : theme.colorScheme.surfaceContainerLow
+                                            .withValues(alpha: .72),
+                                  borderRadius: Brand.signature(16),
+                                ),
+                                padding: const EdgeInsets.fromLTRB(
+                                  16,
+                                  8,
+                                  16,
+                                  8,
+                                ),
+                                child: TextField(
+                                  key: EditorScreen.textKey,
+                                  controller: _text,
+                                  enabled: _loaded,
+                                  maxLines: null,
+                                  minLines: 8,
+                                  keyboardType: TextInputType.multiline,
+                                  textCapitalization:
+                                      TextCapitalization.sentences,
+                                  inputFormatters: [
+                                    LengthLimitingTextInputFormatter(
+                                      EditorScreen.maxChars,
                                     ),
-                                ],
-                              ),
-                            ),
-                          BlockList(
-                            blocks: _blocks,
-                            leadId: _leadId,
-                            enabled: _loaded,
-                            onChanged: _onBlocks,
-                            leadField: Container(
-                              decoration: BoxDecoration(
-                                color: theme.colorScheme.surfaceContainerLow,
-                                borderRadius: Brand.signature(16),
-                              ),
-                              padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-                              child: TextField(
-                                key: EditorScreen.textKey,
-                                controller: _text,
-                                enabled: _loaded,
-                                maxLines: null,
-                                minLines: 8,
-                                keyboardType: TextInputType.multiline,
-                                textCapitalization:
-                                    TextCapitalization.sentences,
-                                inputFormatters: [
-                                  LengthLimitingTextInputFormatter(
-                                    EditorScreen.maxChars,
+                                  ],
+                                  style: theme.textTheme.bodyLarge,
+                                  decoration: InputDecoration(
+                                    border: InputBorder.none,
+                                    hintText: l10n.editorPlaceholder,
                                   ),
-                                ],
-                                style: theme.textTheme.bodyLarge,
-                                decoration: InputDecoration(
-                                  border: InputBorder.none,
-                                  hintText: l10n.editorPlaceholder,
                                 ),
                               ),
                             ),
-                          ),
-                          if (_tags.tags.isNotEmpty)
-                            Padding(
-                              padding: const EdgeInsets.only(top: 12),
-                              child: Wrap(
-                                spacing: 8,
-                                runSpacing: 8,
-                                children: [
-                                  for (final t in _tags.tags)
-                                    InputChip(
-                                      key: EditorScreen.tagKey(t),
-                                      label: Text(t), // "#" prefix needs an ARB key (CR candidate)
-                                      deleteIcon: const GlyphIcon(
-                                        GssGlyph.close,
-                                        size: 18,
+                            if (_tags.tags.isNotEmpty)
+                              Padding(
+                                padding: const EdgeInsets.only(top: 12),
+                                child: Wrap(
+                                  spacing: 8,
+                                  runSpacing: 8,
+                                  children: [
+                                    for (final t in _tags.tags)
+                                      InputChip(
+                                        key: EditorScreen.tagKey(t),
+                                        label: Text(l10n.editorTagChip(t)),
+                                        deleteIcon: const GlyphIcon(
+                                          GssGlyph.close,
+                                          size: 18,
+                                        ),
+                                        onDeleted: () => _text.text = removeTag(
+                                          _text.text,
+                                          t,
+                                        ),
                                       ),
-                                      onDeleted: () =>
-                                          _text.text = removeTag(_text.text, t),
-                                    ),
-                                ],
+                                  ],
+                                ),
                               ),
-                            ),
-                        ],
-                      ),
-                    ),
-                    if (_stickers.isNotEmpty)
-                      Positioned.fill(
-                        child: StickerLayer(
-                          key: EditorScreen.stickerLayerKey,
-                          stickers: _stickers,
-                          builder: (id) => stickerArt(id),
-                          onChanged: _onStickers,
-                          removeLabel: l10n.stickerRemoveHint,
+                          ],
                         ),
                       ),
-                  ],
+                      if (_stickers.isNotEmpty)
+                        Positioned.fill(
+                          child: StickerLayer(
+                            key: EditorScreen.stickerLayerKey,
+                            stickers: _stickers,
+                            builder: (id) => stickerArt(id),
+                            onChanged: _onStickers,
+                            removeLabel: l10n.stickerRemoveHint,
+                          ),
+                        ),
+                    ],
+                  ),
                 ),
               ),
               if (length >= EditorScreen.counterFrom)
@@ -758,7 +840,7 @@ class _EditorScreenState extends State<EditorScreen>
                   child: Align(
                     alignment: Alignment.centerRight,
                     child: Text(
-                      l10n.editorCharCount(length),
+                      l10n.editorCharCount(length, EditorScreen.maxChars),
                       key: EditorScreen.counterKey,
                       style: theme.textTheme.labelMedium,
                     ),
@@ -777,6 +859,27 @@ class _EditorScreenState extends State<EditorScreen>
         ),
       ),
     );
+  }
+
+  FrameFamily? get _frame => _mode == 'work' ? null : frameById(_look.frameId);
+
+  /// Text colour with ≥ 4.5:1 contrast on the chosen page (null = theme).
+  Color? get _pageInk {
+    if (_mode == 'work') return null;
+    return colourById(_look.colour)?.onColor ?? _frame?.onColor;
+  }
+
+  /// Personal pages: the frame family painted behind the page, in the chosen
+  /// page colour; a colour alone fills the page (ITEM-SCR07-03/04).
+  Widget? _pageBackground() {
+    if (_mode == 'work') return null;
+    final colour = colourById(_look.colour);
+    final frame = _frame;
+    if (frame != null) {
+      return CustomPaint(painter: FramePainter(frame, base: colour?.color));
+    }
+    if (colour != null) return ColoredBox(color: colour.color);
+    return null;
   }
 
   static double _wave(double t) {
@@ -894,6 +997,26 @@ class _Toolbar extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Block text on a coloured or framed page uses the page's ink colour.
+class _Inked extends StatelessWidget {
+  const _Inked({required this.ink, required this.child});
+  final Color? ink;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = ink;
+    if (c == null) return child;
+    final theme = Theme.of(context);
+    return Theme(
+      data: theme.copyWith(
+        textTheme: theme.textTheme.apply(bodyColor: c, displayColor: c),
+      ),
+      child: child,
     );
   }
 }

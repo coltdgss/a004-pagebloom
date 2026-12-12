@@ -48,7 +48,7 @@ class SystemNotifications implements NotificationPort {
     }
     await _plugin.initialize(
       settings: const InitializationSettings(
-        android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+        android: AndroidInitializationSettings('@drawable/ic_stat_pagebloom'),
       ),
     );
     _ready = true;

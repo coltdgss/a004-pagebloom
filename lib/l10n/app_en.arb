@@ -120,12 +120,17 @@
     "description": "SCR-06 Editor; max 10 chars; tone plain",
     "x-spec-key": "editor.close"
   },
-  "editorCharCount": "{count} / 10,000",
+  "editorCharCount": "{count} / {max}",
   "@editorCharCount": {
-    "description": "SCR-06 Editor; max 16 chars; tone neutral",
+    "description": "SCR-06 Editor character counter, e.g. 9,612 / 10,000 (CR-008 item 8); max 16 chars; tone neutral",
     "placeholders": {
       "count": {
-        "type": "int"
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "max": {
+        "type": "int",
+        "format": "decimalPattern"
       }
     },
     "x-spec-key": "editor.charCount"
@@ -1546,5 +1551,183 @@
   "@stickerPurchaseFailed": {
     "description": "Snackbar for a failed purchase (new key, CR-017/CR-018)",
     "x-spec-key": "sticker.purchase.failed"
+  },
+  "frameScrapbook": "Scrapbook",
+  "@frameScrapbook": {
+    "description": "SCR-07 frame family name; max 14 chars (CR-008 approved, A004-DEC-19)",
+    "x-spec-key": "frame.scrapbook"
+  },
+  "frameNightJournal": "Night journal",
+  "@frameNightJournal": {
+    "description": "SCR-07 frame family name; max 14 chars (CR-008 approved, A004-DEC-19)",
+    "x-spec-key": "frame.nightJournal"
+  },
+  "frameMoodboard": "Moodboard",
+  "@frameMoodboard": {
+    "description": "SCR-07 frame family name; max 14 chars (CR-008 approved, A004-DEC-19)",
+    "x-spec-key": "frame.moodboard"
+  },
+  "frameBotanical": "Botanical",
+  "@frameBotanical": {
+    "description": "SCR-07 frame family name; max 14 chars (CR-008 approved, A004-DEC-19)",
+    "x-spec-key": "frame.botanical"
+  },
+  "framePolaroid": "Polaroid",
+  "@framePolaroid": {
+    "description": "SCR-07 frame family name; max 14 chars (CR-008 approved, A004-DEC-19)",
+    "x-spec-key": "frame.polaroid"
+  },
+  "frameWashiTape": "Washi tape",
+  "@frameWashiTape": {
+    "description": "SCR-07 frame family name; max 14 chars (CR-008 approved, A004-DEC-19)",
+    "x-spec-key": "frame.washiTape"
+  },
+  "frameNotebook": "Notebook",
+  "@frameNotebook": {
+    "description": "SCR-07 frame family name; max 14 chars (CR-008 approved, A004-DEC-19)",
+    "x-spec-key": "frame.notebook"
+  },
+  "framePostcard": "Postcard",
+  "@framePostcard": {
+    "description": "SCR-07 frame family name; max 14 chars (CR-008 approved, A004-DEC-19)",
+    "x-spec-key": "frame.postcard"
+  },
+  "frameFilmStrip": "Film strip",
+  "@frameFilmStrip": {
+    "description": "SCR-07 frame family name; max 14 chars (CR-008 approved, A004-DEC-19)",
+    "x-spec-key": "frame.filmStrip"
+  },
+  "frameSunshine": "Sunshine",
+  "@frameSunshine": {
+    "description": "SCR-07 frame family name; max 14 chars (CR-008 approved, A004-DEC-19)",
+    "x-spec-key": "frame.sunshine"
+  },
+  "frameNone": "Plain",
+  "@frameNone": {
+    "description": "SCR-07 option for no frame; max 14 chars (CR-008 approved, A004-DEC-19)",
+    "x-spec-key": "frame.none"
+  },
+  "colourPaper": "Paper",
+  "@colourPaper": {
+    "description": "SCR-07 page colour name (not a mood colour); max 10 chars (CR-008 approved, A004-DEC-19)",
+    "x-spec-key": "colour.paper"
+  },
+  "colourBlush": "Blush",
+  "@colourBlush": {
+    "description": "SCR-07 page colour name (not a mood colour); max 10 chars (CR-008 approved, A004-DEC-19)",
+    "x-spec-key": "colour.blush"
+  },
+  "colourSky": "Sky",
+  "@colourSky": {
+    "description": "SCR-07 page colour name (not a mood colour); max 10 chars (CR-008 approved, A004-DEC-19)",
+    "x-spec-key": "colour.sky"
+  },
+  "colourSage": "Sage",
+  "@colourSage": {
+    "description": "SCR-07 page colour name (not a mood colour); max 10 chars (CR-008 approved, A004-DEC-19)",
+    "x-spec-key": "colour.sage"
+  },
+  "colourSand": "Sand",
+  "@colourSand": {
+    "description": "SCR-07 page colour name (not a mood colour); max 10 chars (CR-008 approved, A004-DEC-19)",
+    "x-spec-key": "colour.sand"
+  },
+  "colourLilac": "Lilac",
+  "@colourLilac": {
+    "description": "SCR-07 page colour name (not a mood colour); max 10 chars (CR-008 approved, A004-DEC-19)",
+    "x-spec-key": "colour.lilac"
+  },
+  "colourNight": "Night",
+  "@colourNight": {
+    "description": "SCR-07 page colour name (not a mood colour); max 10 chars (CR-008 approved, A004-DEC-19)",
+    "x-spec-key": "colour.night"
+  },
+  "pickerColours": "Page colour",
+  "@pickerColours": {
+    "description": "SCR-07 colour row title (CR-008 approved, A004-DEC-19)",
+    "x-spec-key": "picker.colours"
+  },
+  "layoutDailyHighlights": "Highlights",
+  "@layoutDailyHighlights": {
+    "description": "Daily log section heading (CR-008 approved, A004-DEC-19)",
+    "x-spec-key": "layout.daily.highlights"
+  },
+  "layoutDailyTasks": "Tasks",
+  "@layoutDailyTasks": {
+    "description": "Daily log section heading (CR-008 approved, A004-DEC-19)",
+    "x-spec-key": "layout.daily.tasks"
+  },
+  "layoutDailyEndOfDay": "End of day",
+  "@layoutDailyEndOfDay": {
+    "description": "Daily log section heading (CR-008 approved, A004-DEC-19)",
+    "x-spec-key": "layout.daily.endOfDay"
+  },
+  "layoutChecklistTop3": "Top 3",
+  "@layoutChecklistTop3": {
+    "description": "Checklist layout section (CR-008 approved, A004-DEC-19)",
+    "x-spec-key": "layout.checklist.top3"
+  },
+  "layoutChecklistAlso": "Also",
+  "@layoutChecklistAlso": {
+    "description": "Checklist layout section (CR-008 approved, A004-DEC-19)",
+    "x-spec-key": "layout.checklist.also"
+  },
+  "layoutChecklistProgress": "{done} of {total} done",
+  "@layoutChecklistProgress": {
+    "description": "Checklist layout footer (CR-008 approved, A004-DEC-19)",
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    },
+    "x-spec-key": "layout.checklist.progress"
+  },
+  "layoutWeeklyFocus": "Focus",
+  "@layoutWeeklyFocus": {
+    "description": "Weekly plan first heading; weekday names come from the system (CR-008 approved, A004-DEC-19)",
+    "x-spec-key": "layout.weekly.focus"
+  },
+  "layoutProjectStatus": "Status",
+  "@layoutProjectStatus": {
+    "description": "Project log section heading (CR-008 approved, A004-DEC-19)",
+    "x-spec-key": "layout.project.status"
+  },
+  "layoutProjectDone": "Done",
+  "@layoutProjectDone": {
+    "description": "Project log section heading (CR-008 approved, A004-DEC-19)",
+    "x-spec-key": "layout.project.done"
+  },
+  "layoutProjectNext": "Next",
+  "@layoutProjectNext": {
+    "description": "Project log section heading (CR-008 approved, A004-DEC-19)",
+    "x-spec-key": "layout.project.next"
+  },
+  "layoutProjectBlockers": "Blockers",
+  "@layoutProjectBlockers": {
+    "description": "Project log section heading (CR-008 approved, A004-DEC-19)",
+    "x-spec-key": "layout.project.blockers"
+  },
+  "blockHeadingHint": "Heading",
+  "@blockHeadingHint": {
+    "description": "Hint in an empty section heading block (CR-008 approved, A004-DEC-19)",
+    "x-spec-key": "block.headingHint"
+  },
+  "historyWriteFirst": "Write your first page",
+  "@historyWriteFirst": {
+    "description": "SCR-10 History ITEM-07 empty-state button (CR-008 item 6); max 24 chars; tone warm",
+    "x-spec-key": "history.writeFirst"
+  },
+  "editorTagChip": "#{tag}",
+  "@editorTagChip": {
+    "description": "SCR-06 Editor tag chip (CR-008 item 7); tone neutral",
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "editor.tagChip"
   }
 }

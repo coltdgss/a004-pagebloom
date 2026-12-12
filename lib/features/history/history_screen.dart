@@ -403,9 +403,7 @@ class _EmptyState extends StatelessWidget {
               key: HistoryScreen.firstPageKey,
               style: FilledButton.styleFrom(minimumSize: const Size(48, 48)),
               onPressed: onNewPage,
-              // ITEM-SCR10-07 "Write your first page" has no ARB key yet (CR);
-              // the existing New page label is used meanwhile.
-              child: Text(l10n.todayNewPage),
+              child: Text(l10n.historyWriteFirst),
             ),
           ],
         ),

@@ -5663,7 +5663,7 @@
   name: Colour row
   control: 8 swatches 48 dp, label = colour name
   required: —
-  format: page colours Paper, Blush, Sky, Sage, Sand, Lilac, Night, Custom (separate from mood colours)
+  format: page colours Paper, Blush, Sky, Sage, Sand, Lilac, Night (separate from mood colours); Custom in a later release (A004-CR-008 item 2)
   default: frame default
   source_data: TBL-01.colour
   editable: 'yes'
@@ -5686,7 +5686,7 @@
 - id: A004-ITEM-SCR07-05
   type: ITEM
   name: Stickers tab
-  control: tab + grid
+  control: 'editor toolbar Stickers tool opens the sticker sheet (A004-CR-008 item 4, built in A004-T-032)'
   required: —
   format: original GSS sticker set
   default: —
@@ -9741,7 +9741,7 @@
   depends:
   - A004-T-009
   area: lib/features/templates
-  notes: 6 Work layouts, 10 Personal families; locked packs free for u13
+  notes: '6 Work layouts, 10 Personal families, 7 page colours; downloadable packs and AC FN06-02 moved to A004-T-024 (A004-CR-008 item 5)'
   screens:
   - A004-SCR-07
   refs:
@@ -9751,7 +9751,6 @@
   - A004-AC-FN05-02
   - A004-AC-FN05-03
   - A004-AC-FN06-01
-  - A004-AC-FN06-02
   - A004-AC-FN06-03
   nfr_tcs: []
   branch: task/A004-T-010
@@ -10162,6 +10161,7 @@
   - A004-AC-FN13-01
   - A004-AC-FN13-02
   - A004-AC-FN13-03
+  - A004-AC-FN06-02
   nfr_tcs: []
   branch: task/A004-T-024
   status: todo

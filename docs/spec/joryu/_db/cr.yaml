@@ -55,6 +55,24 @@
   size: S
   proposal: accept
   applied: "2026-12-12: 41 AC translated (given/when/then), Vietnamese kept in text_vi; 25, 53, 52 and test/acceptance stubs regenerated (skill v4.11 ac_to_tests: one file per FN or AD parent, a004_ads_test.dart replaced by a004_ad_01..04)"
+- id: A004-CR-008
+  title: Template content for T-010 (10 frame families, 7 page colours, Work layout sections, stickers, packs later) and copy items 6-10
+  requester: AI while building A004-T-010 (2026-12-12), approved by Owner
+  status: approved
+  decided: A004-DEC-19
+  date: '2026-12-12'
+  content: "1) 10 Personal frame families drawn in code (Scrapbook, Night journal, Moodboard, Botanical, Polaroid, Washi tape, Notebook, Postcard, Film strip, Sunshine) plus Plain. 2) 7 page colours Paper, Blush, Sky, Sage, Sand, Lilac, Night; Custom later. 3) Work layout sections: Daily log Highlights/Tasks/End of day, Checklist Top 3/Also, Weekly plan Focus + system weekday names, Project log Status/Done/Next/Blockers, Meeting note existing keys, Blank grid none; switching keeps all content, extras under Notes. 4) Stickers original, drawn in code (superseded in detail by CR-017/T-032). 5) No downloadable packs in release 1; Play on-demand asset delivery with the rewarded unlock in T-024, so AC FN06-02 and the Ad badge move to T-024. Copy items 6-10: history.writeFirst, editor.tagChip, decimal counter, lock.biometric, BAT-02 purge at app start. Source: /mnt/project-files/A004-journal/cr/2026-12-12_A004_SPEC_cr-008-templates_v1.md (items 11-17 stay in the CR-009 batch)."
+  impact: "SCR-07 ITEM-04/05, T-010 and T-024 acceptance lists, ARB frame.*, colour.*, layout.*.*, picker.colours, block.headingHint, history.writeFirst, editor.tagChip, editor.charCount"
+  size: M
+  proposal: accept
+- id: A004-CR-010
+  title: UI themes (Futuristic, Fairyland, K-pop pink) and Korean/Japanese word stickers
+  requester: Owner (2026-12-12 13:39 local)
+  status: approved
+  decided: A004-DEC-11
+  date: '2026-12-12'
+  content: "Three themes drawn in code (backdrop, surface, accent, ink), picked in Settings > Appearance and stored in TBL-07 key 'theme'; classic stays the default. 12 decorative word stickers (6 Korean, 6 Japanese) with English accessibility labels; subset fonts Black Han Sans (Korean) and Mochiy Pop One (Japanese), about 100 KB together. Concepts only from Canva AI images (A004 02_design); no Canva asset ships."
+  impact: "SCR-07 sticker tray, SCR-13 new row, TBL-07 key theme, ARB theme.* and sticker.word.* keys, ASSETS.md, NFR app size (+0.1 MB)"
 - id: A004-CR-012
   title: Brand marks per GSS BRM-01..12 (company block, More apps, export mark and metadata, DRAFT on review copies, source headers)
   requester: Owner (2026-12-12 15:06 local, via coordinator)

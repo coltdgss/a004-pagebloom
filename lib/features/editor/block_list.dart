@@ -23,6 +23,7 @@ String blockLabel(AppLocalizations l, BlockKind k) => switch (k) {
   BlockKind.quote => l.blockQuote,
   BlockKind.checklist => l.blockChecklist,
   BlockKind.divider => l.blockDivider,
+  BlockKind.heading => l.blockHeadingHint,
   BlockKind.photo => l.blockPhoto,
   BlockKind.voice => l.blockVoice,
   BlockKind.mood => l.blockMood,
@@ -248,6 +249,31 @@ class _BlockListState extends State<BlockList> {
           enabled: widget.enabled,
           controller: (j, t) => _controller('${b.id}:$j', t),
           onChanged: (items) => _replace(i, b.copyWith(items: items)),
+        );
+      case BlockKind.heading:
+        // CR-008 Work layout section heading: one line, editable.
+        return Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: Semantics(
+            header: true,
+            child: TextField(
+              key: BlockList.fieldKey(b.id),
+              controller: _controller(b.id, b.text),
+              enabled: widget.enabled,
+              maxLines: 1,
+              textCapitalization: TextCapitalization.sentences,
+              inputFormatters: [LengthLimitingTextInputFormatter(80)],
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w800,
+              ),
+              decoration: InputDecoration(
+                border: InputBorder.none,
+                isDense: true,
+                hintText: l10n.blockHeadingHint,
+              ),
+              onChanged: (t) => _replace(i, b.copyWith(text: t)),
+            ),
+          ),
         );
       case BlockKind.divider:
         return Semantics(

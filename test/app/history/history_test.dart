@@ -26,7 +26,7 @@ void main() {
     addTearDown(tester.platformDispatcher.clearAllTestValues);
   }
 
-  testWidgets('empty: No pages yet + New page, no search, no ads', (
+  testWidgets('empty: No pages yet + Write your first page, no search, no ads', (
     tester,
   ) async {
     phone(tester);

@@ -22,6 +22,7 @@ enum GssGlyph {
   stop,
   sticker,
   lock,
+  layout,
 }
 
 class GlyphIcon extends StatelessWidget {
@@ -177,6 +178,12 @@ class _GlyphPainter extends CustomPainter {
           false,
           stroke,
         );
+      case GssGlyph.layout: // a page split into a header and two panes
+        final page = sig(const Rect.fromLTWH(4, 4, 16, 16), 4);
+        if (filled) canvas.drawRRect(page, fill);
+        canvas.drawRRect(page, stroke);
+        canvas.drawLine(const Offset(4, 9.5), const Offset(20, 9.5), stroke);
+        canvas.drawLine(const Offset(12, 9.5), const Offset(12, 20), stroke);
       case GssGlyph.lock: // padlock with the signature corner
         final body = sig(const Rect.fromLTWH(5, 10, 14, 11), 3);
         if (filled) canvas.drawRRect(body, fill);

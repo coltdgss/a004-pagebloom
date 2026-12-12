@@ -57,6 +57,12 @@ flutter:
     - family: PlusJakartaSans   # OFL 1.1, see ASSETS.md
       fonts:
         - asset: assets/fonts/PlusJakartaSans.ttf
+    - family: PagebloomKR      # Black Han Sans subset, OFL 1.1, CR-010
+      fonts:
+        - asset: assets/fonts/BlackHanSans-subset.ttf
+    - family: PagebloomJP      # Mochiy Pop One subset, OFL 1.1, CR-010
+      fonts:
+        - asset: assets/fonts/MochiyPopOne-subset.ttf
 
 # NFR-SEC-02 / ADR-0002: package:sqlite3 bundles the SQLCipher build instead of plain SQLite.
 hooks:
