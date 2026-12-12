@@ -90,3 +90,8 @@ kotlin {
 flutter {
     source = "../.."
 }
+
+dependencies {
+    // Theme.AppCompat for the BiometricPrompt dialog (local_auth: crashes on Android 8 otherwise).
+    implementation("androidx.appcompat:appcompat:1.7.0")
+}
