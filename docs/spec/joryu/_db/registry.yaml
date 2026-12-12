@@ -9133,6 +9133,7 @@
   children: []
   label: PROVISIONAL
   source: P5 2026-12-12
+  depends_on: []
 - id: A004-T-002
   type: TASK
   name: 'gss_core: age band, consent, ads gate, billing, analytics'
@@ -9165,6 +9166,8 @@
   children: []
   label: PROVISIONAL
   source: P5 2026-12-12
+  depends_on:
+  - A004-T-001
 - id: A004-T-003
   type: TASK
   name: Encrypted local database and repositories
@@ -9201,6 +9204,8 @@
   children: []
   label: PROVISIONAL
   source: P5 2026-12-12
+  depends_on:
+  - A004-T-001
 - id: A004-T-004
   type: TASK
   name: Encrypted media file store
@@ -9223,6 +9228,8 @@
   children: []
   label: PROVISIONAL
   source: P5 2026-12-12
+  depends_on:
+  - A004-T-003
 - id: A004-T-005
   type: TASK
   name: 'Entry gate: age check and consent'
@@ -9247,6 +9254,8 @@
   children: []
   label: PROVISIONAL
   source: P5 2026-12-12
+  depends_on:
+  - A004-T-002
 - id: A004-T-006
   type: TASK
   name: Welcome and profile
@@ -9275,6 +9284,10 @@
   children: []
   label: PROVISIONAL
   source: P5 2026-12-12
+  depends_on:
+  - A004-T-003
+  - A004-T-004
+  - A004-T-005
 - id: A004-T-007
   type: TASK
   name: App shell, navigation and brand pack
@@ -9295,6 +9308,8 @@
   children: []
   label: PROVISIONAL
   source: P5 2026-12-12
+  depends_on:
+  - A004-T-001
 - id: A004-T-008
   type: TASK
   name: Today screen
@@ -9319,6 +9334,9 @@
   children: []
   label: PROVISIONAL
   source: P5 2026-12-12
+  depends_on:
+  - A004-T-003
+  - A004-T-007
 - id: A004-T-009
   type: TASK
   name: 'Editor: text, mood, tags, date'
@@ -9346,6 +9364,9 @@
   children: []
   label: PROVISIONAL
   source: P5 2026-12-12
+  depends_on:
+  - A004-T-002
+  - A004-T-008
 - id: A004-T-010
   type: TASK
   name: Layouts and frame families
@@ -9375,6 +9396,8 @@
   children: []
   label: PROVISIONAL
   source: P5 2026-12-12
+  depends_on:
+  - A004-T-009
 - id: A004-T-011
   type: TASK
   name: Photos in frames
@@ -9399,6 +9422,9 @@
   children: []
   label: PROVISIONAL
   source: P5 2026-12-12
+  depends_on:
+  - A004-T-004
+  - A004-T-010
 - id: A004-T-012
   type: TASK
   name: Voice notes
@@ -9424,6 +9450,9 @@
   children: []
   label: PROVISIONAL
   source: P5 2026-12-12
+  depends_on:
+  - A004-T-004
+  - A004-T-009
 - id: A004-T-013
   type: TASK
   name: Paper page scan
@@ -9448,6 +9477,8 @@
   children: []
   label: PROVISIONAL
   source: P5 2026-12-12
+  depends_on:
+  - A004-T-011
 - id: A004-T-014
   type: TASK
   name: Page view and image export
@@ -9473,6 +9504,8 @@
   children: []
   label: PROVISIONAL
   source: P5 2026-12-12
+  depends_on:
+  - A004-T-010
 - id: A004-T-015
   type: TASK
   name: History list and search
@@ -9495,6 +9528,8 @@
   children: []
   label: PROVISIONAL
   source: P5 2026-12-12
+  depends_on:
+  - A004-T-008
 - id: A004-T-016
   type: TASK
   name: Mood calendar
@@ -9521,6 +9556,10 @@
   children: []
   label: PROVISIONAL
   source: P5 2026-12-12
+  depends_on:
+  - A004-T-009
+  - A004-T-015
+  - A004-T-020
 - id: A004-T-017
   type: TASK
   name: Stats and streak
@@ -9543,6 +9582,8 @@
   children: []
   label: PROVISIONAL
   source: P5 2026-12-12
+  depends_on:
+  - A004-T-015
 - id: A004-T-018
   type: TASK
   name: Trash and purge job
@@ -9568,6 +9609,8 @@
   children: []
   label: PROVISIONAL
   source: P5 2026-12-12
+  depends_on:
+  - A004-T-009
 - id: A004-T-019
   type: TASK
   name: App lock
@@ -9594,6 +9637,9 @@
   children: []
   label: PROVISIONAL
   source: P5 2026-12-12
+  depends_on:
+  - A004-T-003
+  - A004-T-007
 - id: A004-T-020
   type: TASK
   name: Settings and legal
@@ -9620,6 +9666,9 @@
   children: []
   label: PROVISIONAL
   source: P5 2026-12-12
+  depends_on:
+  - A004-T-007
+  - A004-T-019
 - id: A004-T-021
   type: TASK
   name: Daily reminder
@@ -9645,6 +9694,8 @@
   children: []
   label: PROVISIONAL
   source: P5 2026-12-12
+  depends_on:
+  - A004-T-020
 - id: A004-T-022
   type: TASK
   name: Home-screen widget
@@ -9669,6 +9720,9 @@
   children: []
   label: PROVISIONAL
   source: P5 2026-12-12
+  depends_on:
+  - A004-T-017
+  - A004-T-021
 - id: A004-T-023
   type: TASK
   name: Backup, restore, export, delete all
@@ -9699,6 +9753,10 @@
   children: []
   label: PROVISIONAL
   source: P5 2026-12-12
+  depends_on:
+  - A004-T-003
+  - A004-T-004
+  - A004-T-020
 - id: A004-T-024
   type: TASK
   name: Ad placements and rewarded unlock
@@ -9746,6 +9804,12 @@
   children: []
   label: PROVISIONAL
   source: P5 2026-12-12
+  depends_on:
+  - A004-T-002
+  - A004-T-010
+  - A004-T-014
+  - A004-T-015
+  - A004-T-017
 - id: A004-T-025
   type: TASK
   name: Remove ads purchase
@@ -9774,6 +9838,10 @@
   children: []
   label: PROVISIONAL
   source: P5 2026-12-12
+  depends_on:
+  - A004-T-002
+  - A004-T-020
+  - A004-T-024
 - id: A004-T-026
   type: TASK
   name: Ad-free holdout cohort
@@ -9797,6 +9865,9 @@
   children: []
   label: PROVISIONAL
   source: P5 2026-12-12
+  depends_on:
+  - A004-T-002
+  - A004-T-024
 - id: A004-T-027
   type: TASK
   name: Rating prompt
@@ -9822,6 +9893,8 @@
   children: []
   label: PROVISIONAL
   source: P5 2026-12-12
+  depends_on:
+  - A004-T-009
 - id: A004-T-028
   type: TASK
   name: Release hardening and store readiness
@@ -9874,3 +9947,23 @@
   children: []
   label: PROVISIONAL
   source: P5 2026-12-12
+  depends_on:
+  - A004-T-005
+  - A004-T-006
+  - A004-T-008
+  - A004-T-009
+  - A004-T-010
+  - A004-T-011
+  - A004-T-012
+  - A004-T-013
+  - A004-T-014
+  - A004-T-015
+  - A004-T-016
+  - A004-T-017
+  - A004-T-018
+  - A004-T-019
+  - A004-T-020
+  - A004-T-023
+  - A004-T-024
+  - A004-T-025
+  - A004-T-026

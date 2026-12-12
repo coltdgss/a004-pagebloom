@@ -4,6 +4,7 @@
 |---|---|---|
 | 2026-12-12 | P5 draft: 87 TC, 28 tasks, traceability, release checklist, Data safety and IARC draft, design scorecard | — |
 | 2026-12-12 | J4 approved: 22 screen specs, ad placement map, mockups | A004-DEC-09 |
+| 2026-12-11 | A004-CR-007: Translate the Vietnamese AC texts approved at J2 into English | A004-DEC-07 |
 | 2026-12-12 | A004-CR-006: P4 review corrections to J3-approved elements (RV-010) | A004-DEC-09 |
 | 2026-12-12 | A004-CR-005: RULE-11 + AC FN13-03: under 13 gets no ads at all and free packs (P-022); AC FN02-01 reworded to 'hold the record button in the voice panel'; AC FN01-02 quotes  | A004-DEC-09 |
 | 2026-12-11 | A004-CR-004: AC FN20-03 reworded: nothing goes to GSS or ad/analytics partners; system backup only with client-side encryption (ADR-0001 amended); AC FN12-04 added: under 13 | Owner 2026-12-11 (J3 card) |
