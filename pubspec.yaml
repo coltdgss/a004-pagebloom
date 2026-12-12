@@ -11,6 +11,7 @@ dependencies:
   connectivity_plus: ^7.3.2
   cryptography: ^2.9.0
   drift: ^2.36.0
+  file_picker: ^13.6.1
   flutter:
     sdk: flutter
   flutter_local_notifications: ^23.0.4
@@ -32,6 +33,7 @@ dependencies:
   path_provider: ^2.1.6
   permission_handler: ^13.1.1
   record: ^7.2.0
+  share_plus: ^13.3.1
   sqlite3: ^3.9.3
   timezone: ^0.11.2
   uuid: ^4.7.0

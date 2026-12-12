@@ -47,6 +47,7 @@ class SettingsScreen extends StatefulWidget {
     required this.onOpenTrash,
     this.legalDocuments = const [],
     this.reminder,
+    this.onOpenBackup,
     this.pickTime,
     this.clock = DateTime.now,
   });
@@ -66,6 +67,9 @@ class SettingsScreen extends StatefulWidget {
 
   /// Bundled legal texts (LEG-004); a missing text has no row.
   final List<GssLegalDocument> legalDocuments;
+
+  /// SCR-17; no row when absent.
+  final Future<void> Function()? onOpenBackup;
 
   /// SVC-08; no row when absent.
   final ReminderService? reminder;
@@ -87,6 +91,10 @@ class SettingsScreen extends StatefulWidget {
   static const trashKey = ValueKey('settings.trash');
   static const legalKey = ValueKey('settings.legal');
   static const reminderKey = ValueKey('settings.reminder');
+  static const backupKey = ValueKey('settings.backup');
+
+  /// Same TBL-07 key the backup screen writes (ITEM-SCR13-04).
+  static const lastBackupKey = 'backup.last_export';
 
   @override
   State<SettingsScreen> createState() => _SettingsScreenState();
@@ -99,6 +107,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   bool _lockOn = false;
   bool? _moodSymbols;
   TimeOfDay? _reminder;
+  String? _lastBackup;
   bool _busy = false;
 
   @override
@@ -113,6 +122,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final lockOn = await widget.lock.isEnabled();
     final symbols = await widget.settings.read(SettingsScreen.moodSymbolsKey);
     final reminder = await widget.reminder?.time();
+    final lastBackup = await widget.settings.read(SettingsScreen.lastBackupKey);
     if (!mounted) return;
     setState(() {
       _profile = p;
@@ -120,6 +130,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       _lockOn = lockOn;
       _moodSymbols = symbols == null ? null : symbols == 'true';
       _reminder = reminder;
+      _lastBackup = lastBackup;
     });
   }
 
@@ -278,6 +289,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
   }
 
+  /// ITEM-SCR13-04: the last backup file date, in the locale's short form.
+  String? _backupDate(BuildContext context) {
+    final v = _lastBackup;
+    if (v == null) return null;
+    final d = DateTime.tryParse(v);
+    return d == null
+        ? null
+        : MaterialLocalizations.of(context).formatShortDate(d);
+  }
+
   void _openLegal() {
     final l10n = AppLocalizations.of(context);
     Navigator.of(context).push(
@@ -419,6 +440,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
         GssSettingsGroup(
           title: l10n.settingsGroupData,
           children: [
+            if (widget.onOpenBackup != null)
+              GssSettingsRow(
+                key: SettingsScreen.backupKey,
+                title: l10n.settingsBackup,
+                value: _backupDate(context),
+                onTap: () async {
+                  await widget.onOpenBackup!();
+                  await _load(); // a new export updates the date
+                },
+              ),
             StreamBuilder<List<EntryRow>>(
               stream: _trash,
               builder: (context, snap) {
