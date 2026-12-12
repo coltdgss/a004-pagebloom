@@ -20,6 +20,8 @@ Future<void> main() async {
   final version = '${info.version} (${info.buildNumber})';
   // BAT-02 at app start (idempotent); a WorkManager schedule is a CR candidate.
   s.trash.purge();
+  // BAT-03 at app start: re-arm the next 7 daily reminders (fire-and-forget).
+  s.reminder.rearm();
   runApp(
     PagebloomApp(
       flavor: currentFlavor(),

@@ -20,6 +20,8 @@ import '../data/repos/settings_repository.dart';
 import '../features/editor/draft_store.dart';
 import '../features/lock/lock_service.dart';
 import '../features/profile/profile_service.dart';
+import '../features/reminder/notification_ports.dart';
+import '../features/reminder/reminder_service.dart';
 import '../features/review/review_trigger.dart';
 import '../features/trash/trash_service.dart';
 import '../features/voice/voice_ports.dart';
@@ -65,6 +67,11 @@ class AppServices {
       network: ConnectivityNetwork(),
       analytics: analytics,
     ),
+  );
+  late final ReminderService reminder = ReminderService(
+    settings: settings,
+    entries: entries,
+    notifications: SystemNotifications(),
   );
   late final VoiceService voice = VoiceService(
     media: media,

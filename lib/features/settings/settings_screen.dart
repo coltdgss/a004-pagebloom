@@ -7,6 +7,7 @@ import '../../core/gss/analytics.dart';
 import '../../core/gss/consent.dart';
 import '../../core/gss/privacy_service.dart';
 import '../../core/gss/screens/legal_screen.dart';
+import '../../core/gss/screens/permission_prompt.dart';
 import '../../core/gss/screens/settings_list.dart';
 import '../../data/db/app_database.dart';
 import '../../data/repos/entry_repository.dart';
@@ -23,11 +24,14 @@ import '../lock/lock_service.dart';
 import '../lock/pin_setup_screen.dart';
 import '../profile/avatars.dart';
 import '../profile/profile_service.dart';
+import '../reminder/notification_ports.dart';
+import '../reminder/reminder_service.dart';
 
 /// SCR-13 Settings (STD-SCR-04@1 with the deviations in the spec): profile card,
 /// Privacy (App lock, Privacy options), Accessibility (Mood symbols), Data (Trash),
-/// About (Legal and about, Version). Reminder, Backup and Purchases rows appear with
-/// their tasks (T-021, T-023, T-025); Purchases also stay hidden under 13 (RULE-11).
+/// Habits (Daily reminder), About (Legal and about, Version). Backup and Purchases
+/// rows appear with their tasks (T-023, T-025); Purchases also stay hidden under
+/// 13 (RULE-11).
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({
     super.key,
@@ -42,6 +46,8 @@ class SettingsScreen extends StatefulWidget {
     required this.onOpenProfile,
     required this.onOpenTrash,
     this.legalDocuments = const [],
+    this.reminder,
+    this.pickTime,
     this.clock = DateTime.now,
   });
 
@@ -60,7 +66,17 @@ class SettingsScreen extends StatefulWidget {
 
   /// Bundled legal texts (LEG-004); a missing text has no row.
   final List<GssLegalDocument> legalDocuments;
+
+  /// SVC-08; no row when absent.
+  final ReminderService? reminder;
+
+  /// The time picker; tests inject one. Default: the Material dial.
+  final Future<TimeOfDay?> Function(BuildContext context, TimeOfDay initial)?
+  pickTime;
   final DateTime Function() clock;
+
+  /// Default reminder time (ITEM-SCR13-03): 20:00, the evening wind-down.
+  static const defaultReminder = TimeOfDay(hour: 20, minute: 0);
 
   static const moodSymbolsKey = 'mood_symbols';
 
@@ -70,6 +86,7 @@ class SettingsScreen extends StatefulWidget {
   static const moodSymbolsRowKey = ValueKey('settings.moodSymbols');
   static const trashKey = ValueKey('settings.trash');
   static const legalKey = ValueKey('settings.legal');
+  static const reminderKey = ValueKey('settings.reminder');
 
   @override
   State<SettingsScreen> createState() => _SettingsScreenState();
@@ -81,6 +98,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Uint8List? _photo;
   bool _lockOn = false;
   bool? _moodSymbols;
+  TimeOfDay? _reminder;
   bool _busy = false;
 
   @override
@@ -94,12 +112,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final photo = p == null ? null : await widget.profiles.photoBytes(p);
     final lockOn = await widget.lock.isEnabled();
     final symbols = await widget.settings.read(SettingsScreen.moodSymbolsKey);
+    final reminder = await widget.reminder?.time();
     if (!mounted) return;
     setState(() {
       _profile = p;
       _photo = photo;
       _lockOn = lockOn;
       _moodSymbols = symbols == null ? null : symbols == 'true';
+      _reminder = reminder;
     });
   }
 
@@ -179,6 +199,82 @@ class _SettingsScreenState extends State<SettingsScreen> {
     await widget.settings.write(
       SettingsScreen.moodSymbolsKey,
       on ? 'true' : 'false',
+    );
+  }
+
+  Future<TimeOfDay?> _pick(TimeOfDay initial) {
+    final custom = widget.pickTime;
+    if (custom != null) return custom(context, initial);
+    return showTimePicker(
+      context: context,
+      initialTime: initial,
+      initialEntryMode: TimePickerEntryMode.dialOnly,
+    );
+  }
+
+  /// ITEM-SCR13-03: switch off, or pick a time and then (Android 13+) SCR-20
+  /// when POST_NOTIFICATIONS is missing. A no keeps the reminder off and the
+  /// app works as before (AC FN11-02).
+  Future<void> _setReminder({required bool on}) async {
+    final service = widget.reminder;
+    if (service == null || _busy) return;
+    _busy = true;
+    try {
+      if (!on) {
+        await service.disable();
+        if (mounted) setState(() => _reminder = null);
+        return;
+      }
+      final picked = await _pick(_reminder ?? SettingsScreen.defaultReminder);
+      if (picked == null || !mounted) return;
+      if (!await _ensurePermission(picked)) return;
+      await service.enable(picked);
+      if (!mounted) return;
+      setState(() => _reminder = picked);
+      await logFeatureUseOncePerDay(
+        widget.settings,
+        widget.analytics,
+        'A004-FN-11',
+        localDateKey(widget.clock()),
+      );
+    } finally {
+      _busy = false;
+    }
+  }
+
+  Future<bool> _ensurePermission(TimeOfDay picked) async {
+    final port = widget.reminder!.notifications;
+    var status = await port.status();
+    if (status == NotifyStatus.askable && mounted) {
+      final l10n = AppLocalizations.of(context);
+      final allow = await GssPermissionPrompt.show(
+        context,
+        title: l10n.notifTitle(
+          MaterialLocalizations.of(context).formatTimeOfDay(picked),
+        ),
+        body: l10n.notifBody,
+        allowLabel: l10n.notifAllow,
+        notNowLabel: l10n.notifNotNow,
+      );
+      if (!allow) return false;
+      status = await port.request();
+    }
+    if (status == NotifyStatus.granted) return true;
+    if (status == NotifyStatus.denied && mounted) _showDenied(port);
+    return false;
+  }
+
+  /// MSG-I-07 with 'Open settings' (SCR-20 state "permanently denied").
+  void _showDenied(NotificationPort port) {
+    final l10n = AppLocalizations.of(context);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(l10n.msgI07),
+        action: SnackBarAction(
+          label: l10n.voiceOpenSettings,
+          onPressed: () => unawaited(port.openSettings()),
+        ),
+      ),
     );
   }
 
@@ -302,6 +398,24 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
           ],
         ),
+        if (widget.reminder != null)
+          GssSettingsGroup(
+            title: l10n.settingsGroupHabits,
+            children: [
+              GssSwitchRow(
+                key: SettingsScreen.reminderKey,
+                title: l10n.settingsReminder,
+                subtitle: _reminder == null
+                    ? null
+                    : MaterialLocalizations.of(context)
+                          .formatTimeOfDay(_reminder!),
+                value: _reminder != null,
+                onChanged: (on) => _setReminder(on: on),
+                // Tapping the row picks a (new) time.
+                onTap: () => _setReminder(on: true),
+              ),
+            ],
+          ),
         GssSettingsGroup(
           title: l10n.settingsGroupData,
           children: [

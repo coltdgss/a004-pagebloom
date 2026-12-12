@@ -7,6 +7,7 @@ import 'package:pagebloom/core/gss/privacy_service.dart';
 import 'package:pagebloom/core/gss/screens/legal_screen.dart';
 import 'package:pagebloom/data/repos/profile_repository.dart';
 import 'package:pagebloom/features/lock/lock_gate.dart';
+import 'package:pagebloom/features/reminder/reminder_service.dart';
 import 'package:pagebloom/features/settings/settings_screen.dart';
 
 import '../gss/fakes.dart';
@@ -54,6 +55,8 @@ class SettingsHarness extends LockHarness {
   Future<void> pumpSettings(
     WidgetTester tester, {
     List<GssLegalDocument> legal = const [],
+    ReminderService? reminder,
+    Future<TimeOfDay?> Function(BuildContext, TimeOfDay)? pickTime,
   }) async {
     await privacy.start();
     await tester.pumpWidget(
@@ -77,6 +80,8 @@ class SettingsHarness extends LockHarness {
                 version: '1.0.0 (100)',
                 clock: () => now,
                 legalDocuments: legal,
+                reminder: reminder,
+                pickTime: pickTime,
                 onOpenProfile: (p) async {
                   profilesOpened.add(p);
                   return null;
