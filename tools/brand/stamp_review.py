@@ -3,7 +3,7 @@
 
 Usage: python3 tools/brand/stamp_review.py <out_dir> <image.png> [<image.png> ...]
 
-Adds a diagonal tiled overlay "DRAFT · G-SS CO.,LTD | Labs" at 10% opacity
+Adds a diagonal tiled overlay "DRAFT · G-SS CO.,LTD | Labs" at the opacity in copyright.yaml (A004: 8%)
 (-30 degrees), the design line "© <year> G-SS CO.,LTD | Labs" in the bottom-right
 corner, and a PNG Copyright text chunk. Holder text comes from
 tools/brand/copyright.yaml. Originals (test goldens) are never touched: only
@@ -51,7 +51,8 @@ def stamp(src: Path, out: Path, year: int):
     f = font(max(14, short // 22))
     tw = td.textlength(overlay_text, font=f)
     step_x, step_y = int(tw + short * .12), int(f.size * 4.2)
-    alpha = int(255 * sum(CFG["draft_overlay"]["opacity"]) / 2)
+    ov = CFG["draft_overlay"]
+    alpha = int(255 * ov.get("use", sum(ov["opacity"]) / 2))
     for row, y in enumerate(range(0, d, step_y)):
         off = (row % 2) * step_x // 2
         for x in range(-step_x, d, step_x):
