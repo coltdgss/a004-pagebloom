@@ -5,21 +5,21 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   group('A004-FN-12 Gói Bỏ quảng cáo mua một lần', () {
     testWidgets('A004-AC-FN12-01', (tester) async {
-      // Given: Chưa mua
-      // When:  Mua Bỏ quảng cáo thành công
-      // Then:  Mọi quảng cáo biến mất ngay, không cần mở lại app
+      // Given: Not purchased
+      // When:  Remove ads purchase succeeds
+      // Then:  All ads disappear at once, without restarting the app
       fail('Not implemented: A004-AC-FN12-01');
     });
     testWidgets('A004-AC-FN12-02', (tester) async {
-      // Given: Thanh toán lỗi hoặc bị hủy
-      // When:  Quay lại app
-      // Then:  Không thay đổi gì, báo lỗi ngắn
+      // Given: Payment fails or is cancelled
+      // When:  Return to the app
+      // Then:  Nothing changes and a short error is shown
       fail('Not implemented: A004-AC-FN12-02');
     });
     testWidgets('A004-AC-FN12-03', (tester) async {
-      // Given: Đã mua, cài lại app
-      // When:  Bấm Restore purchase
-      // Then:  Quyền Bỏ QC được khôi phục từ Play
+      // Given: Purchased, app reinstalled
+      // When:  Tap Restore purchase
+      // Then:  The Remove ads entitlement is restored from Play
       fail('Not implemented: A004-AC-FN12-03');
     });
     testWidgets('A004-AC-FN12-04', (tester) async {

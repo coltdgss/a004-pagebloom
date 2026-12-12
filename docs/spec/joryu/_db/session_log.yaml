@@ -43,3 +43,7 @@
   metrics: {elements: 533, validate_p5: "0/0/8", gic: "0", scan_copy_arb: "0", reviewer_findings: 10, rework_rounds: 1, tool_errors: 2}
   skill_feedback: "validate_db does not parse decisions.yaml/qa.yaml (both were invalid YAML for a day unnoticed); ac_to_tests skips AC whose parent is AD (no ads stub); task generator has no dependency-vs-AC check (AC needing a later task)"
   next: "J5 approval (handover) + CR-007; then Owner: G1 gate, repo default branch, Money gate, LEG, trademark; build starts with T-001"
+- date: 2026-12-12
+  work: "J5 + CR-007 approved (A004-DEC-10, card 2026-12-12T01:00Z). CR-007 applied by generator cr007.py (41 AC to English, text_vi kept); TASK entries carry depends_on for the v4.11 task-order check; tests regenerated with v4.11 ac_to_tests (4 AD files); build T-001 started"
+  metrics: {elements: 533, validate_p5: "0/0/8", skill_version: 4.11.0}
+  next: "T-001 draft PR; Owner: G1 gate, default branch main, Money gate (Q-P4-06), LEG-004..007, trademark, AdMob/Firebase accounts"

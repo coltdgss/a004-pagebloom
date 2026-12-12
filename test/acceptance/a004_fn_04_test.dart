@@ -5,21 +5,21 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   group('A004-FN-04 Thêm tối đa 6 ảnh vào khung', () {
     testWidgets('A004-AC-FN04-01', (tester) async {
-      // Given: Trang có khung 3 ô ảnh
-      // When:  Chọn 3 ảnh
-      // Then:  Mỗi ảnh vào một ô, nén còn ≤ 300 KB
+      // Given: The page has a 3-photo frame
+      // When:  Pick 3 photos
+      // Then:  Each photo goes into one slot, compressed to ≤ 300 KB
       fail('Not implemented: A004-AC-FN04-01');
     });
     testWidgets('A004-AC-FN04-02', (tester) async {
-      // Given: Trang đã có 6 ảnh
-      // When:  Thêm ảnh thứ 7
-      // Then:  Từ chối và báo "Up to 6 photos per page"
+      // Given: The page already has 6 photos
+      // When:  Add a 7th photo
+      // Then:  Refused, with "Up to 6 photos per page"
       fail('Not implemented: A004-AC-FN04-02');
     });
     testWidgets('A004-AC-FN04-03', (tester) async {
-      // Given: Bất kỳ
-      // When:  Thêm ảnh
-      // Then:  Ảnh lưu trong vùng riêng của app, mã hóa, không xuất hiện trong thư viện ảnh của máy
+      // Given: Any state
+      // When:  Add a photo
+      // Then:  The photo is stored in the app's private storage, encrypted, and does not appear in the device gallery
       fail('Not implemented: A004-AC-FN04-03');
     });
   });

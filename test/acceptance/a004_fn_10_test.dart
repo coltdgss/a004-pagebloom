@@ -5,21 +5,21 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   group('A004-FN-10 Khóa app bằng sinh trắc học hoặc PIN', () {
     testWidgets('A004-AC-FN10-01', (tester) async {
-      // Given: Khóa đang bật
-      // When:  Mở app hoặc quay lại sau 1 phút
-      // Then:  Hiện màn khóa; mở bằng sinh trắc học hoặc PIN
+      // Given: Lock is on
+      // When:  Open the app, or return after 1 minute
+      // Then:  The lock screen is shown; it unlocks with biometrics or PIN
       fail('Not implemented: A004-AC-FN10-01');
     });
     testWidgets('A004-AC-FN10-02', (tester) async {
-      // Given: Nhập sai PIN 5 lần
-      // When:  Nhập lần thứ 6
-      // Then:  Chờ 30 giây, tăng dần; không xóa dữ liệu
+      // Given: Wrong PIN entered 5 times
+      // When:  Enter it a 6th time
+      // Then:  A 30-second wait, increasing each time; no data is deleted
       fail('Not implemented: A004-AC-FN10-02');
     });
     testWidgets('A004-AC-FN10-03', (tester) async {
-      // Given: Khóa đang bật
-      // When:  Mở danh sách app gần đây
-      // Then:  Ảnh xem trước của app bị che (FLAG_SECURE)
+      // Given: Lock is on
+      // When:  Open the recent apps list
+      // Then:  The app preview is hidden (FLAG_SECURE)
       fail('Not implemented: A004-AC-FN10-03');
     });
   });

@@ -5,21 +5,21 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   group('A004-FN-19 Mở app lần đầu: tuổi, UMP, chọn chế độ; mục Quyền riêng tư trong Cài đặt', () {
     testWidgets('A004-AC-FN19-01', (tester) async {
-      // Given: Người dùng ở EEA/UK/CH
-      // When:  Mở app lần đầu
-      // Then:  Form UMP hiện trước khi khởi tạo SDK quảng cáo
+      // Given: User in the EEA, UK or Switzerland
+      // When:  First app launch
+      // Then:  The UMP form shows before the ads SDK is initialised
       fail('Not implemented: A004-AC-FN19-01');
     });
     testWidgets('A004-AC-FN19-02', (tester) async {
-      // Given: Tín hiệu tuổi hoặc tự khai < 18
-      // When:  Bất kỳ lần hiện quảng cáo
-      // Then:  Chỉ quảng cáo không cá nhân hóa, nội dung tối đa PG
+      // Given: Age signal or self-declared age < 18
+      // When:  Any ad display
+      // Then:  Only non-personalised ads, content rated PG at most
       fail('Not implemented: A004-AC-FN19-02');
     });
     testWidgets('A004-AC-FN19-03', (tester) async {
-      // Given: Bất kỳ
-      // When:  Mở Cài đặt
-      // Then:  Có mục Privacy options mở lại form UMP
+      // Given: Any state
+      // When:  Open Settings
+      // Then:  A Privacy options item reopens the UMP form
       fail('Not implemented: A004-AC-FN19-03');
     });
     testWidgets('A004-AC-FN19-04', (tester) async {

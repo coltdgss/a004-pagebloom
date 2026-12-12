@@ -5,21 +5,21 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   group('A004-FN-01 Ghi mục: chữ, tâm trạng 5 mức, #tag', () {
     testWidgets('A004-AC-FN01-01', (tester) async {
-      // Given: Đang ở Hôm nay, máy ở chế độ máy bay
-      // When:  Bấm +, chọn tâm trạng, gõ 1 dòng, bấm Lưu
-      // Then:  Mục xuất hiện đầu Hôm nay trong ≤ 1 giây, chuỗi ngày +1, ghi sự kiện gss_core_action
+      // Given: On Today, device in airplane mode
+      // When:  Tap +, pick a mood, type one line, tap Save
+      // Then:  The entry appears at the top of Today within ≤ 1 s, the day streak goes +1, and event gss_core_action is logged
       fail('Not implemented: A004-AC-FN01-01');
     });
     testWidgets('A004-AC-FN01-02', (tester) async {
-      // Given: Đang soạn, chưa chọn tâm trạng
-      // When:  Bấm Lưu
-      // Then:  Không lưu, hàng tâm trạng rung nhẹ và hiện MSG-V-01 "Pick a mood to save."
+      // Given: Composing, no mood picked
+      // When:  Tap Save
+      // Then:  Nothing is saved, the mood row shakes lightly and MSG-V-01 "Pick a mood to save." is shown
       fail('Not implemented: A004-AC-FN01-02');
     });
     testWidgets('A004-AC-FN01-03', (tester) async {
-      // Given: Mục đã lưu
-      // When:  Kiểm tra file DB và log
-      // Then:  Nội dung được mã hóa; log và Crashlytics không chứa chữ của mục
+      // Given: An entry is saved
+      // When:  Inspect the DB file and the logs
+      // Then:  The content is encrypted; logs and Crashlytics contain no entry text
       fail('Not implemented: A004-AC-FN01-03');
     });
     testWidgets('A004-AC-TR-01', (tester) async {

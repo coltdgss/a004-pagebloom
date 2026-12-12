@@ -5,21 +5,21 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   group('A004-FN-17 Lịch tháng tô màu tâm trạng', () {
     testWidgets('A004-AC-FN17-01', (tester) async {
-      // Given: Có mục trong tháng
-      // When:  Mở Lịch
-      // Then:  Mỗi ngày có mục được tô màu của mức tâm trạng cao nhất trong ngày
+      // Given: Entries exist this month
+      // When:  Open Calendar
+      // Then:  Each day with entries is coloured by that day's highest mood level
       fail('Not implemented: A004-AC-FN17-01');
     });
     testWidgets('A004-AC-FN17-02', (tester) async {
-      // Given: Ngày không có mục
-      // When:  Chạm vào ô
-      // Then:  Mở trình soạn cho ngày đó (ghi bù)
+      // Given: A day with no entry
+      // When:  Tap its cell
+      // Then:  The composer opens for that day (backfill)
       fail('Not implemented: A004-AC-FN17-02');
     });
     testWidgets('A004-AC-FN17-03', (tester) async {
-      // Given: Người dùng mù màu
-      // When:  Xem Lịch
-      // Then:  Mỗi ô có ký hiệu mức (1–5) khi bật chế độ tiếp cận
+      // Given: Colour-blind user
+      // When:  View Calendar
+      // Then:  Each cell shows its level symbol (1–5) when the accessibility option is on
       fail('Not implemented: A004-AC-FN17-03');
     });
   });

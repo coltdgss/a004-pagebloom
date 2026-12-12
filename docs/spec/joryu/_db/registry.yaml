@@ -582,9 +582,9 @@
   children: []
 - id: A004-AC-FN01-01
   type: AC
-  given: Đang ở Hôm nay, máy ở chế độ máy bay
-  when: Bấm +, chọn tâm trạng, gõ 1 dòng, bấm Lưu
-  then: Mục xuất hiện đầu Hôm nay trong ≤ 1 giây, chuỗi ngày +1, ghi sự kiện gss_core_action
+  given: On Today, device in airplane mode
+  when: Tap +, pick a mood, type one line, tap Save
+  then: The entry appears at the top of Today within ≤ 1 s, the day streak goes +1, and event gss_core_action is logged
   label: PROVISIONAL
   source: P2 doc §AC
   doc: 25_acceptance-criteria
@@ -592,11 +592,16 @@
   - A004-FN-01
   children:
   - A004-TC-FN01-01
+  text_vi:
+    given: Đang ở Hôm nay, máy ở chế độ máy bay
+    when: Bấm +, chọn tâm trạng, gõ 1 dòng, bấm Lưu
+    then: Mục xuất hiện đầu Hôm nay trong ≤ 1 giây, chuỗi ngày +1, ghi sự kiện gss_core_action
+  cr007: A004-CR-007
 - id: A004-AC-FN01-02
   type: AC
-  given: Đang soạn, chưa chọn tâm trạng
-  when: Bấm Lưu
-  then: Không lưu, hàng tâm trạng rung nhẹ và hiện MSG-V-01 "Pick a mood to save."
+  given: Composing, no mood picked
+  when: Tap Save
+  then: Nothing is saved, the mood row shakes lightly and MSG-V-01 "Pick a mood to save." is shown
   label: CONFIRMED
   source: P2 doc §AC
   doc: 25_acceptance-criteria
@@ -606,11 +611,16 @@
   - A004-TC-FN01-02
   cr: A004-CR-005
   decided: A004-DEC-09
+  text_vi:
+    given: Đang soạn, chưa chọn tâm trạng
+    when: Bấm Lưu
+    then: Không lưu, hàng tâm trạng rung nhẹ và hiện MSG-V-01 "Pick a mood to save."
+  cr007: A004-CR-007
 - id: A004-AC-FN01-03
   type: AC
-  given: Mục đã lưu
-  when: Kiểm tra file DB và log
-  then: Nội dung được mã hóa; log và Crashlytics không chứa chữ của mục
+  given: An entry is saved
+  when: Inspect the DB file and the logs
+  then: The content is encrypted; logs and Crashlytics contain no entry text
   label: PROVISIONAL
   source: P2 doc §AC
   doc: 25_acceptance-criteria
@@ -618,11 +628,16 @@
   - A004-FN-01
   children:
   - A004-TC-FN01-03
+  text_vi:
+    given: Mục đã lưu
+    when: Kiểm tra file DB và log
+    then: Nội dung được mã hóa; log và Crashlytics không chứa chữ của mục
+  cr007: A004-CR-007
 - id: A004-AC-FN02-01
   type: AC
-  given: Quyền micro đã cấp
+  given: Microphone permission granted
   when: Hold the record button in the voice panel, then release
-  then: Đoạn ghi gắn vào trang, hiện thời lượng, phát lại được
+  then: The clip is attached to the page, shows its duration and can be played back
   label: CONFIRMED
   source: P2 doc §AC
   doc: 25_acceptance-criteria
@@ -632,11 +647,16 @@
   - A004-TC-FN02-01
   cr: A004-CR-005
   decided: A004-DEC-09
+  text_vi:
+    given: Quyền micro đã cấp
+    when: Hold the record button in the voice panel, then release
+    then: Đoạn ghi gắn vào trang, hiện thời lượng, phát lại được
+  cr007: A004-CR-007
 - id: A004-AC-FN02-02
   type: AC
-  given: Đang ghi
-  when: Chạm mốc 3 phút
-  then: Tự dừng, giữ phần đã ghi, báo "3-minute limit"
+  given: Recording
+  when: The 3-minute mark is reached
+  then: Recording stops automatically, the recorded part is kept, and "3-minute limit" is shown
   label: PROVISIONAL
   source: P2 doc §AC
   doc: 25_acceptance-criteria
@@ -644,11 +664,16 @@
   - A004-FN-02
   children:
   - A004-TC-FN02-02
+  text_vi:
+    given: Đang ghi
+    when: Chạm mốc 3 phút
+    then: Tự dừng, giữ phần đã ghi, báo "3-minute limit"
+  cr007: A004-CR-007
 - id: A004-AC-FN02-03
   type: AC
-  given: Quyền micro bị từ chối
-  when: Bấm Voice
-  then: Hiện giải thích và lối mở Cài đặt; viết chữ vẫn dùng bình thường
+  given: Microphone permission denied
+  when: Tap Voice
+  then: An explanation and a link to system Settings are shown; text writing still works normally
   label: PROVISIONAL
   source: P2 doc §AC
   doc: 25_acceptance-criteria
@@ -656,11 +681,16 @@
   - A004-FN-02
   children:
   - A004-TC-FN02-03
+  text_vi:
+    given: Quyền micro bị từ chối
+    when: Bấm Voice
+    then: Hiện giải thích và lối mở Cài đặt; viết chữ vẫn dùng bình thường
+  cr007: A004-CR-007
 - id: A004-AC-FN03-01
   type: AC
-  given: Quyền camera đã cấp
-  when: Chụp một trang giấy
-  then: Ảnh được cắt góc, làm phẳng, gắn nhãn "Scan" và ngày
+  given: Camera permission granted
+  when: Scan a paper page
+  then: The image is cropped and flattened and tagged "Scan" with the date
   label: PROVISIONAL
   source: P2 doc §AC
   doc: 25_acceptance-criteria
@@ -668,10 +698,15 @@
   - A004-FN-03
   children:
   - A004-TC-FN03-01
+  text_vi:
+    given: Quyền camera đã cấp
+    when: Chụp một trang giấy
+    then: Ảnh được cắt góc, làm phẳng, gắn nhãn "Scan" và ngày
+  cr007: A004-CR-007
 - id: A004-AC-FN03-02
   type: AC
-  given: Không tìm thấy mép trang
-  when: Chụp
+  given: No page edge is found
+  when: Capture
   then: Scanner UI lets the user crop manually; the original photo is kept if no edge is found
   label: PROVISIONAL
   source: P2 doc §AC
@@ -681,6 +716,11 @@
   children:
   - A004-TC-FN03-02
   cr: A004-CR-003
+  text_vi:
+    given: Không tìm thấy mép trang
+    when: Chụp
+    then: Scanner UI lets the user crop manually; the original photo is kept if no edge is found
+  cr007: A004-CR-007
 - id: A004-AC-FN03-03
   type: AC
   given: ML Kit scanner unavailable (no Play services module or unsupported device)
@@ -696,9 +736,9 @@
   cr: A004-CR-003
 - id: A004-AC-FN04-01
   type: AC
-  given: Trang có khung 3 ô ảnh
-  when: Chọn 3 ảnh
-  then: Mỗi ảnh vào một ô, nén còn ≤ 300 KB
+  given: The page has a 3-photo frame
+  when: Pick 3 photos
+  then: Each photo goes into one slot, compressed to ≤ 300 KB
   label: PROVISIONAL
   source: P2 doc §AC
   doc: 25_acceptance-criteria
@@ -706,11 +746,16 @@
   - A004-FN-04
   children:
   - A004-TC-FN04-01
+  text_vi:
+    given: Trang có khung 3 ô ảnh
+    when: Chọn 3 ảnh
+    then: Mỗi ảnh vào một ô, nén còn ≤ 300 KB
+  cr007: A004-CR-007
 - id: A004-AC-FN04-02
   type: AC
-  given: Trang đã có 6 ảnh
-  when: Thêm ảnh thứ 7
-  then: Từ chối và báo "Up to 6 photos per page"
+  given: The page already has 6 photos
+  when: Add a 7th photo
+  then: Refused, with "Up to 6 photos per page"
   label: PROVISIONAL
   source: P2 doc §AC
   doc: 25_acceptance-criteria
@@ -718,11 +763,16 @@
   - A004-FN-04
   children:
   - A004-TC-FN04-02
+  text_vi:
+    given: Trang đã có 6 ảnh
+    when: Thêm ảnh thứ 7
+    then: Từ chối và báo "Up to 6 photos per page"
+  cr007: A004-CR-007
 - id: A004-AC-FN04-03
   type: AC
-  given: Bất kỳ
-  when: Thêm ảnh
-  then: Ảnh lưu trong vùng riêng của app, mã hóa, không xuất hiện trong thư viện ảnh của máy
+  given: Any state
+  when: Add a photo
+  then: The photo is stored in the app's private storage, encrypted, and does not appear in the device gallery
   label: PROVISIONAL
   source: P2 doc §AC
   doc: 25_acceptance-criteria
@@ -730,11 +780,16 @@
   - A004-FN-04
   children:
   - A004-TC-FN04-03
+  text_vi:
+    given: Bất kỳ
+    when: Thêm ảnh
+    then: Ảnh lưu trong vùng riêng của app, mã hóa, không xuất hiện trong thư viện ảnh của máy
+  cr007: A004-CR-007
 - id: A004-AC-FN05-01
   type: AC
-  given: Chế độ Công việc
-  when: Mở danh sách bố cục
-  then: Thấy đủ 6 bố cục, chọn một cái được trang mới trong ≤ 1 giây
+  given: Work mode
+  when: Open the layout list
+  then: All 6 layouts are shown; picking one opens a new page within ≤ 1 s
   label: PROVISIONAL
   source: P2 doc §AC
   doc: 25_acceptance-criteria
@@ -742,11 +797,16 @@
   - A004-FN-05
   children:
   - A004-TC-FN05-01
+  text_vi:
+    given: Chế độ Công việc
+    when: Mở danh sách bố cục
+    then: Thấy đủ 6 bố cục, chọn một cái được trang mới trong ≤ 1 giây
+  cr007: A004-CR-007
 - id: A004-AC-FN05-02
   type: AC
-  given: Trang Công việc đã có nội dung
-  when: Đổi sang bố cục khác
-  then: Nội dung được giữ; phần không vừa đưa vào mục Notes, không mất chữ
+  given: A Work page with content
+  when: Switch to another layout
+  then: Content is kept; anything that does not fit moves to the Notes section, no text is lost
   label: PROVISIONAL
   source: P2 doc §AC
   doc: 25_acceptance-criteria
@@ -754,11 +814,16 @@
   - A004-FN-05
   children:
   - A004-TC-FN05-02
+  text_vi:
+    given: Trang Công việc đã có nội dung
+    when: Đổi sang bố cục khác
+    then: Nội dung được giữ; phần không vừa đưa vào mục Notes, không mất chữ
+  cr007: A004-CR-007
 - id: A004-AC-FN05-03
   type: AC
-  given: Cỡ chữ hệ thống 200%
-  when: Mở bất kỳ bố cục nào
-  then: Không có chữ bị cắt, vùng chạm ≥ 48 dp
+  given: System font scale 200%
+  when: Open any layout
+  then: No text is clipped; touch targets are ≥ 48 dp
   label: PROVISIONAL
   source: P2 doc §AC
   doc: 25_acceptance-criteria
@@ -766,11 +831,16 @@
   - A004-FN-05
   children:
   - A004-TC-FN05-03
+  text_vi:
+    given: Cỡ chữ hệ thống 200%
+    when: Mở bất kỳ bố cục nào
+    then: Không có chữ bị cắt, vùng chạm ≥ 48 dp
+  cr007: A004-CR-007
 - id: A004-AC-FN06-01
   type: AC
-  given: Chế độ Cá nhân
-  when: Chọn họ khung, đổi màu, thêm sticker
-  then: Trang đổi ngay, lưu cùng mục, mở lại y nguyên
+  given: Personal mode
+  when: Pick a frame family, change the colour, add a sticker
+  then: The page updates at once, is saved with the entry and reopens exactly the same
   label: PROVISIONAL
   source: P2 doc §AC
   doc: 25_acceptance-criteria
@@ -778,11 +848,16 @@
   - A004-FN-06
   children:
   - A004-TC-FN06-01
+  text_vi:
+    given: Chế độ Cá nhân
+    when: Chọn họ khung, đổi màu, thêm sticker
+    then: Trang đổi ngay, lưu cùng mục, mở lại y nguyên
+  cr007: A004-CR-007
 - id: A004-AC-FN06-02
   type: AC
-  given: Gói khung chưa tải, máy offline
-  when: Chọn khung trong gói
-  then: Báo cần mạng; 10 họ khung có sẵn vẫn dùng được
+  given: Frame pack not downloaded, device offline
+  when: Pick a frame from the pack
+  then: A network-needed notice is shown; the 10 built-in frame families still work
   label: PROVISIONAL
   source: P2 doc §AC
   doc: 25_acceptance-criteria
@@ -790,11 +865,16 @@
   - A004-FN-06
   children:
   - A004-TC-FN06-02
+  text_vi:
+    given: Gói khung chưa tải, máy offline
+    when: Chọn khung trong gói
+    then: Báo cần mạng; 10 họ khung có sẵn vẫn dùng được
+  cr007: A004-CR-007
 - id: A004-AC-FN06-03
   type: AC
-  given: Bất kỳ
-  when: Màu tâm trạng hiển thị
-  then: Luôn kèm chữ, tương phản đạt WCAG AA
+  given: Any state
+  when: A mood colour is displayed
+  then: It always comes with a text label and meets WCAG AA contrast
   label: PROVISIONAL
   source: P2 doc §AC
   doc: 25_acceptance-criteria
@@ -802,11 +882,16 @@
   - A004-FN-06
   children:
   - A004-TC-FN06-03
+  text_vi:
+    given: Bất kỳ
+    when: Màu tâm trạng hiển thị
+    then: Luôn kèm chữ, tương phản đạt WCAG AA
+  cr007: A004-CR-007
 - id: A004-AC-FN07-01
   type: AC
-  given: Một trang đã lưu
-  when: Bấm Export hoặc Share page
-  then: Tạo ảnh PNG 1080 px chiều ngang và mở share sheet
+  given: A saved page
+  when: Tap Export or Share page
+  then: A PNG 1080 px wide is created and the share sheet opens
   label: PROVISIONAL
   source: P2 doc §AC
   doc: 25_acceptance-criteria
@@ -814,11 +899,16 @@
   - A004-FN-07
   children:
   - A004-TC-FN07-01
+  text_vi:
+    given: Một trang đã lưu
+    when: Bấm Export hoặc Share page
+    then: Tạo ảnh PNG 1080 px chiều ngang và mở share sheet
+  cr007: A004-CR-007
 - id: A004-AC-FN07-02
   type: AC
-  given: Trang có ghi âm
-  when: Xuất ảnh
-  then: Ảnh ghi "voice 0:32" thay cho file âm; không kèm file âm
+  given: The page has a voice note
+  when: Export as image
+  then: The image shows "voice 0:32" in place of the audio; no audio file is attached
   label: PROVISIONAL
   source: P2 doc §AC
   doc: 25_acceptance-criteria
@@ -826,11 +916,16 @@
   - A004-FN-07
   children:
   - A004-TC-FN07-02
+  text_vi:
+    given: Trang có ghi âm
+    when: Xuất ảnh
+    then: Ảnh ghi "voice 0:32" thay cho file âm; không kèm file âm
+  cr007: A004-CR-007
 - id: A004-AC-FN07-03
   type: AC
-  given: Người dùng chưa mua Bỏ QC
-  when: Xuất xong và quay lại
-  then: Có thể hiện interstitial theo RULE-05; không bao giờ hiện trước khi xuất xong
+  given: The user has not bought Remove ads
+  when: Export finishes and the user returns
+  then: An interstitial may show per RULE-05; never before the export has finished
   label: PROVISIONAL
   source: P2 doc §AC
   doc: 25_acceptance-criteria
@@ -838,11 +933,16 @@
   - A004-FN-07
   children:
   - A004-TC-FN07-03
+  text_vi:
+    given: Người dùng chưa mua Bỏ QC
+    when: Xuất xong và quay lại
+    then: Có thể hiện interstitial theo RULE-05; không bao giờ hiện trước khi xuất xong
+  cr007: A004-CR-007
 - id: A004-AC-FN08-01
   type: AC
-  given: Đang mở app lần đầu
-  when: Chọn avatar hệ thống
-  then: Avatar hiện ở Hôm nay và trên trang Cá nhân
+  given: First app launch
+  when: Pick a system avatar
+  then: The avatar shows on Today and on Personal pages
   label: PROVISIONAL
   source: P2 doc §AC
   doc: 25_acceptance-criteria
@@ -850,11 +950,16 @@
   - A004-FN-08
   children:
   - A004-TC-FN08-01
+  text_vi:
+    given: Đang mở app lần đầu
+    when: Chọn avatar hệ thống
+    then: Avatar hiện ở Hôm nay và trên trang Cá nhân
+  cr007: A004-CR-007
 - id: A004-AC-FN08-02
   type: AC
-  given: Người dùng bỏ qua
-  when: Bấm Skip
-  then: Dùng avatar mặc định, sửa được trong Cài đặt
+  given: The user skips
+  when: Tap Skip
+  then: The default avatar is used and can be changed in Settings
   label: PROVISIONAL
   source: P2 doc §AC
   doc: 25_acceptance-criteria
@@ -862,11 +967,16 @@
   - A004-FN-08
   children:
   - A004-TC-FN08-02
+  text_vi:
+    given: Người dùng bỏ qua
+    when: Bấm Skip
+    then: Dùng avatar mặc định, sửa được trong Cài đặt
+  cr007: A004-CR-007
 - id: A004-AC-FN08-03
   type: AC
-  given: Người dùng dùng ảnh riêng
-  when: Chọn ảnh
-  then: Ảnh chỉ lưu trên máy; trang Công việc xuất ra không có avatar
+  given: The user uses their own photo
+  when: Pick a photo
+  then: The photo stays on the device only; exported Work pages carry no avatar
   label: PROVISIONAL
   source: P2 doc §AC
   doc: 25_acceptance-criteria
@@ -874,11 +984,16 @@
   - A004-FN-08
   children:
   - A004-TC-FN08-03
+  text_vi:
+    given: Người dùng dùng ảnh riêng
+    when: Chọn ảnh
+    then: Ảnh chỉ lưu trên máy; trang Công việc xuất ra không có avatar
+  cr007: A004-CR-007
 - id: A004-AC-FN09-01
   type: AC
-  given: Có mục trong 30 ngày
-  when: Mở Thống kê
-  then: Biểu đồ 7 và 30 ngày đúng số mục theo từng mức tâm trạng
+  given: Entries exist in the last 30 days
+  when: Open Stats
+  then: The 7- and 30-day charts show the correct entry count per mood level
   label: PROVISIONAL
   source: P2 doc §AC
   doc: 25_acceptance-criteria
@@ -886,11 +1001,16 @@
   - A004-FN-09
   children:
   - A004-TC-FN09-01
+  text_vi:
+    given: Có mục trong 30 ngày
+    when: Mở Thống kê
+    then: Biểu đồ 7 và 30 ngày đúng số mục theo từng mức tâm trạng
+  cr007: A004-CR-007
 - id: A004-AC-FN09-02
   type: AC
-  given: Bỏ lỡ đúng 1 ngày
-  when: Mở Hôm nay
-  then: Chuỗi giữ nguyên và hiện "1 skip day used" (RULE-02)
+  given: Exactly 1 day missed
+  when: Open Today
+  then: The streak is kept and "1 skip day used" is shown (RULE-02)
   label: PROVISIONAL
   source: P2 doc §AC
   doc: 25_acceptance-criteria
@@ -898,11 +1018,16 @@
   - A004-FN-09
   children:
   - A004-TC-FN09-02
+  text_vi:
+    given: Bỏ lỡ đúng 1 ngày
+    when: Mở Hôm nay
+    then: Chuỗi giữ nguyên và hiện "1 skip day used" (RULE-02)
+  cr007: A004-CR-007
 - id: A004-AC-FN09-03
   type: AC
-  given: Chưa có mục nào
-  when: Mở Lịch sử
-  then: Trạng thái rỗng có nút viết mục đầu, không có quảng cáo
+  given: No entries yet
+  when: Open History
+  then: The empty state has a write-your-first-entry button and no ads
   label: PROVISIONAL
   source: P2 doc §AC
   doc: 25_acceptance-criteria
@@ -910,11 +1035,16 @@
   - A004-FN-09
   children:
   - A004-TC-FN09-03
+  text_vi:
+    given: Chưa có mục nào
+    when: Mở Lịch sử
+    then: Trạng thái rỗng có nút viết mục đầu, không có quảng cáo
+  cr007: A004-CR-007
 - id: A004-AC-FN10-01
   type: AC
-  given: Khóa đang bật
-  when: Mở app hoặc quay lại sau 1 phút
-  then: Hiện màn khóa; mở bằng sinh trắc học hoặc PIN
+  given: Lock is on
+  when: Open the app, or return after 1 minute
+  then: The lock screen is shown; it unlocks with biometrics or PIN
   label: PROVISIONAL
   source: P2 doc §AC
   doc: 25_acceptance-criteria
@@ -922,11 +1052,16 @@
   - A004-FN-10
   children:
   - A004-TC-FN10-01
+  text_vi:
+    given: Khóa đang bật
+    when: Mở app hoặc quay lại sau 1 phút
+    then: Hiện màn khóa; mở bằng sinh trắc học hoặc PIN
+  cr007: A004-CR-007
 - id: A004-AC-FN10-02
   type: AC
-  given: Nhập sai PIN 5 lần
-  when: Nhập lần thứ 6
-  then: Chờ 30 giây, tăng dần; không xóa dữ liệu
+  given: Wrong PIN entered 5 times
+  when: Enter it a 6th time
+  then: A 30-second wait, increasing each time; no data is deleted
   label: PROVISIONAL
   source: P2 doc §AC
   doc: 25_acceptance-criteria
@@ -934,11 +1069,16 @@
   - A004-FN-10
   children:
   - A004-TC-FN10-02
+  text_vi:
+    given: Nhập sai PIN 5 lần
+    when: Nhập lần thứ 6
+    then: Chờ 30 giây, tăng dần; không xóa dữ liệu
+  cr007: A004-CR-007
 - id: A004-AC-FN10-03
   type: AC
-  given: Khóa đang bật
-  when: Mở danh sách app gần đây
-  then: Ảnh xem trước của app bị che (FLAG_SECURE)
+  given: Lock is on
+  when: Open the recent apps list
+  then: The app preview is hidden (FLAG_SECURE)
   label: PROVISIONAL
   source: P2 doc §AC
   doc: 25_acceptance-criteria
@@ -946,11 +1086,16 @@
   - A004-FN-10
   children:
   - A004-TC-FN10-03
+  text_vi:
+    given: Khóa đang bật
+    when: Mở danh sách app gần đây
+    then: Ảnh xem trước của app bị che (FLAG_SECURE)
+  cr007: A004-CR-007
 - id: A004-AC-FN12-01
   type: AC
-  given: Chưa mua
-  when: Mua Bỏ quảng cáo thành công
-  then: Mọi quảng cáo biến mất ngay, không cần mở lại app
+  given: Not purchased
+  when: Remove ads purchase succeeds
+  then: All ads disappear at once, without restarting the app
   label: PROVISIONAL
   source: P2 doc §AC
   doc: 25_acceptance-criteria
@@ -958,11 +1103,16 @@
   - A004-FN-12
   children:
   - A004-TC-FN12-01
+  text_vi:
+    given: Chưa mua
+    when: Mua Bỏ quảng cáo thành công
+    then: Mọi quảng cáo biến mất ngay, không cần mở lại app
+  cr007: A004-CR-007
 - id: A004-AC-FN12-02
   type: AC
-  given: Thanh toán lỗi hoặc bị hủy
-  when: Quay lại app
-  then: Không thay đổi gì, báo lỗi ngắn
+  given: Payment fails or is cancelled
+  when: Return to the app
+  then: Nothing changes and a short error is shown
   label: PROVISIONAL
   source: P2 doc §AC
   doc: 25_acceptance-criteria
@@ -970,11 +1120,16 @@
   - A004-FN-12
   children:
   - A004-TC-FN12-02
+  text_vi:
+    given: Thanh toán lỗi hoặc bị hủy
+    when: Quay lại app
+    then: Không thay đổi gì, báo lỗi ngắn
+  cr007: A004-CR-007
 - id: A004-AC-FN12-03
   type: AC
-  given: Đã mua, cài lại app
-  when: Bấm Restore purchase
-  then: Quyền Bỏ QC được khôi phục từ Play
+  given: Purchased, app reinstalled
+  when: Tap Restore purchase
+  then: The Remove ads entitlement is restored from Play
   label: PROVISIONAL
   source: P2 doc §AC
   doc: 25_acceptance-criteria
@@ -982,11 +1137,16 @@
   - A004-FN-12
   children:
   - A004-TC-FN12-03
+  text_vi:
+    given: Đã mua, cài lại app
+    when: Bấm Restore purchase
+    then: Quyền Bỏ QC được khôi phục từ Play
+  cr007: A004-CR-007
 - id: A004-AC-FN17-01
   type: AC
-  given: Có mục trong tháng
-  when: Mở Lịch
-  then: Mỗi ngày có mục được tô màu của mức tâm trạng cao nhất trong ngày
+  given: Entries exist this month
+  when: Open Calendar
+  then: Each day with entries is coloured by that day's highest mood level
   label: PROVISIONAL
   source: P2 doc §AC
   doc: 25_acceptance-criteria
@@ -994,11 +1154,16 @@
   - A004-FN-17
   children:
   - A004-TC-FN17-01
+  text_vi:
+    given: Có mục trong tháng
+    when: Mở Lịch
+    then: Mỗi ngày có mục được tô màu của mức tâm trạng cao nhất trong ngày
+  cr007: A004-CR-007
 - id: A004-AC-FN17-02
   type: AC
-  given: Ngày không có mục
-  when: Chạm vào ô
-  then: Mở trình soạn cho ngày đó (ghi bù)
+  given: A day with no entry
+  when: Tap its cell
+  then: The composer opens for that day (backfill)
   label: PROVISIONAL
   source: P2 doc §AC
   doc: 25_acceptance-criteria
@@ -1006,11 +1171,16 @@
   - A004-FN-17
   children:
   - A004-TC-FN17-02
+  text_vi:
+    given: Ngày không có mục
+    when: Chạm vào ô
+    then: Mở trình soạn cho ngày đó (ghi bù)
+  cr007: A004-CR-007
 - id: A004-AC-FN17-03
   type: AC
-  given: Người dùng mù màu
-  when: Xem Lịch
-  then: Mỗi ô có ký hiệu mức (1–5) khi bật chế độ tiếp cận
+  given: Colour-blind user
+  when: View Calendar
+  then: Each cell shows its level symbol (1–5) when the accessibility option is on
   label: PROVISIONAL
   source: P2 doc §AC
   doc: 25_acceptance-criteria
@@ -1018,11 +1188,16 @@
   - A004-FN-17
   children:
   - A004-TC-FN17-03
+  text_vi:
+    given: Người dùng mù màu
+    when: Xem Lịch
+    then: Mỗi ô có ký hiệu mức (1–5) khi bật chế độ tiếp cận
+  cr007: A004-CR-007
 - id: A004-AC-FN19-01
   type: AC
-  given: Người dùng ở EEA/UK/CH
-  when: Mở app lần đầu
-  then: Form UMP hiện trước khi khởi tạo SDK quảng cáo
+  given: User in the EEA, UK or Switzerland
+  when: First app launch
+  then: The UMP form shows before the ads SDK is initialised
   label: PROVISIONAL
   source: P2 doc §AC
   doc: 25_acceptance-criteria
@@ -1030,11 +1205,16 @@
   - A004-FN-19
   children:
   - A004-TC-FN19-01
+  text_vi:
+    given: Người dùng ở EEA/UK/CH
+    when: Mở app lần đầu
+    then: Form UMP hiện trước khi khởi tạo SDK quảng cáo
+  cr007: A004-CR-007
 - id: A004-AC-FN19-02
   type: AC
-  given: Tín hiệu tuổi hoặc tự khai < 18
-  when: Bất kỳ lần hiện quảng cáo
-  then: Chỉ quảng cáo không cá nhân hóa, nội dung tối đa PG
+  given: Age signal or self-declared age < 18
+  when: Any ad display
+  then: Only non-personalised ads, content rated PG at most
   label: PROVISIONAL
   source: P2 doc §AC
   doc: 25_acceptance-criteria
@@ -1042,11 +1222,16 @@
   - A004-FN-19
   children:
   - A004-TC-FN19-02
+  text_vi:
+    given: Tín hiệu tuổi hoặc tự khai < 18
+    when: Bất kỳ lần hiện quảng cáo
+    then: Chỉ quảng cáo không cá nhân hóa, nội dung tối đa PG
+  cr007: A004-CR-007
 - id: A004-AC-FN19-03
   type: AC
-  given: Bất kỳ
-  when: Mở Cài đặt
-  then: Có mục Privacy options mở lại form UMP
+  given: Any state
+  when: Open Settings
+  then: A Privacy options item reopens the UMP form
   label: PROVISIONAL
   source: P2 doc §AC
   doc: 25_acceptance-criteria
@@ -1054,10 +1239,15 @@
   - A004-FN-19
   children:
   - A004-TC-FN19-03
+  text_vi:
+    given: Bất kỳ
+    when: Mở Cài đặt
+    then: Có mục Privacy options mở lại form UMP
+  cr007: A004-CR-007
 - id: A004-AC-FN20-01
   type: AC
-  given: Xuất file sao lưu với mật khẩu
-  when: Nhập file đó trên máy mới
+  given: A backup file exported with a password
+  when: Import that file on a new device
   then: All entries, photos, voice notes, profile, unlocks and settings return (except consent, age, PIN; asked again)
   label: PROVISIONAL
   source: P2 doc §AC
@@ -1067,11 +1257,16 @@
   children:
   - A004-TC-FN20-01
   cr: A004-CR-002
+  text_vi:
+    given: Xuất file sao lưu với mật khẩu
+    when: Nhập file đó trên máy mới
+    then: All entries, photos, voice notes, profile, unlocks and settings return (except consent, age, PIN; asked again)
+  cr007: A004-CR-007
 - id: A004-AC-FN20-02
   type: AC
-  given: Sai mật khẩu
-  when: Nhập file
-  then: Từ chối, không ghi đè dữ liệu hiện có
+  given: Wrong password
+  when: Import the file
+  then: Refused; existing data is not overwritten
   label: PROVISIONAL
   source: P2 doc §AC
   doc: 25_acceptance-criteria
@@ -1079,10 +1274,15 @@
   - A004-FN-20
   children:
   - A004-TC-FN20-02
+  text_vi:
+    given: Sai mật khẩu
+    when: Nhập file
+    then: Từ chối, không ghi đè dữ liệu hiện có
+  cr007: A004-CR-007
 - id: A004-AC-FN20-03
   type: AC
-  given: Bất kỳ
-  when: Kiểm tra luồng mạng khi sao lưu
+  given: Any state
+  when: Inspect network traffic during backup
   then: Nothing is sent to GSS, ad or analytics partners; only the Android system backup leaves the device, end-to-end encrypted (ADR-0002)
   label: PROVISIONAL
   source: P2 doc §AC
@@ -1092,6 +1292,11 @@
   children:
   - A004-TC-FN20-03
   cr: A004-CR-004
+  text_vi:
+    given: Bất kỳ
+    when: Kiểm tra luồng mạng khi sao lưu
+    then: Nothing is sent to GSS, ad or analytics partners; only the Android system backup leaves the device, end-to-end encrypted (ADR-0002)
+  cr007: A004-CR-007
 - id: A004-AC-FN11-01
   type: AC
   given: Reminder set for 20:00 and no entry today
@@ -7911,8 +8116,8 @@
   name: Verify AC-FN01-01
   level: ST (system test)
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
-  steps: Given Đang ở Hôm nay, máy ở chế độ máy bay; When Bấm +, chọn tâm trạng, gõ 1 dòng, bấm Lưu
-  expected: Mục xuất hiện đầu Hôm nay trong ≤ 1 giây, chuỗi ngày +1, ghi sự kiện gss_core_action
+  steps: Given On Today, device in airplane mode; When Tap +, pick a mood, type one line, tap Save
+  expected: The entry appears at the top of Today within ≤ 1 s, the day streak goes +1, and event gss_core_action is logged
   automation: test/acceptance/a004_fn_01_test.dart
   doc: 53_test-viewpoints-cases
   parents:
@@ -7925,8 +8130,8 @@
   name: Verify AC-FN01-02
   level: ST (system test)
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
-  steps: Given Đang soạn, chưa chọn tâm trạng; When Bấm Lưu
-  expected: Không lưu, hàng tâm trạng rung nhẹ và hiện MSG-V-01 "Pick a mood to save."
+  steps: Given Composing, no mood picked; When Tap Save
+  expected: Nothing is saved, the mood row shakes lightly and MSG-V-01 "Pick a mood to save." is shown
   automation: test/acceptance/a004_fn_01_test.dart
   doc: 53_test-viewpoints-cases
   parents:
@@ -7939,8 +8144,8 @@
   name: Verify AC-FN01-03
   level: ST (system test)
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
-  steps: Given Mục đã lưu; When Kiểm tra file DB và log
-  expected: Nội dung được mã hóa; log và Crashlytics không chứa chữ của mục
+  steps: Given An entry is saved; When Inspect the DB file and the logs
+  expected: The content is encrypted; logs and Crashlytics contain no entry text
   automation: test/acceptance/a004_fn_01_test.dart
   doc: 53_test-viewpoints-cases
   parents:
@@ -7953,8 +8158,8 @@
   name: Verify AC-FN02-01
   level: ST (system test)
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
-  steps: Given Quyền micro đã cấp; When Hold the record button in the voice panel, then release
-  expected: Đoạn ghi gắn vào trang, hiện thời lượng, phát lại được
+  steps: Given Microphone permission granted; When Hold the record button in the voice panel, then release
+  expected: The clip is attached to the page, shows its duration and can be played back
   automation: test/acceptance/a004_fn_02_test.dart
   doc: 53_test-viewpoints-cases
   parents:
@@ -7967,8 +8172,8 @@
   name: Verify AC-FN02-02
   level: ST (system test)
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
-  steps: Given Đang ghi; When Chạm mốc 3 phút
-  expected: Tự dừng, giữ phần đã ghi, báo "3-minute limit"
+  steps: Given Recording; When The 3-minute mark is reached
+  expected: Recording stops automatically, the recorded part is kept, and "3-minute limit" is shown
   automation: test/acceptance/a004_fn_02_test.dart
   doc: 53_test-viewpoints-cases
   parents:
@@ -7981,8 +8186,8 @@
   name: Verify AC-FN02-03
   level: ST (system test)
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
-  steps: Given Quyền micro bị từ chối; When Bấm Voice
-  expected: Hiện giải thích và lối mở Cài đặt; viết chữ vẫn dùng bình thường
+  steps: Given Microphone permission denied; When Tap Voice
+  expected: An explanation and a link to system Settings are shown; text writing still works normally
   automation: test/acceptance/a004_fn_02_test.dart
   doc: 53_test-viewpoints-cases
   parents:
@@ -7995,8 +8200,8 @@
   name: Verify AC-FN03-01
   level: ST (system test)
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
-  steps: Given Quyền camera đã cấp; When Chụp một trang giấy
-  expected: Ảnh được cắt góc, làm phẳng, gắn nhãn "Scan" và ngày
+  steps: Given Camera permission granted; When Scan a paper page
+  expected: The image is cropped and flattened and tagged "Scan" with the date
   automation: test/acceptance/a004_fn_03_test.dart
   doc: 53_test-viewpoints-cases
   parents:
@@ -8009,7 +8214,7 @@
   name: Verify AC-FN03-02
   level: ST (system test)
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
-  steps: Given Không tìm thấy mép trang; When Chụp
+  steps: Given No page edge is found; When Capture
   expected: Scanner UI lets the user crop manually; the original photo is kept if no edge is found
   automation: test/acceptance/a004_fn_03_test.dart
   doc: 53_test-viewpoints-cases
@@ -8037,8 +8242,8 @@
   name: Verify AC-FN04-01
   level: ST (system test)
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
-  steps: Given Trang có khung 3 ô ảnh; When Chọn 3 ảnh
-  expected: Mỗi ảnh vào một ô, nén còn ≤ 300 KB
+  steps: Given The page has a 3-photo frame; When Pick 3 photos
+  expected: Each photo goes into one slot, compressed to ≤ 300 KB
   automation: test/acceptance/a004_fn_04_test.dart
   doc: 53_test-viewpoints-cases
   parents:
@@ -8051,8 +8256,8 @@
   name: Verify AC-FN04-02
   level: ST (system test)
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
-  steps: Given Trang đã có 6 ảnh; When Thêm ảnh thứ 7
-  expected: Từ chối và báo "Up to 6 photos per page"
+  steps: Given The page already has 6 photos; When Add a 7th photo
+  expected: Refused, with "Up to 6 photos per page"
   automation: test/acceptance/a004_fn_04_test.dart
   doc: 53_test-viewpoints-cases
   parents:
@@ -8065,8 +8270,8 @@
   name: Verify AC-FN04-03
   level: ST (system test)
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
-  steps: Given Bất kỳ; When Thêm ảnh
-  expected: Ảnh lưu trong vùng riêng của app, mã hóa, không xuất hiện trong thư viện ảnh của máy
+  steps: Given Any state; When Add a photo
+  expected: The photo is stored in the app's private storage, encrypted, and does not appear in the device gallery
   automation: test/acceptance/a004_fn_04_test.dart
   doc: 53_test-viewpoints-cases
   parents:
@@ -8079,8 +8284,8 @@
   name: Verify AC-FN05-01
   level: ST (system test)
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
-  steps: Given Chế độ Công việc; When Mở danh sách bố cục
-  expected: Thấy đủ 6 bố cục, chọn một cái được trang mới trong ≤ 1 giây
+  steps: Given Work mode; When Open the layout list
+  expected: All 6 layouts are shown; picking one opens a new page within ≤ 1 s
   automation: test/acceptance/a004_fn_05_test.dart
   doc: 53_test-viewpoints-cases
   parents:
@@ -8093,8 +8298,8 @@
   name: Verify AC-FN05-02
   level: ST (system test)
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
-  steps: Given Trang Công việc đã có nội dung; When Đổi sang bố cục khác
-  expected: Nội dung được giữ; phần không vừa đưa vào mục Notes, không mất chữ
+  steps: Given A Work page with content; When Switch to another layout
+  expected: Content is kept; anything that does not fit moves to the Notes section, no text is lost
   automation: test/acceptance/a004_fn_05_test.dart
   doc: 53_test-viewpoints-cases
   parents:
@@ -8107,8 +8312,8 @@
   name: Verify AC-FN05-03
   level: ST (system test)
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
-  steps: Given Cỡ chữ hệ thống 200%; When Mở bất kỳ bố cục nào
-  expected: Không có chữ bị cắt, vùng chạm ≥ 48 dp
+  steps: Given System font scale 200%; When Open any layout
+  expected: No text is clipped; touch targets are ≥ 48 dp
   automation: test/acceptance/a004_fn_05_test.dart
   doc: 53_test-viewpoints-cases
   parents:
@@ -8121,8 +8326,8 @@
   name: Verify AC-FN06-01
   level: ST (system test)
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
-  steps: Given Chế độ Cá nhân; When Chọn họ khung, đổi màu, thêm sticker
-  expected: Trang đổi ngay, lưu cùng mục, mở lại y nguyên
+  steps: Given Personal mode; When Pick a frame family, change the colour, add a sticker
+  expected: The page updates at once, is saved with the entry and reopens exactly the same
   automation: test/acceptance/a004_fn_06_test.dart
   doc: 53_test-viewpoints-cases
   parents:
@@ -8135,8 +8340,8 @@
   name: Verify AC-FN06-02
   level: ST (system test)
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
-  steps: Given Gói khung chưa tải, máy offline; When Chọn khung trong gói
-  expected: Báo cần mạng; 10 họ khung có sẵn vẫn dùng được
+  steps: Given Frame pack not downloaded, device offline; When Pick a frame from the pack
+  expected: A network-needed notice is shown; the 10 built-in frame families still work
   automation: test/acceptance/a004_fn_06_test.dart
   doc: 53_test-viewpoints-cases
   parents:
@@ -8149,8 +8354,8 @@
   name: Verify AC-FN06-03
   level: ST (system test)
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
-  steps: Given Bất kỳ; When Màu tâm trạng hiển thị
-  expected: Luôn kèm chữ, tương phản đạt WCAG AA
+  steps: Given Any state; When A mood colour is displayed
+  expected: It always comes with a text label and meets WCAG AA contrast
   automation: test/acceptance/a004_fn_06_test.dart
   doc: 53_test-viewpoints-cases
   parents:
@@ -8163,8 +8368,8 @@
   name: Verify AC-FN07-01
   level: ST (system test)
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
-  steps: Given Một trang đã lưu; When Bấm Export hoặc Share page
-  expected: Tạo ảnh PNG 1080 px chiều ngang và mở share sheet
+  steps: Given A saved page; When Tap Export or Share page
+  expected: A PNG 1080 px wide is created and the share sheet opens
   automation: test/acceptance/a004_fn_07_test.dart
   doc: 53_test-viewpoints-cases
   parents:
@@ -8177,8 +8382,8 @@
   name: Verify AC-FN07-02
   level: ST (system test)
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
-  steps: Given Trang có ghi âm; When Xuất ảnh
-  expected: Ảnh ghi "voice 0:32" thay cho file âm; không kèm file âm
+  steps: Given The page has a voice note; When Export as image
+  expected: The image shows "voice 0:32" in place of the audio; no audio file is attached
   automation: test/acceptance/a004_fn_07_test.dart
   doc: 53_test-viewpoints-cases
   parents:
@@ -8191,8 +8396,8 @@
   name: Verify AC-FN07-03
   level: ST (system test)
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
-  steps: Given Người dùng chưa mua Bỏ QC; When Xuất xong và quay lại
-  expected: Có thể hiện interstitial theo RULE-05; không bao giờ hiện trước khi xuất xong
+  steps: Given The user has not bought Remove ads; When Export finishes and the user returns
+  expected: An interstitial may show per RULE-05; never before the export has finished
   automation: test/acceptance/a004_fn_07_test.dart
   doc: 53_test-viewpoints-cases
   parents:
@@ -8205,8 +8410,8 @@
   name: Verify AC-FN08-01
   level: ST (system test)
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
-  steps: Given Đang mở app lần đầu; When Chọn avatar hệ thống
-  expected: Avatar hiện ở Hôm nay và trên trang Cá nhân
+  steps: Given First app launch; When Pick a system avatar
+  expected: The avatar shows on Today and on Personal pages
   automation: test/acceptance/a004_fn_08_test.dart
   doc: 53_test-viewpoints-cases
   parents:
@@ -8219,8 +8424,8 @@
   name: Verify AC-FN08-02
   level: ST (system test)
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
-  steps: Given Người dùng bỏ qua; When Bấm Skip
-  expected: Dùng avatar mặc định, sửa được trong Cài đặt
+  steps: Given The user skips; When Tap Skip
+  expected: The default avatar is used and can be changed in Settings
   automation: test/acceptance/a004_fn_08_test.dart
   doc: 53_test-viewpoints-cases
   parents:
@@ -8233,8 +8438,8 @@
   name: Verify AC-FN08-03
   level: ST (system test)
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
-  steps: Given Người dùng dùng ảnh riêng; When Chọn ảnh
-  expected: Ảnh chỉ lưu trên máy; trang Công việc xuất ra không có avatar
+  steps: Given The user uses their own photo; When Pick a photo
+  expected: The photo stays on the device only; exported Work pages carry no avatar
   automation: test/acceptance/a004_fn_08_test.dart
   doc: 53_test-viewpoints-cases
   parents:
@@ -8247,8 +8452,8 @@
   name: Verify AC-FN09-01
   level: ST (system test)
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
-  steps: Given Có mục trong 30 ngày; When Mở Thống kê
-  expected: Biểu đồ 7 và 30 ngày đúng số mục theo từng mức tâm trạng
+  steps: Given Entries exist in the last 30 days; When Open Stats
+  expected: The 7- and 30-day charts show the correct entry count per mood level
   automation: test/acceptance/a004_fn_09_test.dart
   doc: 53_test-viewpoints-cases
   parents:
@@ -8261,8 +8466,8 @@
   name: Verify AC-FN09-02
   level: ST (system test)
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
-  steps: Given Bỏ lỡ đúng 1 ngày; When Mở Hôm nay
-  expected: Chuỗi giữ nguyên và hiện "1 skip day used" (RULE-02)
+  steps: Given Exactly 1 day missed; When Open Today
+  expected: The streak is kept and "1 skip day used" is shown (RULE-02)
   automation: test/acceptance/a004_fn_09_test.dart
   doc: 53_test-viewpoints-cases
   parents:
@@ -8275,8 +8480,8 @@
   name: Verify AC-FN09-03
   level: ST (system test)
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
-  steps: Given Chưa có mục nào; When Mở Lịch sử
-  expected: Trạng thái rỗng có nút viết mục đầu, không có quảng cáo
+  steps: Given No entries yet; When Open History
+  expected: The empty state has a write-your-first-entry button and no ads
   automation: test/acceptance/a004_fn_09_test.dart
   doc: 53_test-viewpoints-cases
   parents:
@@ -8289,8 +8494,8 @@
   name: Verify AC-FN10-01
   level: ST (system test)
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
-  steps: Given Khóa đang bật; When Mở app hoặc quay lại sau 1 phút
-  expected: Hiện màn khóa; mở bằng sinh trắc học hoặc PIN
+  steps: Given Lock is on; When Open the app, or return after 1 minute
+  expected: The lock screen is shown; it unlocks with biometrics or PIN
   automation: test/acceptance/a004_fn_10_test.dart
   doc: 53_test-viewpoints-cases
   parents:
@@ -8303,8 +8508,8 @@
   name: Verify AC-FN10-02
   level: ST (system test)
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
-  steps: Given Nhập sai PIN 5 lần; When Nhập lần thứ 6
-  expected: Chờ 30 giây, tăng dần; không xóa dữ liệu
+  steps: Given Wrong PIN entered 5 times; When Enter it a 6th time
+  expected: A 30-second wait, increasing each time; no data is deleted
   automation: test/acceptance/a004_fn_10_test.dart
   doc: 53_test-viewpoints-cases
   parents:
@@ -8317,8 +8522,8 @@
   name: Verify AC-FN10-03
   level: ST (system test)
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
-  steps: Given Khóa đang bật; When Mở danh sách app gần đây
-  expected: Ảnh xem trước của app bị che (FLAG_SECURE)
+  steps: Given Lock is on; When Open the recent apps list
+  expected: The app preview is hidden (FLAG_SECURE)
   automation: test/acceptance/a004_fn_10_test.dart
   doc: 53_test-viewpoints-cases
   parents:
@@ -8331,8 +8536,8 @@
   name: Verify AC-FN12-01
   level: ST (system test)
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
-  steps: Given Chưa mua; When Mua Bỏ quảng cáo thành công
-  expected: Mọi quảng cáo biến mất ngay, không cần mở lại app
+  steps: Given Not purchased; When Remove ads purchase succeeds
+  expected: All ads disappear at once, without restarting the app
   automation: test/acceptance/a004_fn_12_test.dart
   doc: 53_test-viewpoints-cases
   parents:
@@ -8345,8 +8550,8 @@
   name: Verify AC-FN12-02
   level: ST (system test)
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
-  steps: Given Thanh toán lỗi hoặc bị hủy; When Quay lại app
-  expected: Không thay đổi gì, báo lỗi ngắn
+  steps: Given Payment fails or is cancelled; When Return to the app
+  expected: Nothing changes and a short error is shown
   automation: test/acceptance/a004_fn_12_test.dart
   doc: 53_test-viewpoints-cases
   parents:
@@ -8359,8 +8564,8 @@
   name: Verify AC-FN12-03
   level: ST (system test)
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
-  steps: Given Đã mua, cài lại app; When Bấm Restore purchase
-  expected: Quyền Bỏ QC được khôi phục từ Play
+  steps: Given Purchased, app reinstalled; When Tap Restore purchase
+  expected: The Remove ads entitlement is restored from Play
   automation: test/acceptance/a004_fn_12_test.dart
   doc: 53_test-viewpoints-cases
   parents:
@@ -8373,8 +8578,8 @@
   name: Verify AC-FN17-01
   level: ST (system test)
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
-  steps: Given Có mục trong tháng; When Mở Lịch
-  expected: Mỗi ngày có mục được tô màu của mức tâm trạng cao nhất trong ngày
+  steps: Given Entries exist this month; When Open Calendar
+  expected: Each day with entries is coloured by that day's highest mood level
   automation: test/acceptance/a004_fn_17_test.dart
   doc: 53_test-viewpoints-cases
   parents:
@@ -8387,8 +8592,8 @@
   name: Verify AC-FN17-02
   level: ST (system test)
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
-  steps: Given Ngày không có mục; When Chạm vào ô
-  expected: Mở trình soạn cho ngày đó (ghi bù)
+  steps: Given A day with no entry; When Tap its cell
+  expected: The composer opens for that day (backfill)
   automation: test/acceptance/a004_fn_17_test.dart
   doc: 53_test-viewpoints-cases
   parents:
@@ -8401,8 +8606,8 @@
   name: Verify AC-FN17-03
   level: ST (system test)
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
-  steps: Given Người dùng mù màu; When Xem Lịch
-  expected: Mỗi ô có ký hiệu mức (1–5) khi bật chế độ tiếp cận
+  steps: Given Colour-blind user; When View Calendar
+  expected: Each cell shows its level symbol (1–5) when the accessibility option is on
   automation: test/acceptance/a004_fn_17_test.dart
   doc: 53_test-viewpoints-cases
   parents:
@@ -8415,8 +8620,8 @@
   name: Verify AC-FN19-01
   level: ST (system test)
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
-  steps: Given Người dùng ở EEA/UK/CH; When Mở app lần đầu
-  expected: Form UMP hiện trước khi khởi tạo SDK quảng cáo
+  steps: Given User in the EEA, UK or Switzerland; When First app launch
+  expected: The UMP form shows before the ads SDK is initialised
   automation: test/acceptance/a004_fn_19_test.dart
   doc: 53_test-viewpoints-cases
   parents:
@@ -8429,8 +8634,8 @@
   name: Verify AC-FN19-02
   level: ST (system test)
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
-  steps: Given Tín hiệu tuổi hoặc tự khai < 18; When Bất kỳ lần hiện quảng cáo
-  expected: Chỉ quảng cáo không cá nhân hóa, nội dung tối đa PG
+  steps: Given Age signal or self-declared age < 18; When Any ad display
+  expected: Only non-personalised ads, content rated PG at most
   automation: test/acceptance/a004_fn_19_test.dart
   doc: 53_test-viewpoints-cases
   parents:
@@ -8443,8 +8648,8 @@
   name: Verify AC-FN19-03
   level: ST (system test)
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
-  steps: Given Bất kỳ; When Mở Cài đặt
-  expected: Có mục Privacy options mở lại form UMP
+  steps: Given Any state; When Open Settings
+  expected: A Privacy options item reopens the UMP form
   automation: test/acceptance/a004_fn_19_test.dart
   doc: 53_test-viewpoints-cases
   parents:
@@ -8457,7 +8662,7 @@
   name: Verify AC-FN20-01
   level: ST (system test)
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
-  steps: Given Xuất file sao lưu với mật khẩu; When Nhập file đó trên máy mới
+  steps: Given A backup file exported with a password; When Import that file on a new device
   expected: All entries, photos, voice notes, profile, unlocks and settings return (except consent, age, PIN; asked again)
   automation: test/acceptance/a004_fn_20_test.dart
   doc: 53_test-viewpoints-cases
@@ -8471,8 +8676,8 @@
   name: Verify AC-FN20-02
   level: ST (system test)
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
-  steps: Given Sai mật khẩu; When Nhập file
-  expected: Từ chối, không ghi đè dữ liệu hiện có
+  steps: Given Wrong password; When Import the file
+  expected: Refused; existing data is not overwritten
   automation: test/acceptance/a004_fn_20_test.dart
   doc: 53_test-viewpoints-cases
   parents:
@@ -8485,7 +8690,7 @@
   name: Verify AC-FN20-03
   level: ST (system test)
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
-  steps: Given Bất kỳ; When Kiểm tra luồng mạng khi sao lưu
+  steps: Given Any state; When Inspect network traffic during backup
   expected: Nothing is sent to GSS, ad or analytics partners; only the Android system backup leaves the device, end-to-end encrypted (ADR-0002)
   automation: test/acceptance/a004_fn_20_test.dart
   doc: 53_test-viewpoints-cases
@@ -8711,7 +8916,7 @@
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
   steps: Given Remove ads bought, holdout cohort, or age under 13; When History opens
   expected: No native ad requested or shown
-  automation: test/acceptance/a004_ads_test.dart
+  automation: test/acceptance/a004_ad_01_test.dart
   doc: 53_test-viewpoints-cases
   parents:
   - A004-AC-AD01-01
@@ -8725,7 +8930,7 @@
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
   steps: Given Offline or no fill; When History opens
   expected: No empty card; list renders as if no ad
-  automation: test/acceptance/a004_ads_test.dart
+  automation: test/acceptance/a004_ad_01_test.dart
   doc: 53_test-viewpoints-cases
   parents:
   - A004-AC-AD01-02
@@ -8739,7 +8944,7 @@
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
   steps: Given Native ad shown; When User looks at the card
   expected: Card carries an 'Ad' label and AdChoices icon and looks different from entry cards (RULE-06)
-  automation: test/acceptance/a004_ads_test.dart
+  automation: test/acceptance/a004_ad_01_test.dart
   doc: 53_test-viewpoints-cases
   parents:
   - A004-AC-AD01-03
@@ -8753,7 +8958,7 @@
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
   steps: Given Fewer than 3 entries; When Stats opens
   expected: No banner (the screen shows only the 'write 3 pages' hint)
-  automation: test/acceptance/a004_ads_test.dart
+  automation: test/acceptance/a004_ad_02_test.dart
   doc: 53_test-viewpoints-cases
   parents:
   - A004-AC-AD02-01
@@ -8767,7 +8972,7 @@
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
   steps: Given Offline or no fill; When Stats opens
   expected: Banner slot collapses to 0 dp
-  automation: test/acceptance/a004_ads_test.dart
+  automation: test/acceptance/a004_ad_02_test.dart
   doc: 53_test-viewpoints-cases
   parents:
   - A004-AC-AD02-02
@@ -8781,7 +8986,7 @@
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
   steps: Given Age 13-17 or no consent for personalised ads; When Banner requested
   expected: Request is non-personalised
-  automation: test/acceptance/a004_ads_test.dart
+  automation: test/acceptance/a004_ad_02_test.dart
   doc: 53_test-viewpoints-cases
   parents:
   - A004-AC-AD02-03
@@ -8795,7 +9000,7 @@
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
   steps: Given The page being shared has mood 1-2, or age under 13, or Remove ads, or holdout; When User picks a share target
   expected: No interstitial
-  automation: test/acceptance/a004_ads_test.dart
+  automation: test/acceptance/a004_ad_03_test.dart
   doc: 53_test-viewpoints-cases
   parents:
   - A004-AC-AD03-01
@@ -8809,7 +9014,7 @@
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
   steps: Given Share sheet dismissed without a target, export failed, or offline; When Back on page view
   expected: No interstitial
-  automation: test/acceptance/a004_ads_test.dart
+  automation: test/acceptance/a004_ad_03_test.dart
   doc: 53_test-viewpoints-cases
   parents:
   - A004-AC-AD03-02
@@ -8823,7 +9028,7 @@
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
   steps: Given An interstitial showed 3 minutes ago, or 3 already today; When User shares again
   expected: No interstitial
-  automation: test/acceptance/a004_ads_test.dart
+  automation: test/acceptance/a004_ad_03_test.dart
   doc: 53_test-viewpoints-cases
   parents:
   - A004-AC-AD03-03
@@ -8837,7 +9042,7 @@
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
   steps: Given Age under 13; When User opens a locked pack
   expected: Pack is free; no ad offered (RULE-11, A004-DEC-09)
-  automation: test/acceptance/a004_ads_test.dart
+  automation: test/acceptance/a004_ad_04_test.dart
   doc: 53_test-viewpoints-cases
   parents:
   - A004-AC-AD04-01
@@ -8851,7 +9056,7 @@
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
   steps: Given No fill or offline; When User taps Watch
   expected: MSG-I-04, pack stays locked
-  automation: test/acceptance/a004_ads_test.dart
+  automation: test/acceptance/a004_ad_04_test.dart
   doc: 53_test-viewpoints-cases
   parents:
   - A004-AC-AD04-02
@@ -8865,7 +9070,7 @@
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
   steps: Given User closes the ad before the reward; When Ad closes
   expected: Pack stays locked; offer stays available
-  automation: test/acceptance/a004_ads_test.dart
+  automation: test/acceptance/a004_ad_04_test.dart
   doc: 53_test-viewpoints-cases
   parents:
   - A004-AC-AD04-03

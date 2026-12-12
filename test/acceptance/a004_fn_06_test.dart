@@ -5,21 +5,21 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   group('A004-FN-06 Chế độ Cá nhân: 10 họ khung, màu, sticker', () {
     testWidgets('A004-AC-FN06-01', (tester) async {
-      // Given: Chế độ Cá nhân
-      // When:  Chọn họ khung, đổi màu, thêm sticker
-      // Then:  Trang đổi ngay, lưu cùng mục, mở lại y nguyên
+      // Given: Personal mode
+      // When:  Pick a frame family, change the colour, add a sticker
+      // Then:  The page updates at once, is saved with the entry and reopens exactly the same
       fail('Not implemented: A004-AC-FN06-01');
     });
     testWidgets('A004-AC-FN06-02', (tester) async {
-      // Given: Gói khung chưa tải, máy offline
-      // When:  Chọn khung trong gói
-      // Then:  Báo cần mạng; 10 họ khung có sẵn vẫn dùng được
+      // Given: Frame pack not downloaded, device offline
+      // When:  Pick a frame from the pack
+      // Then:  A network-needed notice is shown; the 10 built-in frame families still work
       fail('Not implemented: A004-AC-FN06-02');
     });
     testWidgets('A004-AC-FN06-03', (tester) async {
-      // Given: Bất kỳ
-      // When:  Màu tâm trạng hiển thị
-      // Then:  Luôn kèm chữ, tương phản đạt WCAG AA
+      // Given: Any state
+      // When:  A mood colour is displayed
+      // Then:  It always comes with a text label and meets WCAG AA contrast
       fail('Not implemented: A004-AC-FN06-03');
     });
   });

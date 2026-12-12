@@ -5,21 +5,21 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   group('A004-FN-05 Chế độ Công việc: 6 bố cục', () {
     testWidgets('A004-AC-FN05-01', (tester) async {
-      // Given: Chế độ Công việc
-      // When:  Mở danh sách bố cục
-      // Then:  Thấy đủ 6 bố cục, chọn một cái được trang mới trong ≤ 1 giây
+      // Given: Work mode
+      // When:  Open the layout list
+      // Then:  All 6 layouts are shown; picking one opens a new page within ≤ 1 s
       fail('Not implemented: A004-AC-FN05-01');
     });
     testWidgets('A004-AC-FN05-02', (tester) async {
-      // Given: Trang Công việc đã có nội dung
-      // When:  Đổi sang bố cục khác
-      // Then:  Nội dung được giữ; phần không vừa đưa vào mục Notes, không mất chữ
+      // Given: A Work page with content
+      // When:  Switch to another layout
+      // Then:  Content is kept; anything that does not fit moves to the Notes section, no text is lost
       fail('Not implemented: A004-AC-FN05-02');
     });
     testWidgets('A004-AC-FN05-03', (tester) async {
-      // Given: Cỡ chữ hệ thống 200%
-      // When:  Mở bất kỳ bố cục nào
-      // Then:  Không có chữ bị cắt, vùng chạm ≥ 48 dp
+      // Given: System font scale 200%
+      // When:  Open any layout
+      // Then:  No text is clipped; touch targets are ≥ 48 dp
       fail('Not implemented: A004-AC-FN05-03');
     });
   });

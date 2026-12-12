@@ -5,20 +5,20 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   group('A004-FN-20 Backup: password file (full) + Android system backup (text and moods only, Android 9+)', () {
     testWidgets('A004-AC-FN20-01', (tester) async {
-      // Given: Xuất file sao lưu với mật khẩu
-      // When:  Nhập file đó trên máy mới
+      // Given: A backup file exported with a password
+      // When:  Import that file on a new device
       // Then:  All entries, photos, voice notes, profile, unlocks and settings return (except consent, age, PIN; asked again)
       fail('Not implemented: A004-AC-FN20-01');
     });
     testWidgets('A004-AC-FN20-02', (tester) async {
-      // Given: Sai mật khẩu
-      // When:  Nhập file
-      // Then:  Từ chối, không ghi đè dữ liệu hiện có
+      // Given: Wrong password
+      // When:  Import the file
+      // Then:  Refused; existing data is not overwritten
       fail('Not implemented: A004-AC-FN20-02');
     });
     testWidgets('A004-AC-FN20-03', (tester) async {
-      // Given: Bất kỳ
-      // When:  Kiểm tra luồng mạng khi sao lưu
+      // Given: Any state
+      // When:  Inspect network traffic during backup
       // Then:  Nothing is sent to GSS, ad or analytics partners; only the Android system backup leaves the device, end-to-end encrypted (ADR-0002)
       fail('Not implemented: A004-AC-FN20-03');
     });

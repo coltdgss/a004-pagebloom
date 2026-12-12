@@ -48,8 +48,10 @@
 - id: A004-CR-007
   title: Translate the Vietnamese AC texts approved at J2 into English
   requester: AI (P5 review RV-011)
-  status: proposed
+  status: approved-applied
+  decided: A004-DEC-10
   content: "About 40 AC from P2 are in Vietnamese. Test stubs, TC steps and build prompts carry them, so English-speaking AI builders and scan_copy on test/ may misread them. Proposal: translate given/when/then word for word, no change in meaning; keep the Vietnamese text in a 'text_vi' field for audit."
   impact: "AC texts only; regenerate 25, 53, test/acceptance stubs; no FN, SCR or TBL change"
   size: S
   proposal: accept
+  applied: "2026-12-12: 41 AC translated (given/when/then), Vietnamese kept in text_vi; 25, 53, 52 and test/acceptance stubs regenerated (skill v4.11 ac_to_tests: one file per FN or AD parent, a004_ads_test.dart replaced by a004_ad_01..04)"

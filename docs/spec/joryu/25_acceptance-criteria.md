@@ -18,57 +18,57 @@
 | AC-AD04-01 | AD-04 | Age under 13 | User opens a locked pack | Pack is free; no ad offered (RULE-11, A004-DEC-09) | CONFIRMED | CR-005 |
 | AC-AD04-02 | AD-04 | No fill or offline | User taps Watch | MSG-I-04, pack stays locked | PROVISIONAL | — |
 | AC-AD04-03 | AD-04 | User closes the ad before the reward | Ad closes | Pack stays locked; offer stays available | PROVISIONAL | — |
-| AC-FN01-01 | FN-01 | Đang ở Hôm nay, máy ở chế độ máy bay | Bấm +, chọn tâm trạng, gõ 1 dòng, bấm Lưu | Mục xuất hiện đầu Hôm nay trong ≤ 1 giây, chuỗi ngày +1, ghi sự kiện gss_core_action | PROVISIONAL | — |
-| AC-FN01-02 | FN-01 | Đang soạn, chưa chọn tâm trạng | Bấm Lưu | Không lưu, hàng tâm trạng rung nhẹ và hiện MSG-V-01 "Pick a mood to save." | CONFIRMED | CR-005 |
-| AC-FN01-03 | FN-01 | Mục đã lưu | Kiểm tra file DB và log | Nội dung được mã hóa; log và Crashlytics không chứa chữ của mục | PROVISIONAL | — |
-| AC-FN02-01 | FN-02 | Quyền micro đã cấp | Hold the record button in the voice panel, then release | Đoạn ghi gắn vào trang, hiện thời lượng, phát lại được | CONFIRMED | CR-005 |
-| AC-FN02-02 | FN-02 | Đang ghi | Chạm mốc 3 phút | Tự dừng, giữ phần đã ghi, báo "3-minute limit" | PROVISIONAL | — |
-| AC-FN02-03 | FN-02 | Quyền micro bị từ chối | Bấm Voice | Hiện giải thích và lối mở Cài đặt; viết chữ vẫn dùng bình thường | PROVISIONAL | — |
-| AC-FN03-01 | FN-03 | Quyền camera đã cấp | Chụp một trang giấy | Ảnh được cắt góc, làm phẳng, gắn nhãn "Scan" và ngày | PROVISIONAL | — |
-| AC-FN03-02 | FN-03 | Không tìm thấy mép trang | Chụp | Scanner UI lets the user crop manually; the original photo is kept if no edge is found | PROVISIONAL | CR-003 |
+| AC-FN01-01 | FN-01 | On Today, device in airplane mode | Tap +, pick a mood, type one line, tap Save | The entry appears at the top of Today within ≤ 1 s, the day streak goes +1, and event gss_core_action is logged | PROVISIONAL | — |
+| AC-FN01-02 | FN-01 | Composing, no mood picked | Tap Save | Nothing is saved, the mood row shakes lightly and MSG-V-01 "Pick a mood to save." is shown | CONFIRMED | CR-005 |
+| AC-FN01-03 | FN-01 | An entry is saved | Inspect the DB file and the logs | The content is encrypted; logs and Crashlytics contain no entry text | PROVISIONAL | — |
+| AC-FN02-01 | FN-02 | Microphone permission granted | Hold the record button in the voice panel, then release | The clip is attached to the page, shows its duration and can be played back | CONFIRMED | CR-005 |
+| AC-FN02-02 | FN-02 | Recording | The 3-minute mark is reached | Recording stops automatically, the recorded part is kept, and "3-minute limit" is shown | PROVISIONAL | — |
+| AC-FN02-03 | FN-02 | Microphone permission denied | Tap Voice | An explanation and a link to system Settings are shown; text writing still works normally | PROVISIONAL | — |
+| AC-FN03-01 | FN-03 | Camera permission granted | Scan a paper page | The image is cropped and flattened and tagged "Scan" with the date | PROVISIONAL | — |
+| AC-FN03-02 | FN-03 | No page edge is found | Capture | Scanner UI lets the user crop manually; the original photo is kept if no edge is found | PROVISIONAL | CR-003 |
 | AC-FN03-03 | FN-03 | ML Kit scanner unavailable (no Play services module or unsupported device) | User taps Scan | MSG-E-04 shown and Photo opens instead; the app never requests CAMERA | PROVISIONAL | CR-003 |
-| AC-FN04-01 | FN-04 | Trang có khung 3 ô ảnh | Chọn 3 ảnh | Mỗi ảnh vào một ô, nén còn ≤ 300 KB | PROVISIONAL | — |
-| AC-FN04-02 | FN-04 | Trang đã có 6 ảnh | Thêm ảnh thứ 7 | Từ chối và báo "Up to 6 photos per page" | PROVISIONAL | — |
-| AC-FN04-03 | FN-04 | Bất kỳ | Thêm ảnh | Ảnh lưu trong vùng riêng của app, mã hóa, không xuất hiện trong thư viện ảnh của máy | PROVISIONAL | — |
-| AC-FN05-01 | FN-05 | Chế độ Công việc | Mở danh sách bố cục | Thấy đủ 6 bố cục, chọn một cái được trang mới trong ≤ 1 giây | PROVISIONAL | — |
-| AC-FN05-02 | FN-05 | Trang Công việc đã có nội dung | Đổi sang bố cục khác | Nội dung được giữ; phần không vừa đưa vào mục Notes, không mất chữ | PROVISIONAL | — |
-| AC-FN05-03 | FN-05 | Cỡ chữ hệ thống 200% | Mở bất kỳ bố cục nào | Không có chữ bị cắt, vùng chạm ≥ 48 dp | PROVISIONAL | — |
-| AC-FN06-01 | FN-06 | Chế độ Cá nhân | Chọn họ khung, đổi màu, thêm sticker | Trang đổi ngay, lưu cùng mục, mở lại y nguyên | PROVISIONAL | — |
-| AC-FN06-02 | FN-06 | Gói khung chưa tải, máy offline | Chọn khung trong gói | Báo cần mạng; 10 họ khung có sẵn vẫn dùng được | PROVISIONAL | — |
-| AC-FN06-03 | FN-06 | Bất kỳ | Màu tâm trạng hiển thị | Luôn kèm chữ, tương phản đạt WCAG AA | PROVISIONAL | — |
-| AC-FN07-01 | FN-07 | Một trang đã lưu | Bấm Export hoặc Share page | Tạo ảnh PNG 1080 px chiều ngang và mở share sheet | PROVISIONAL | — |
-| AC-FN07-02 | FN-07 | Trang có ghi âm | Xuất ảnh | Ảnh ghi "voice 0:32" thay cho file âm; không kèm file âm | PROVISIONAL | — |
-| AC-FN07-03 | FN-07 | Người dùng chưa mua Bỏ QC | Xuất xong và quay lại | Có thể hiện interstitial theo RULE-05; không bao giờ hiện trước khi xuất xong | PROVISIONAL | — |
-| AC-FN08-01 | FN-08 | Đang mở app lần đầu | Chọn avatar hệ thống | Avatar hiện ở Hôm nay và trên trang Cá nhân | PROVISIONAL | — |
-| AC-FN08-02 | FN-08 | Người dùng bỏ qua | Bấm Skip | Dùng avatar mặc định, sửa được trong Cài đặt | PROVISIONAL | — |
-| AC-FN08-03 | FN-08 | Người dùng dùng ảnh riêng | Chọn ảnh | Ảnh chỉ lưu trên máy; trang Công việc xuất ra không có avatar | PROVISIONAL | — |
-| AC-FN09-01 | FN-09 | Có mục trong 30 ngày | Mở Thống kê | Biểu đồ 7 và 30 ngày đúng số mục theo từng mức tâm trạng | PROVISIONAL | — |
-| AC-FN09-02 | FN-09 | Bỏ lỡ đúng 1 ngày | Mở Hôm nay | Chuỗi giữ nguyên và hiện "1 skip day used" (RULE-02) | PROVISIONAL | — |
-| AC-FN09-03 | FN-09 | Chưa có mục nào | Mở Lịch sử | Trạng thái rỗng có nút viết mục đầu, không có quảng cáo | PROVISIONAL | — |
-| AC-FN10-01 | FN-10 | Khóa đang bật | Mở app hoặc quay lại sau 1 phút | Hiện màn khóa; mở bằng sinh trắc học hoặc PIN | PROVISIONAL | — |
-| AC-FN10-02 | FN-10 | Nhập sai PIN 5 lần | Nhập lần thứ 6 | Chờ 30 giây, tăng dần; không xóa dữ liệu | PROVISIONAL | — |
-| AC-FN10-03 | FN-10 | Khóa đang bật | Mở danh sách app gần đây | Ảnh xem trước của app bị che (FLAG_SECURE) | PROVISIONAL | — |
+| AC-FN04-01 | FN-04 | The page has a 3-photo frame | Pick 3 photos | Each photo goes into one slot, compressed to ≤ 300 KB | PROVISIONAL | — |
+| AC-FN04-02 | FN-04 | The page already has 6 photos | Add a 7th photo | Refused, with "Up to 6 photos per page" | PROVISIONAL | — |
+| AC-FN04-03 | FN-04 | Any state | Add a photo | The photo is stored in the app's private storage, encrypted, and does not appear in the device gallery | PROVISIONAL | — |
+| AC-FN05-01 | FN-05 | Work mode | Open the layout list | All 6 layouts are shown; picking one opens a new page within ≤ 1 s | PROVISIONAL | — |
+| AC-FN05-02 | FN-05 | A Work page with content | Switch to another layout | Content is kept; anything that does not fit moves to the Notes section, no text is lost | PROVISIONAL | — |
+| AC-FN05-03 | FN-05 | System font scale 200% | Open any layout | No text is clipped; touch targets are ≥ 48 dp | PROVISIONAL | — |
+| AC-FN06-01 | FN-06 | Personal mode | Pick a frame family, change the colour, add a sticker | The page updates at once, is saved with the entry and reopens exactly the same | PROVISIONAL | — |
+| AC-FN06-02 | FN-06 | Frame pack not downloaded, device offline | Pick a frame from the pack | A network-needed notice is shown; the 10 built-in frame families still work | PROVISIONAL | — |
+| AC-FN06-03 | FN-06 | Any state | A mood colour is displayed | It always comes with a text label and meets WCAG AA contrast | PROVISIONAL | — |
+| AC-FN07-01 | FN-07 | A saved page | Tap Export or Share page | A PNG 1080 px wide is created and the share sheet opens | PROVISIONAL | — |
+| AC-FN07-02 | FN-07 | The page has a voice note | Export as image | The image shows "voice 0:32" in place of the audio; no audio file is attached | PROVISIONAL | — |
+| AC-FN07-03 | FN-07 | The user has not bought Remove ads | Export finishes and the user returns | An interstitial may show per RULE-05; never before the export has finished | PROVISIONAL | — |
+| AC-FN08-01 | FN-08 | First app launch | Pick a system avatar | The avatar shows on Today and on Personal pages | PROVISIONAL | — |
+| AC-FN08-02 | FN-08 | The user skips | Tap Skip | The default avatar is used and can be changed in Settings | PROVISIONAL | — |
+| AC-FN08-03 | FN-08 | The user uses their own photo | Pick a photo | The photo stays on the device only; exported Work pages carry no avatar | PROVISIONAL | — |
+| AC-FN09-01 | FN-09 | Entries exist in the last 30 days | Open Stats | The 7- and 30-day charts show the correct entry count per mood level | PROVISIONAL | — |
+| AC-FN09-02 | FN-09 | Exactly 1 day missed | Open Today | The streak is kept and "1 skip day used" is shown (RULE-02) | PROVISIONAL | — |
+| AC-FN09-03 | FN-09 | No entries yet | Open History | The empty state has a write-your-first-entry button and no ads | PROVISIONAL | — |
+| AC-FN10-01 | FN-10 | Lock is on | Open the app, or return after 1 minute | The lock screen is shown; it unlocks with biometrics or PIN | PROVISIONAL | — |
+| AC-FN10-02 | FN-10 | Wrong PIN entered 5 times | Enter it a 6th time | A 30-second wait, increasing each time; no data is deleted | PROVISIONAL | — |
+| AC-FN10-03 | FN-10 | Lock is on | Open the recent apps list | The app preview is hidden (FLAG_SECURE) | PROVISIONAL | — |
 | AC-FN11-01 | FN-11 | Reminder set for 20:00 and no entry today | Device clock reaches 20:00 | A local notification shows a fixed prompt ("Time for today's page") with no diary text, mood or tag | PROVISIONAL | — |
 | AC-FN11-02 | FN-11 | Notification permission denied | User turns on the reminder | Explanation plus a link to system settings; the app keeps working without reminders | PROVISIONAL | — |
 | AC-FN11-03 | FN-11 | Home-screen widget added and device locked | Widget is shown | Widget shows only the streak count and a + button, never entry text (RULE-07) | PROVISIONAL | — |
-| AC-FN12-01 | FN-12 | Chưa mua | Mua Bỏ quảng cáo thành công | Mọi quảng cáo biến mất ngay, không cần mở lại app | PROVISIONAL | — |
-| AC-FN12-02 | FN-12 | Thanh toán lỗi hoặc bị hủy | Quay lại app | Không thay đổi gì, báo lỗi ngắn | PROVISIONAL | — |
-| AC-FN12-03 | FN-12 | Đã mua, cài lại app | Bấm Restore purchase | Quyền Bỏ QC được khôi phục từ Play | PROVISIONAL | — |
+| AC-FN12-01 | FN-12 | Not purchased | Remove ads purchase succeeds | All ads disappear at once, without restarting the app | PROVISIONAL | — |
+| AC-FN12-02 | FN-12 | Payment fails or is cancelled | Return to the app | Nothing changes and a short error is shown | PROVISIONAL | — |
+| AC-FN12-03 | FN-12 | Purchased, app reinstalled | Tap Restore purchase | The Remove ads entitlement is restored from Play | PROVISIONAL | — |
 | AC-FN12-04 | FN-12 | Age group is under 13 | User opens Settings or a locked frame pack | No Remove ads row, no purchase button and SCR-15 cannot be opened (RULE-11) | PROVISIONAL | CR-004 |
 | AC-FN13-01 | FN-13 | Online, ad consent resolved, frame pack locked | User taps 'Watch an ad to unlock' and finishes the rewarded ad | Pack unlocks permanently, Entitlement saved, gss_feature_use logged | PROVISIONAL | — |
 | AC-FN13-02 | FN-13 | Offline or no fill | User taps unlock | Message 'No ad available right now', no empty ad space, pack stays locked, the 10 built-in frame families stay usable | PROVISIONAL | — |
 | AC-FN13-03 | FN-13 | User aged 13-17 or under 13 | A rewarded unlock is offered | 13-17: request is non-personalized (RULE-08). Under 13: no ad request is made and the pack is already free (RULE-11) | CONFIRMED | CR-005 |
-| AC-FN17-01 | FN-17 | Có mục trong tháng | Mở Lịch | Mỗi ngày có mục được tô màu của mức tâm trạng cao nhất trong ngày | PROVISIONAL | — |
-| AC-FN17-02 | FN-17 | Ngày không có mục | Chạm vào ô | Mở trình soạn cho ngày đó (ghi bù) | PROVISIONAL | — |
-| AC-FN17-03 | FN-17 | Người dùng mù màu | Xem Lịch | Mỗi ô có ký hiệu mức (1–5) khi bật chế độ tiếp cận | PROVISIONAL | — |
-| AC-FN19-01 | FN-19 | Người dùng ở EEA/UK/CH | Mở app lần đầu | Form UMP hiện trước khi khởi tạo SDK quảng cáo | PROVISIONAL | — |
-| AC-FN19-02 | FN-19 | Tín hiệu tuổi hoặc tự khai < 18 | Bất kỳ lần hiện quảng cáo | Chỉ quảng cáo không cá nhân hóa, nội dung tối đa PG | PROVISIONAL | — |
-| AC-FN19-03 | FN-19 | Bất kỳ | Mở Cài đặt | Có mục Privacy options mở lại form UMP | PROVISIONAL | — |
+| AC-FN17-01 | FN-17 | Entries exist this month | Open Calendar | Each day with entries is coloured by that day's highest mood level | PROVISIONAL | — |
+| AC-FN17-02 | FN-17 | A day with no entry | Tap its cell | The composer opens for that day (backfill) | PROVISIONAL | — |
+| AC-FN17-03 | FN-17 | Colour-blind user | View Calendar | Each cell shows its level symbol (1–5) when the accessibility option is on | PROVISIONAL | — |
+| AC-FN19-01 | FN-19 | User in the EEA, UK or Switzerland | First app launch | The UMP form shows before the ads SDK is initialised | PROVISIONAL | — |
+| AC-FN19-02 | FN-19 | Age signal or self-declared age < 18 | Any ad display | Only non-personalised ads, content rated PG at most | PROVISIONAL | — |
+| AC-FN19-03 | FN-19 | Any state | Open Settings | A Privacy options item reopens the UMP form | PROVISIONAL | — |
 | AC-FN19-04 | FN-19 | No age signal from the store | First app open | Ask birth year with a neutral question and place the user in 1 of 4 age groups | PROVISIONAL | — |
 | AC-FN19-05 | FN-19 | User in the US or device sends GPC | Open Privacy options | 'Do not sell or share my info' button shown and ads switch to non-personalized | PROVISIONAL | — |
-| AC-FN20-01 | FN-20 | Xuất file sao lưu với mật khẩu | Nhập file đó trên máy mới | All entries, photos, voice notes, profile, unlocks and settings return (except consent, age, PIN; asked again) | PROVISIONAL | CR-002 |
-| AC-FN20-02 | FN-20 | Sai mật khẩu | Nhập file | Từ chối, không ghi đè dữ liệu hiện có | PROVISIONAL | — |
-| AC-FN20-03 | FN-20 | Bất kỳ | Kiểm tra luồng mạng khi sao lưu | Nothing is sent to GSS, ad or analytics partners; only the Android system backup leaves the device, end-to-end encrypted (ADR-0002) | PROVISIONAL | CR-004 |
+| AC-FN20-01 | FN-20 | A backup file exported with a password | Import that file on a new device | All entries, photos, voice notes, profile, unlocks and settings return (except consent, age, PIN; asked again) | PROVISIONAL | CR-002 |
+| AC-FN20-02 | FN-20 | Wrong password | Import the file | Refused; existing data is not overwritten | PROVISIONAL | — |
+| AC-FN20-03 | FN-20 | Any state | Inspect network traffic during backup | Nothing is sent to GSS, ad or analytics partners; only the Android system backup leaves the device, end-to-end encrypted (ADR-0002) | PROVISIONAL | CR-004 |
 | AC-FN20-04 | FN-20 | Any data exists | User taps Delete all data, confirms MSG-W-07 and types DELETE | All pages, media, settings, keys and purchases cache are erased; app restarts at SCR-02; a wrong typed word keeps the button disabled | CONFIRMED | CR-006 |
 | AC-FN20-05 | FN-20 | Any pages exist | User taps Export as text and confirms MSG-W-06 | A plain .txt file with dates, moods and text is offered to the share sheet; no media; nothing is uploaded by the app | CONFIRMED | CR-006 |
 | AC-FN21-01 | FN-21 | New install assigned to the ad-free holdout cohort | User uses the app for 7 days | No ad is requested; cohort flag (not user content) is attached to gss_* events so D1 can be compared | PROVISIONAL | — |

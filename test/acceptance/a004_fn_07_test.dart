@@ -5,21 +5,21 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   group('A004-FN-07 Xuất hoặc chia sẻ trang thành ảnh', () {
     testWidgets('A004-AC-FN07-01', (tester) async {
-      // Given: Một trang đã lưu
-      // When:  Bấm Export hoặc Share page
-      // Then:  Tạo ảnh PNG 1080 px chiều ngang và mở share sheet
+      // Given: A saved page
+      // When:  Tap Export or Share page
+      // Then:  A PNG 1080 px wide is created and the share sheet opens
       fail('Not implemented: A004-AC-FN07-01');
     });
     testWidgets('A004-AC-FN07-02', (tester) async {
-      // Given: Trang có ghi âm
-      // When:  Xuất ảnh
-      // Then:  Ảnh ghi "voice 0:32" thay cho file âm; không kèm file âm
+      // Given: The page has a voice note
+      // When:  Export as image
+      // Then:  The image shows "voice 0:32" in place of the audio; no audio file is attached
       fail('Not implemented: A004-AC-FN07-02');
     });
     testWidgets('A004-AC-FN07-03', (tester) async {
-      // Given: Người dùng chưa mua Bỏ QC
-      // When:  Xuất xong và quay lại
-      // Then:  Có thể hiện interstitial theo RULE-05; không bao giờ hiện trước khi xuất xong
+      // Given: The user has not bought Remove ads
+      // When:  Export finishes and the user returns
+      // Then:  An interstitial may show per RULE-05; never before the export has finished
       fail('Not implemented: A004-AC-FN07-03');
     });
   });

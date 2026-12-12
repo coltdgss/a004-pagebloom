@@ -5,21 +5,21 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   group('A004-FN-02 Ghi âm gắn vào trang, tối đa 3 phút', () {
     testWidgets('A004-AC-FN02-01', (tester) async {
-      // Given: Quyền micro đã cấp
+      // Given: Microphone permission granted
       // When:  Hold the record button in the voice panel, then release
-      // Then:  Đoạn ghi gắn vào trang, hiện thời lượng, phát lại được
+      // Then:  The clip is attached to the page, shows its duration and can be played back
       fail('Not implemented: A004-AC-FN02-01');
     });
     testWidgets('A004-AC-FN02-02', (tester) async {
-      // Given: Đang ghi
-      // When:  Chạm mốc 3 phút
-      // Then:  Tự dừng, giữ phần đã ghi, báo "3-minute limit"
+      // Given: Recording
+      // When:  The 3-minute mark is reached
+      // Then:  Recording stops automatically, the recorded part is kept, and "3-minute limit" is shown
       fail('Not implemented: A004-AC-FN02-02');
     });
     testWidgets('A004-AC-FN02-03', (tester) async {
-      // Given: Quyền micro bị từ chối
-      // When:  Bấm Voice
-      // Then:  Hiện giải thích và lối mở Cài đặt; viết chữ vẫn dùng bình thường
+      // Given: Microphone permission denied
+      // When:  Tap Voice
+      // Then:  An explanation and a link to system Settings are shown; text writing still works normally
       fail('Not implemented: A004-AC-FN02-03');
     });
   });

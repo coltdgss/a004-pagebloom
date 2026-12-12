@@ -5,21 +5,21 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   group('A004-FN-08 Hồ sơ: tên, avatar riêng hoặc của hệ thống', () {
     testWidgets('A004-AC-FN08-01', (tester) async {
-      // Given: Đang mở app lần đầu
-      // When:  Chọn avatar hệ thống
-      // Then:  Avatar hiện ở Hôm nay và trên trang Cá nhân
+      // Given: First app launch
+      // When:  Pick a system avatar
+      // Then:  The avatar shows on Today and on Personal pages
       fail('Not implemented: A004-AC-FN08-01');
     });
     testWidgets('A004-AC-FN08-02', (tester) async {
-      // Given: Người dùng bỏ qua
-      // When:  Bấm Skip
-      // Then:  Dùng avatar mặc định, sửa được trong Cài đặt
+      // Given: The user skips
+      // When:  Tap Skip
+      // Then:  The default avatar is used and can be changed in Settings
       fail('Not implemented: A004-AC-FN08-02');
     });
     testWidgets('A004-AC-FN08-03', (tester) async {
-      // Given: Người dùng dùng ảnh riêng
-      // When:  Chọn ảnh
-      // Then:  Ảnh chỉ lưu trên máy; trang Công việc xuất ra không có avatar
+      // Given: The user uses their own photo
+      // When:  Pick a photo
+      // Then:  The photo stays on the device only; exported Work pages carry no avatar
       fail('Not implemented: A004-AC-FN08-03');
     });
   });

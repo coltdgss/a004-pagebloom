@@ -5,14 +5,14 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   group('A004-FN-03 Chụp hoặc scan trang giấy thành ảnh', () {
     testWidgets('A004-AC-FN03-01', (tester) async {
-      // Given: Quyền camera đã cấp
-      // When:  Chụp một trang giấy
-      // Then:  Ảnh được cắt góc, làm phẳng, gắn nhãn "Scan" và ngày
+      // Given: Camera permission granted
+      // When:  Scan a paper page
+      // Then:  The image is cropped and flattened and tagged "Scan" with the date
       fail('Not implemented: A004-AC-FN03-01');
     });
     testWidgets('A004-AC-FN03-02', (tester) async {
-      // Given: Không tìm thấy mép trang
-      // When:  Chụp
+      // Given: No page edge is found
+      // When:  Capture
       // Then:  Scanner UI lets the user crop manually; the original photo is kept if no edge is found
       fail('Not implemented: A004-AC-FN03-02');
     });

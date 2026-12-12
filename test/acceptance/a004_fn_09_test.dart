@@ -5,21 +5,21 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   group('A004-FN-09 Hôm nay, Lịch sử, chuỗi ngày, Thống kê 7/30 ngày', () {
     testWidgets('A004-AC-FN09-01', (tester) async {
-      // Given: Có mục trong 30 ngày
-      // When:  Mở Thống kê
-      // Then:  Biểu đồ 7 và 30 ngày đúng số mục theo từng mức tâm trạng
+      // Given: Entries exist in the last 30 days
+      // When:  Open Stats
+      // Then:  The 7- and 30-day charts show the correct entry count per mood level
       fail('Not implemented: A004-AC-FN09-01');
     });
     testWidgets('A004-AC-FN09-02', (tester) async {
-      // Given: Bỏ lỡ đúng 1 ngày
-      // When:  Mở Hôm nay
-      // Then:  Chuỗi giữ nguyên và hiện "1 skip day used" (RULE-02)
+      // Given: Exactly 1 day missed
+      // When:  Open Today
+      // Then:  The streak is kept and "1 skip day used" is shown (RULE-02)
       fail('Not implemented: A004-AC-FN09-02');
     });
     testWidgets('A004-AC-FN09-03', (tester) async {
-      // Given: Chưa có mục nào
-      // When:  Mở Lịch sử
-      // Then:  Trạng thái rỗng có nút viết mục đầu, không có quảng cáo
+      // Given: No entries yet
+      // When:  Open History
+      // Then:  The empty state has a write-your-first-entry button and no ads
       fail('Not implemented: A004-AC-FN09-03');
     });
   });
