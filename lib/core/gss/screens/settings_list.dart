@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 import 'package:material_ui/material_ui.dart';
 
 /// STD-SCR-04@1 Settings building blocks: titled groups of rows at least 56 dp tall.

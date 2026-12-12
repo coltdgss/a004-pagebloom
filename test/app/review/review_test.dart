@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 // A004-T-027: STD-SCR-09 rating rules (RatingService) and the SCR-21 trigger.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pagebloom/core/gss/rating.dart';

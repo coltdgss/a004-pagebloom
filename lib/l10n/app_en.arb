@@ -1049,5 +1049,35 @@
   "@backupDeleteWord": {
     "description": "The word the user types to confirm Delete all (SCR-17 §6); new key, CR-009; must match the word in backup.typeDelete",
     "x-spec-key": "backup.deleteWord"
+  },
+  "legalFromCompany": "from G-SS CO.,LTD",
+  "@legalFromCompany": {
+    "description": "SCR-18 ITEM-SCR18-03 company block, first line (new key, CR-012)",
+    "x-spec-key": "legal.fromCompany"
+  },
+  "legalCopyright": "© 2026 G-SS CO.,LTD | Labs",
+  "@legalCopyright": {
+    "description": "SCR-18 ITEM-SCR18-03 copyright line; the only © in the app (new key, CR-012)",
+    "x-spec-key": "legal.copyright"
+  },
+  "legalMoreApps": "More apps from G-SS",
+  "@legalMoreApps": {
+    "description": "SCR-18 ITEM-SCR18-04 row; hidden until the developer page URL exists (new key, CR-012)",
+    "x-spec-key": "legal.moreApps"
+  },
+  "pageAppMark": "Add small app mark",
+  "@pageAppMark": {
+    "description": "SCR-09 ITEM-SCR09-07 switch, default off (new key, CR-012; built in T-014)",
+    "x-spec-key": "page.appMark"
+  },
+  "settingsImageDetails": "Add app name to image details",
+  "@settingsImageDetails": {
+    "description": "SCR-13 ITEM-SCR13-12 switch, default on (new key, CR-012; built in T-014)",
+    "x-spec-key": "settings.imageDetails"
+  },
+  "settingsImageDetailsSub": "Only the app name and version. Never your words or location.",
+  "@settingsImageDetailsSub": {
+    "description": "SCR-13 ITEM-SCR13-12 subtitle (new key, CR-012)",
+    "x-spec-key": "settings.imageDetailsSub"
   }
 }

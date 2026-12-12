@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# © 2026 G-SS CO.,LTD
 """A004-T-001 copy guard for Dart code (NFR-ENV-03, CLAUDE.md "App text goes through ARB files").
 
 Fails (exit 1) when lib/ Dart code has:

@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 package com.gsslabs.pagebloom
 
 import android.app.AlarmManager

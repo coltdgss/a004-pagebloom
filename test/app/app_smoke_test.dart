@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 // A004-T-001 app scaffold tests (TC-NFR-ENV-01, TC-NFR-ENV-03 automated part).
 import 'dart:convert';
 import 'dart:io';

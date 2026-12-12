@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 import 'package:image_picker/image_picker.dart';
 
 /// Where an own photo comes from. Android uses the system Photo Picker, so the app asks

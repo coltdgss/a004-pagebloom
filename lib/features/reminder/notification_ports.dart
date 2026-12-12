@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:permission_handler/permission_handler.dart';

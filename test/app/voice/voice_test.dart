@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 // A004-T-012: SCR-08 Voice recorder states, voice chips, screenshots.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';

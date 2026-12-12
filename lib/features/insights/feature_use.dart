@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 import '../../core/gss/analytics.dart';
 import '../../data/repos/settings_repository.dart';
 

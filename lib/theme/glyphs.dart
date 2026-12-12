@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 import 'package:material_ui/material_ui.dart';
 
 /// GSS Glyphs used by Pagebloom so far (UI-1.1: own icon set on a 24 grid, 1.75 stroke,

@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 import 'dart:io';
 
 import 'package:path_provider/path_provider.dart';

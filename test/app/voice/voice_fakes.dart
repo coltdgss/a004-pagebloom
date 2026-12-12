@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 import 'dart:async';
 
 import 'package:pagebloom/features/voice/voice_ports.dart';

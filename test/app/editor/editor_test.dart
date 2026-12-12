@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 // A004-T-009: SCR-06 Editor rules, states and screenshots.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';

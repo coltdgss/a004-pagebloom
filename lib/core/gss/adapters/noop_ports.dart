@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 import '../ports.dart';
 
 /// Used until the Owner creates the Firebase project (gss-app.yaml firebase.*:

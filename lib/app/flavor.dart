@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 import 'package:flutter/services.dart' show appFlavor;
 
 /// Build flavor (A004-T-001). Set by `flutter run --flavor dev|prod`.

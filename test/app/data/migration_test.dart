@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 // A004-T-003 TC-NFR-MIG-01 harness: the live schema matches the exported schema dumps in
 // drift_schemas/. Each new schemaVersion adds a dump and tests from N-1 and N-2 here.
 import 'package:drift/drift.dart';

@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 // A004-T-023: SCR-17 states, dialogs and screenshots.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';

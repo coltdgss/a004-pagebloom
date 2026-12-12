@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 // A004-T-023: SVC-11 backup file, text export, delete all (FN-20).
 import 'dart:convert';
 import 'dart:io';

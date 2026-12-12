@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 import '../db/app_database.dart';
 
 /// REPO-SETTINGS-R / REPO-SETTINGS-W over TBL-07 (key/value).

@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 import 'dart:async';
 
 import 'package:home_widget/home_widget.dart';

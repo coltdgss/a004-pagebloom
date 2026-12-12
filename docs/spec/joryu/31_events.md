@@ -70,6 +70,7 @@ All events are local (no BFF: no server, ADR-0001).
 | EVT-SCR17-04 | Export as text | Tap Export as text, confirm MSG-W-06 | SVC-11 | MSG-W-06 | share sheet | FN20-05 |
 | EVT-SCR17-05 | Delete all data | Tap Delete all data, confirm MSG-W-07 + type DELETE | SVC-11 | MSG-W-07 | SCR-02 (fresh start) | FN20-04 |
 | EVT-SCR18-01 | Open legal text | Tap a legal row | — | — | text view | — |
+| EVT-SCR18-02 | Open the store developer page | Tap More apps from G-SS | — | — | store app (or browser) at the developer page | FN19-06 |
 | EVT-SCR19-01 | Restore page | Tap Restore | SVC-02 | — | — | TR-02 |
 | EVT-SCR19-02 | Delete now | Tap Delete now + confirm | SVC-02 | MSG-W-05 | — | TR-03 |
 | EVT-SCR20-01 | Allow notifications | Tap Allow | SVC-08 | — | system prompt | FN11-01 |

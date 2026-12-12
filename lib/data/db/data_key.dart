@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 import 'dart:convert';
 import 'dart:math';
 

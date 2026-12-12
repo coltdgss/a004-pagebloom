@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 import '../../data/db/app_database.dart';
 import '../insights/streak.dart';
 

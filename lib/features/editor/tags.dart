@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 /// #tag parsing for SCR-06 (ITEM-SCR06-07): tags come from #words in the text,
 /// at most [maxTags] per page, kept in first-seen order, compared case-insensitively.
 library;

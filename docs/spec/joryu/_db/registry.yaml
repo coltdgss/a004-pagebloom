@@ -216,6 +216,9 @@
   - A004-IF-SHARE
   - A004-SCR-09
   - A004-T-014
+  - A004-RULE-12
+  - A004-AC-FN07-04
+  - A004-AC-FN07-05
 - id: A004-FN-08
   type: FN
   name: 'Hồ sơ: tên, avatar riêng hoặc của hệ thống'
@@ -443,6 +446,7 @@
   - A004-T-002
   - A004-T-005
   - A004-T-020
+  - A004-AC-FN19-06
 - id: A004-FN-20
   type: FN
   name: 'Backup: password file (full) + Android system backup (text and moods only, Android 9+)'
@@ -2111,6 +2115,7 @@
   - A004-ITEM-SCR09-03
   - A004-ITEM-SCR09-04
   - A004-ITEM-SCR09-05
+  - A004-ITEM-SCR09-07
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -2242,6 +2247,7 @@
   - A004-ITEM-SCR13-09
   - A004-ITEM-SCR13-10
   - A004-ITEM-SCR13-11
+  - A004-ITEM-SCR13-12
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -2355,6 +2361,9 @@
   - A004-EVT-SCR18-01
   - A004-ITEM-SCR18-01
   - A004-ITEM-SCR18-02
+  - A004-ITEM-SCR18-03
+  - A004-EVT-SCR18-02
+  - A004-ITEM-SCR18-04
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -10172,3 +10181,224 @@
   - A004-T-024
   - A004-T-025
   - A004-T-026
+- id: A004-ITEM-SCR18-03
+  type: ITEM
+  name: Company block
+  control: logo 24 dp + 2 text lines
+  required: —
+  format: GSS mark (colour; mono-white in dark) + "from G-SS CO.,LTD" + "© 2026 G-SS CO.,LTD | Labs"
+  default: —
+  source_data: bundled asset + ARB
+  editable: 'no'
+  parent_fn: FN-19
+  doc: 40_screen-specs/SCR-18
+  rationale:
+    W1: Say who publishes the app (endorsement, copyright notice)
+    W3: All users
+    W6: Bottom of Legal and about, above Version
+    W8: Only place for the company mark and © in the app (BRM-07); never in icon or splash
+    W10: No publisher or copyright notice inside the app
+    H5: AC FN19-06
+    W2: logo + 2 lines
+    H1: 'no'
+  parents:
+  - A004-SCR-18
+  children: []
+  label: CONFIRMED
+  source: CR-012 2026-12-12 (BRM-03/04/06/07/08, A004-DEC-12)
+  cr: A004-CR-012
+- id: A004-ITEM-SCR18-04
+  type: ITEM
+  name: More apps from G-SS row
+  control: row 48 dp
+  required: —
+  format: '"More apps from G-SS"; opens the store developer page in the store app or browser'
+  default: hidden until the developer page URL exists
+  source_data: app config (Owner developer account)
+  editable: EVT-SCR18-02
+  parent_fn: FN-19
+  doc: 40_screen-specs/SCR-18
+  rationale:
+    W1: Let users find the other GSS apps (BRM-08)
+    W3: Curious users
+    W6: Legal and about list
+    W8: Store page link, no SDK, no tracking
+    W10: Store cross-discovery relies only on the store
+    H5: AC FN19-06
+    W2: row
+    H1: tap
+  parents:
+  - A004-SCR-18
+  children: []
+  label: CONFIRMED
+  source: CR-012 2026-12-12 (BRM-03/04/06/07/08, A004-DEC-12)
+  cr: A004-CR-012
+- id: A004-ITEM-SCR09-07
+  type: ITEM
+  name: Small app mark switch
+  control: switch row 48 dp
+  required: —
+  format: '"Add small app mark"'
+  default: off; remembers the last choice (TBL-07 export.app_mark)
+  source_data: TBL-07
+  editable: 'yes'
+  parent_fn: FN-07
+  doc: 40_screen-specs/SCR-09
+  rationale:
+    W1: Let the user choose to credit the app on a shared image (BRM-03)
+    W3: Users who share pages
+    W6: Above the bottom bar, before Share
+    W8: Opt-in switch in the export area; default off because the content is the user's
+    W10: Either no credit option or a forced mark on user content
+    H5: AC FN07-04
+    W2: switch
+    H1: toggle
+  parents:
+  - A004-SCR-09
+  children: []
+  label: CONFIRMED
+  source: CR-012 2026-12-12 (BRM-03/04/06/07/08, A004-DEC-12)
+  cr: A004-CR-012
+- id: A004-ITEM-SCR13-12
+  type: ITEM
+  name: Image details switch
+  control: switch row 48 dp
+  required: —
+  format: '"Add app name to image details"; subtitle "Only the app name and version. Never your words or location."'
+  default: 'on'
+  source_data: TBL-07 export.metadata
+  editable: 'yes'
+  parent_fn: FN-07
+  doc: 40_screen-specs/SCR-13
+  rationale:
+    W1: Control the tool-provenance metadata in exported images (BRM-04)
+    W3: Privacy-minded users
+    W6: Privacy group
+    W8: Switch with plain subtitle saying exactly what is written
+    W10: Users cannot turn off hidden file details
+    H5: AC FN07-05
+    W2: switch
+    H1: toggle
+  parents:
+  - A004-SCR-13
+  children: []
+  label: CONFIRMED
+  source: CR-012 2026-12-12 (BRM-03/04/06/07/08, A004-DEC-12)
+  cr: A004-CR-012
+- id: A004-RULE-12
+  type: RULE
+  name: 'Exported images: no visible mark unless the user turns on the small app mark (app glyph + "Pagebloom", bottom right, 3% of the short side, clamped 16-48 px, 70% opacity, inset 2.5%). Metadata holds tool provenance only (EXIF Software "Pagebloom <version>", XMP CreatorTool "Pagebloom by G-SS CO.,LTD"); no rights claim, no GPS, no name, no diary text'
+  why: 'BRM-03/04: the content belongs to the user; RULE-07'
+  label: CONFIRMED
+  source: CR-012 2026-12-12 (BRM-03/04/06/07/08, A004-DEC-12)
+  doc: 23_business-rules
+  parents:
+  - A004-FN-07
+  children: []
+  cr: A004-CR-012
+  decided: A004-DEC-12
+- id: A004-AC-FN07-04
+  type: AC
+  given: A saved page and the small app mark switch is off (default)
+  when: Export as image
+  then: The PNG has no visible mark. With the switch on, the PNG shows only the app glyph and "Pagebloom" in the bottom-right corner at 3% of the short side; no ©, no company name; the choice is remembered
+  label: CONFIRMED
+  source: CR-012 2026-12-12 (BRM-03/04/06/07/08, A004-DEC-12)
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-07
+  children:
+  - A004-TC-FN07-04
+  cr: A004-CR-012
+- id: A004-TC-FN07-04
+  type: TC
+  name: Verify AC-FN07-04
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given A saved page and the small app mark switch is off (default); When Export as image
+  expected: The PNG has no visible mark. With the switch on, the PNG shows only the app glyph and "Pagebloom" in the bottom-right corner at 3% of the short side; no ©, no company name; the choice is remembered
+  automation: test/acceptance/a004_fn_07_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN07-04
+  children: []
+  label: CONFIRMED
+  source: CR-012 2026-12-12 (BRM-03/04/06/07/08, A004-DEC-12)
+- id: A004-AC-FN07-05
+  type: AC
+  given: Image details is on (default) and the page has a photo with GPS
+  when: Export as image
+  then: The PNG metadata holds only Software "Pagebloom <version>" and CreatorTool "Pagebloom by G-SS CO.,LTD"; no GPS, no title, caption or diary text. With Image details off, none of these fields are written
+  label: CONFIRMED
+  source: CR-012 2026-12-12 (BRM-03/04/06/07/08, A004-DEC-12)
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-07
+  children:
+  - A004-TC-FN07-05
+  cr: A004-CR-012
+- id: A004-TC-FN07-05
+  type: TC
+  name: Verify AC-FN07-05
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Image details is on (default) and the page has a photo with GPS; When Export as image
+  expected: The PNG metadata holds only Software "Pagebloom <version>" and CreatorTool "Pagebloom by G-SS CO.,LTD"; no GPS, no title, caption or diary text. With Image details off, none of these fields are written
+  automation: test/acceptance/a004_fn_07_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN07-05
+  children: []
+  label: CONFIRMED
+  source: CR-012 2026-12-12 (BRM-03/04/06/07/08, A004-DEC-12)
+- id: A004-AC-FN19-06
+  type: AC
+  given: Any user
+  when: Open Legal and about
+  then: The company block shows the GSS mark (mono-white in dark mode) with "from G-SS CO.,LTD" and "© 2026 G-SS CO.,LTD | Labs"; no other screen shows the company mark or ©; "More apps from G-SS" shows only when the developer page URL is set
+  label: CONFIRMED
+  source: CR-012 2026-12-12 (BRM-03/04/06/07/08, A004-DEC-12)
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-19
+  children:
+  - A004-TC-FN19-06
+  cr: A004-CR-012
+- id: A004-TC-FN19-06
+  type: TC
+  name: Verify AC-FN19-06
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: Given Any user; When Open Legal and about
+  expected: The company block shows the GSS mark (mono-white in dark mode) with "from G-SS CO.,LTD" and "© 2026 G-SS CO.,LTD | Labs"; no other screen shows the company mark or ©; "More apps from G-SS" shows only when the developer page URL is set
+  automation: test/acceptance/a004_fn_19_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN19-06
+  children: []
+  label: CONFIRMED
+  source: CR-012 2026-12-12 (BRM-03/04/06/07/08, A004-DEC-12)
+- id: A004-EVT-SCR18-02
+  type: EVT
+  name: Open the store developer page
+  trigger: Tap More apps from G-SS
+  svc: —
+  msg: ''
+  next: store app (or browser) at the developer page
+  local_only: false
+  doc: 31_events
+  source: CR-012 2026-12-12
+  rationale:
+    W1: Find other GSS apps
+    W2: Open developer page
+    W3: Users on SCR-18
+    W6: Tap the row
+    W8: External store link, no SDK
+    W10: No cross-discovery
+    H1: url_launcher external app; next store
+    H5: AC FN19-06
+  parents:
+  - A004-SCR-18
+  children: []
+  label: CONFIRMED
+  cr: A004-CR-012

@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 /// GIC event catalogue (events.yaml, master in coltdgss/gss-core): names and parameter types.
 /// test/app/gss_events_catalogue_test.dart keeps this in step with events.yaml.
 /// Types: 'str' (a short code, never user text), 'int', 'bool'.

@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 // A004-T-002 unit tests: lib/core/gss (SVC-12, SVC-13, RULE-08, RULE-11, ADR-0003).
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pagebloom/core/gss/age.dart';

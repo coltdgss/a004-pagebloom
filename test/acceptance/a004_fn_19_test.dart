@@ -11,6 +11,7 @@ import 'package:pagebloom/core/gss/age.dart';
 import 'package:pagebloom/core/gss/analytics.dart';
 import 'package:pagebloom/core/gss/ports.dart';
 import 'package:pagebloom/core/gss/privacy_service.dart';
+import 'package:pagebloom/core/gss/screens/legal_screen.dart';
 
 import 'package:pagebloom/features/settings/settings_screen.dart';
 
@@ -157,6 +158,49 @@ void main() {
       await g.privacy.start();
       expect(g.privacy.decision.personalisedAds, isFalse);
       await h.finish(tester);
+    });
+    testWidgets('A004-AC-FN19-06', (tester) async {
+      // Given: Any user
+      // When:  Open Legal and about
+      // Then:  The company block shows the GSS mark (mono-white in dark mode) with
+      //        "from G-SS CO.,LTD" and "© 2026 G-SS CO.,LTD | Labs"; no other screen
+      //        shows the company mark or ©; "More apps from G-SS" shows only when the
+      //        developer page URL is set
+      // Implemented in A004-CR-012 (BRM-07/08).
+      final h = SettingsHarness();
+      addTearDown(h.db.close);
+      await h.pumpSettings(tester);
+      // Settings itself carries no company mark or ©.
+      expect(find.textContaining('©'), findsNothing);
+      expect(find.textContaining('G-SS'), findsNothing);
+      await tester.scrollUntilVisible(find.byKey(SettingsScreen.legalKey), 100);
+      await tester.tap(find.byKey(SettingsScreen.legalKey));
+      await tester.pumpAndSettle();
+      expect(find.byKey(GssLegalScreen.publisherKey), findsOneWidget);
+      expect(find.text('from G-SS CO.,LTD'), findsOneWidget);
+      expect(find.text('© 2026 G-SS CO.,LTD | Labs'), findsOneWidget);
+      final img = tester.widget<Image>(
+        find.descendant(
+          of: find.byKey(GssLegalScreen.publisherKey),
+          matching: find.byType(Image),
+        ),
+      );
+      expect((img.image as AssetImage).assetName, GssPublisher.colourAsset);
+      // No developer page yet: the row is hidden.
+      expect(find.byKey(GssLegalScreen.moreAppsKey), findsNothing);
+      await h.finish(tester);
+
+      // With a developer page the row shows and opens it.
+      var opened = 0;
+      final g = SettingsHarness();
+      addTearDown(g.db.close);
+      await g.pumpSettings(tester, onMoreApps: () => opened++);
+      await tester.scrollUntilVisible(find.byKey(SettingsScreen.legalKey), 100);
+      await tester.tap(find.byKey(SettingsScreen.legalKey));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(GssLegalScreen.moreAppsKey));
+      expect(opened, 1);
+      await g.finish(tester);
     });
   });
 }

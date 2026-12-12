@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 // A004-T-003: encrypted DB and entry repositories (NFR-SEC-02, TBL-01..08, BAT-02).
 import 'dart:io';
 

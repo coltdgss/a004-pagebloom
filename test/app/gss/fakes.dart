@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 import 'package:pagebloom/core/gss/consent.dart';
 import 'package:pagebloom/core/gss/ports.dart';
 

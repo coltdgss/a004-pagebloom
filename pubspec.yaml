@@ -50,6 +50,8 @@ flutter:
   generate: true
   # GSS Glyphs replace Material Icons in release builds (UI framework UI-1.1), so the font is not bundled.
   uses-material-design: false
+  assets:
+    - assets/brand/   # GSS company mark for Legal and about only (CR-012, BRM-07)
   fonts:
     - family: PlusJakartaSans   # OFL 1.1, see ASSETS.md
       fonts:

@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 // A004-T-021: FN-11 daily reminder (SVC-08, BAT-03) and SCR-20 pre-prompt.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';

@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 /// Consent state as the app knows it (IF-UMP). Built by a ConsentPort adapter.
 class ConsentSnapshot {
   const ConsentSnapshot({

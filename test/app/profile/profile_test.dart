@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 // A004-T-006: SCR-04 Welcome and SCR-14 Profile, service rules and screenshots.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';

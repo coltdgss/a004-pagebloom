@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 import 'package:material_ui/material_ui.dart';
 
 /// STD-SCR-02@1 Age check: a neutral birth-year wheel. No year is pre-selected (the
