@@ -192,8 +192,8 @@ Future<void> _seed(AppDatabase db) async {
       PageBlock(
         id: id(),
         kind: BlockKind.heading,
-        text: 'Launch sync',
-      ), // copy-ok: sample page content
+        text: 'Launch sync', // copy-ok: sample page content
+      ),
       PageBlock(
         id: id(),
         kind: BlockKind.text,
