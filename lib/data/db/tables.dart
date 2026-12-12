@@ -24,6 +24,13 @@ class Entries extends Table {
   TextColumn get stickerJson => text().nullable()();
   // v2 (CR-016): ordered blocks as JSON; null = page saved before blocks.
   TextColumn get blocksJson => text().nullable()();
+  // v3 (CR-020): line tree branch; null = No branch. Deleting a branch keeps
+  // its pages (set null).
+  TextColumn get branchId => text().nullable().references(
+    Branches,
+    #id,
+    onDelete: KeyAction.setNull,
+  )();
   DateTimeColumn get deletedAt => dateTime().nullable()();
   DateTimeColumn get updatedAt => dateTime()();
 
@@ -136,4 +143,25 @@ class Entitlements extends Table {
 
   @override
   Set<Column> get primaryKey => {sku};
+}
+
+/// TBL-09 branch (CR-020): user branches of the line tree, two levels.
+@DataClassName('BranchRow')
+class Branches extends Table {
+  @override
+  String get tableName => 'branch';
+
+  TextColumn get id => text()();
+  TextColumn get name => text()();
+  TextColumn get colour => text().nullable()(); // page colour id (CR-008)
+  TextColumn get parentId => text().nullable().references(
+    Branches,
+    #id,
+    onDelete: KeyAction.setNull,
+  )();
+  IntColumn get sort => integer().withDefault(const Constant(0))();
+  DateTimeColumn get createdAt => dateTime()();
+
+  @override
+  Set<Column> get primaryKey => {id};
 }

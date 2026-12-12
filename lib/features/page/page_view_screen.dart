@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/gss/analytics.dart';
 import '../../data/media/media_store.dart';
+import '../../data/repos/branch_repository.dart';
 import '../../data/repos/entry_repository.dart';
 import '../../data/repos/settings_repository.dart';
 import '../../l10n/gen/app_localizations.dart';
@@ -14,6 +15,7 @@ import '../export/export_service.dart';
 import '../export/share_preview.dart';
 import '../insights/feature_use.dart';
 import '../insights/streak.dart';
+import '../tree/branch_dialogs.dart';
 import 'page_render.dart';
 
 class PageViewScreen extends StatefulWidget {
@@ -29,6 +31,7 @@ class PageViewScreen extends StatefulWidget {
     required this.onEdit,
     this.media,
     this.onShared,
+    this.branches,
     this.clock = DateTime.now,
   });
 
@@ -46,11 +49,15 @@ class PageViewScreen extends StatefulWidget {
 
   /// EVT-SCR09-04: a share target was picked; AD-03 is checked here (T-024).
   final void Function(int mood)? onShared;
+
+  /// EVT-SCR09-05 Move to branch (FN-27); the button shows only when set.
+  final BranchRepository? branches;
   final DateTime Function() clock;
 
   static const shareKey = ValueKey('page.share');
   static const editKey = ValueKey('page.edit');
   static const trashKey = ValueKey('page.trash');
+  static const moveKey = ValueKey('page.moveToBranch');
 
   @override
   State<PageViewScreen> createState() => _PageViewScreenState();
@@ -143,6 +150,17 @@ class _PageViewScreenState extends State<PageViewScreen> {
     if (mounted) nav.pop();
   }
 
+  Future<void> _move() async {
+    final row = await widget.reader.byId(widget.entryId);
+    if (row == null || !mounted) return;
+    await showMoveToBranch(
+      context,
+      branches: widget.branches!,
+      entryId: widget.entryId,
+      current: row.branchId,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -184,6 +202,13 @@ class _PageViewScreenState extends State<PageViewScreen> {
                       label: Text(l10n.pageEdit),
                     ),
                     const Spacer(),
+                    if (widget.branches != null)
+                      IconButton(
+                        key: PageViewScreen.moveKey,
+                        tooltip: l10n.treeMoveTo,
+                        onPressed: _move,
+                        icon: const GlyphIcon(GssGlyph.branch),
+                      ),
                     IconButton(
                       key: PageViewScreen.trashKey,
                       tooltip: l10n.pageMoveToTrash,

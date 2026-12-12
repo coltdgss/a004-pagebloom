@@ -174,6 +174,8 @@ void main() {
       expect(find.textContaining('©'), findsNothing);
       expect(find.textContaining('G-SS'), findsNothing);
       await tester.scrollUntilVisible(find.byKey(SettingsScreen.legalKey), 100);
+      await tester.ensureVisible(find.byKey(SettingsScreen.legalKey));
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(SettingsScreen.legalKey));
       await tester.pumpAndSettle();
       expect(find.byKey(GssLegalScreen.publisherKey), findsOneWidget);
@@ -196,6 +198,8 @@ void main() {
       addTearDown(g.db.close);
       await g.pumpSettings(tester, onMoreApps: () => opened++);
       await tester.scrollUntilVisible(find.byKey(SettingsScreen.legalKey), 100);
+      await tester.ensureVisible(find.byKey(SettingsScreen.legalKey));
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(SettingsScreen.legalKey));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(GssLegalScreen.moreAppsKey));

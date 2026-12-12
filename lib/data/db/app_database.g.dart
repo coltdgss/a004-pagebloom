@@ -3,6 +3,412 @@
 part of 'app_database.dart';
 
 // ignore_for_file: type=lint
+class $BranchesTable extends Branches
+    with TableInfo<$BranchesTable, BranchRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $BranchesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _colourMeta = const VerificationMeta('colour');
+  @override
+  late final GeneratedColumn<String> colour = GeneratedColumn<String>(
+    'colour',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _parentIdMeta = const VerificationMeta(
+    'parentId',
+  );
+  @override
+  late final GeneratedColumn<String> parentId = GeneratedColumn<String>(
+    'parent_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES branch (id) ON DELETE SET NULL',
+    ),
+  );
+  static const VerificationMeta _sortMeta = const VerificationMeta('sort');
+  @override
+  late final GeneratedColumn<int> sort = GeneratedColumn<int>(
+    'sort',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    name,
+    colour,
+    parentId,
+    sort,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'branch';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<BranchRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('colour')) {
+      context.handle(
+        _colourMeta,
+        colour.isAcceptableOrUnknown(data['colour']!, _colourMeta),
+      );
+    }
+    if (data.containsKey('parent_id')) {
+      context.handle(
+        _parentIdMeta,
+        parentId.isAcceptableOrUnknown(data['parent_id']!, _parentIdMeta),
+      );
+    }
+    if (data.containsKey('sort')) {
+      context.handle(
+        _sortMeta,
+        sort.isAcceptableOrUnknown(data['sort']!, _sortMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  BranchRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return BranchRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      colour: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}colour'],
+      ),
+      parentId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}parent_id'],
+      ),
+      sort: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}sort'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $BranchesTable createAlias(String alias) {
+    return $BranchesTable(attachedDatabase, alias);
+  }
+}
+
+class BranchRow extends DataClass implements Insertable<BranchRow> {
+  final String id;
+  final String name;
+  final String? colour;
+  final String? parentId;
+  final int sort;
+  final DateTime createdAt;
+  const BranchRow({
+    required this.id,
+    required this.name,
+    this.colour,
+    this.parentId,
+    required this.sort,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['name'] = Variable<String>(name);
+    if (!nullToAbsent || colour != null) {
+      map['colour'] = Variable<String>(colour);
+    }
+    if (!nullToAbsent || parentId != null) {
+      map['parent_id'] = Variable<String>(parentId);
+    }
+    map['sort'] = Variable<int>(sort);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  BranchesCompanion toCompanion(bool nullToAbsent) {
+    return BranchesCompanion(
+      id: Value(id),
+      name: Value(name),
+      colour: colour == null && nullToAbsent
+          ? const Value.absent()
+          : Value(colour),
+      parentId: parentId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(parentId),
+      sort: Value(sort),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory BranchRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return BranchRow(
+      id: serializer.fromJson<String>(json['id']),
+      name: serializer.fromJson<String>(json['name']),
+      colour: serializer.fromJson<String?>(json['colour']),
+      parentId: serializer.fromJson<String?>(json['parentId']),
+      sort: serializer.fromJson<int>(json['sort']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'name': serializer.toJson<String>(name),
+      'colour': serializer.toJson<String?>(colour),
+      'parentId': serializer.toJson<String?>(parentId),
+      'sort': serializer.toJson<int>(sort),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  BranchRow copyWith({
+    String? id,
+    String? name,
+    Value<String?> colour = const Value.absent(),
+    Value<String?> parentId = const Value.absent(),
+    int? sort,
+    DateTime? createdAt,
+  }) => BranchRow(
+    id: id ?? this.id,
+    name: name ?? this.name,
+    colour: colour.present ? colour.value : this.colour,
+    parentId: parentId.present ? parentId.value : this.parentId,
+    sort: sort ?? this.sort,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  BranchRow copyWithCompanion(BranchesCompanion data) {
+    return BranchRow(
+      id: data.id.present ? data.id.value : this.id,
+      name: data.name.present ? data.name.value : this.name,
+      colour: data.colour.present ? data.colour.value : this.colour,
+      parentId: data.parentId.present ? data.parentId.value : this.parentId,
+      sort: data.sort.present ? data.sort.value : this.sort,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('BranchRow(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('colour: $colour, ')
+          ..write('parentId: $parentId, ')
+          ..write('sort: $sort, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, name, colour, parentId, sort, createdAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is BranchRow &&
+          other.id == this.id &&
+          other.name == this.name &&
+          other.colour == this.colour &&
+          other.parentId == this.parentId &&
+          other.sort == this.sort &&
+          other.createdAt == this.createdAt);
+}
+
+class BranchesCompanion extends UpdateCompanion<BranchRow> {
+  final Value<String> id;
+  final Value<String> name;
+  final Value<String?> colour;
+  final Value<String?> parentId;
+  final Value<int> sort;
+  final Value<DateTime> createdAt;
+  final Value<int> rowid;
+  const BranchesCompanion({
+    this.id = const Value.absent(),
+    this.name = const Value.absent(),
+    this.colour = const Value.absent(),
+    this.parentId = const Value.absent(),
+    this.sort = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  BranchesCompanion.insert({
+    required String id,
+    required String name,
+    this.colour = const Value.absent(),
+    this.parentId = const Value.absent(),
+    this.sort = const Value.absent(),
+    required DateTime createdAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       name = Value(name),
+       createdAt = Value(createdAt);
+  static Insertable<BranchRow> custom({
+    Expression<String>? id,
+    Expression<String>? name,
+    Expression<String>? colour,
+    Expression<String>? parentId,
+    Expression<int>? sort,
+    Expression<DateTime>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (colour != null) 'colour': colour,
+      if (parentId != null) 'parent_id': parentId,
+      if (sort != null) 'sort': sort,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  BranchesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? name,
+    Value<String?>? colour,
+    Value<String?>? parentId,
+    Value<int>? sort,
+    Value<DateTime>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return BranchesCompanion(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      colour: colour ?? this.colour,
+      parentId: parentId ?? this.parentId,
+      sort: sort ?? this.sort,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (colour.present) {
+      map['colour'] = Variable<String>(colour.value);
+    }
+    if (parentId.present) {
+      map['parent_id'] = Variable<String>(parentId.value);
+    }
+    if (sort.present) {
+      map['sort'] = Variable<int>(sort.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('BranchesCompanion(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('colour: $colour, ')
+          ..write('parentId: $parentId, ')
+          ..write('sort: $sort, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $EntriesTable extends Entries with TableInfo<$EntriesTable, EntryRow> {
   @override
   final GeneratedDatabase attachedDatabase;
@@ -121,6 +527,20 @@ class $EntriesTable extends Entries with TableInfo<$EntriesTable, EntryRow> {
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _branchIdMeta = const VerificationMeta(
+    'branchId',
+  );
+  @override
+  late final GeneratedColumn<String> branchId = GeneratedColumn<String>(
+    'branch_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES branch (id) ON DELETE SET NULL',
+    ),
+  );
   static const VerificationMeta _deletedAtMeta = const VerificationMeta(
     'deletedAt',
   );
@@ -156,6 +576,7 @@ class $EntriesTable extends Entries with TableInfo<$EntriesTable, EntryRow> {
     colour,
     stickerJson,
     blocksJson,
+    branchId,
     deletedAt,
     updatedAt,
   ];
@@ -247,6 +668,12 @@ class $EntriesTable extends Entries with TableInfo<$EntriesTable, EntryRow> {
         blocksJson.isAcceptableOrUnknown(data['blocks_json']!, _blocksJsonMeta),
       );
     }
+    if (data.containsKey('branch_id')) {
+      context.handle(
+        _branchIdMeta,
+        branchId.isAcceptableOrUnknown(data['branch_id']!, _branchIdMeta),
+      );
+    }
     if (data.containsKey('deleted_at')) {
       context.handle(
         _deletedAtMeta,
@@ -314,6 +741,10 @@ class $EntriesTable extends Entries with TableInfo<$EntriesTable, EntryRow> {
         DriftSqlType.string,
         data['${effectivePrefix}blocks_json'],
       ),
+      branchId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}branch_id'],
+      ),
       deletedAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}deleted_at'],
@@ -343,6 +774,7 @@ class EntryRow extends DataClass implements Insertable<EntryRow> {
   final String? colour;
   final String? stickerJson;
   final String? blocksJson;
+  final String? branchId;
   final DateTime? deletedAt;
   final DateTime updatedAt;
   const EntryRow({
@@ -357,6 +789,7 @@ class EntryRow extends DataClass implements Insertable<EntryRow> {
     this.colour,
     this.stickerJson,
     this.blocksJson,
+    this.branchId,
     this.deletedAt,
     required this.updatedAt,
   });
@@ -383,6 +816,9 @@ class EntryRow extends DataClass implements Insertable<EntryRow> {
     }
     if (!nullToAbsent || blocksJson != null) {
       map['blocks_json'] = Variable<String>(blocksJson);
+    }
+    if (!nullToAbsent || branchId != null) {
+      map['branch_id'] = Variable<String>(branchId);
     }
     if (!nullToAbsent || deletedAt != null) {
       map['deleted_at'] = Variable<DateTime>(deletedAt);
@@ -414,6 +850,9 @@ class EntryRow extends DataClass implements Insertable<EntryRow> {
       blocksJson: blocksJson == null && nullToAbsent
           ? const Value.absent()
           : Value(blocksJson),
+      branchId: branchId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(branchId),
       deletedAt: deletedAt == null && nullToAbsent
           ? const Value.absent()
           : Value(deletedAt),
@@ -438,6 +877,7 @@ class EntryRow extends DataClass implements Insertable<EntryRow> {
       colour: serializer.fromJson<String?>(json['colour']),
       stickerJson: serializer.fromJson<String?>(json['stickerJson']),
       blocksJson: serializer.fromJson<String?>(json['blocksJson']),
+      branchId: serializer.fromJson<String?>(json['branchId']),
       deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
     );
@@ -457,6 +897,7 @@ class EntryRow extends DataClass implements Insertable<EntryRow> {
       'colour': serializer.toJson<String?>(colour),
       'stickerJson': serializer.toJson<String?>(stickerJson),
       'blocksJson': serializer.toJson<String?>(blocksJson),
+      'branchId': serializer.toJson<String?>(branchId),
       'deletedAt': serializer.toJson<DateTime?>(deletedAt),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
     };
@@ -474,6 +915,7 @@ class EntryRow extends DataClass implements Insertable<EntryRow> {
     Value<String?> colour = const Value.absent(),
     Value<String?> stickerJson = const Value.absent(),
     Value<String?> blocksJson = const Value.absent(),
+    Value<String?> branchId = const Value.absent(),
     Value<DateTime?> deletedAt = const Value.absent(),
     DateTime? updatedAt,
   }) => EntryRow(
@@ -488,6 +930,7 @@ class EntryRow extends DataClass implements Insertable<EntryRow> {
     colour: colour.present ? colour.value : this.colour,
     stickerJson: stickerJson.present ? stickerJson.value : this.stickerJson,
     blocksJson: blocksJson.present ? blocksJson.value : this.blocksJson,
+    branchId: branchId.present ? branchId.value : this.branchId,
     deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
     updatedAt: updatedAt ?? this.updatedAt,
   );
@@ -508,6 +951,7 @@ class EntryRow extends DataClass implements Insertable<EntryRow> {
       blocksJson: data.blocksJson.present
           ? data.blocksJson.value
           : this.blocksJson,
+      branchId: data.branchId.present ? data.branchId.value : this.branchId,
       deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
     );
@@ -527,6 +971,7 @@ class EntryRow extends DataClass implements Insertable<EntryRow> {
           ..write('colour: $colour, ')
           ..write('stickerJson: $stickerJson, ')
           ..write('blocksJson: $blocksJson, ')
+          ..write('branchId: $branchId, ')
           ..write('deletedAt: $deletedAt, ')
           ..write('updatedAt: $updatedAt')
           ..write(')'))
@@ -546,6 +991,7 @@ class EntryRow extends DataClass implements Insertable<EntryRow> {
     colour,
     stickerJson,
     blocksJson,
+    branchId,
     deletedAt,
     updatedAt,
   );
@@ -564,6 +1010,7 @@ class EntryRow extends DataClass implements Insertable<EntryRow> {
           other.colour == this.colour &&
           other.stickerJson == this.stickerJson &&
           other.blocksJson == this.blocksJson &&
+          other.branchId == this.branchId &&
           other.deletedAt == this.deletedAt &&
           other.updatedAt == this.updatedAt);
 }
@@ -580,6 +1027,7 @@ class EntriesCompanion extends UpdateCompanion<EntryRow> {
   final Value<String?> colour;
   final Value<String?> stickerJson;
   final Value<String?> blocksJson;
+  final Value<String?> branchId;
   final Value<DateTime?> deletedAt;
   final Value<DateTime> updatedAt;
   final Value<int> rowid;
@@ -595,6 +1043,7 @@ class EntriesCompanion extends UpdateCompanion<EntryRow> {
     this.colour = const Value.absent(),
     this.stickerJson = const Value.absent(),
     this.blocksJson = const Value.absent(),
+    this.branchId = const Value.absent(),
     this.deletedAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.rowid = const Value.absent(),
@@ -611,6 +1060,7 @@ class EntriesCompanion extends UpdateCompanion<EntryRow> {
     this.colour = const Value.absent(),
     this.stickerJson = const Value.absent(),
     this.blocksJson = const Value.absent(),
+    this.branchId = const Value.absent(),
     this.deletedAt = const Value.absent(),
     required DateTime updatedAt,
     this.rowid = const Value.absent(),
@@ -632,6 +1082,7 @@ class EntriesCompanion extends UpdateCompanion<EntryRow> {
     Expression<String>? colour,
     Expression<String>? stickerJson,
     Expression<String>? blocksJson,
+    Expression<String>? branchId,
     Expression<DateTime>? deletedAt,
     Expression<DateTime>? updatedAt,
     Expression<int>? rowid,
@@ -648,6 +1099,7 @@ class EntriesCompanion extends UpdateCompanion<EntryRow> {
       if (colour != null) 'colour': colour,
       if (stickerJson != null) 'sticker_json': stickerJson,
       if (blocksJson != null) 'blocks_json': blocksJson,
+      if (branchId != null) 'branch_id': branchId,
       if (deletedAt != null) 'deleted_at': deletedAt,
       if (updatedAt != null) 'updated_at': updatedAt,
       if (rowid != null) 'rowid': rowid,
@@ -666,6 +1118,7 @@ class EntriesCompanion extends UpdateCompanion<EntryRow> {
     Value<String?>? colour,
     Value<String?>? stickerJson,
     Value<String?>? blocksJson,
+    Value<String?>? branchId,
     Value<DateTime?>? deletedAt,
     Value<DateTime>? updatedAt,
     Value<int>? rowid,
@@ -682,6 +1135,7 @@ class EntriesCompanion extends UpdateCompanion<EntryRow> {
       colour: colour ?? this.colour,
       stickerJson: stickerJson ?? this.stickerJson,
       blocksJson: blocksJson ?? this.blocksJson,
+      branchId: branchId ?? this.branchId,
       deletedAt: deletedAt ?? this.deletedAt,
       updatedAt: updatedAt ?? this.updatedAt,
       rowid: rowid ?? this.rowid,
@@ -724,6 +1178,9 @@ class EntriesCompanion extends UpdateCompanion<EntryRow> {
     if (blocksJson.present) {
       map['blocks_json'] = Variable<String>(blocksJson.value);
     }
+    if (branchId.present) {
+      map['branch_id'] = Variable<String>(branchId.value);
+    }
     if (deletedAt.present) {
       map['deleted_at'] = Variable<DateTime>(deletedAt.value);
     }
@@ -750,6 +1207,7 @@ class EntriesCompanion extends UpdateCompanion<EntryRow> {
           ..write('colour: $colour, ')
           ..write('stickerJson: $stickerJson, ')
           ..write('blocksJson: $blocksJson, ')
+          ..write('branchId: $branchId, ')
           ..write('deletedAt: $deletedAt, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('rowid: $rowid')
@@ -2841,6 +3299,7 @@ class EntitlementsCompanion extends UpdateCompanion<EntitlementRow> {
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
+  late final $BranchesTable branches = $BranchesTable(this);
   late final $EntriesTable entries = $EntriesTable(this);
   late final $MediaItemsTable mediaItems = $MediaItemsTable(this);
   late final $TagsTable tags = $TagsTable(this);
@@ -2870,6 +3329,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
   List<DatabaseSchemaEntity> get allSchemaEntities => [
+    branches,
     entries,
     mediaItems,
     tags,
@@ -2885,6 +3345,20 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'branch',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('branch', kind: UpdateKind.update)],
+    ),
+    WritePropagation(
+      on: TableUpdateQuery.onTableName(
+        'branch',
+        limitUpdateKind: UpdateKind.delete,
+      ),
+      result: [TableUpdate('entry', kind: UpdateKind.update)],
+    ),
     WritePropagation(
       on: TableUpdateQuery.onTableName(
         'entry',
@@ -2909,6 +3383,424 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   ]);
 }
 
+typedef $$BranchesTableCreateCompanionBuilder = BranchesCompanion Function({
+  required String id,
+  required String name,
+  Value<String?> colour,
+  Value<String?> parentId,
+  Value<int> sort,
+  required DateTime createdAt,
+  Value<int> rowid,
+});
+typedef $$BranchesTableUpdateCompanionBuilder = BranchesCompanion Function({
+  Value<String> id,
+  Value<String> name,
+  Value<String?> colour,
+  Value<String?> parentId,
+  Value<int> sort,
+  Value<DateTime> createdAt,
+  Value<int> rowid,
+});
+
+final class $$BranchesTableReferences
+    extends BaseReferences<_$AppDatabase, $BranchesTable, BranchRow> {
+  $$BranchesTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $BranchesTable _parentIdTable(_$AppDatabase db) =>
+      db.branches.createAlias('branch__parent_id__branch__id');
+
+  $$BranchesTableProcessedTableManager? get parentId {
+    final $_column = $_itemColumn<String>('parent_id');
+    if ($_column == null) return null;
+    final manager = $$BranchesTableTableManager(
+      $_db,
+      $_db.branches,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_parentIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static MultiTypedResultKey<$EntriesTable, List<EntryRow>> _entriesRefsTable(
+    _$AppDatabase db,
+  ) => MultiTypedResultKey.fromTable(
+    db.entries,
+    aliasName: 'branch__id__entry__branch_id',
+  );
+
+  $$EntriesTableProcessedTableManager get entriesRefs {
+    final manager = $$EntriesTableTableManager(
+      $_db,
+      $_db.entries,
+    ).filter((f) => f.branchId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_entriesRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$BranchesTableFilterComposer
+    extends Composer<_$AppDatabase, $BranchesTable> {
+  $$BranchesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get colour => $composableBuilder(
+    column: $table.colour,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get sort => $composableBuilder(
+    column: $table.sort,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$BranchesTableFilterComposer get parentId {
+    final $$BranchesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.parentId,
+      referencedTable: $db.branches,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BranchesTableFilterComposer(
+            $db: $db,
+            $table: $db.branches,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<bool> entriesRefs(
+    Expression<bool> Function($$EntriesTableFilterComposer f) f,
+  ) {
+    final $$EntriesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.entries,
+      getReferencedColumn: (t) => t.branchId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$EntriesTableFilterComposer(
+            $db: $db,
+            $table: $db.entries,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$BranchesTableOrderingComposer
+    extends Composer<_$AppDatabase, $BranchesTable> {
+  $$BranchesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get colour => $composableBuilder(
+    column: $table.colour,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get sort => $composableBuilder(
+    column: $table.sort,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$BranchesTableOrderingComposer get parentId {
+    final $$BranchesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.parentId,
+      referencedTable: $db.branches,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BranchesTableOrderingComposer(
+            $db: $db,
+            $table: $db.branches,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$BranchesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $BranchesTable> {
+  $$BranchesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<String> get colour =>
+      $composableBuilder(column: $table.colour, builder: (column) => column);
+
+  GeneratedColumn<int> get sort =>
+      $composableBuilder(column: $table.sort, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  $$BranchesTableAnnotationComposer get parentId {
+    final $$BranchesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.parentId,
+      referencedTable: $db.branches,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BranchesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.branches,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<T> entriesRefs<T extends Object>(
+    Expression<T> Function($$EntriesTableAnnotationComposer a) f,
+  ) {
+    final $$EntriesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.entries,
+      getReferencedColumn: (t) => t.branchId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$EntriesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.entries,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$BranchesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $BranchesTable,
+          BranchRow,
+          $$BranchesTableFilterComposer,
+          $$BranchesTableOrderingComposer,
+          $$BranchesTableAnnotationComposer,
+          $$BranchesTableCreateCompanionBuilder,
+          $$BranchesTableUpdateCompanionBuilder,
+          (BranchRow, $$BranchesTableReferences),
+          BranchRow,
+          PrefetchHooks Function({bool parentId, bool entriesRefs})
+        > {
+  $$BranchesTableTableManager(_$AppDatabase db, $BranchesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$BranchesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$BranchesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$BranchesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<String?> colour = const Value.absent(),
+                Value<String?> parentId = const Value.absent(),
+                Value<int> sort = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => BranchesCompanion(
+                id: id,
+                name: name,
+                colour: colour,
+                parentId: parentId,
+                sort: sort,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String name,
+                Value<String?> colour = const Value.absent(),
+                Value<String?> parentId = const Value.absent(),
+                Value<int> sort = const Value.absent(),
+                required DateTime createdAt,
+                Value<int> rowid = const Value.absent(),
+              }) => BranchesCompanion.insert(
+                id: id,
+                name: name,
+                colour: colour,
+                parentId: parentId,
+                sort: sort,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$BranchesTable, BranchRow>(table),
+                  $$BranchesTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({parentId = false, entriesRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [if (entriesRefs) db.entries],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (parentId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.parentId,
+                        referencedTable: $$BranchesTableReferences
+                            ._parentIdTable(db),
+                        referencedColumn: $$BranchesTableReferences
+                            ._parentIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (entriesRefs)
+                    await $_getPrefetchedDataByColumns<
+                      BranchRow,
+                      $BranchesTable,
+                      EntryRow,
+                      $EntriesTable
+                    >(
+                      currentTable: table,
+                      referencedTable: $$BranchesTableReferences
+                          ._entriesRefsTable(db),
+                      managerFromTypedResult: (p0) =>
+                          $$BranchesTableReferences(db, table, p0).entriesRefs,
+                      currentColumn: 'id',
+                      referencedColumn: 'branch_id',
+                      typedResults: items,
+                    ),
+                ];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$BranchesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $BranchesTable,
+      BranchRow,
+      $$BranchesTableFilterComposer,
+      $$BranchesTableOrderingComposer,
+      $$BranchesTableAnnotationComposer,
+      $$BranchesTableCreateCompanionBuilder,
+      $$BranchesTableUpdateCompanionBuilder,
+      (BranchRow, $$BranchesTableReferences),
+      BranchRow,
+      PrefetchHooks Function({bool parentId, bool entriesRefs})
+    >;
 typedef $$EntriesTableCreateCompanionBuilder = EntriesCompanion Function({
   required String id,
   required DateTime createdAt,
@@ -2921,6 +3813,7 @@ typedef $$EntriesTableCreateCompanionBuilder = EntriesCompanion Function({
   Value<String?> colour,
   Value<String?> stickerJson,
   Value<String?> blocksJson,
+  Value<String?> branchId,
   Value<DateTime?> deletedAt,
   required DateTime updatedAt,
   Value<int> rowid,
@@ -2937,6 +3830,7 @@ typedef $$EntriesTableUpdateCompanionBuilder = EntriesCompanion Function({
   Value<String?> colour,
   Value<String?> stickerJson,
   Value<String?> blocksJson,
+  Value<String?> branchId,
   Value<DateTime?> deletedAt,
   Value<DateTime> updatedAt,
   Value<int> rowid,
@@ -2945,6 +3839,23 @@ typedef $$EntriesTableUpdateCompanionBuilder = EntriesCompanion Function({
 final class $$EntriesTableReferences
     extends BaseReferences<_$AppDatabase, $EntriesTable, EntryRow> {
   $$EntriesTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $BranchesTable _branchIdTable(_$AppDatabase db) =>
+      db.branches.createAlias('entry__branch_id__branch__id');
+
+  $$BranchesTableProcessedTableManager? get branchId {
+    final $_column = $_itemColumn<String>('branch_id');
+    if ($_column == null) return null;
+    final manager = $$BranchesTableTableManager(
+      $_db,
+      $_db.branches,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_branchIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
 
   static MultiTypedResultKey<$MediaItemsTable, List<MediaItemRow>>
   _mediaItemsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
@@ -3056,6 +3967,29 @@ class $$EntriesTableFilterComposer
     column: $table.updatedAt,
     builder: (column) => ColumnFilters(column),
   );
+
+  $$BranchesTableFilterComposer get branchId {
+    final $$BranchesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.branchId,
+      referencedTable: $db.branches,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BranchesTableFilterComposer(
+            $db: $db,
+            $table: $db.branches,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
 
   Expression<bool> mediaItemsRefs(
     Expression<bool> Function($$MediaItemsTableFilterComposer f) f,
@@ -3181,6 +4115,29 @@ class $$EntriesTableOrderingComposer
     column: $table.updatedAt,
     builder: (column) => ColumnOrderings(column),
   );
+
+  $$BranchesTableOrderingComposer get branchId {
+    final $$BranchesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.branchId,
+      referencedTable: $db.branches,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BranchesTableOrderingComposer(
+            $db: $db,
+            $table: $db.branches,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
 }
 
 class $$EntriesTableAnnotationComposer
@@ -3234,6 +4191,29 @@ class $$EntriesTableAnnotationComposer
 
   GeneratedColumn<DateTime> get updatedAt =>
       $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  $$BranchesTableAnnotationComposer get branchId {
+    final $$BranchesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.branchId,
+      referencedTable: $db.branches,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$BranchesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.branches,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
 
   Expression<T> mediaItemsRefs<T extends Object>(
     Expression<T> Function($$MediaItemsTableAnnotationComposer a) f,
@@ -3299,7 +4279,11 @@ class $$EntriesTableTableManager
           $$EntriesTableUpdateCompanionBuilder,
           (EntryRow, $$EntriesTableReferences),
           EntryRow,
-          PrefetchHooks Function({bool mediaItemsRefs, bool entryTagsRefs})
+          PrefetchHooks Function({
+            bool branchId,
+            bool mediaItemsRefs,
+            bool entryTagsRefs,
+          })
         > {
   $$EntriesTableTableManager(_$AppDatabase db, $EntriesTable table)
     : super(
@@ -3325,6 +4309,7 @@ class $$EntriesTableTableManager
                 Value<String?> colour = const Value.absent(),
                 Value<String?> stickerJson = const Value.absent(),
                 Value<String?> blocksJson = const Value.absent(),
+                Value<String?> branchId = const Value.absent(),
                 Value<DateTime?> deletedAt = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
@@ -3340,6 +4325,7 @@ class $$EntriesTableTableManager
                 colour: colour,
                 stickerJson: stickerJson,
                 blocksJson: blocksJson,
+                branchId: branchId,
                 deletedAt: deletedAt,
                 updatedAt: updatedAt,
                 rowid: rowid,
@@ -3357,6 +4343,7 @@ class $$EntriesTableTableManager
                 Value<String?> colour = const Value.absent(),
                 Value<String?> stickerJson = const Value.absent(),
                 Value<String?> blocksJson = const Value.absent(),
+                Value<String?> branchId = const Value.absent(),
                 Value<DateTime?> deletedAt = const Value.absent(),
                 required DateTime updatedAt,
                 Value<int> rowid = const Value.absent(),
@@ -3372,6 +4359,7 @@ class $$EntriesTableTableManager
                 colour: colour,
                 stickerJson: stickerJson,
                 blocksJson: blocksJson,
+                branchId: branchId,
                 deletedAt: deletedAt,
                 updatedAt: updatedAt,
                 rowid: rowid,
@@ -3385,14 +4373,47 @@ class $$EntriesTableTableManager
               )
               .toList(),
           prefetchHooksCallback:
-              ({mediaItemsRefs = false, entryTagsRefs = false}) {
+              ({
+                branchId = false,
+                mediaItemsRefs = false,
+                entryTagsRefs = false,
+              }) {
                 return PrefetchHooks(
                   db: db,
                   explicitlyWatchedTables: [
                     if (mediaItemsRefs) db.mediaItems,
                     if (entryTagsRefs) db.entryTags,
                   ],
-                  addJoins: null,
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (branchId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.branchId,
+                            referencedTable: $$EntriesTableReferences
+                                ._branchIdTable(db),
+                            referencedColumn: $$EntriesTableReferences
+                                ._branchIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+
+                        return state;
+                      },
                   getPrefetchedDataCallback: (items) async {
                     return [
                       if (mediaItemsRefs)
@@ -3455,7 +4476,11 @@ typedef $$EntriesTableProcessedTableManager =
       $$EntriesTableUpdateCompanionBuilder,
       (EntryRow, $$EntriesTableReferences),
       EntryRow,
-      PrefetchHooks Function({bool mediaItemsRefs, bool entryTagsRefs})
+      PrefetchHooks Function({
+        bool branchId,
+        bool mediaItemsRefs,
+        bool entryTagsRefs,
+      })
     >;
 typedef $$MediaItemsTableCreateCompanionBuilder = MediaItemsCompanion Function({
   required String id,
@@ -5111,6 +6136,8 @@ typedef $$EntitlementsTableProcessedTableManager =
 class $AppDatabaseManager {
   final _$AppDatabase _db;
   $AppDatabaseManager(this._db);
+  $$BranchesTableTableManager get branches =>
+      $$BranchesTableTableManager(_db, _db.branches);
   $$EntriesTableTableManager get entries =>
       $$EntriesTableTableManager(_db, _db.entries);
   $$MediaItemsTableTableManager get mediaItems =>

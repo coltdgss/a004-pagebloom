@@ -81,6 +81,13 @@ class BackupService {
     'entries': [for (final r in await db.select(db.entries).get()) r.toJson()],
     'media': [for (final r in await db.select(db.mediaItems).get()) r.toJson()],
     'tags': [for (final r in await db.select(db.tags).get()) r.toJson()],
+    // CR-020: parents first, so restore can insert in file order.
+    'branches': [
+      for (final r
+          in await db.select(db.branches).get()
+            ..sort(_parentsFirst))
+        r.toJson(),
+    ],
     'entryTags': [
       for (final r in await db.select(db.entryTags).get()) r.toJson(),
     ],
@@ -149,6 +156,9 @@ class BackupService {
     return m;
   }
 
+  static int _parentsFirst(BranchRow a, BranchRow b) =>
+      (a.parentId == null ? 0 : 1) - (b.parentId == null ? 0 : 1);
+
   List<Map<String, dynamic>> _list(Map<String, dynamic> m, String k) => [
     for (final e in (m[k] as List? ?? const [])) e as Map<String, dynamic>,
   ];
@@ -174,6 +184,7 @@ class BackupService {
       await db.delete(db.mediaItems).go();
       await db.delete(db.entries).go();
       await db.delete(db.tags).go();
+      await db.delete(db.branches).go(); // after entries (TBL-01.branch_id)
       await db.delete(db.templateStates).go();
       await db.delete(db.entitlements).go();
       await db.delete(db.profiles).go();
@@ -181,6 +192,12 @@ class BackupService {
       await (db.delete(db.settings)..where((s) => s.key.isNotIn(keep))).go();
 
       await db.batch((b) {
+        // Branches before entries (foreign key); older files have none.
+        b.insertAll(
+          db.branches,
+          [for (final j in _list(m, 'branches')) BranchRow.fromJson(j)]
+            ..sort(_parentsFirst),
+        );
         b.insertAll(db.entries, [
           for (final j in _list(m, 'entries')) EntryRow.fromJson(j),
         ]);

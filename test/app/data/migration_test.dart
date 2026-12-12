@@ -11,6 +11,7 @@ import 'package:pagebloom/data/repos/entry_repository.dart';
 
 import 'generated_migrations/schema.dart';
 import 'generated_migrations/schema_v1.dart' as v1;
+import 'generated_migrations/schema_v2.dart' as v2;
 
 void main() {
   driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
@@ -42,7 +43,10 @@ void main() {
       await old.close();
 
       final db = AppDatabase(schema.newConnection());
-      await verifier.migrateAndValidate(db, 2);
+      await verifier.migrateAndValidate(
+        db,
+        3,
+      ); // through v2 to the current schema
       final reader = EntryReader(db);
       final row = (await reader.byId('e1'))!;
       expect(row.body, 'Rainy walk');
@@ -68,6 +72,44 @@ void main() {
     final connection = await verifier.startAt(2);
     final db = AppDatabase(connection);
     await verifier.migrateAndValidate(db, 2);
+    await db.close();
+  });
+
+  for (final from in [1, 2]) {
+    test(
+      'v$from -> v3 (CR-020): schema matches, pages kept with No branch',
+      () async {
+        final schema = await verifier.schemaAt(from);
+        final t = DateTime(2026, 12, 1, 9).millisecondsSinceEpoch ~/ 1000;
+        final insert =
+            "INSERT INTO entry (id, created_at, local_date, mode, mood, body, updated_at) "
+            "VALUES ('e1', $t, '2026-12-01', 'personal', 4, 'Rainy walk', $t), "
+            "('e2', $t, '2026-11-30', 'work', 3, 'Standup', $t)";
+        if (from == 1) {
+          final old = v1.DatabaseAtV1(schema.newConnection());
+          await old.customStatement(insert);
+          await old.close();
+        } else {
+          final old = v2.DatabaseAtV2(schema.newConnection());
+          await old.customStatement(insert);
+          await old.close();
+        }
+        final db = AppDatabase(schema.newConnection());
+        await verifier.migrateAndValidate(db, 3);
+        final rows = await db.select(db.entries).get();
+        expect(rows.map((r) => r.id).toSet(), {'e1', 'e2'});
+        expect(rows.every((r) => r.branchId == null), isTrue);
+        expect(rows.firstWhere((r) => r.id == 'e1').body, 'Rainy walk');
+        expect(await db.select(db.branches).get(), isEmpty);
+        await db.close();
+      },
+    );
+  }
+
+  test('schema v3: a new database matches the v3 dump', () async {
+    final connection = await verifier.startAt(3);
+    final db = AppDatabase(connection);
+    await verifier.migrateAndValidate(db, 3);
     await db.close();
   });
 

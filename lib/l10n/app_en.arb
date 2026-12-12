@@ -1834,5 +1834,135 @@
   "@inkThick": {
     "description": "SCR-06 handwriting pen width name; max 12 chars (CR-019)",
     "x-spec-key": "ink.thick"
+  },
+  "historyTree": "Tree",
+  "@historyTree": {
+    "description": "SCR-10 History view switch; max 10 chars; tone plain (CR-020)",
+    "x-spec-key": "history.tree"
+  },
+  "treeNewBranch": "New branch",
+  "@treeNewBranch": {
+    "description": "SCR-10 Tree button and dialog title; max 18 chars; tone plain (CR-020)",
+    "x-spec-key": "tree.newBranch"
+  },
+  "treeEditBranch": "Edit branch",
+  "@treeEditBranch": {
+    "description": "SCR-10 Tree branch menu item and dialog title; max 18 chars; tone plain (CR-020)",
+    "x-spec-key": "tree.editBranch"
+  },
+  "treeNoBranch": "No branch",
+  "@treeNoBranch": {
+    "description": "SCR-10 Tree node for pages outside any branch; max 16 chars; tone plain (CR-020)",
+    "x-spec-key": "tree.noBranch"
+  },
+  "treeBranchName": "Branch name",
+  "@treeBranchName": {
+    "description": "SCR-10 Tree dialog field label; max 20 chars; tone plain (CR-020)",
+    "x-spec-key": "tree.branchName"
+  },
+  "treeNameEmpty": "Give the branch a name",
+  "@treeNameEmpty": {
+    "description": "SCR-10 Tree dialog field error; max 32 chars; tone friendly (CR-020)",
+    "x-spec-key": "tree.nameEmpty"
+  },
+  "treeColour": "Colour",
+  "@treeColour": {
+    "description": "SCR-10 Tree dialog colour group label; max 12 chars; tone plain (CR-020)",
+    "x-spec-key": "tree.colour"
+  },
+  "treeInside": "Inside",
+  "@treeInside": {
+    "description": "SCR-10 Tree dialog parent picker label; max 12 chars; tone plain (CR-020)",
+    "x-spec-key": "tree.inside"
+  },
+  "treeTopLevel": "Top level",
+  "@treeTopLevel": {
+    "description": "SCR-10 Tree dialog parent option for no parent; max 16 chars; tone plain (CR-020)",
+    "x-spec-key": "tree.topLevel"
+  },
+  "treeSave": "Save",
+  "@treeSave": {
+    "description": "SCR-10 Tree dialog confirm; max 10 chars; tone plain (CR-020)",
+    "x-spec-key": "tree.save"
+  },
+  "treeBranchOptions": "Branch options",
+  "@treeBranchOptions": {
+    "description": "SCR-10 Tree branch menu tooltip; max 20 chars; tone plain (CR-020)",
+    "x-spec-key": "tree.branchOptions"
+  },
+  "treePageOptions": "Page options",
+  "@treePageOptions": {
+    "description": "SCR-10 Tree page menu tooltip; max 20 chars; tone plain (CR-020)",
+    "x-spec-key": "tree.pageOptions"
+  },
+  "treeMoveUp": "Move up",
+  "@treeMoveUp": {
+    "description": "SCR-10 Tree branch menu item; max 14 chars; tone plain (CR-020)",
+    "x-spec-key": "tree.moveUp"
+  },
+  "treeMoveDown": "Move down",
+  "@treeMoveDown": {
+    "description": "SCR-10 Tree branch menu item; max 14 chars; tone plain (CR-020)",
+    "x-spec-key": "tree.moveDown"
+  },
+  "treeDelete": "Delete branch",
+  "@treeDelete": {
+    "description": "SCR-10 Tree branch menu item; max 18 chars; tone plain (CR-020)",
+    "x-spec-key": "tree.delete"
+  },
+  "treeDeleteTitle": "Delete {name}?",
+  "@treeDeleteTitle": {
+    "description": "SCR-10 Tree delete confirm title; name is the user branch name; max 40 chars; tone plain (CR-020)",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "tree.deleteTitle"
+  },
+  "treeDeleteBody": "Its pages stay. They move to No branch.",
+  "@treeDeleteBody": {
+    "description": "SCR-10 Tree delete confirm body (AC FN27-03); max 60 chars; tone reassuring (CR-020)",
+    "x-spec-key": "tree.deleteBody"
+  },
+  "treeDeleteAction": "Delete",
+  "@treeDeleteAction": {
+    "description": "SCR-10 Tree delete confirm button; max 10 chars; tone plain (CR-020)",
+    "x-spec-key": "tree.deleteAction"
+  },
+  "treeMoveTo": "Move to branch",
+  "@treeMoveTo": {
+    "description": "SCR-09 Page view button and SCR-10 page menu; sheet title; max 18 chars; tone plain (CR-020)",
+    "x-spec-key": "tree.moveTo"
+  },
+  "treePages": "{count, plural, =1{1 page} other{{count} pages}}",
+  "@treePages": {
+    "description": "SCR-10 Tree node page count; max 12 chars; tone plain (CR-020)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "x-spec-key": "tree.pages"
+  },
+  "treeDragHint": "Hold a page and drag it onto a branch",
+  "@treeDragHint": {
+    "description": "SCR-10 Tree hint under the branch bar; max 48 chars; tone friendly (CR-020)",
+    "x-spec-key": "tree.dragHint"
+  },
+  "treeExpand": "Expand",
+  "@treeExpand": {
+    "description": "SCR-10 Tree node semantics hint; max 12 chars; tone plain (CR-020)",
+    "x-spec-key": "tree.expand"
+  },
+  "treeCollapse": "Collapse",
+  "@treeCollapse": {
+    "description": "SCR-10 Tree node semantics hint; max 12 chars; tone plain (CR-020)",
+    "x-spec-key": "tree.collapse"
+  },
+  "treeUntitled": "Untitled page",
+  "@treeUntitled": {
+    "description": "SCR-10 Tree page row when the page has no text; max 20 chars; tone plain (CR-020)",
+    "x-spec-key": "tree.untitled"
   }
 }

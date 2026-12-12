@@ -38,4 +38,4 @@ Generated from `docs/spec/joryu/_db/registry.yaml` at P5 (2026-12-12). One task 
 - [x] T-030 App shortcuts (after T-022; CR-013) · docs/tasks/T-030.md · in review: draft PR
 - [x] T-032 Character stickers and sticker store (after T-031; CR-017, CR-018) · docs/tasks/T-032.md · in review: draft PR (store and rewarded adapters connect in T-025/T-024)
 - [x] T-033 Handwriting block (ink) and stylus input (after T-014; CR-019) · docs/tasks/T-033.md · in review: draft PR
-- [ ] T-034 Line tree in History with custom branches (after T-033; CR-020) · docs/tasks/T-034.md
+- [x] T-034 Line tree in History with custom branches (after T-033; CR-020) · docs/tasks/T-034.md

@@ -40,6 +40,7 @@ class CalendarScreen extends StatefulWidget {
     required this.onOpenEntry,
     required this.onWriteForDay,
     required this.onList,
+    this.onTree,
     this.clock = DateTime.now,
   });
 
@@ -56,6 +57,9 @@ class CalendarScreen extends StatefulWidget {
 
   /// The List segment (back to SCR-10).
   final VoidCallback onList;
+
+  /// EVT-SCR11 Tree segment (FN-27); shown only when set.
+  final VoidCallback? onTree;
   final DateTime Function() clock;
 
   static const prevKey = ValueKey('calendar.prev');
@@ -216,10 +220,13 @@ class _CalendarScreenState extends State<CalendarScreen> {
                 segments: [
                   ButtonSegment(value: 0, label: Text(l10n.historyList)),
                   ButtonSegment(value: 1, label: Text(l10n.historyCalendar)),
+                  if (widget.onTree != null)
+                    ButtonSegment(value: 2, label: Text(l10n.historyTree)),
                 ],
                 selected: const {1},
                 onSelectionChanged: (s) {
                   if (s.first == 0) widget.onList();
+                  if (s.first == 2) widget.onTree?.call();
                 },
               ),
               const SizedBox(height: 12),

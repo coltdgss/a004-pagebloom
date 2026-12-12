@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/gss/analytics.dart';
 import '../../data/db/app_database.dart';
+import '../../data/repos/branch_repository.dart';
 import '../../data/repos/entry_repository.dart';
 import '../../data/repos/settings_repository.dart';
 import '../../l10n/gen/app_localizations.dart';
@@ -13,9 +14,13 @@ import '../../theme/glyphs.dart';
 import '../entries/entry_card.dart';
 import '../insights/feature_use.dart';
 import '../insights/streak.dart';
+import '../tree/tree_view.dart';
+
+/// History views on the SCR-10 segment (CR-020 adds Tree).
+enum HistoryView { list, calendar, tree }
 
 /// SCR-10 History (FN-09): search, tag chips, day-sectioned list, empty and
-/// no-results states, and the List / Calendar segment (SCR-11). The native ad
+/// no-results states, and the List / Calendar / Tree segment (SCR-11, FN-27). The native ad
 /// slot (AD-01, T-024) is wired by its task; until then it is not shown.
 class HistoryScreen extends StatefulWidget {
   const HistoryScreen({
@@ -26,6 +31,7 @@ class HistoryScreen extends StatefulWidget {
     required this.onOpenEntry,
     required this.onNewPage,
     this.onCalendar,
+    this.branches,
     this.adSlot,
     this.clock = DateTime.now,
     this.pageSize = 30,
@@ -39,8 +45,12 @@ class HistoryScreen extends StatefulWidget {
   /// EVT-SCR10-05 Write your first page → SCR-06.
   final VoidCallback onNewPage;
 
-  /// EVT-SCR10-03 → SCR-11; the segment shows only when set.
-  final VoidCallback? onCalendar;
+  /// EVT-SCR10-03 → SCR-11; the segment shows only when set. Completes with
+  /// the view picked on the Calendar's own segment (List or Tree).
+  final Future<HistoryView?> Function()? onCalendar;
+
+  /// FN-27 Tree view (EVT-SCR10-06); the Tree segment shows only when set.
+  final BranchRepository? branches;
 
   /// AD-01 native card after every 8th entry (RULE-06); null = no ad slot.
   final Widget Function(BuildContext context, int slot)? adSlot;
@@ -54,6 +64,10 @@ class HistoryScreen extends StatefulWidget {
   static const firstPageKey = ValueKey('history.firstPage');
   static const retryKey = ValueKey('history.retry');
   static const loadingKey = ValueKey('history.loading');
+  static const segmentKey = ValueKey('history.segment');
+
+  /// Settings key that remembers the last History view (list or tree).
+  static const viewSetting = 'history.view';
   static const allKey = ValueKey('history.tag.all');
   static ValueKey<String> tagKey(String tag) => ValueKey('history.tag.$tag');
   static ValueKey<String> dayKey(String date) => ValueKey('history.day.$date');
@@ -75,12 +89,14 @@ class _HistoryScreenState extends State<HistoryScreen> {
   late Stream<List<EntryRow>> _results;
   late final Stream<List<String>> _topTags = widget.entries.watchTopTags();
   late final Stream<List<String>> _anyPage = widget.entries.watchLiveDates();
+  HistoryView _view = HistoryView.list;
 
   @override
   void initState() {
     super.initState();
     _subscribe();
     _scroll.addListener(_maybeLoadMore);
+    if (widget.branches != null) _restoreView();
     logFeatureUseOncePerDay(
       widget.settings,
       widget.analytics,
@@ -95,6 +111,37 @@ class _HistoryScreenState extends State<HistoryScreen> {
     _search.dispose();
     _scroll.dispose();
     super.dispose();
+  }
+
+  Future<void> _restoreView() async {
+    final v = await widget.settings.read(HistoryScreen.viewSetting);
+    if (v == HistoryView.tree.name && mounted) {
+      setState(() => _view = HistoryView.tree);
+      _logTree();
+    }
+  }
+
+  /// GIC gss_feature_use for FN-27, once per day; no branch names (RULE-07).
+  void _logTree() => logFeatureUseOncePerDay(
+    widget.settings,
+    widget.analytics,
+    'A004-FN-27',
+    localDateKey(widget.clock()),
+  );
+
+  void _setView(HistoryView v) {
+    setState(() => _view = v);
+    if (v == HistoryView.tree) _logTree();
+    if (widget.branches != null) {
+      unawaited(widget.settings.write(HistoryScreen.viewSetting, v.name));
+    }
+  }
+
+  /// EVT-SCR10-03 / EVT-SCR10-06.
+  Future<void> _onSegment(HistoryView v) async {
+    if (v != HistoryView.calendar) return _setView(v);
+    final back = await widget.onCalendar!();
+    if (back != null && back != HistoryView.calendar && mounted) _setView(back);
   }
 
   void _subscribe() {
@@ -138,6 +185,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
 
   /// Lazy pages of [HistoryScreen.pageSize].
   void _maybeLoadMore() {
+    if (_view != HistoryView.list) return;
     if (_scroll.position.extentAfter > 600) return;
     _loadMore();
   }
@@ -164,30 +212,35 @@ class _HistoryScreenState extends State<HistoryScreen> {
             return CustomScrollView(
               controller: _scroll,
               slivers: [
-                if (widget.onCalendar != null)
+                if (widget.onCalendar != null || widget.branches != null)
                   SliverPadding(
                     padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
                     sliver: SliverToBoxAdapter(
-                      child: SegmentedButton<int>(
+                      child: SegmentedButton<HistoryView>(
+                        key: HistoryScreen.segmentKey,
                         showSelectedIcon: false,
                         segments: [
                           ButtonSegment(
-                            value: 0,
+                            value: HistoryView.list,
                             label: Text(l10n.historyList),
                           ),
-                          ButtonSegment(
-                            value: 1,
-                            label: Text(l10n.historyCalendar),
-                          ),
+                          if (widget.onCalendar != null)
+                            ButtonSegment(
+                              value: HistoryView.calendar,
+                              label: Text(l10n.historyCalendar),
+                            ),
+                          if (widget.branches != null)
+                            ButtonSegment(
+                              value: HistoryView.tree,
+                              label: Text(l10n.historyTree),
+                            ),
                         ],
-                        selected: const {0},
-                        onSelectionChanged: (s) {
-                          if (s.first == 1) widget.onCalendar!();
-                        },
+                        selected: {_view},
+                        onSelectionChanged: (s) => _onSegment(s.first),
                       ),
                     ),
                   ),
-                if (hasPages) ...[
+                if (hasPages && _view == HistoryView.list) ...[
                   SliverPadding(
                     padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
                     sliver: SliverToBoxAdapter(
@@ -261,6 +314,12 @@ class _HistoryScreenState extends State<HistoryScreen> {
                   const SliverToBoxAdapter(child: _Skeleton())
                 else if (!hasPages)
                   _EmptyState(onNewPage: widget.onNewPage)
+                else if (_view == HistoryView.tree)
+                  LineTreeSliver(
+                    entries: widget.entries,
+                    branches: widget.branches!,
+                    onOpenEntry: widget.onOpenEntry,
+                  )
                 else
                   StreamBuilder<List<EntryRow>>(
                     stream: _results,

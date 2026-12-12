@@ -26,6 +26,8 @@ enum GssGlyph {
   share,
   trash,
   edit,
+  branch,
+  more,
 }
 
 class GlyphIcon extends StatelessWidget {
@@ -207,6 +209,21 @@ class _GlyphPainter extends CustomPainter {
         canvas.drawLine(const Offset(10, 4), const Offset(14, 4), stroke);
         canvas.drawLine(const Offset(10, 11), const Offset(10, 17), stroke);
         canvas.drawLine(const Offset(14, 11), const Offset(14, 17), stroke);
+      case GssGlyph.more: // three dots in a row: more actions
+        for (final x in const [6.0, 12.0, 18.0]) {
+          canvas.drawCircle(Offset(x, 12), 1.8, Paint()..color = color);
+        }
+      case GssGlyph.branch: // a line tree: trunk with one branch and leaves
+        canvas.drawLine(const Offset(7, 7), const Offset(7, 20), stroke);
+        final arm = Path()
+          ..moveTo(7, 11)
+          ..quadraticBezierTo(7, 14, 11, 14)
+          ..lineTo(14, 14);
+        canvas.drawPath(arm, stroke);
+        for (final c in const [Offset(7, 5), Offset(17, 14)]) {
+          if (filled) canvas.drawCircle(c, 2.5, fill);
+          canvas.drawCircle(c, 2.5, stroke);
+        }
       case GssGlyph.edit: // pencil on a line
         final pen = Path()
           ..moveTo(5, 19)
