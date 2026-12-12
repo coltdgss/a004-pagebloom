@@ -778,5 +778,17 @@
  "lock.biometric": "Use fingerprint or face",
  "@lock.biometric": {
   "description": "SCR-01 Lock ITEM-04 screen-reader label (new copy, CR-009); max 28 chars; tone plain"
+ },
+ "lock.newPin": "Choose a 4-digit PIN",
+ "@lock.newPin": {
+  "description": "SCR-13 Lock setup step 1 (new copy, CR-009); max 28 chars; tone plain"
+ },
+ "lock.confirmPin": "Enter the same PIN again",
+ "@lock.confirmPin": {
+  "description": "SCR-13 Lock setup step 2 (new copy, CR-009); max 28 chars; tone plain"
+ },
+ "lock.pinMismatch": "PINs don't match. Try again.",
+ "@lock.pinMismatch": {
+  "description": "SCR-13 Lock setup mismatch (new copy, CR-009); max 32 chars; tone plain"
  }
 }

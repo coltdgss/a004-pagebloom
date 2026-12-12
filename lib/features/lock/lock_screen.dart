@@ -213,14 +213,14 @@ class _LockScreenState extends State<LockScreen>
                           child: child,
                         );
                       },
-                      child: _Dots(
+                      child: PinDots(
                         key: LockScreen.dotsKey,
                         length: _length,
                         filled: _pin.length,
                       ),
                     ),
                     const SizedBox(height: 24),
-                    _Keypad(
+                    PinKeypad(
                       enabled: !locked,
                       onDigit: _digit,
                       onDelete: _delete,
@@ -262,8 +262,9 @@ class _LockScreenState extends State<LockScreen>
   }
 }
 
-class _Dots extends StatelessWidget {
-  const _Dots({super.key, required this.length, required this.filled});
+/// PIN dots (shared with the Settings PIN setup).
+class PinDots extends StatelessWidget {
+  const PinDots({super.key, required this.length, required this.filled});
   final int length;
   final int filled;
 
@@ -291,9 +292,10 @@ class _Dots extends StatelessWidget {
   }
 }
 
-/// ITEM-SCR01-03: 3×4 grid of 64 dp keys; stays 3×4 at 200% font.
-class _Keypad extends StatelessWidget {
-  const _Keypad({
+/// ITEM-SCR01-03 (also the Settings PIN setup): 3×4 grid of 64 dp keys; stays 3×4 at 200% font.
+class PinKeypad extends StatelessWidget {
+  const PinKeypad({
+    super.key,
     required this.enabled,
     required this.onDigit,
     required this.onDelete,

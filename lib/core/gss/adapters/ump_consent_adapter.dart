@@ -37,7 +37,12 @@ class UmpConsentAdapter implements ConsentPort {
 
   @override
   Future<ConsentSnapshot> showPrivacyOptions() async {
-    await ConsentForm.showPrivacyOptionsForm((_) {});
+    FormError? error;
+    await ConsentForm.showPrivacyOptionsForm((e) => error = e);
+    if (error != null) throw const PrivacyOptionsUnavailable();
+    // US states: 'Do not sell or share' is a choice inside this form. UMP writes it
+    // to the IAB GPP string, which the Mobile Ads SDK reads on every request, so ads
+    // turn non-personalised without an app-side flag (AC FN19-05).
     return current();
   }
 

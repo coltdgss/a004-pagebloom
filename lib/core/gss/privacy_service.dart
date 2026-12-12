@@ -66,7 +66,8 @@ class PrivacyService {
     return band;
   }
 
-  /// Privacy options (AC FN19-03).
+  /// Privacy options (AC FN19-03). Throws [PrivacyOptionsUnavailable] when the form
+  /// cannot be shown (offline); the stored decision stays as it was.
   Future<void> openPrivacyOptions() async {
     _consent = await consent.showPrivacyOptions();
     await _apply();
