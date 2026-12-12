@@ -1,0 +1,943 @@
+{
+  "@@locale": "en",
+  "todayGreeting": "Hi, {name}",
+  "@todayGreeting": {
+    "description": "SCR-05 Today; max 24 chars; tone warm",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "today.greeting"
+  },
+  "todayGreetingNoName": "Hi there",
+  "@todayGreetingNoName": {
+    "description": "SCR-05 Today; max 24 chars; tone warm",
+    "x-spec-key": "today.greetingNoName"
+  },
+  "todayStreak": "{count}-day streak",
+  "@todayStreak": {
+    "description": "SCR-05 Today; max 20 chars; tone encouraging",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "x-spec-key": "today.streak"
+  },
+  "todaySkipUsed": "1 skip day used",
+  "@todaySkipUsed": {
+    "description": "SCR-05 Today; max 20 chars; tone neutral",
+    "x-spec-key": "today.skipUsed"
+  },
+  "todayEmpty": "Your page for today is waiting.",
+  "@todayEmpty": {
+    "description": "SCR-05 Today; max 48 chars; tone inviting",
+    "x-spec-key": "today.empty"
+  },
+  "todayNewPage": "New page",
+  "@todayNewPage": {
+    "description": "SCR-05 Today; max 16 chars; tone plain",
+    "x-spec-key": "today.newPage"
+  },
+  "commonModeWork": "Work",
+  "@commonModeWork": {
+    "description": "SCR-05 Today; max 10 chars; tone plain",
+    "x-spec-key": "common.modeWork"
+  },
+  "commonModePersonal": "Personal",
+  "@commonModePersonal": {
+    "description": "SCR-05 Today; max 10 chars; tone plain",
+    "x-spec-key": "common.modePersonal"
+  },
+  "commonRetry": "Retry",
+  "@commonRetry": {
+    "description": "SCR-05 Today; max 10 chars; tone plain",
+    "x-spec-key": "common.retry"
+  },
+  "tabToday": "Today",
+  "@tabToday": {
+    "description": "SCR-05 Today; max 10 chars; tone plain",
+    "x-spec-key": "tab.today"
+  },
+  "tabHistory": "History",
+  "@tabHistory": {
+    "description": "SCR-05 Today; max 10 chars; tone plain",
+    "x-spec-key": "tab.history"
+  },
+  "tabStats": "Stats",
+  "@tabStats": {
+    "description": "SCR-05 Today; max 10 chars; tone plain",
+    "x-spec-key": "tab.stats"
+  },
+  "tabSettings": "Settings",
+  "@tabSettings": {
+    "description": "SCR-05 Today; max 10 chars; tone plain",
+    "x-spec-key": "tab.settings"
+  },
+  "todayProfile": "Profile",
+  "@todayProfile": {
+    "description": "SCR-05 Today; max 12 chars; tone plain",
+    "x-spec-key": "today.profile"
+  },
+  "editorSave": "Save",
+  "@editorSave": {
+    "description": "SCR-06 Editor; max 10 chars; tone plain",
+    "x-spec-key": "editor.save"
+  },
+  "editorPlaceholder": "What happened today?",
+  "@editorPlaceholder": {
+    "description": "SCR-06 Editor; max 40 chars; tone inviting",
+    "x-spec-key": "editor.placeholder"
+  },
+  "editorVoice": "Voice",
+  "@editorVoice": {
+    "description": "SCR-06 Editor; max 8 chars; tone plain",
+    "x-spec-key": "editor.voice"
+  },
+  "editorPhoto": "Photo",
+  "@editorPhoto": {
+    "description": "SCR-06 Editor; max 8 chars; tone plain",
+    "x-spec-key": "editor.photo"
+  },
+  "editorScan": "Scan",
+  "@editorScan": {
+    "description": "SCR-06 Editor; max 8 chars; tone plain",
+    "x-spec-key": "editor.scan"
+  },
+  "editorLayout": "Layout",
+  "@editorLayout": {
+    "description": "SCR-06 Editor; max 8 chars; tone plain",
+    "x-spec-key": "editor.layout"
+  },
+  "editorFrames": "Frames",
+  "@editorFrames": {
+    "description": "SCR-06 Editor; max 8 chars; tone plain",
+    "x-spec-key": "editor.frames"
+  },
+  "editorClose": "Close",
+  "@editorClose": {
+    "description": "SCR-06 Editor; max 10 chars; tone plain",
+    "x-spec-key": "editor.close"
+  },
+  "editorCharCount": "{count} / 10,000",
+  "@editorCharCount": {
+    "description": "SCR-06 Editor; max 16 chars; tone neutral",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "x-spec-key": "editor.charCount"
+  },
+  "editorUndo": "Undo",
+  "@editorUndo": {
+    "description": "SCR-06 Editor; max 8 chars; tone plain",
+    "x-spec-key": "editor.undo"
+  },
+  "dialogDiscardNew": "Discard",
+  "@dialogDiscardNew": {
+    "description": "SCR-06 Editor; max 10 chars; tone plain",
+    "x-spec-key": "dialog.discardNew"
+  },
+  "dialogDiscardEdit": "Discard changes?",
+  "@dialogDiscardEdit": {
+    "description": "SCR-06 Editor; max 24 chars; tone neutral",
+    "x-spec-key": "dialog.discardEdit"
+  },
+  "dialogKeepEditing": "Keep editing",
+  "@dialogKeepEditing": {
+    "description": "SCR-06 Editor; max 14 chars; tone plain",
+    "x-spec-key": "dialog.keepEditing"
+  },
+  "msgTagLimit": "Up to 10 tags per page.",
+  "@msgTagLimit": {
+    "description": "SCR-06 Editor; max 32 chars; tone plain",
+    "x-spec-key": "msg.tagLimit"
+  },
+  "layoutMeetingAttendees": "Attendees",
+  "@layoutMeetingAttendees": {
+    "description": "SCR-06 Editor; max 16 chars; tone plain",
+    "x-spec-key": "layout.meeting.attendees"
+  },
+  "layoutMeetingNotes": "Notes",
+  "@layoutMeetingNotes": {
+    "description": "SCR-06 Editor; max 16 chars; tone plain",
+    "x-spec-key": "layout.meeting.notes"
+  },
+  "layoutMeetingActions": "Actions",
+  "@layoutMeetingActions": {
+    "description": "SCR-06 Editor; max 16 chars; tone plain",
+    "x-spec-key": "layout.meeting.actions"
+  },
+  "editorAddPhoto": "Add photo",
+  "@editorAddPhoto": {
+    "description": "SCR-06 Editor; max 14 chars; tone plain",
+    "x-spec-key": "editor.addPhoto"
+  },
+  "editorDraftRestored": "Draft restored",
+  "@editorDraftRestored": {
+    "description": "SCR-06 Editor; max 24 chars; tone neutral",
+    "x-spec-key": "editor.draftRestored"
+  },
+  "pickerLayouts": "Layouts",
+  "@pickerLayouts": {
+    "description": "SCR-07 Layout and frame picker; max 14 chars; tone plain",
+    "x-spec-key": "picker.layouts"
+  },
+  "pickerFrames": "Frames",
+  "@pickerFrames": {
+    "description": "SCR-07 Layout and frame picker; max 14 chars; tone plain",
+    "x-spec-key": "picker.frames"
+  },
+  "pickerStickers": "Stickers",
+  "@pickerStickers": {
+    "description": "SCR-07 Layout and frame picker; max 14 chars; tone plain",
+    "x-spec-key": "picker.stickers"
+  },
+  "pickerNeedsInternet": "Needs internet",
+  "@pickerNeedsInternet": {
+    "description": "SCR-07 Layout and frame picker; max 18 chars; tone plain",
+    "x-spec-key": "picker.needsInternet"
+  },
+  "pickerAdBadge": "Ad",
+  "@pickerAdBadge": {
+    "description": "SCR-07 Layout and frame picker; max 4 chars; tone plain",
+    "x-spec-key": "picker.adBadge"
+  },
+  "layoutDaily": "Daily log",
+  "@layoutDaily": {
+    "description": "SCR-07 Layout and frame picker; max 14 chars; tone plain",
+    "x-spec-key": "layout.daily"
+  },
+  "layoutMeeting": "Meeting note",
+  "@layoutMeeting": {
+    "description": "SCR-07 Layout and frame picker; max 14 chars; tone plain",
+    "x-spec-key": "layout.meeting"
+  },
+  "layoutChecklist": "Checklist",
+  "@layoutChecklist": {
+    "description": "SCR-07 Layout and frame picker; max 14 chars; tone plain",
+    "x-spec-key": "layout.checklist"
+  },
+  "layoutWeekly": "Weekly plan",
+  "@layoutWeekly": {
+    "description": "SCR-07 Layout and frame picker; max 14 chars; tone plain",
+    "x-spec-key": "layout.weekly"
+  },
+  "layoutProject": "Project log",
+  "@layoutProject": {
+    "description": "SCR-07 Layout and frame picker; max 14 chars; tone plain",
+    "x-spec-key": "layout.project"
+  },
+  "layoutBlank": "Blank grid",
+  "@layoutBlank": {
+    "description": "SCR-07 Layout and frame picker; max 14 chars; tone plain",
+    "x-spec-key": "layout.blank"
+  },
+  "voiceHold": "Hold to record",
+  "@voiceHold": {
+    "description": "SCR-08 Voice recorder; max 20 chars; tone plain",
+    "x-spec-key": "voice.hold"
+  },
+  "voiceOpenSettings": "Open settings",
+  "@voiceOpenSettings": {
+    "description": "SCR-08 Voice recorder; max 16 chars; tone plain",
+    "x-spec-key": "voice.openSettings"
+  },
+  "voiceTap": "Tap to record",
+  "@voiceTap": {
+    "description": "SCR-08 Voice recorder; max 20 chars; tone plain",
+    "x-spec-key": "voice.tap"
+  },
+  "voiceRecording": "Recording",
+  "@voiceRecording": {
+    "description": "SCR-08 Voice recorder; max 14 chars; tone plain",
+    "x-spec-key": "voice.recording"
+  },
+  "voiceStopped": "Stopped",
+  "@voiceStopped": {
+    "description": "SCR-08 Voice recorder; max 14 chars; tone plain",
+    "x-spec-key": "voice.stopped"
+  },
+  "voiceClose": "Close recorder",
+  "@voiceClose": {
+    "description": "SCR-08 Voice recorder; max 20 chars; tone plain",
+    "x-spec-key": "voice.close"
+  },
+  "pageShare": "Share",
+  "@pageShare": {
+    "description": "SCR-09 Page view and export; max 10 chars; tone plain",
+    "x-spec-key": "page.share"
+  },
+  "pageEdit": "Edit",
+  "@pageEdit": {
+    "description": "SCR-09 Page view and export; max 10 chars; tone plain",
+    "x-spec-key": "page.edit"
+  },
+  "pageMoveToTrash": "Move to Trash",
+  "@pageMoveToTrash": {
+    "description": "SCR-09 Page view and export; max 20 chars; tone plain",
+    "x-spec-key": "page.moveToTrash"
+  },
+  "dialogCancel": "Cancel",
+  "@dialogCancel": {
+    "description": "SCR-09 Page view and export; max 10 chars; tone plain",
+    "x-spec-key": "dialog.cancel"
+  },
+  "historyList": "List",
+  "@historyList": {
+    "description": "SCR-10 History; max 10 chars; tone plain",
+    "x-spec-key": "history.list"
+  },
+  "historyCalendar": "Calendar",
+  "@historyCalendar": {
+    "description": "SCR-10 History; max 10 chars; tone plain",
+    "x-spec-key": "history.calendar"
+  },
+  "historySearch": "Search your pages",
+  "@historySearch": {
+    "description": "SCR-10 History; max 24 chars; tone plain",
+    "x-spec-key": "history.search"
+  },
+  "historyAll": "All",
+  "@historyAll": {
+    "description": "SCR-10 History; max 6 chars; tone plain",
+    "x-spec-key": "history.all"
+  },
+  "historyEmpty": "No pages yet",
+  "@historyEmpty": {
+    "description": "SCR-10 History; max 20 chars; tone plain",
+    "x-spec-key": "history.empty"
+  },
+  "historyNoMatch": "No pages match",
+  "@historyNoMatch": {
+    "description": "SCR-10 History; max 20 chars; tone plain",
+    "x-spec-key": "history.noMatch"
+  },
+  "historyClearSearch": "Clear search",
+  "@historyClearSearch": {
+    "description": "SCR-10 History; max 16 chars; tone plain",
+    "x-spec-key": "history.clearSearch"
+  },
+  "adLabel": "Ad",
+  "@adLabel": {
+    "description": "SCR-10 History; max 4 chars; tone plain",
+    "x-spec-key": "ad.label"
+  },
+  "calendarWriteForDay": "Write for this day",
+  "@calendarWriteForDay": {
+    "description": "SCR-11 Calendar month; max 24 chars; tone inviting",
+    "x-spec-key": "calendar.writeForDay"
+  },
+  "calendarPrevMonth": "Previous month",
+  "@calendarPrevMonth": {
+    "description": "SCR-11 Calendar month; max 20 chars; tone plain",
+    "x-spec-key": "calendar.prevMonth"
+  },
+  "calendarNextMonth": "Next month",
+  "@calendarNextMonth": {
+    "description": "SCR-11 Calendar month; max 20 chars; tone plain",
+    "x-spec-key": "calendar.nextMonth"
+  },
+  "stats7days": "7 days",
+  "@stats7days": {
+    "description": "SCR-12 Stats; max 10 chars; tone plain",
+    "x-spec-key": "stats.7days"
+  },
+  "stats30days": "30 days",
+  "@stats30days": {
+    "description": "SCR-12 Stats; max 10 chars; tone plain",
+    "x-spec-key": "stats.30days"
+  },
+  "statsMoods": "Your moods",
+  "@statsMoods": {
+    "description": "SCR-12 Stats; max 20 chars; tone plain",
+    "x-spec-key": "stats.moods"
+  },
+  "statsPagesPerWeek": "Pages per week",
+  "@statsPagesPerWeek": {
+    "description": "SCR-12 Stats; max 20 chars; tone plain",
+    "x-spec-key": "stats.pagesPerWeek"
+  },
+  "statsBestStreak": "{count, plural, =1{Best streak: 1 day} other{Best streak: {count} days}}",
+  "@statsBestStreak": {
+    "description": "SCR-12 Stats; max 28 chars; tone encouraging",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "x-spec-key": "stats.bestStreak"
+  },
+  "statsNotEnough": "Write 3 pages to see your trends.",
+  "@statsNotEnough": {
+    "description": "SCR-12 Stats; max 40 chars; tone encouraging",
+    "x-spec-key": "stats.notEnough"
+  },
+  "trashTitle": "Trash",
+  "@trashTitle": {
+    "description": "SCR-19 Trash; max 12 chars; tone plain",
+    "x-spec-key": "trash.title"
+  },
+  "trashDaysLeft": "{days, plural, =1{1 day left} other{{days} days left}}",
+  "@trashDaysLeft": {
+    "description": "SCR-19 Trash; max 16 chars; tone neutral",
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    },
+    "x-spec-key": "trash.daysLeft"
+  },
+  "trashRestore": "Restore",
+  "@trashRestore": {
+    "description": "SCR-19 Trash; max 10 chars; tone plain",
+    "x-spec-key": "trash.restore"
+  },
+  "trashDeleteNow": "Delete now",
+  "@trashDeleteNow": {
+    "description": "SCR-19 Trash; max 12 chars; tone plain",
+    "x-spec-key": "trash.deleteNow"
+  },
+  "trashEmpty": "Trash is empty",
+  "@trashEmpty": {
+    "description": "SCR-19 Trash; max 20 chars; tone plain",
+    "x-spec-key": "trash.empty"
+  },
+  "trashFooter": "Pages are deleted for good after 30 days.",
+  "@trashFooter": {
+    "description": "SCR-19 Trash; max 48 chars; tone neutral",
+    "x-spec-key": "trash.footer"
+  },
+  "widgetStreak": "{count, plural, =1{1-day streak} other{{count}-day streak}}",
+  "@widgetStreak": {
+    "description": "SCR-22 Home-screen widget; max 20 chars; tone encouraging",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "x-spec-key": "widget.streak"
+  },
+  "widgetStart": "Start today",
+  "@widgetStart": {
+    "description": "SCR-22 Home-screen widget; max 14 chars; tone inviting",
+    "x-spec-key": "widget.start"
+  },
+  "widgetNewPage": "New page",
+  "@widgetNewPage": {
+    "description": "SCR-22 Home-screen widget; max 12 chars; tone plain",
+    "x-spec-key": "widget.newPage"
+  },
+  "settingsAppLock": "App lock",
+  "@settingsAppLock": {
+    "description": "SCR-13 Settings; max 16 chars; tone plain",
+    "x-spec-key": "settings.appLock"
+  },
+  "settingsReminder": "Daily reminder",
+  "@settingsReminder": {
+    "description": "SCR-13 Settings; max 20 chars; tone plain",
+    "x-spec-key": "settings.reminder"
+  },
+  "settingsBackup": "Backup and restore",
+  "@settingsBackup": {
+    "description": "SCR-13 Settings; max 24 chars; tone plain",
+    "x-spec-key": "settings.backup"
+  },
+  "settingsTrash": "Trash",
+  "@settingsTrash": {
+    "description": "SCR-13 Settings; max 10 chars; tone plain",
+    "x-spec-key": "settings.trash"
+  },
+  "settingsRemoveAds": "Remove ads",
+  "@settingsRemoveAds": {
+    "description": "SCR-13 Settings; max 16 chars; tone plain",
+    "x-spec-key": "settings.removeAds"
+  },
+  "settingsAdsRemoved": "Ads removed",
+  "@settingsAdsRemoved": {
+    "description": "SCR-13 Settings; max 16 chars; tone plain",
+    "x-spec-key": "settings.adsRemoved"
+  },
+  "settingsRestore": "Restore purchases",
+  "@settingsRestore": {
+    "description": "SCR-13 Settings; max 24 chars; tone plain",
+    "x-spec-key": "settings.restore"
+  },
+  "settingsPrivacyOptions": "Privacy options",
+  "@settingsPrivacyOptions": {
+    "description": "SCR-13 Settings; max 20 chars; tone plain",
+    "x-spec-key": "settings.privacyOptions"
+  },
+  "settingsMoodSymbols": "Mood symbols",
+  "@settingsMoodSymbols": {
+    "description": "SCR-13 Settings; max 20 chars; tone plain",
+    "x-spec-key": "settings.moodSymbols"
+  },
+  "settingsVersion": "Version {version}",
+  "@settingsVersion": {
+    "description": "SCR-13 Settings; max 24 chars; tone plain",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "settings.version"
+  },
+  "settingsGroupPrivacy": "Privacy",
+  "@settingsGroupPrivacy": {
+    "description": "SCR-13 Settings; max 16 chars; tone plain",
+    "x-spec-key": "settings.groupPrivacy"
+  },
+  "settingsGroupAccessibility": "Accessibility",
+  "@settingsGroupAccessibility": {
+    "description": "SCR-13 Settings; max 20 chars; tone plain",
+    "x-spec-key": "settings.groupAccessibility"
+  },
+  "settingsGroupHabits": "Habits",
+  "@settingsGroupHabits": {
+    "description": "SCR-13 Settings; max 16 chars; tone plain",
+    "x-spec-key": "settings.groupHabits"
+  },
+  "settingsGroupData": "Data",
+  "@settingsGroupData": {
+    "description": "SCR-13 Settings; max 16 chars; tone plain",
+    "x-spec-key": "settings.groupData"
+  },
+  "settingsGroupPurchases": "Purchases",
+  "@settingsGroupPurchases": {
+    "description": "SCR-13 Settings; max 16 chars; tone plain",
+    "x-spec-key": "settings.groupPurchases"
+  },
+  "settingsGroupAbout": "About",
+  "@settingsGroupAbout": {
+    "description": "SCR-13 Settings; max 16 chars; tone plain",
+    "x-spec-key": "settings.groupAbout"
+  },
+  "settingsLegal": "Legal and about",
+  "@settingsLegal": {
+    "description": "SCR-13 Settings; max 20 chars; tone plain",
+    "x-spec-key": "settings.legal"
+  },
+  "profileTitle": "Profile",
+  "@profileTitle": {
+    "description": "SCR-14 Profile and avatar; max 12 chars; tone plain",
+    "x-spec-key": "profile.title"
+  },
+  "profileUsePhoto": "Use my photo",
+  "@profileUsePhoto": {
+    "description": "SCR-14 Profile and avatar; max 16 chars; tone plain",
+    "x-spec-key": "profile.usePhoto"
+  },
+  "profileRemovePhoto": "Remove photo",
+  "@profileRemovePhoto": {
+    "description": "SCR-14 Profile and avatar; max 16 chars; tone plain",
+    "x-spec-key": "profile.removePhoto"
+  },
+  "profileName": "Your name",
+  "@profileName": {
+    "description": "SCR-14 Profile and avatar; max 16 chars; tone plain",
+    "x-spec-key": "profile.name"
+  },
+  "profileMainMode": "Start new pages in",
+  "@profileMainMode": {
+    "description": "SCR-14 Profile and avatar; max 24 chars; tone plain",
+    "x-spec-key": "profile.mainMode"
+  },
+  "profileSave": "Save",
+  "@profileSave": {
+    "description": "SCR-14 Profile and avatar; max 8 chars; tone plain",
+    "x-spec-key": "profile.save"
+  },
+  "removeAdsTitle": "Remove ads",
+  "@removeAdsTitle": {
+    "description": "SCR-15 Remove ads; max 16 chars; tone plain",
+    "x-spec-key": "removeAds.title"
+  },
+  "removeAdsBenefit1": "No ads, ever",
+  "@removeAdsBenefit1": {
+    "description": "SCR-15 Remove ads; max 24 chars; tone plain",
+    "x-spec-key": "removeAds.benefit1"
+  },
+  "removeAdsBenefit2": "Supports Pagebloom",
+  "@removeAdsBenefit2": {
+    "description": "SCR-15 Remove ads; max 24 chars; tone warm",
+    "x-spec-key": "removeAds.benefit2"
+  },
+  "removeAdsBuy": "Remove ads for {price}",
+  "@removeAdsBuy": {
+    "description": "SCR-15 Remove ads; max 28 chars; tone plain",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "removeAds.buy"
+  },
+  "unlockTitle": "Unlock {pack}",
+  "@unlockTitle": {
+    "description": "SCR-16 Unlock frame pack; max 28 chars; tone inviting",
+    "placeholders": {
+      "pack": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "unlock.title"
+  },
+  "unlockWatch": "Watch an ad",
+  "@unlockWatch": {
+    "description": "SCR-16 Unlock frame pack; max 16 chars; tone plain",
+    "x-spec-key": "unlock.watch"
+  },
+  "unlockRemoveAds": "Remove ads instead",
+  "@unlockRemoveAds": {
+    "description": "SCR-16 Unlock frame pack; max 24 chars; tone plain",
+    "x-spec-key": "unlock.removeAds"
+  },
+  "backupGoogle": "Google backup: text and moods",
+  "@backupGoogle": {
+    "description": "SCR-17 Backup and restore; max 36 chars; tone plain",
+    "x-spec-key": "backup.google"
+  },
+  "backupGoogleOff": "Google backup is off on this phone",
+  "@backupGoogleOff": {
+    "description": "SCR-17 Backup and restore; max 40 chars; tone plain",
+    "x-spec-key": "backup.googleOff"
+  },
+  "backupPhotosNote": "Photos and voice notes are only in the backup file.",
+  "@backupPhotosNote": {
+    "description": "SCR-17 Backup and restore; max 56 chars; tone plain",
+    "x-spec-key": "backup.photosNote"
+  },
+  "backupExport": "Export backup file",
+  "@backupExport": {
+    "description": "SCR-17 Backup and restore; max 24 chars; tone plain",
+    "x-spec-key": "backup.export"
+  },
+  "backupImport": "Import backup file",
+  "@backupImport": {
+    "description": "SCR-17 Backup and restore; max 24 chars; tone plain",
+    "x-spec-key": "backup.import"
+  },
+  "backupPassword": "Backup password",
+  "@backupPassword": {
+    "description": "SCR-17 Backup and restore; max 20 chars; tone plain",
+    "x-spec-key": "backup.password"
+  },
+  "backupConfirm": "Confirm password",
+  "@backupConfirm": {
+    "description": "SCR-17 Backup and restore; max 20 chars; tone plain",
+    "x-spec-key": "backup.confirm"
+  },
+  "backupLostWarning": "If you forget this password, nobody can open the file.",
+  "@backupLostWarning": {
+    "description": "SCR-17 Backup and restore; max 60 chars; tone plain",
+    "x-spec-key": "backup.lostWarning"
+  },
+  "backupExportText": "Export as text",
+  "@backupExportText": {
+    "description": "SCR-17 Backup and restore; max 20 chars; tone plain",
+    "x-spec-key": "backup.exportText"
+  },
+  "backupExportTextSub": "Plain text, no password.",
+  "@backupExportTextSub": {
+    "description": "SCR-17 Backup and restore; max 28 chars; tone plain",
+    "x-spec-key": "backup.exportTextSub"
+  },
+  "backupDeleteAll": "Delete all data",
+  "@backupDeleteAll": {
+    "description": "SCR-17 Backup and restore; max 20 chars; tone plain",
+    "x-spec-key": "backup.deleteAll"
+  },
+  "backupTypeDelete": "Type DELETE to confirm",
+  "@backupTypeDelete": {
+    "description": "SCR-17 Backup and restore; max 28 chars; tone plain",
+    "x-spec-key": "backup.typeDelete"
+  },
+  "legalTitle": "Legal and about",
+  "@legalTitle": {
+    "description": "SCR-18 Legal and about; max 20 chars; tone plain",
+    "x-spec-key": "legal.title"
+  },
+  "legalTerms": "Terms of use",
+  "@legalTerms": {
+    "description": "SCR-18 Legal and about; max 20 chars; tone plain",
+    "x-spec-key": "legal.terms"
+  },
+  "legalPrivacy": "Privacy policy",
+  "@legalPrivacy": {
+    "description": "SCR-18 Legal and about; max 20 chars; tone plain",
+    "x-spec-key": "legal.privacy"
+  },
+  "legalLicences": "Licences",
+  "@legalLicences": {
+    "description": "SCR-18 Legal and about; max 16 chars; tone plain",
+    "x-spec-key": "legal.licences"
+  },
+  "legalContact": "Contact",
+  "@legalContact": {
+    "description": "SCR-18 Legal and about; max 12 chars; tone plain",
+    "x-spec-key": "legal.contact"
+  },
+  "notifTitle": "Get a gentle nudge at {time}",
+  "@notifTitle": {
+    "description": "SCR-20 Reminder permission pre-prompt; max 40 chars; tone warm",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "notif.title"
+  },
+  "notifAllow": "Allow",
+  "@notifAllow": {
+    "description": "SCR-20 Reminder permission pre-prompt; max 10 chars; tone plain",
+    "x-spec-key": "notif.allow"
+  },
+  "notifNotNow": "Not now",
+  "@notifNotNow": {
+    "description": "SCR-20 Reminder permission pre-prompt; max 10 chars; tone plain",
+    "x-spec-key": "notif.notNow"
+  },
+  "notifBody": "Only the time is shown, never your pages.",
+  "@notifBody": {
+    "description": "SCR-20 Reminder permission pre-prompt; max 44 chars; tone plain",
+    "x-spec-key": "notif.body"
+  },
+  "lockEnterPin": "Enter your PIN",
+  "@lockEnterPin": {
+    "description": "SCR-01 Lock; max 20 chars; tone plain",
+    "x-spec-key": "lock.enterPin"
+  },
+  "lockForgot": "Forgot PIN?",
+  "@lockForgot": {
+    "description": "SCR-01 Lock; max 16 chars; tone plain",
+    "x-spec-key": "lock.forgot"
+  },
+  "lockForgotBody": "Your PIN can't be recovered because your pages never leave this phone.",
+  "@lockForgotBody": {
+    "description": "SCR-01 Lock; max 120 chars; tone plain",
+    "x-spec-key": "lock.forgotBody"
+  },
+  "lockForgotBiometric": "If you can use your fingerprint or face, unlock with it and set a new PIN.",
+  "@lockForgotBiometric": {
+    "description": "SCR-01 Lock; max 120 chars; tone plain",
+    "x-spec-key": "lock.forgotBiometric"
+  },
+  "lockForgotReset": "Otherwise, clear the app's data in system settings, then import your backup file.",
+  "@lockForgotReset": {
+    "description": "SCR-01 Lock; max 120 chars; tone plain",
+    "x-spec-key": "lock.forgotReset"
+  },
+  "ageTitle": "What year were you born?",
+  "@ageTitle": {
+    "description": "SCR-02 Age check; max 32 chars; tone plain",
+    "x-spec-key": "age.title"
+  },
+  "ageContinue": "Continue",
+  "@ageContinue": {
+    "description": "SCR-02 Age check; max 12 chars; tone plain",
+    "x-spec-key": "age.continue"
+  },
+  "welcomeModeTitle": "How will you use Pagebloom?",
+  "@welcomeModeTitle": {
+    "description": "SCR-04 Welcome: mode and profile; max 36 chars; tone warm",
+    "x-spec-key": "welcome.modeTitle"
+  },
+  "welcomeWork": "Work",
+  "@welcomeWork": {
+    "description": "SCR-04 Welcome: mode and profile; max 10 chars; tone plain",
+    "x-spec-key": "welcome.work"
+  },
+  "welcomeWorkSub": "Quick, tidy notes",
+  "@welcomeWorkSub": {
+    "description": "SCR-04 Welcome: mode and profile; max 24 chars; tone plain",
+    "x-spec-key": "welcome.workSub"
+  },
+  "welcomePersonal": "Personal",
+  "@welcomePersonal": {
+    "description": "SCR-04 Welcome: mode and profile; max 10 chars; tone plain",
+    "x-spec-key": "welcome.personal"
+  },
+  "welcomePersonalSub": "Colour, frames and photos",
+  "@welcomePersonalSub": {
+    "description": "SCR-04 Welcome: mode and profile; max 28 chars; tone plain",
+    "x-spec-key": "welcome.personalSub"
+  },
+  "welcomeProfileTitle": "Make it yours",
+  "@welcomeProfileTitle": {
+    "description": "SCR-04 Welcome: mode and profile; max 24 chars; tone warm",
+    "x-spec-key": "welcome.profileTitle"
+  },
+  "welcomeNamePlaceholder": "Your name (optional)",
+  "@welcomeNamePlaceholder": {
+    "description": "SCR-04 Welcome: mode and profile; max 24 chars; tone plain",
+    "x-spec-key": "welcome.namePlaceholder"
+  },
+  "welcomeNext": "Next",
+  "@welcomeNext": {
+    "description": "SCR-04 Welcome: mode and profile; max 10 chars; tone plain",
+    "x-spec-key": "welcome.next"
+  },
+  "welcomeStart": "Start writing",
+  "@welcomeStart": {
+    "description": "SCR-04 Welcome: mode and profile; max 16 chars; tone plain",
+    "x-spec-key": "welcome.start"
+  },
+  "welcomeSkip": "Skip",
+  "@welcomeSkip": {
+    "description": "SCR-04 Welcome: mode and profile; max 8 chars; tone plain",
+    "x-spec-key": "welcome.skip"
+  },
+  "msgV01": "Pick a mood to save.",
+  "@msgV01": {
+    "description": "MSG-V-01",
+    "x-spec-key": "msg.v01"
+  },
+  "msgW02": "Discard this page? Your changes will be lost.",
+  "@msgW02": {
+    "description": "MSG-W-02",
+    "x-spec-key": "msg.w02"
+  },
+  "msgE03": "Up to 6 photos per page.",
+  "@msgE03": {
+    "description": "MSG-E-03",
+    "x-spec-key": "msg.e03"
+  },
+  "msgI01": "3-minute limit reached.",
+  "@msgI01": {
+    "description": "MSG-I-01",
+    "x-spec-key": "msg.i01"
+  },
+  "msgI02": "Microphone access lets you add voice notes. You can still type.",
+  "@msgI02": {
+    "description": "MSG-I-02",
+    "x-spec-key": "msg.i02"
+  },
+  "msgE04": "Scanner isn't available on this device. Add a photo instead.",
+  "@msgE04": {
+    "description": "MSG-E-04",
+    "x-spec-key": "msg.e04"
+  },
+  "msgE05": "Couldn't create the image. Try again.",
+  "@msgE05": {
+    "description": "MSG-E-05",
+    "x-spec-key": "msg.e05"
+  },
+  "msgW03": "Move this page to Trash? You can restore it for 30 days.",
+  "@msgW03": {
+    "description": "MSG-W-03",
+    "x-spec-key": "msg.w03"
+  },
+  "msgW05": "Delete this page for good? This can't be undone.",
+  "@msgW05": {
+    "description": "MSG-W-05",
+    "x-spec-key": "msg.w05"
+  },
+  "msgE15": "You're offline. Try again when you're connected.",
+  "@msgE15": {
+    "description": "MSG-E-15",
+    "x-spec-key": "msg.e15"
+  },
+  "msgE16": "This backup is from a newer Pagebloom. Update the app to open it.",
+  "@msgE16": {
+    "description": "MSG-E-16",
+    "x-spec-key": "msg.e16"
+  },
+  "msgW06": "This file isn't protected. Anyone who opens it can read your pages.",
+  "@msgW06": {
+    "description": "MSG-W-06",
+    "x-spec-key": "msg.w06"
+  },
+  "msgW07": "Delete all pages, photos and settings? This can't be undone.",
+  "@msgW07": {
+    "description": "MSG-W-07",
+    "x-spec-key": "msg.w07"
+  },
+  "msgW08": "Discard changes to your profile?",
+  "@msgW08": {
+    "description": "MSG-W-08",
+    "x-spec-key": "msg.w08"
+  },
+  "msgV03": "Passwords don't match.",
+  "@msgV03": {
+    "description": "MSG-V-03",
+    "x-spec-key": "msg.v03"
+  },
+  "msgE11": "Couldn't load your pages. Try again.",
+  "@msgE11": {
+    "description": "MSG-E-11",
+    "x-spec-key": "msg.e11"
+  },
+  "msgE12": "Couldn't save. Free up some space and try again. Your draft is kept.",
+  "@msgE12": {
+    "description": "MSG-E-12",
+    "x-spec-key": "msg.e12"
+  },
+  "msgE13": "Couldn't add that photo. Try another one.",
+  "@msgE13": {
+    "description": "MSG-E-13",
+    "x-spec-key": "msg.e13"
+  },
+  "msgE14": "This page was deleted.",
+  "@msgE14": {
+    "description": "MSG-E-14",
+    "x-spec-key": "msg.e14"
+  },
+  "msgI10": "Recording too short. Hold a little longer.",
+  "@msgI10": {
+    "description": "MSG-I-10",
+    "x-spec-key": "msg.i10"
+  },
+  "moodWork1": "Drained",
+  "@moodWork1": {
+    "description": "Mood label, RULE-01; max 12 chars",
+    "x-spec-key": "mood.work.1"
+  },
+  "moodWork2": "Stuck",
+  "@moodWork2": {
+    "description": "Mood label, RULE-01; max 12 chars",
+    "x-spec-key": "mood.work.2"
+  },
+  "moodWork3": "Steady",
+  "@moodWork3": {
+    "description": "Mood label, RULE-01; max 12 chars",
+    "x-spec-key": "mood.work.3"
+  },
+  "moodWork4": "Productive",
+  "@moodWork4": {
+    "description": "Mood label, RULE-01; max 12 chars",
+    "x-spec-key": "mood.work.4"
+  },
+  "moodWork5": "Great",
+  "@moodWork5": {
+    "description": "Mood label, RULE-01; max 12 chars",
+    "x-spec-key": "mood.work.5"
+  },
+  "moodPersonal1": "Rough",
+  "@moodPersonal1": {
+    "description": "Mood label, RULE-01; max 12 chars",
+    "x-spec-key": "mood.personal.1"
+  },
+  "moodPersonal2": "Low",
+  "@moodPersonal2": {
+    "description": "Mood label, RULE-01; max 12 chars",
+    "x-spec-key": "mood.personal.2"
+  },
+  "moodPersonal3": "Okay",
+  "@moodPersonal3": {
+    "description": "Mood label, RULE-01; max 12 chars",
+    "x-spec-key": "mood.personal.3"
+  },
+  "moodPersonal4": "Good",
+  "@moodPersonal4": {
+    "description": "Mood label, RULE-01; max 12 chars",
+    "x-spec-key": "mood.personal.4"
+  },
+  "moodPersonal5": "Great",
+  "@moodPersonal5": {
+    "description": "Mood label, RULE-01; max 12 chars",
+    "x-spec-key": "mood.personal.5"
+  }
+}

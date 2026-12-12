@@ -1,0 +1,35 @@
+# Vendored copy of the G-001 GIC-3 event catalogue (master: G-001 gic/events.yaml, 2026-12-11). Refresh from the master; do not edit here.
+# GIC-3 · Analytics event catalogue v1 (G-001 v2.0, 2026-12-11)
+# Rules: snake_case, name <= 40 chars, custom events prefixed gss_, <= 25 params,
+# no personal data in any param, never set user_id. Each event must feed >= 1 G-001 KPI;
+# an event that feeds none is not allowed. gic-check fails the build on any event
+# name in code that is not listed here (or in the app's own `app_events` extension).
+auto:   # logged by Firebase / AdMob SDK, listed so gic-check knows they exist
+  - {name: first_open, kpi: [installs, retention]}
+  - {name: session_start, kpi: [dau, sessions]}
+  - {name: screen_view, kpi: [screen_funnel]}
+  - {name: app_remove, kpi: [uninstalls], platform: android}
+  - {name: in_app_purchase, kpi: [iap_revenue_cohort]}
+  - {name: ad_impression, kpi: [arpdau_cohort, ltv_90], requires: admob_firebase_link}
+gss_core:  # logged by the shared package, apps never call these directly
+  - {name: gss_app_ready, params: {startup_ms: int, cold: bool}, kpi: [nfr_startup]}
+  - {name: gss_consent_result, params: {ump_status: str, personalized: bool, region_group: str}, kpi: [consent_rate, compliance_matrix]}
+  - {name: gss_age_band, params: {band: "13_17|18p"}, kpi: [npa_share], note: "under 13 = analytics off, not logged"}
+  - {name: gss_ad_request, params: {format: str, placement: str}, kpi: [fill_by_placement]}
+  - {name: gss_ad_show_failed, params: {format: str, placement: str, reason: str}, kpi: [ad_errors]}
+  - {name: gss_ad_reward, params: {placement: str}, kpi: [rewarded_view_rate]}
+  - {name: gss_rating_prompt, params: {result: str}, kpi: [rating_30d]}
+app:  # logged by app code through gss_core.analytics typed helpers
+  - {name: gss_onboarding_step, params: {step: str, index: int}, kpi: [onboarding_funnel]}
+  - {name: gss_onboarding_done, kpi: [onboarding_completion]}
+  - {name: gss_core_action, params: {action: str}, kpi: [activation_d0, traction_T], note: "action = gss-app.yaml core_action"}
+  - {name: gss_feature_use, params: {fn_id: str}, kpi: [feature_usage], note: "fn_id = A00x-FN-nnn from the joryu registry"}
+  - {name: gss_paywall_view, params: {placement: str}, kpi: [iap_conversion]}
+  - {name: level_start, params: {level_name: str}, kpi: [difficulty], scope: games}
+  - {name: level_end, params: {level_name: str, success: bool}, kpi: [difficulty, churn_point], scope: games}
+user_properties:  # GA4 allows 25 per property; GIC uses 5
+  - gss_app_code
+  - gss_archetype
+  - gss_age_band
+  - gss_consent_state
+  - gss_channel

@@ -1,0 +1,8 @@
+# The ARB master is docs/spec/joryu/arb/app_en.arb (design store).
+# tools/arb_sync.py copies it to lib/l10n/app_en.arb with Dart-safe keys (today.greeting -> todayGreeting).
+arb-dir: lib/l10n
+template-arb-file: app_en.arb
+output-dir: lib/l10n/gen
+output-localization-file: app_localizations.dart
+output-class: AppLocalizations
+nullable-getter: false
