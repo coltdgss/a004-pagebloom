@@ -21,7 +21,7 @@ Generated from `docs/spec/joryu/_db/registry.yaml` at P5 (2026-12-12). One task 
 - [ ] T-016 Mood calendar (after T-009, T-015, T-020) · docs/tasks/T-016.md
 - [ ] T-017 Stats and streak (after T-015) · docs/tasks/T-017.md
 - [ ] T-018 Trash and purge job (after T-009) · in review: draft PR · docs/tasks/T-018.md
-- [ ] T-019 App lock (after T-003, T-007) · docs/tasks/T-019.md
+- [ ] T-019 App lock (after T-003, T-007) · in review: draft PR · docs/tasks/T-019.md
 - [ ] T-020 Settings and legal (after T-007, T-019) · docs/tasks/T-020.md
 - [ ] T-023 Backup, restore, export, delete all (after T-003, T-004, T-020) · docs/tasks/T-023.md
 - [ ] T-024 Ad placements and rewarded unlock (after T-002, T-010, T-014, T-015, T-017) · docs/tasks/T-024.md

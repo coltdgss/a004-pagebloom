@@ -939,5 +939,25 @@
   "@moodPersonal5": {
     "description": "Mood label, RULE-01; max 12 chars",
     "x-spec-key": "mood.personal.5"
+  },
+  "msgE01": "Wrong PIN. Try again.",
+  "@msgE01": {
+    "description": "MSG-E-01",
+    "x-spec-key": "msg.e01"
+  },
+  "msgE10": "Too many tries. Try again in {seconds} seconds.",
+  "@msgE10": {
+    "description": "MSG-E-10",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    },
+    "x-spec-key": "msg.e10"
+  },
+  "lockBiometric": "Use fingerprint or face",
+  "@lockBiometric": {
+    "description": "SCR-01 Lock ITEM-04 screen-reader label (new copy, CR-009); max 28 chars; tone plain",
+    "x-spec-key": "lock.biometric"
   }
 }

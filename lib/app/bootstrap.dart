@@ -16,6 +16,7 @@ import '../data/repos/entry_repository.dart';
 import '../data/repos/profile_repository.dart';
 import '../data/repos/settings_repository.dart';
 import '../features/editor/draft_store.dart';
+import '../features/lock/lock_service.dart';
 import '../features/profile/profile_service.dart';
 import '../features/trash/trash_service.dart';
 
@@ -49,6 +50,7 @@ class AppServices {
   late final EntryWriter writer = EntryWriter(db);
   late final DraftStore drafts = DraftStore(settings);
   late final TrashService trash = TrashService(writer, media);
+  late final LockService lock = LockService(settings);
 
   static Future<AppServices> open() async {
     final support = await getApplicationSupportDirectory(); // app-private
