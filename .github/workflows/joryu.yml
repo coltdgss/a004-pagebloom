@@ -30,6 +30,8 @@ jobs:
           python3 tools/check_strings.py lib
       - name: GIC contract (manifest, events, ad units)
         run: python3 tools/joryu/gic_check.py gss-app.yaml events.yaml docs/spec/joryu/_db --code lib
+      - name: Copyright marks (CR-012)
+        run: python3 tools/brand/check_copyright.py tools/brand/copyright.yaml lib test tools/brand android/app/src docs/spec/joryu/41_mockups
       - name: Owner documents in business language
         if: hashFiles('docs/owner/**') != ''
         run: python3 tools/joryu/scan_copy.py docs/owner --mode owner

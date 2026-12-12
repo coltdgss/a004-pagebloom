@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 import 'dart:math' as math;
 import 'dart:typed_data';
 

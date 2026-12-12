@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 // A004-T-015: SCR-10 History, search, tag filter, paging, states, screenshots.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';

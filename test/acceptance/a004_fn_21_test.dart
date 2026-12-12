@@ -3,12 +3,15 @@
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  group('A004-FN-21 Ad-free holdout cohort (5% of new installs) to measure BR-05', () {
-    testWidgets('A004-AC-FN21-01', (tester) async {
-      // Given: New install assigned to the ad-free holdout cohort
-      // When:  User uses the app for 7 days
-      // Then:  No ad is requested; cohort flag (not user content) is attached to gss_* events so D1 can be compared
-      fail('Not implemented: A004-AC-FN21-01');
-    });
-  });
+  group(
+    'A004-FN-21 Ad-free holdout cohort (5% of new installs) to measure BR-05',
+    () {
+      testWidgets('A004-AC-FN21-01', (tester) async {
+        // Given: New install assigned to the ad-free holdout cohort
+        // When:  User uses the app for 7 days
+        // Then:  No ad is requested; cohort flag (not user content) is attached to gss_* events so D1 can be compared
+        fail('Not implemented: A004-AC-FN21-01');
+      });
+    },
+  );
 }

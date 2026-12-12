@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:in_app_review/in_app_review.dart';
 

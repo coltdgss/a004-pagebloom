@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 import 'package:material_ui/material_ui.dart';
 import 'package:pagebloom/app/app.dart';
 import 'package:pagebloom/core/gss/adapters/noop_ports.dart';

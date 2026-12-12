@@ -33,6 +33,7 @@ Top: back · Content: page render · Bottom bar: Share, Edit, Delete. Interstiti
 | ITEM-SCR09-03 | Share button | button | — | "Share" with share glyph | — | — | → EVT-SCR09-01 |
 | ITEM-SCR09-04 | Edit button | button | — | "Edit" | — | — | → SCR-06 |
 | ITEM-SCR09-05 | Delete button | icon button | — | trash glyph, label "Move to Trash" for TalkBack | — | — | → EVT-SCR09-02 |
+| ITEM-SCR09-07 | Small app mark switch | switch row 48 dp | — | "Add small app mark" | off; remembers last choice (TBL-07 export.app_mark) | TBL-07 | yes |
 
 ## 3a. Element rationale (§0.0)
 | Element | Parent | W1 Purpose | W3 User | W6 Moment | W8 Why this form | W10 Without it | H5 Measure |
@@ -43,6 +44,7 @@ Top: back · Content: page render · Bottom bar: Share, Edit, Delete. Interstiti
 | ITEM-SCR09-03 | FN-07 | Export page as image (Owner scope) | All users | Bottom bar left | Primary action of this screen | Export unreachable | Exports per WAU |
 | ITEM-SCR09-04 | FN-01 | Fix the page | All users | Bottom bar centre | Secondary action | Read-only pages | — |
 | ITEM-SCR09-05 | FN-01 | Remove a page (to Trash 30 days) | All users | Bottom bar right | Icon only + confirm: rare action | Can't remove pages | AC TR-01 |
+| ITEM-SCR09-07 | FN-07 | Opt-in credit on a shared image (BRM-03) | Users who share | Above bottom bar | Opt-in, default off: content is the user's | Forced mark or no option | AC FN07-04 |
 
 ## 4. Events
 | EVT | Trigger | Service | Message | Next |
@@ -70,12 +72,13 @@ None.
 | page.edit | Edit | 10 | plain |
 | page.moveToTrash | Move to Trash | 20 | plain |
 | dialog.cancel | Cancel | 10 | plain |
+| page.appMark | Add small app mark | 24 | plain |
 
 ## 8. What-ifs
 Double tap Share → one export · Share sheet dismissed without a target → no interstitial · Very long page → one tall image up to 1080×4000 px, longer pages split (Q-P4-03)
 
 ## 9. UI non-functional
-PNG 1080 px wide; export ≤ 2 s on low-end (NFR-PER) · Work pages export without avatar (AC FN08-03)
+PNG 1080 px wide; export ≤ 2 s on low-end (NFR-PER). RULE-12: mark only when the switch is on (app glyph + "Pagebloom", bottom right, 3% of the short side, 16–48 px, 70% opacity, white or black by corner brightness 150/255); metadata = Software and CreatorTool only when Image details is on (SCR-13); GPS stripped; never diary text · Work pages export without avatar (AC FN08-03)
 
 ## 10. Acceptance criteria
 Applies: AC-FN07-01, AC-FN07-02, AC-FN07-03, AC-FN01-01, AC-FN01-02, AC-FN01-03, AC-TR-01, AC-TR-02, AC-TR-03, AD-03 (texts in 25_acceptance-criteria / registry). Test viewpoints per AC: display, input, events, permissions, exceptions, non-functional.
@@ -108,3 +111,4 @@ None
 |---|---|---|
 | 0.1 | 2026-12-11 | First draft, wave W0 |
 | 0.2 | 2026-12-11 | Review fixes (RV-010) |
+| 0.3 | 2026-12-12 | CR-012: small app mark switch, RULE-12 metadata, AC FN07-04/05 |

@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 import 'events.dart';
 import 'ports.dart';
 import 'privacy_policy.dart';

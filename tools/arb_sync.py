@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# © 2026 G-SS CO.,LTD
 """A004-T-001: copy the spec ARB (design master) to the Flutter ARB with Dart-safe keys.
 
 Spec keys use dots (today.greeting); gen-l10n needs Dart identifiers, so each key becomes

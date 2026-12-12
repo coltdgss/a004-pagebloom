@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 import '../../data/repos/settings_repository.dart';
 import 'pin_hasher.dart';
 

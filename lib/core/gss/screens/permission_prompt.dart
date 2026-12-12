@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 import 'package:material_ui/material_ui.dart';
 
 /// STD-SCR-11@1 permission pre-prompt: explains before the system asks (RULE-09).

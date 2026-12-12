@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 /// SVC-06 streak (RULE-02, SK-010): consecutive days with at least one page,
 /// with 1 missed day allowed in any 7 days. Reused by Today, Stats and the widget.
 library;

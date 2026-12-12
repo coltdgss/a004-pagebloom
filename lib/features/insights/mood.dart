@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 import '../../l10n/gen/app_localizations.dart';
 
 /// Mood word per mode and level (RULE-01: colour is never the only signal).

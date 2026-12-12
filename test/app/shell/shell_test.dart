@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 // A004-T-007: app shell, theme and glyphs (4 tabs P-017, 64 dp tab bar, dark mode, 200%).
 import 'dart:io';
 

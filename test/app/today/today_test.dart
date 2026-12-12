@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 // A004-T-008: SCR-05 Today, SVC-06 streak (RULE-02, SK-010), states and screenshots.
 import 'dart:async';
 

@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 import 'package:material_ui/material_ui.dart';
 
 /// A legal text bundled with the app (works offline, no WebView, no JavaScript).
@@ -7,6 +8,20 @@ class GssLegalDocument {
 
   /// Plain-text asset path, e.g. `assets/legal/terms_en.txt`.
   final String asset;
+}
+
+/// Publisher block for STD-SCR-05 (BRM-07, A004-CR-012): the company mark with
+/// "from `company`" and the copyright line. This screen is the only place in an
+/// app where the company mark and the © line appear; app icons and splash
+/// screens never carry them. The app passes its ARB strings.
+class GssPublisher {
+  const GssPublisher({required this.fromLabel, required this.copyright});
+  final String fromLabel;
+  final String copyright;
+
+  /// Colour mark on light backgrounds, mono-white on dark (BRM-02).
+  static const colourAsset = 'assets/brand/gss-mark-color.png';
+  static const monoWhiteAsset = 'assets/brand/gss-mark-mono-white.png';
 }
 
 /// STD-SCR-05@1 Legal and about: bundled legal texts, Licences, optional Contact and
@@ -22,6 +37,9 @@ class GssLegalScreen extends StatelessWidget {
     required this.versionText,
     this.contactLabel,
     this.onContact,
+    this.publisher,
+    this.moreAppsLabel,
+    this.onMoreApps,
   });
 
   final String title;
@@ -32,7 +50,17 @@ class GssLegalScreen extends StatelessWidget {
   final String? contactLabel;
   final VoidCallback? onContact;
 
+  /// Company block above the version caption (BRM-07).
+  final GssPublisher? publisher;
+
+  /// "More apps from `company`" row (BRM-08). Shown only when [onMoreApps] is
+  /// set, i.e. when the store developer page exists. Opens the store page; no SDK.
+  final String? moreAppsLabel;
+  final VoidCallback? onMoreApps;
+
   static const licencesKey = ValueKey('gss.legal.licences');
+  static const publisherKey = ValueKey('gss.legal.publisher');
+  static const moreAppsKey = ValueKey('gss.legal.moreApps');
   static ValueKey<String> documentKey(String asset) =>
       ValueKey('gss.legal.doc.$asset');
 
@@ -73,6 +101,9 @@ class GssLegalScreen extends StatelessWidget {
           ),
           if (contactLabel != null && onContact != null)
             row(const ValueKey('gss.legal.contact'), contactLabel!, onContact!),
+          if (moreAppsLabel != null && onMoreApps != null)
+            row(moreAppsKey, moreAppsLabel!, onMoreApps!),
+          if (publisher != null) _PublisherBlock(publisher: publisher!),
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
             child: Text(
@@ -83,6 +114,50 @@ class GssLegalScreen extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _PublisherBlock extends StatelessWidget {
+  const _PublisherBlock({required this.publisher});
+  final GssPublisher publisher;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final dark = theme.brightness == Brightness.dark;
+    final mute = theme.colorScheme.onSurfaceVariant;
+    return Semantics(
+      key: GssLegalScreen.publisherKey,
+      container: true,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 24, 20, 0),
+        child: Row(
+          children: [
+            ExcludeSemantics(
+              child: Image.asset(
+                dark ? GssPublisher.monoWhiteAsset : GssPublisher.colourAsset,
+                width: 24,
+                height: 24,
+                filterQuality: FilterQuality.medium,
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(publisher.fromLabel, style: theme.textTheme.bodyMedium),
+                  Text(
+                    publisher.copyright,
+                    style: theme.textTheme.bodySmall?.copyWith(color: mute),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

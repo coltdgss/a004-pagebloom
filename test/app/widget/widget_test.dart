@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 // A004-T-022: SCR-22 home-screen widget data (BAT-04), launch, screenshots.
 import 'dart:io';
 

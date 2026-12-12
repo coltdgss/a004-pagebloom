@@ -39,6 +39,8 @@
 | AC-FN07-01 | FN-07 | A saved page | Tap Export or Share page | A PNG 1080 px wide is created and the share sheet opens | PROVISIONAL | — |
 | AC-FN07-02 | FN-07 | The page has a voice note | Export as image | The image shows "voice 0:32" in place of the audio; no audio file is attached | PROVISIONAL | — |
 | AC-FN07-03 | FN-07 | The user has not bought Remove ads | Export finishes and the user returns | An interstitial may show per RULE-05; never before the export has finished | PROVISIONAL | — |
+| AC-FN07-04 | FN-07 | A saved page and the small app mark switch is off (default) | Export as image | The PNG has no visible mark. With the switch on, the PNG shows only the app glyph and "Pagebloom" in the bottom-right corner at 3% of the short side; no ©, no company name; the choice is remembered | CONFIRMED | CR-012 |
+| AC-FN07-05 | FN-07 | Image details is on (default) and the page has a photo with GPS | Export as image | The PNG metadata holds only Software "Pagebloom <version>" and CreatorTool "Pagebloom by G-SS CO.,LTD"; no GPS, no title, caption or diary text. With Image details off, none of these fields are written | CONFIRMED | CR-012 |
 | AC-FN08-01 | FN-08 | First app launch | Pick a system avatar | The avatar shows on Today and on Personal pages | PROVISIONAL | — |
 | AC-FN08-02 | FN-08 | The user skips | Tap Skip | The default avatar is used and can be changed in Settings | PROVISIONAL | — |
 | AC-FN08-03 | FN-08 | The user uses their own photo | Pick a photo | The photo stays on the device only; exported Work pages carry no avatar | PROVISIONAL | — |
@@ -66,6 +68,7 @@
 | AC-FN19-03 | FN-19 | Any state | Open Settings | A Privacy options item reopens the UMP form | PROVISIONAL | — |
 | AC-FN19-04 | FN-19 | No age signal from the store | First app open | Ask birth year with a neutral question and place the user in 1 of 4 age groups | PROVISIONAL | — |
 | AC-FN19-05 | FN-19 | User in the US or device sends GPC | Open Privacy options | 'Do not sell or share my info' button shown and ads switch to non-personalized | PROVISIONAL | — |
+| AC-FN19-06 | FN-19 | Any user | Open Legal and about | The company block shows the GSS mark (mono-white in dark mode) with "from G-SS CO.,LTD" and "© 2026 G-SS CO.,LTD | Labs"; no other screen shows the company mark or ©; "More apps from G-SS" shows only when the developer page URL is set | CONFIRMED | CR-012 |
 | AC-FN20-01 | FN-20 | A backup file exported with a password | Import that file on a new device | All entries, photos, voice notes, profile, unlocks and settings return (except consent, age, PIN; asked again) | PROVISIONAL | CR-002 |
 | AC-FN20-02 | FN-20 | Wrong password | Import the file | Refused; existing data is not overwritten | PROVISIONAL | — |
 | AC-FN20-03 | FN-20 | Any state | Inspect network traffic during backup | Nothing is sent to GSS, ad or analytics partners; only the Android system backup leaves the device, end-to-end encrypted (ADR-0002) | PROVISIONAL | CR-004 |

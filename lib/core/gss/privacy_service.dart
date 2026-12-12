@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 import 'age.dart';
 import 'analytics.dart';
 import 'consent.dart';

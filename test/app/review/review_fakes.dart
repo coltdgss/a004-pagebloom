@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 import 'package:pagebloom/core/gss/rating.dart';
 import 'package:pagebloom/data/repos/entry_repository.dart';
 import 'package:pagebloom/features/review/review_trigger.dart';

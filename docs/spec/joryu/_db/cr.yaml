@@ -55,3 +55,13 @@
   size: S
   proposal: accept
   applied: "2026-12-12: 41 AC translated (given/when/then), Vietnamese kept in text_vi; 25, 53, 52 and test/acceptance stubs regenerated (skill v4.11 ac_to_tests: one file per FN or AD parent, a004_ads_test.dart replaced by a004_ad_01..04)"
+- id: A004-CR-012
+  title: Brand marks per GSS BRM-01..12 (company block, More apps, export mark and metadata, DRAFT on review copies, source headers)
+  requester: Owner (2026-12-12 15:06 local, via coordinator)
+  status: approved
+  decided: A004-DEC-12
+  date: '2026-12-12'
+  content: "New ITEM-SCR18-03 company block, ITEM-SCR18-04 More apps row (EVT-SCR18-02), ITEM-SCR09-07 small app mark switch, ITEM-SCR13-12 image details switch, RULE-12, AC FN07-04/05, AC FN19-06 with TCs. ARB legal.fromCompany, legal.copyright, legal.moreApps, page.appMark, settings.imageDetails(+Sub). Source: /mnt/project-files/02_SHARED/brand/2026-12-12_GSS_SPEC_brand-mark-rules_v1.md."
+  impact: "SCR-09, SCR-13, SCR-18 specs; TBL-07 keys export.app_mark, export.metadata; T-014 builds the export part; assets/brand logo PNGs; ASSETS.md"
+  size: S
+  proposal: accept

@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 import 'dart:io';
 
 import 'package:drift/native.dart';

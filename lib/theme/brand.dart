@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 import 'package:material_ui/material_ui.dart';
 
 /// Pagebloom brand pack (J1: navy #0A1C2A + 7 accents; mockup tokens in

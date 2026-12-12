@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 import 'dart:typed_data';
 
 import 'package:image/image.dart' as img;

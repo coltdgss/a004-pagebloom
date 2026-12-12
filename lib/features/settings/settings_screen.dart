@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 import 'dart:async';
 import 'dart:typed_data';
 
@@ -46,6 +47,7 @@ class SettingsScreen extends StatefulWidget {
     required this.onOpenProfile,
     required this.onOpenTrash,
     this.legalDocuments = const [],
+    this.onMoreApps,
     this.reminder,
     this.onOpenBackup,
     this.pickTime,
@@ -67,6 +69,9 @@ class SettingsScreen extends StatefulWidget {
 
   /// Bundled legal texts (LEG-004); a missing text has no row.
   final List<GssLegalDocument> legalDocuments;
+
+  /// Opens the store developer page (ITEM-SCR18-04). Null hides the row.
+  final VoidCallback? onMoreApps;
 
   /// SCR-17; no row when absent.
   final Future<void> Function()? onOpenBackup;
@@ -308,6 +313,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
           documents: widget.legalDocuments,
           licencesLabel: l10n.legalLicences,
           versionText: l10n.settingsVersion(widget.version),
+          publisher: GssPublisher(
+            fromLabel: l10n.legalFromCompany,
+            copyright: l10n.legalCopyright,
+          ),
+          moreAppsLabel: l10n.legalMoreApps,
+          // BRM-08: hidden until the Owner's store developer page exists; then
+          // open it in the store app (no SDK, no tracking).
+          onMoreApps: widget.onMoreApps,
         ),
       ),
     );

@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 // A004-T-020: SCR-13 Settings and SCR-18 Legal states, screenshots.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -207,6 +208,12 @@ void main() {
     expect(find.text('Terms of use'), findsOneWidget);
     expect(find.text('Licences'), findsOneWidget);
     expect(find.text('Version 1.0.0 (100)'), findsOneWidget);
+    // Decode the company mark for the golden (real asset IO).
+    await tester.runAsync(() async {
+      final ctx = tester.element(find.byType(GssLegalScreen));
+      await precacheImage(const AssetImage(GssPublisher.colourAsset), ctx);
+    });
+    await tester.pumpAndSettle();
     await expectLater(
       find.byType(GssLegalScreen),
       matchesGoldenFile('../../../docs/screens/T-020/scr18_legal.png'),

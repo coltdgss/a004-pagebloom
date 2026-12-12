@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 import 'package:material_ui/material_ui.dart';
 
 /// Rebuilds the whole widget tree from scratch, so the gates run again: after

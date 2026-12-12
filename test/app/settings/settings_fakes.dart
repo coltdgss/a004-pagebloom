@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pagebloom/app/app.dart';
@@ -57,6 +58,7 @@ class SettingsHarness extends LockHarness {
     List<GssLegalDocument> legal = const [],
     ReminderService? reminder,
     Future<TimeOfDay?> Function(BuildContext, TimeOfDay)? pickTime,
+    VoidCallback? onMoreApps,
   }) async {
     await privacy.start();
     await tester.pumpWidget(
@@ -82,6 +84,7 @@ class SettingsHarness extends LockHarness {
                 legalDocuments: legal,
                 reminder: reminder,
                 pickTime: pickTime,
+                onMoreApps: onMoreApps,
                 onOpenProfile: (p) async {
                   profilesOpened.add(p);
                   return null;

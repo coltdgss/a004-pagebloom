@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 // A004-T-005: SCR-02 Age check states (STD-SCR-02@1) and screenshots.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';

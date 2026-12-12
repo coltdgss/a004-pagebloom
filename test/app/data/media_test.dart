@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 // A004-T-004: encrypted media store (TBL-FILE-01, SVC-03) and 512 px avatar crop.
 import 'dart:io';
 

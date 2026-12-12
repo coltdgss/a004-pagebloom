@@ -22,5 +22,22 @@ void main() {
       // Then:  An interstitial may show per RULE-05; never before the export has finished
       fail('Not implemented: A004-AC-FN07-03');
     });
+    testWidgets('A004-AC-FN07-04', (tester) async {
+      // Given: A saved page and the small app mark switch is off (default)
+      // When:  Export as image
+      // Then:  The PNG has no visible mark. With the switch on, the PNG shows only the
+      //        app glyph and "Pagebloom" in the bottom-right corner at 3% of the short
+      //        side; no ©, no company name; the choice is remembered (CR-012, T-014)
+      fail('Not implemented: A004-AC-FN07-04');
+    });
+    testWidgets('A004-AC-FN07-05', (tester) async {
+      // Given: Image details is on (default) and the page has a photo with GPS
+      // When:  Export as image
+      // Then:  The PNG metadata holds only Software "Pagebloom <version>" and
+      //        CreatorTool "Pagebloom by G-SS CO.,LTD"; no GPS, no title, caption or
+      //        diary text. With Image details off, none of these fields are written
+      //        (CR-012, T-014)
+      fail('Not implemented: A004-AC-FN07-05');
+    });
   });
 }

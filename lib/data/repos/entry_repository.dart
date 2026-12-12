@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 import 'package:drift/drift.dart';
 import 'package:uuid/uuid.dart';
 

@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 // A004-T-019: SVC-07 rules, SCR-01 states, screenshots.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';

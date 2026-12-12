@@ -1,3 +1,4 @@
+# © 2026 G-SS CO.,LTD
 """Unit tests for tools/check_strings.py (A004-T-001, TC-NFR-ENV-03). Run: python3 -m unittest discover tools/tests"""
 import sys, tempfile, unittest
 from pathlib import Path

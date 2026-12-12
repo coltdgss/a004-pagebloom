@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 import 'package:drift/drift.dart';
 
 // Tables TBL-01..08 (docs/spec/joryu/35_table-definitions.md). Codes are stored as text.

@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 import 'consent.dart';
 
 /// Ports the shared core needs from the platform. Adapters live in `adapters/`;

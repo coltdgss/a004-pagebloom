@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 import 'dart:async';
 
 import 'package:google_mobile_ads/google_mobile_ads.dart';
