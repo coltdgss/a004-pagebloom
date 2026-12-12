@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/repos/profile_repository.dart';
 import '../features/editor/editor_screen.dart';
+import '../features/history/history_screen.dart';
 import '../features/profile/photo_source.dart';
 import '../features/profile/profile_screen.dart';
 import '../features/today/today_screen.dart';
@@ -63,6 +64,18 @@ class PagebloomHome extends StatelessWidget {
           // SCR-09 page view arrives in T-014.
           onOpenEntry: (_) {},
           onOpenProfile: (p) => _openProfile(context, p),
+        ),
+        AppTab.history: HistoryScreen(
+          entries: services.entries,
+          settings: services.settings,
+          analytics: services.analytics,
+          onOpenEntry: (_) {}, // SCR-09 page view arrives in T-014.
+          onNewPage: () async {
+            final p = await services.profile.load();
+            if (context.mounted) {
+              _newPage(context, p?.mainMode ?? profile.mainMode);
+            }
+          },
         ),
       },
     );

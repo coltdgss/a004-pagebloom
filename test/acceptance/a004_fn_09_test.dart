@@ -3,7 +3,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pagebloom/features/today/today_screen.dart';
 
+import '../app/history/history_fakes.dart';
 import '../app/today/today_fakes.dart';
+
+import 'package:pagebloom/features/history/history_screen.dart';
 
 void main() {
   group('A004-FN-09 Hôm nay, Lịch sử, chuỗi ngày, Thống kê 7/30 ngày', () {
@@ -39,7 +42,16 @@ void main() {
       // Given: No entries yet
       // When:  Open History
       // Then:  The empty state has a write-your-first-entry button and no ads
-      fail('Not implemented: A004-AC-FN09-03');
+      // Implemented in A004-T-015.
+      final h = HistoryHarness();
+      addTearDown(h.db.close);
+      await h.pumpHistory(tester, withAds: true);
+      expect(find.byKey(HistoryScreen.emptyKey), findsOneWidget);
+      expect(find.byKey(HistoryScreen.firstPageKey), findsOneWidget);
+      expect(h.ads, isEmpty); // no ads in the empty state
+      await tester.tap(find.byKey(HistoryScreen.firstPageKey));
+      expect(h.firstPageTaps, 1);
+      await h.finish(tester);
     });
   });
 }
