@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../data/repos/profile_repository.dart';
+import '../features/backup/backup_ports.dart';
+import '../features/backup/backup_screen.dart';
 import '../features/calendar/calendar_screen.dart';
 import '../features/editor/editor_screen.dart';
 import '../features/history/history_screen.dart';
@@ -12,6 +14,7 @@ import '../features/stats/stats_screen.dart';
 import '../features/today/today_screen.dart';
 import '../features/trash/trash_screen.dart';
 import 'bootstrap.dart';
+import 'restart.dart';
 import 'shell/app_shell.dart';
 
 /// The tab shell with its screens wired to the app services.
@@ -138,6 +141,17 @@ class PagebloomHome extends StatelessWidget {
           analytics: services.analytics,
           version: version,
           reminder: services.reminder,
+          onOpenBackup: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => BackupScreen(
+                backup: services.backup,
+                files: SystemBackupFiles(),
+                settings: services.settings,
+                analytics: services.analytics,
+                onRestart: () => RestartScope.restart(context),
+              ),
+            ),
+          ),
           onOpenProfile: (p) => _openProfile(context, p),
           onOpenTrash: () => Navigator.of(context).push(
             MaterialPageRoute<void>(

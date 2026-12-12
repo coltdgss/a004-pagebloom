@@ -29,6 +29,8 @@ class MemoryMediaStore extends MediaStore {
   @override
   Future<void> delete(Iterable<String> names) async =>
       names.forEach(files.remove);
+  @override
+  Future<void> deleteAll() async => files.clear();
 }
 
 class FakePhotos implements PhotoSource {

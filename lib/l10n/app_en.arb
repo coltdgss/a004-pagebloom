@@ -1004,5 +1004,50 @@
       }
     },
     "x-spec-key": "calendar.dayPages"
+  },
+  "msgE07": "Couldn't create the backup file. Try again.",
+  "@msgE07": {
+    "description": "MSG-E-07 (text in the registry 37_messages; new key, CR-009)",
+    "x-spec-key": "msg.e07"
+  },
+  "msgE08": "Wrong password or damaged file. Nothing was changed.",
+  "@msgE08": {
+    "description": "MSG-E-08 (text in the registry 37_messages; new key, CR-009)",
+    "x-spec-key": "msg.e08"
+  },
+  "msgW04": "Importing replaces everything in Pagebloom on this phone. Continue?",
+  "@msgW04": {
+    "description": "MSG-W-04 (text in the registry 37_messages; new key, CR-009)",
+    "x-spec-key": "msg.w04"
+  },
+  "msgV02": "Use at least 8 characters.",
+  "@msgV02": {
+    "description": "MSG-V-02 (text in the registry 37_messages; new key, CR-009)",
+    "x-spec-key": "msg.v02"
+  },
+  "dialogContinue": "Continue",
+  "@dialogContinue": {
+    "description": "Confirm button of a warning dialog (MSG-W-04); new key, CR-009; max 12 chars; tone plain",
+    "x-spec-key": "dialog.continue"
+  },
+  "backupExportAction": "Export",
+  "@backupExportAction": {
+    "description": "Password dialog and MSG-W-06 confirm button (EVT-SCR17-01/04); new key, CR-009; max 12 chars; tone plain",
+    "x-spec-key": "backup.exportAction"
+  },
+  "backupImportAction": "Import",
+  "@backupImportAction": {
+    "description": "Import password dialog button (EVT-SCR17-02); new key, CR-009; max 12 chars; tone plain",
+    "x-spec-key": "backup.importAction"
+  },
+  "backupDeleteAction": "Delete",
+  "@backupDeleteAction": {
+    "description": "Delete all confirm button, enabled only after typing DELETE (EVT-SCR17-05); new key, CR-009; max 12 chars; tone plain",
+    "x-spec-key": "backup.deleteAction"
+  },
+  "backupDeleteWord": "DELETE",
+  "@backupDeleteWord": {
+    "description": "The word the user types to confirm Delete all (SCR-17 §6); new key, CR-009; must match the word in backup.typeDelete",
+    "x-spec-key": "backup.deleteWord"
   }
 }

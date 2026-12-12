@@ -5,6 +5,7 @@ import 'app/app.dart';
 import 'app/bootstrap.dart';
 import 'app/flavor.dart';
 import 'app/home.dart';
+import 'app/restart.dart';
 import 'features/lock/lock_gate.dart';
 import 'features/lock/lock_ports.dart';
 import 'features/onboarding/entry_gate.dart';
@@ -23,23 +24,25 @@ Future<void> main() async {
   // BAT-03 at app start: re-arm the next 7 daily reminders (fire-and-forget).
   s.reminder.rearm();
   runApp(
-    PagebloomApp(
-      flavor: currentFlavor(),
-      home: LockGate(
-        lock: s.lock,
-        biometrics: biometrics,
-        child: EntryGate(
-          privacy: s.privacy,
-          analytics: s.analytics,
-          child: ProfileGate(
-            service: s.profile,
-            photos: photos,
-            builder: (_, p) => PagebloomHome(
-              services: s,
-              profile: p,
+    RestartScope(
+      child: PagebloomApp(
+        flavor: currentFlavor(),
+        home: LockGate(
+          lock: s.lock,
+          biometrics: biometrics,
+          child: EntryGate(
+            privacy: s.privacy,
+            analytics: s.analytics,
+            child: ProfileGate(
+              service: s.profile,
               photos: photos,
-              version: version,
-              biometrics: biometrics,
+              builder: (_, p) => PagebloomHome(
+                services: s,
+                profile: p,
+                photos: photos,
+                version: version,
+                biometrics: biometrics,
+              ),
             ),
           ),
         ),

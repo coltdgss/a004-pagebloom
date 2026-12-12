@@ -90,6 +90,14 @@ class MediaStore {
     }
   }
 
+  /// Deletes every file in the media folder (Delete all data, FN-20).
+  Future<void> deleteAll() async {
+    if (!await directory.exists()) return;
+    await for (final f in directory.list()) {
+      if (f is File) await f.delete();
+    }
+  }
+
   /// Removes leftovers of interrupted writes.
   Future<void> cleanTemp() async {
     if (!await directory.exists()) return;

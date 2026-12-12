@@ -23,7 +23,7 @@ Generated from `docs/spec/joryu/_db/registry.yaml` at P5 (2026-12-12). One task 
 - [ ] T-018 Trash and purge job (after T-009) · in review: draft PR · docs/tasks/T-018.md
 - [ ] T-019 App lock (after T-003, T-007) · in review: draft PR · docs/tasks/T-019.md
 - [ ] T-020 Settings and legal (after T-007, T-019) · docs/tasks/T-020.md · in review: draft PR
-- [ ] T-023 Backup, restore, export, delete all (after T-003, T-004, T-020) · docs/tasks/T-023.md
+- [x] T-023 Backup, restore, export, delete all (after T-003, T-004, T-020) · docs/tasks/T-023.md · in review: draft PR
 - [ ] T-024 Ad placements and rewarded unlock (after T-002, T-010, T-014, T-015, T-017) · docs/tasks/T-024.md
 - [ ] T-025 Remove ads purchase (after T-002, T-020, T-024) · docs/tasks/T-025.md
 - [ ] T-026 Ad-free holdout cohort (after T-002, T-024) · docs/tasks/T-026.md

@@ -17,6 +17,7 @@ import '../data/media/media_store.dart';
 import '../data/repos/entry_repository.dart';
 import '../data/repos/profile_repository.dart';
 import '../data/repos/settings_repository.dart';
+import '../features/backup/backup_service.dart';
 import '../features/editor/draft_store.dart';
 import '../features/lock/lock_service.dart';
 import '../features/profile/profile_service.dart';
@@ -68,6 +69,7 @@ class AppServices {
       analytics: analytics,
     ),
   );
+  late final BackupService backup = BackupService(db: db, media: media);
   late final ReminderService reminder = ReminderService(
     settings: settings,
     entries: entries,
