@@ -41,6 +41,7 @@ class EditorScreen extends StatefulWidget {
     this.initialDate,
     this.tools = const [],
     this.voice,
+    this.openVoice = false,
     this.onSaveError,
     this.clock = DateTime.now,
     this.autosaveEvery = const Duration(seconds: 2),
@@ -62,6 +63,9 @@ class EditorScreen extends StatefulWidget {
 
   /// Voice notes (T-012); null hides the Voice tool.
   final VoiceService? voice;
+
+  /// FN-24 Voice note shortcut: open the recorder panel at start.
+  final bool openVoice;
 
   /// A save failed (the rating prompt then skips the next success, AC FN22-02).
   final VoidCallback? onSaveError;
@@ -102,7 +106,7 @@ class _EditorScreenState extends State<EditorScreen>
   Timer? _autosave;
   final List<VoiceClip> _clips = [];
   final Set<String> _removedMedia = {};
-  bool _voiceOpen = false;
+  late bool _voiceOpen = widget.openVoice && widget.voice != null;
   String? _playing;
 
   DateTime _initialTime() {

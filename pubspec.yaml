@@ -33,6 +33,7 @@ dependencies:
   path: ^1.9.1
   path_provider: ^2.1.6
   permission_handler: ^13.1.1
+  quick_actions: ^1.1.1
   record: ^7.2.0
   share_plus: ^13.3.1
   sqlite3: ^3.9.3
