@@ -758,9 +758,7 @@ class _EditorScreenState extends State<EditorScreen>
                                   child: bg,
                                 ),
                               Padding(
-                                padding: _frame == null
-                                    ? const EdgeInsets.fromLTRB(16, 4, 16, 16)
-                                    : const EdgeInsets.fromLTRB(24, 56, 24, 32),
+                                padding: _contentPadding(view.maxWidth),
                                 child: Column(
                                   crossAxisAlignment:
                                       CrossAxisAlignment.stretch,
@@ -869,6 +867,7 @@ class _EditorScreenState extends State<EditorScreen>
                                     builder: (id) => stickerArt(id),
                                     onChanged: _onStickers,
                                     removeLabel: l10n.stickerRemoveHint,
+                                    label: l10n.stickerItem,
                                   ),
                                 ),
                             ],
@@ -903,6 +902,21 @@ class _EditorScreenState extends State<EditorScreen>
           ),
         ),
       ),
+    );
+  }
+
+  /// Text area of the page. A framed page keeps its text inside the
+  /// frame's content area, as Page view and export do (page_render), so
+  /// the frame art never covers the words.
+  EdgeInsets _contentPadding(double w) {
+    final i = _frame?.contentInsets;
+    if (i == null) return const EdgeInsets.fromLTRB(16, 4, 16, 16);
+    final h0 = w * 4 / 3;
+    return EdgeInsets.fromLTRB(
+      w * i.left,
+      h0 * i.top,
+      w * i.right,
+      h0 * i.bottom,
     );
   }
 

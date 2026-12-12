@@ -127,7 +127,12 @@ class GssSwitchRow extends StatelessWidget {
               title: titleText,
               subtitle: sub,
               onTap: onTap,
-              trailing: Switch(value: value, onChanged: onChanged),
+              // The switch is a separate control: give it the row title so a
+              // screen reader says what it turns on.
+              trailing: Semantics(
+                label: title,
+                child: Switch(value: value, onChanged: onChanged),
+              ),
             ),
     );
   }
