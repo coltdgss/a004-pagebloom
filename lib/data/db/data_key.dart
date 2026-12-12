@@ -11,11 +11,21 @@ abstract interface class DataKeyStore {
 }
 
 class SecureDataKeyStore implements DataKeyStore {
-  SecureDataKeyStore({FlutterSecureStorage? storage, Random? random})
-    : _storage = storage ?? const FlutterSecureStorage(),
-      _random = random ?? Random.secure();
+  SecureDataKeyStore({
+    FlutterSecureStorage? storage,
+    Random? random,
+    String name = databaseKeyName,
+  }) : _storage = storage ?? const FlutterSecureStorage(),
+       _random = random ?? Random.secure(),
+       _key = name;
 
-  static const _key = 'pagebloom.db.dek.v1';
+  /// DB data key (SQLCipher).
+  static const databaseKeyName = 'pagebloom.db.dek.v1';
+
+  /// Media file key (AES-GCM, TBL-FILE-01). Separate from the DB key (ADR-0002).
+  static const mediaKeyName = 'pagebloom.media.key.v1';
+
+  final String _key;
   final FlutterSecureStorage _storage;
   final Random _random;
 
