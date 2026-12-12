@@ -58,6 +58,15 @@ class EntryReader {
     return (pages: row.read<int>('pages'), days: row.read<int>('days'));
   }
 
+  /// Creation times of live entries created at or after [from] (RULE-14).
+  Future<List<DateTime>> createdSince(DateTime from) async {
+    final c = _db.entries.createdAt;
+    final q = _db.selectOnly(_db.entries)
+      ..addColumns([c])
+      ..where(_db.entries.deletedAt.isNull() & c.isBiggerOrEqualValue(from));
+    return q.map((r) => r.read(c)!.toLocal()).get();
+  }
+
   /// Live entries with local dates in [from]..[to] (yyyy-MM-dd, inclusive),
   /// watched (SVC-06 calendar month, RULE-03).
   Stream<List<EntryRow>> watchDateRange(String from, String to) =>

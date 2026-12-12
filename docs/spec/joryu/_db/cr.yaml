@@ -65,3 +65,13 @@
   impact: "SCR-09, SCR-13, SCR-18 specs; TBL-07 keys export.app_mark, export.metadata; T-014 builds the export part; assets/brand logo PNGs; ASSETS.md"
   size: S
   proposal: accept
+- id: A004-CR-013
+  title: On-device insights and smart suggestions (no AI) + app shortcuts
+  requester: Owner (2026-12-12 15:49 local)
+  status: approved
+  decided: A004-DEC-13
+  date: '2026-12-12'
+  content: "FN-23 insights (SVC-14 InsightsService, RULE-13 inputs and tone, RULE-14 reminder back-off), FN-24 app shortcuts (IF-SHORTCUTS). New ITEM-SCR05-10 insight card, ITEM-SCR05-11 Why sheet, ITEM-SCR12-07 insights list, ITEM-SCR13-13 Personal insights switch. AC FN23-01..06, FN24-01. Tasks T-029, T-030. Preferred input and decor favourites join T-010 once CR-008 is approved. Assistant hooks and Health Connect deferred (ADR-0004)."
+  impact: "SCR-05, SCR-12, SCR-13 specs; TBL-07 keys insights.*; ARB insight.* keys; AndroidManifest shortcuts; no new permission, no network, no SDK"
+  size: M
+  proposal: accept

@@ -26,6 +26,7 @@ class StatsScreen extends StatefulWidget {
     required this.analytics,
     required this.mode,
     this.adSlot,
+    this.insights,
     this.clock = DateTime.now,
   });
 
@@ -38,6 +39,9 @@ class StatsScreen extends StatefulWidget {
 
   /// AD-02 in-scroll banner (RULE-06); null = no slot.
   final WidgetBuilder? adSlot;
+
+  /// ITEM-SCR12-07 "Patterns" list (FN-23), under the charts.
+  final Widget? insights;
   final DateTime Function() clock;
 
   static const rangeKey = ValueKey('stats.range');
@@ -134,6 +138,7 @@ class _StatsScreenState extends State<StatsScreen> {
                     key: StatsScreen.streakKey,
                     title: l10n.statsBestStreak(s.bestStreak),
                   ),
+                  if (widget.insights != null) widget.insights!,
                   if (widget.adSlot != null) widget.adSlot!(context),
                 ],
               ],

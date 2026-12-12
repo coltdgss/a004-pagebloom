@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../data/repos/entry_repository.dart';
 import '../../data/repos/settings_repository.dart';
 import '../../l10n/gen/app_localizations.dart';
+import '../insights/insight_engine.dart';
 import '../insights/streak.dart';
 import 'notification_ports.dart';
 
@@ -24,6 +25,12 @@ class ReminderService {
   final DateTime Function() clock;
 
   static const timeKey = 'reminder_time';
+
+  /// Day the reminder was turned on (RULE-14 counts ignored days from here).
+  static const sinceKey = 'reminder.since';
+
+  /// RULE-14: ignored days in a row before reminders go to every other day.
+  static const backoffAfter = 3;
 
   /// Days armed ahead; each app start and each save re-arms (BAT-03).
   static const daysAhead = 7;
@@ -47,12 +54,42 @@ class ReminderService {
 
   Future<void> enable(TimeOfDay t) async {
     await settings.write(timeKey, format(t));
+    // A new time is a fresh start for RULE-14.
+    await settings.write(sinceKey, localDateKey(clock()));
     await rearm();
   }
 
   Future<void> disable() async {
     await settings.delete(timeKey);
+    await settings.delete(sinceKey);
     await notifications.cancelAll();
+  }
+
+  /// Minutes after midnight of the reminder, or null when off (FN-23 input).
+  Future<int?> minutes() async {
+    final t = await time();
+    return t == null ? null : t.hour * 60 + t.minute;
+  }
+
+  /// RULE-14: true after [backoffAfter] ignored reminder days in a row. Any
+  /// page saved today or later restores daily reminders.
+  Future<bool> backedOff() async {
+    if (await time() == null) return false;
+    final now = clock();
+    var since = DateTime.tryParse(await settings.read(sinceKey) ?? '');
+    if (since == null) {
+      // Reminders set before RULE-14 existed: start counting today.
+      await settings.write(sinceKey, localDateKey(now));
+      return false;
+    }
+    final from = DateTime(now.year, now.month, now.day - 10);
+    if (since.isBefore(from)) since = from;
+    final n = ignoredReminderDays(
+      createdAt: await entries.createdSince(from),
+      since: since,
+      now: now,
+    );
+    return n >= backoffAfter;
   }
 
   /// Cancels and schedules the next [daysAhead] reminders. Today is skipped
@@ -66,12 +103,14 @@ class ReminderService {
     final today = DateTime(now.year, now.month, now.day);
     final wroteToday = (await entries.byLocalDate(localDateKey(now)))
         .isNotEmpty;
+    final everyOther = await backedOff();
     // Fixed copy in the app language (English only for release 1).
     final l10n = lookupAppLocalizations(const Locale('en'));
     for (var i = 0; i < daysAhead + 1; i++) {
       final day = today.add(Duration(days: i));
       final at = DateTime(day.year, day.month, day.day, t.hour, t.minute);
       if (i == 0 && (wroteToday || !at.isAfter(now))) continue;
+      if (everyOther && i.isOdd) continue;
       await notifications.scheduleAt(
         i,
         at,

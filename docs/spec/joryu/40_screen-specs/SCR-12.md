@@ -30,6 +30,7 @@ Header: range switch · Cards: mood distribution, pages per week, best streak ·
 | ITEM-SCR12-04 | Best streak | stat tile | — | "Best streak: 12 days" (ICU plural); streak = consecutive days with ≥ 1 page, 1 missed day allowed per 7 days (SK-010) | — | SVC-06 | no |
 | ITEM-SCR12-05 | Banner slot | adaptive banner 50 dp | — | inside scroll under cards | hidden <3 entries | IF-ADMOB | — |
 | ITEM-SCR12-06 | Not-enough-data hint | text | — | "Write 3 pages to see your trends." | shown <3 entries | — | — |
+| ITEM-SCR12-07 | Insights list | card list | — | "Patterns": every current insight with Why links | "Write a few more pages to see patterns." | SVC-14 | no |
 
 ## 3a. Element rationale (§0.0)
 | Element | Parent | W1 Purpose | W3 User | W6 Moment | W8 Why this form | W10 Without it | H5 Measure |
@@ -40,6 +41,7 @@ Header: range switch · Cards: mood distribution, pages per week, best streak ·
 | ITEM-SCR12-04 | FN-09 | Celebrate consistency | All users | Card 3 | Single number, positive framing | Less motivation | D7 retention |
 | ITEM-SCR12-05 | BR-04 | Ad revenue on a low-intensity screen (SK-008) | Users without Remove ads, 13+ | Under charts | In-scroll, never sticky (space budget) | No inventory here | AC-AD02-01..03 |
 | ITEM-SCR12-06 | FN-09 | Explain empty charts | New users | Instead of charts | Concrete number, no guilt | Empty charts look broken | — |
+| ITEM-SCR12-07 | FN-23 | One place for every pattern | Users who open Stats | Under the charts | Same card as Today, no daily limit | Patterns only one a day | AC FN23-03 |
 
 ## 4. Events
 | EVT | Trigger | Service | Message | Next |
@@ -64,6 +66,8 @@ None.
 | stats.pagesPerWeek | Pages per week | 20 | plain |
 | stats.bestStreak | {count, plural, =1{Best streak: 1 day} other{Best streak: {count} days}} | 28 | encouraging |
 | stats.notEnough | Write 3 pages to see your trends. | 40 | encouraging |
+| stats.insightsTitle | Patterns | 20 | plain |
+| stats.insightsEmpty | Write a few more pages to see patterns. | 60 | warm |
 
 ## 8. What-ifs
 Mode mixing → stats count both modes on the same 1-5 scale (RULE-01) · Range with no entries → zero bars
@@ -101,3 +105,4 @@ None
 |---|---|---|
 | 0.1 | 2026-12-11 | First draft, wave W1 |
 | 0.2 | 2026-12-11 | Review fixes (RV-010) |
+| 0.3 | 2026-12-12 | CR-013: insights list |
