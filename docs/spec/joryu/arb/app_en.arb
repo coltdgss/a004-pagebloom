@@ -1146,5 +1146,125 @@
  "block.itemHint": "List item",
  "@block.itemHint": {
   "description": "Hint in a checklist row (CR-016) (new key)"
+ },
+ "sticker.tool": "Stickers",
+ "@sticker.tool": {
+  "description": "Editor toolbar tool that opens the sticker picker (ITEM-SCR06-16) (new key, CR-017/CR-018)"
+ },
+ "sticker.title": "Stickers",
+ "@sticker.title": {
+  "description": "Sticker picker sheet title (new key, CR-017/CR-018)"
+ },
+ "sticker.collected": "{count} of {total} collected",
+ "@sticker.collected": {
+  "description": "Collection progress in the picker; max 28 chars (new key, CR-017/CR-018)",
+  "placeholders": {
+   "count": {
+    "type": "int"
+   },
+   "total": {
+    "type": "int"
+   }
+  }
+ },
+ "sticker.pack.goofyBuds": "Goofy Buds",
+ "@sticker.pack.goofyBuds": {
+  "description": "Pack name: cute-silly characters (new key, CR-017/CR-018)"
+ },
+ "sticker.pack.grumplings": "Grumplings",
+ "@sticker.pack.grumplings": {
+  "description": "Pack name: creepy-cute characters (new key, CR-017/CR-018)"
+ },
+ "sticker.item": "Sticker",
+ "@sticker.item": {
+  "description": "Screen reader label for an unlocked sticker tile (new key, CR-017/CR-018)"
+ },
+ "sticker.locked": "Locked sticker",
+ "@sticker.locked": {
+  "description": "Screen reader label for a locked sticker tile (new key, CR-017/CR-018)"
+ },
+ "sticker.removeHint": "Remove sticker",
+ "@sticker.removeHint": {
+  "description": "Screen reader hint for long-press on a placed sticker (new key, CR-017/CR-018)"
+ },
+ "sticker.unlock.title": "Unlock this sticker",
+ "@sticker.unlock.title": {
+  "description": "Unlock sheet title (new key, CR-017/CR-018)"
+ },
+ "sticker.unlock.watch": "Watch a short video to unlock",
+ "@sticker.unlock.watch": {
+  "description": "Rewarded ad option; video is optional (new key, CR-017/CR-018)"
+ },
+ "sticker.unlock.left": "{count, plural, =1{1 video unlock left today} other{{count} video unlocks left today}}",
+ "@sticker.unlock.left": {
+  "description": "Daily rewarded cap note (new key, CR-017/CR-018)",
+  "placeholders": {
+   "count": {
+    "type": "int"
+   }
+  }
+ },
+ "sticker.unlock.buy": "Get the whole pack · {price}",
+ "@sticker.unlock.buy": {
+  "description": "Buy pack option; price is the store's localised price (new key, CR-017/CR-018)",
+  "placeholders": {
+   "price": {
+    "type": "String"
+   }
+  }
+ },
+ "sticker.unlock.unavailable": "Unlocks aren't available right now. Try again later.",
+ "@sticker.unlock.unavailable": {
+  "description": "Unlock sheet when no ad is ready and the store is offline (new key, CR-017/CR-018)"
+ },
+ "sticker.unlocked": "Sticker unlocked",
+ "@sticker.unlocked": {
+  "description": "Snackbar after a rewarded unlock (new key, CR-017/CR-018)"
+ },
+ "sticker.gift.title": "Pick a free gift",
+ "@sticker.gift.title": {
+  "description": "Gift sheet title after a pack purchase (CR-018) (new key, CR-017/CR-018)"
+ },
+ "sticker.gift.body": "Thanks for your purchase. Choose one gift set to keep.",
+ "@sticker.gift.body": {
+  "description": "Gift sheet body (new key, CR-017/CR-018)"
+ },
+ "sticker.gift.count": "{count, plural, =1{1 sticker} other{{count} stickers}}",
+ "@sticker.gift.count": {
+  "description": "Gift option size (new key, CR-017/CR-018)",
+  "placeholders": {
+   "count": {
+    "type": "int"
+   }
+  }
+ },
+ "sticker.upgrade.title": "Get every pack",
+ "@sticker.upgrade.title": {
+  "description": "The single upgrade offer after a gift (CR-018) (new key, CR-017/CR-018)"
+ },
+ "sticker.upgrade.body": "All current sticker packs in one purchase.",
+ "@sticker.upgrade.body": {
+  "description": "Upgrade offer body (new key, CR-017/CR-018)"
+ },
+ "sticker.upgrade.buy": "Get all · {price}",
+ "@sticker.upgrade.buy": {
+  "description": "Upgrade offer button; store price (new key, CR-017/CR-018)",
+  "placeholders": {
+   "price": {
+    "type": "String"
+   }
+  }
+ },
+ "sticker.upgrade.notNow": "Not now",
+ "@sticker.upgrade.notNow": {
+  "description": "Dismiss the upgrade offer (new key, CR-017/CR-018)"
+ },
+ "sticker.purchase.pending": "Your purchase is pending. Stickers unlock when it completes.",
+ "@sticker.purchase.pending": {
+  "description": "Snackbar for a pending purchase (new key, CR-017/CR-018)"
+ },
+ "sticker.purchase.failed": "The purchase didn't go through. You weren't charged.",
+ "@sticker.purchase.failed": {
+  "description": "Snackbar for a failed purchase (new key, CR-017/CR-018)"
  }
 }

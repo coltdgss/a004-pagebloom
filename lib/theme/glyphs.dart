@@ -1,4 +1,6 @@
 // © 2026 G-SS CO.,LTD
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 
 /// GSS Glyphs used by Pagebloom so far (UI-1.1: own icon set on a 24 grid, 1.75 stroke,
@@ -18,6 +20,8 @@ enum GssGlyph {
   mic,
   play,
   stop,
+  sticker,
+  lock,
 }
 
 class GlyphIcon extends StatelessWidget {
@@ -152,6 +156,41 @@ class _GlyphPainter extends CustomPainter {
           ..close();
         canvas.drawPath(tri, fill);
         canvas.drawPath(tri, stroke);
+      case GssGlyph.sticker: // a sticker with a peeled corner and a smile
+        final peel = Path()
+          ..moveTo(4, 8)
+          ..quadraticBezierTo(4, 4, 8, 4)
+          ..lineTo(20, 4)
+          ..lineTo(20, 14)
+          ..lineTo(14, 20)
+          ..lineTo(8, 20)
+          ..quadraticBezierTo(4, 20, 4, 16)
+          ..close();
+        if (filled) canvas.drawPath(peel, fill);
+        canvas.drawPath(peel, stroke);
+        canvas.drawLine(const Offset(20, 14), const Offset(14, 14), stroke);
+        canvas.drawLine(const Offset(14, 14), const Offset(14, 20), stroke);
+        canvas.drawArc(
+          const Rect.fromLTWH(8, 7.5, 6, 5),
+          0.3,
+          2.5,
+          false,
+          stroke,
+        );
+      case GssGlyph.lock: // padlock with the signature corner
+        final body = sig(const Rect.fromLTWH(5, 10, 14, 11), 3);
+        if (filled) canvas.drawRRect(body, fill);
+        canvas.drawRRect(body, stroke);
+        canvas.drawArc(
+          const Rect.fromLTWH(8, 3.5, 8, 11),
+          math.pi,
+          math.pi,
+          false,
+          stroke,
+        );
+        canvas.drawLine(const Offset(8, 9), const Offset(8, 10), stroke);
+        canvas.drawLine(const Offset(16, 9), const Offset(16, 10), stroke);
+        canvas.drawLine(const Offset(12, 14.5), const Offset(12, 16.5), stroke);
       case GssGlyph.stop: // square with the signature corner
         final sq = sig(const Rect.fromLTWH(6.5, 6.5, 11, 11), 3);
         canvas.drawRRect(sq, fill);

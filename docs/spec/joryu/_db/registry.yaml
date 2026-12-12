@@ -60,6 +60,7 @@
   - A004-FN-13
   - A004-FN-19
   - A004-TC-BR-04
+  - A004-FN-25
 - id: A004-BR-05
   type: BR
   name: 'Ads do not lower D1: D1 with ads >= D1 ads-off - 2 pts (soft launch A/B)'
@@ -1635,6 +1636,8 @@
   - A004-AD-02
   - A004-AD-03
   - A004-AD-04
+  - A004-AD-05
+  - A004-FN-25
   children: []
 - id: A004-IF-BILLING
   type: IF
@@ -1648,6 +1651,7 @@
   parents:
   - A004-FN-12
   - A004-SVC-09
+  - A004-FN-25
   children: []
 - id: A004-IF-CRASH
   type: IF
@@ -2091,6 +2095,7 @@
   - A004-ITEM-SCR06-13
   - A004-ITEM-SCR06-14
   - A004-ITEM-SCR06-15
+  - A004-ITEM-SCR06-16
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -2379,6 +2384,7 @@
   - A004-ITEM-SCR16-01
   - A004-ITEM-SCR16-02
   - A004-ITEM-SCR16-03
+  - A004-AD-05
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -5557,7 +5563,7 @@
   control: free layer above blocks; drag, pinch, twist (15 degree snap), long-press to remove
   required: 'no'
   format: stickers placed by fraction of page size
-  default: empty; shown once a sticker is placed (picker in T-032 / T-010)
+  default: empty; shown once a sticker is placed from the Stickers tool (ITEM-SCR06-16)
   source_data: entry.sticker_json
   editable: move, scale 0.5-3x, rotate, remove
   parent_fn: FN-01
@@ -10989,3 +10995,248 @@
   label: CONFIRMED
   source: CR-013 2026-12-12 (A004-DEC-13)
   cr: A004-CR-013
+- id: A004-FN-25
+  type: FN
+  name: 'Sticker collection and unlocks: free starter stickers, rewarded video unlock (3 a day), pack purchase with one gift choice of three and exactly one upgrade offer; real-money prices only, no coins; art shared across GSS apps'
+  moscow: Should
+  release: MVP
+  doc: 22_functions
+  measure_event: 'gss_feature_use{fn_id: FN-25}'
+  parents:
+  - A004-BR-04
+  children:
+  - A004-RULE-15
+  - A004-AD-05
+  - A004-IF-ADMOB
+  - A004-IF-BILLING
+  - A004-AC-FN25-01
+  - A004-AC-FN25-02
+  - A004-AC-FN25-03
+  - A004-AC-FN25-04
+  - A004-AC-FN25-05
+  - A004-T-032
+  label: CONFIRMED
+  source: CR-017/CR-018 2026-12-12 (A004-DEC-17, A004-DEC-18)
+  cr: A004-CR-018
+- id: A004-RULE-15
+  type: RULE
+  name: 'Stickers: prices are real money through the store, never coins or random boxes; after a pack purchase one gift choice of up to three, then at most one upgrade offer, no countdowns or fake scarcity; at most 3 rewarded unlocks a day; under 13 or unknown age sees no locked stickers, prices or videos; each sticker carries the G-SS micro mark inside the art (BRM-09b)'
+  why: Owner wants simple finances and no dark patterns for users 13-25 (EU CPC virtual currency principles, FTC); ADR-0003
+  doc: 23_business-rules
+  parents:
+  - A004-FN-25
+  children: []
+  decided: A004-DEC-18
+  label: CONFIRMED
+  source: CR-017/CR-018 2026-12-12 (A004-DEC-17, A004-DEC-18)
+  cr: A004-CR-018
+- id: A004-AD-05
+  type: AD
+  unit: A004_rewarded_sticker
+  format: rewarded
+  rule: user-initiated only from the sticker unlock sheet, max 3 a day (RULE-15); the editor itself shows no ads (RULE-04)
+  doc: 42_ad-placement-map
+  rationale:
+    W1: Ad revenue BR-04 from users who do not buy packs
+    W2: one locked sticker per finished video
+    W3: Age 13+, ads allowed by consent; not under 13 (ADR-0003)
+    W6: unlock sheet over the sticker picker (same pattern as SCR-16)
+    W8: rewarded chosen per GSS-10
+    W10: no video ready or offline -> option hidden; skipped video -> nothing unlocked
+    H1: tap locked sticker, Watch a short video, reward on completion
+    H5: rewarded views per DAU, sticker unlock rate, D1 vs holdout (BR-05)
+  parents:
+  - A004-SCR-16
+  - A004-FN-25
+  children:
+  - A004-IF-ADMOB
+  - A004-AC-FN25-02
+  - A004-AC-FN25-03
+  - A004-AC-FN25-05
+  label: CONFIRMED
+  source: CR-017/CR-018 2026-12-12 (A004-DEC-17, A004-DEC-18)
+  cr: A004-CR-018
+- id: A004-ITEM-SCR06-16
+  type: ITEM
+  name: Stickers tool
+  control: toolbar button opening the sticker picker sheet
+  required: 'no'
+  format: picker with packs, lock badges and collection progress
+  default: free starter stickers usable
+  source_data: settings key stickers.wallet (owned packs, unlocked stickers, gifts)
+  editable: pick a sticker; locked ones open the unlock sheet
+  parent_fn: FN-25
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Decorate pages and earn from packs (CR-017)
+    W2: sticker picker, unlock sheet, gift sheet, one upgrade offer
+    W3: Personal and Work mode users; under 13 sees owned stickers only
+    W6: editor toolbar after Add block
+    W8: own art drawn in code, shared library lib/core/gss/stickers
+    W10: store or ads offline -> message, no dead buttons
+    H1: tap tool, tap sticker, it lands on the sticker layer
+    H5: stickers per page, unlock rate, pack attach rate
+  parents:
+  - A004-SCR-06
+  label: CONFIRMED
+  source: CR-017/CR-018 2026-12-12 (A004-DEC-17, A004-DEC-18)
+  cr: A004-CR-018
+- id: A004-AC-FN25-01
+  type: AC
+  given: A new install, age 13+
+  when: The user opens Stickers from the editor toolbar
+  then: '3 stickers of each pack are usable, the rest show a lock badge, and the picker shows "6 of 24 collected"; tapping a usable sticker places it on the page and it is saved with the page'
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-25
+  children:
+  - A004-TC-FN25-01
+  label: CONFIRMED
+  source: CR-017/CR-018 2026-12-12 (A004-DEC-17, A004-DEC-18)
+- id: A004-TC-FN25-01
+  type: TC
+  name: Verify AC-FN25-01
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: 'Given A new install, age 13+; When The user opens Stickers from the editor toolbar'
+  expected: '3 stickers of each pack are usable, the rest show a lock badge, and the picker shows "6 of 24 collected"; tapping a usable sticker places it on the page and it is saved with the page'
+  automation: test/acceptance/a004_fn_25_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN25-01
+  children: []
+  label: CONFIRMED
+  source: CR-017/CR-018 2026-12-12 (A004-DEC-17, A004-DEC-18)
+- id: A004-AC-FN25-02
+  type: AC
+  given: Age 13+, ads allowed, a rewarded video is ready
+  when: The user taps a locked sticker, chooses Watch a short video and finishes it
+  then: 'That sticker unlocks; at most 3 video unlocks a day (the sheet shows how many are left); a skipped video unlocks nothing'
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-25
+  children:
+  - A004-TC-FN25-02
+  label: CONFIRMED
+  source: CR-017/CR-018 2026-12-12 (A004-DEC-17, A004-DEC-18)
+- id: A004-TC-FN25-02
+  type: TC
+  name: Verify AC-FN25-02
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: 'Given Age 13+, ads allowed, a rewarded video is ready; When The user taps a locked sticker, chooses Watch a short video and finishes it'
+  expected: 'That sticker unlocks; at most 3 video unlocks a day (the sheet shows how many are left); a skipped video unlocks nothing'
+  automation: test/acceptance/a004_fn_25_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN25-02
+  children: []
+  label: CONFIRMED
+  source: CR-017/CR-018 2026-12-12 (A004-DEC-17, A004-DEC-18)
+- id: A004-AC-FN25-03
+  type: AC
+  given: The user is under 13 or the age is unknown
+  when: The user opens Stickers
+  then: 'Only owned stickers are shown; no lock badges, prices, progress bar or video option, and nothing can be bought (ADR-0003)'
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-25
+  children:
+  - A004-TC-FN25-03
+  label: CONFIRMED
+  source: CR-017/CR-018 2026-12-12 (A004-DEC-17, A004-DEC-18)
+- id: A004-TC-FN25-03
+  type: TC
+  name: Verify AC-FN25-03
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: 'Given The user is under 13 or the age is unknown; When The user opens Stickers'
+  expected: 'Only owned stickers are shown; no lock badges, prices, progress bar or video option, and nothing can be bought (ADR-0003)'
+  automation: test/acceptance/a004_fn_25_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN25-03
+  children: []
+  label: CONFIRMED
+  source: CR-017/CR-018 2026-12-12 (A004-DEC-17, A004-DEC-18)
+- id: A004-AC-FN25-04
+  type: AC
+  given: Age 13+, the store is connected
+  when: The user buys a pack from the unlock sheet
+  then: 'The pack unlocks, a gift sheet offers up to 3 gift sets from packs the user does not own, and after one is chosen exactly one upgrade offer (All packs) appears; no further offer follows; prices are the store''s real-money prices (no coins)'
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-25
+  children:
+  - A004-TC-FN25-04
+  label: CONFIRMED
+  source: CR-017/CR-018 2026-12-12 (A004-DEC-17, A004-DEC-18)
+- id: A004-TC-FN25-04
+  type: TC
+  name: Verify AC-FN25-04
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: 'Given Age 13+, the store is connected; When The user buys a pack from the unlock sheet'
+  expected: 'The pack unlocks, a gift sheet offers up to 3 gift sets from packs the user does not own, and after one is chosen exactly one upgrade offer (All packs) appears; no further offer follows; prices are the store''s real-money prices (no coins)'
+  automation: test/acceptance/a004_fn_25_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN25-04
+  children: []
+  label: CONFIRMED
+  source: CR-017/CR-018 2026-12-12 (A004-DEC-17, A004-DEC-18)
+- id: A004-AC-FN25-05
+  type: AC
+  given: The store or ads are unavailable, or a purchase is pending or fails
+  when: The user taps a locked sticker or a buy button
+  then: 'The sheet says unlocks are not available and shows no dead buttons; a pending or failed purchase unlocks nothing and shows a message'
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-25
+  children:
+  - A004-TC-FN25-05
+  label: CONFIRMED
+  source: CR-017/CR-018 2026-12-12 (A004-DEC-17, A004-DEC-18)
+- id: A004-TC-FN25-05
+  type: TC
+  name: Verify AC-FN25-05
+  level: ST (system test)
+  viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
+  steps: 'Given The store or ads are unavailable, or a purchase is pending or fails; When The user taps a locked sticker or a buy button'
+  expected: 'The sheet says unlocks are not available and shows no dead buttons; a pending or failed purchase unlocks nothing and shows a message'
+  automation: test/acceptance/a004_fn_25_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN25-05
+  children: []
+  label: CONFIRMED
+  source: CR-017/CR-018 2026-12-12 (A004-DEC-17, A004-DEC-18)
+- id: A004-T-032
+  type: TASK
+  name: Character stickers and sticker store
+  priority: P1
+  depends:
+  - A004-T-031
+  area: lib/core/gss/stickers, lib/features/stickers
+  notes: CR-017, CR-018
+  screens:
+  - A004-SCR-06
+  - A004-SCR-16
+  refs:
+  - A004-RULE-15
+  - A004-AD-05
+  acceptance:
+  - A004-AC-FN25-01
+  - A004-AC-FN25-02
+  - A004-AC-FN25-03
+  - A004-AC-FN25-04
+  - A004-AC-FN25-05
+  nfr_tcs: []
+  branch: task/A004-T-032
+  status: todo
+  doc: 55_task-breakdown
+  parents:
+  - A004-FN-25
+  children: []
+  label: CONFIRMED
+  source: CR-017/CR-018 2026-12-12

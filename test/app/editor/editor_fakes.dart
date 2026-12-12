@@ -1,4 +1,5 @@
 // © 2026 G-SS CO.,LTD
+import 'package:pagebloom/core/gss/stickers/sticker_shop.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pagebloom/app/app.dart';
@@ -34,6 +35,7 @@ class EditorHarness extends TodayHarness {
     List<EditorTool> tools = const [],
     VoiceService? voice,
     bool openVoice = false,
+    StickerShop? stickers,
   }) => EditorScreen(
     mode: mode,
     entryId: entryId,
@@ -45,6 +47,7 @@ class EditorHarness extends TodayHarness {
     tools: tools,
     voice: voice,
     openVoice: openVoice,
+    stickers: stickers,
   );
 
   /// Pumps Today; + opens the editor on top, as in the app.

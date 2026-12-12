@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/gss/analytics.dart';
+import '../../core/gss/stickers/sticker_shop.dart';
 import '../../data/page_blocks.dart';
 import '../../data/repos/entry_repository.dart';
 import '../../l10n/gen/app_localizations.dart';
@@ -13,11 +14,13 @@ import '../../theme/glyphs.dart';
 import '../insights/streak.dart';
 import '../insights/feature_use.dart';
 import '../insights/mood.dart';
+import '../stickers/sticker_picker.dart';
 import '../voice/voice_panel.dart';
 import '../voice/voice_service.dart';
 import 'block_list.dart';
 import 'draft_store.dart';
 import 'past_date_picker.dart';
+import 'sticker_layer.dart';
 import 'tags.dart';
 
 /// A capture tool on the editor toolbar (ITEM-SCR06-08). Tools arrive with their
@@ -45,6 +48,7 @@ class EditorScreen extends StatefulWidget {
     this.voice,
     this.openVoice = false,
     this.onSaveError,
+    this.stickers,
     this.clock = DateTime.now,
     this.autosaveEvery = const Duration(seconds: 2),
   });
@@ -71,6 +75,11 @@ class EditorScreen extends StatefulWidget {
 
   /// A save failed (the rating prompt then skips the next success, AC FN22-02).
   final VoidCallback? onSaveError;
+
+  /// Sticker picker and unlocks (T-032); null hides the Stickers tool.
+  final StickerShop? stickers;
+
+  static const stickerLayerKey = ValueKey('editor.stickers');
   final DateTime Function() clock;
   final Duration autosaveEvery;
 
@@ -118,8 +127,36 @@ class _EditorScreenState extends State<EditorScreen>
   List<(int, PageBlock)> _mediaBlocks = const [];
   int _seq = 0;
 
-  /// Sticker layer (CR-016) is kept as saved until the picker arrives (T-032).
-  String? _stickerJson;
+  /// CR-016 sticker layer; placements use fractions of the page area.
+  List<StickerPlacement> _stickers = const [];
+  String? get _stickerJson =>
+      _stickers.isEmpty ? null : StickerPlacement.encode(_stickers);
+
+  Future<void> _addSticker() async {
+    final shop = widget.stickers;
+    if (shop == null) return;
+    final id = await showStickerPicker(context, shop);
+    if (!mounted || id == null) return;
+    setState(() {
+      // New stickers land near the top, a little apart from the last one.
+      final n = _stickers.length % 5;
+      _stickers = [
+        ..._stickers,
+        StickerPlacement(
+          id: 's${_newBlockId()}',
+          stickerId: id,
+          x: 0.3 + 0.1 * n,
+          y: 0.15 + 0.06 * n,
+        ),
+      ];
+      _dirty = true;
+    });
+  }
+
+  void _onStickers(List<StickerPlacement> next) => setState(() {
+    _stickers = next;
+    _dirty = true;
+  });
 
   String _newBlockId() =>
       'b${widget.clock().microsecondsSinceEpoch.toRadixString(36)}${_seq++}';
@@ -216,7 +253,7 @@ class _EditorScreenState extends State<EditorScreen>
         _mode = e.mode;
         _mood = e.mood;
         _createdAt = e.createdAt.toLocal();
-        _stickerJson = e.stickerJson;
+        _stickers = StickerPlacement.decode(e.stickerJson);
         final media = await widget.reader.media(widget.entryId!);
         _applyBlocks(
           PageBlocks.load(
@@ -233,6 +270,9 @@ class _EditorScreenState extends State<EditorScreen>
       _mode = draft.mode;
       _mood = draft.mood;
       _createdAt = draft.createdAt;
+      if (draft.stickerJson != null) {
+        _stickers = StickerPlacement.decode(draft.stickerJson);
+      }
       if (draft.blocksJson != null) {
         final media = _mediaBlocks;
         _applyBlocks(PageBlocks.decode(draft.blocksJson!));
@@ -387,6 +427,7 @@ class _EditorScreenState extends State<EditorScreen>
         mode: _mode,
         body: _text.text,
         blocksJson: _blocksJson(),
+        stickerJson: _stickerJson,
         createdAt: _createdAt,
         mood: _mood,
         entryId: widget.entryId,
@@ -544,6 +585,8 @@ class _EditorScreenState extends State<EditorScreen>
     final length = _text.text.length;
     final tools = [
       EditorTool((l) => l.blockAdd, GssGlyph.add, _addBlock),
+      if (widget.stickers != null)
+        EditorTool((l) => l.stickerTool, GssGlyph.sticker, _addSticker),
       if (widget.voice != null)
         EditorTool((l) => l.editorVoice, GssGlyph.mic, _openVoice),
       ...widget.tools,
@@ -611,82 +654,99 @@ class _EditorScreenState extends State<EditorScreen>
                 ),
               ),
               Expanded(
-                child: ListView(
-                  padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
+                child: Stack(
                   children: [
-                    // Voice chips sit above the text so a new clip stays in view
-                    // while the recorder panel covers the bottom of the page.
-                    if (_clips.isNotEmpty)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 12),
-                        child: Wrap(
-                          spacing: 8,
-                          runSpacing: 8,
-                          children: [
-                            for (final c in _clips)
-                              VoiceChip(
-                                key: ValueKey('editor.voice.${c.fileName}'),
-                                clip: c,
-                                playing: _playing == c.fileName,
-                                onPlay: () => _playClip(c),
-                                onRemove: () => _removeClip(c),
+                    Positioned.fill(
+                      child: ListView(
+                        padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
+                        children: [
+                          // Voice chips sit above the text so a new clip stays in view
+                          // while the recorder panel covers the bottom of the page.
+                          if (_clips.isNotEmpty)
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 12),
+                              child: Wrap(
+                                spacing: 8,
+                                runSpacing: 8,
+                                children: [
+                                  for (final c in _clips)
+                                    VoiceChip(
+                                      key: ValueKey(
+                                        'editor.voice.${c.fileName}',
+                                      ),
+                                      clip: c,
+                                      playing: _playing == c.fileName,
+                                      onPlay: () => _playClip(c),
+                                      onRemove: () => _removeClip(c),
+                                    ),
+                                ],
                               ),
-                          ],
-                        ),
-                      ),
-                    BlockList(
-                      blocks: _blocks,
-                      leadId: _leadId,
-                      enabled: _loaded,
-                      onChanged: _onBlocks,
-                      leadField: Container(
-                        decoration: BoxDecoration(
-                          color: theme.colorScheme.surfaceContainerLow,
-                          borderRadius: Brand.signature(16),
-                        ),
-                        padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-                        child: TextField(
-                          key: EditorScreen.textKey,
-                          controller: _text,
-                          enabled: _loaded,
-                          maxLines: null,
-                          minLines: 8,
-                          keyboardType: TextInputType.multiline,
-                          textCapitalization: TextCapitalization.sentences,
-                          inputFormatters: [
-                            LengthLimitingTextInputFormatter(
-                              EditorScreen.maxChars,
                             ),
-                          ],
-                          style: theme.textTheme.bodyLarge,
-                          decoration: InputDecoration(
-                            border: InputBorder.none,
-                            hintText: l10n.editorPlaceholder,
+                          BlockList(
+                            blocks: _blocks,
+                            leadId: _leadId,
+                            enabled: _loaded,
+                            onChanged: _onBlocks,
+                            leadField: Container(
+                              decoration: BoxDecoration(
+                                color: theme.colorScheme.surfaceContainerLow,
+                                borderRadius: Brand.signature(16),
+                              ),
+                              padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+                              child: TextField(
+                                key: EditorScreen.textKey,
+                                controller: _text,
+                                enabled: _loaded,
+                                maxLines: null,
+                                minLines: 8,
+                                keyboardType: TextInputType.multiline,
+                                textCapitalization:
+                                    TextCapitalization.sentences,
+                                inputFormatters: [
+                                  LengthLimitingTextInputFormatter(
+                                    EditorScreen.maxChars,
+                                  ),
+                                ],
+                                style: theme.textTheme.bodyLarge,
+                                decoration: InputDecoration(
+                                  border: InputBorder.none,
+                                  hintText: l10n.editorPlaceholder,
+                                ),
+                              ),
+                            ),
                           ),
-                        ),
+                          if (_tags.tags.isNotEmpty)
+                            Padding(
+                              padding: const EdgeInsets.only(top: 12),
+                              child: Wrap(
+                                spacing: 8,
+                                runSpacing: 8,
+                                children: [
+                                  for (final t in _tags.tags)
+                                    InputChip(
+                                      key: EditorScreen.tagKey(t),
+                                      label: Text(t), // "#" prefix needs an ARB key (CR candidate)
+                                      deleteIcon: const GlyphIcon(
+                                        GssGlyph.close,
+                                        size: 18,
+                                      ),
+                                      onDeleted: () =>
+                                          _text.text = removeTag(_text.text, t),
+                                    ),
+                                ],
+                              ),
+                            ),
+                        ],
                       ),
                     ),
-                    if (_tags.tags.isNotEmpty)
-                      Padding(
-                        padding: const EdgeInsets.only(top: 12),
-                        child: Wrap(
-                          spacing: 8,
-                          runSpacing: 8,
-                          children: [
-                            for (final t in _tags.tags)
-                              InputChip(
-                                key: EditorScreen.tagKey(t),
-                                label: Text(
-                                  t,
-                                ), // "#" prefix needs an ARB key (CR candidate)
-                                deleteIcon: const GlyphIcon(
-                                  GssGlyph.close,
-                                  size: 18,
-                                ),
-                                onDeleted: () =>
-                                    _text.text = removeTag(_text.text, t),
-                              ),
-                          ],
+                    if (_stickers.isNotEmpty)
+                      Positioned.fill(
+                        child: StickerLayer(
+                          key: EditorScreen.stickerLayerKey,
+                          stickers: _stickers,
+                          builder: (id) => stickerArt(id),
+                          onChanged: _onStickers,
+                          removeLabel: l10n.stickerRemoveHint,
                         ),
                       ),
                   ],
