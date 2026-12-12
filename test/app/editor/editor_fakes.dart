@@ -33,6 +33,7 @@ class EditorHarness extends TodayHarness {
     EntryWriter? writer,
     List<EditorTool> tools = const [],
     VoiceService? voice,
+    bool openVoice = false,
   }) => EditorScreen(
     mode: mode,
     entryId: entryId,
@@ -43,6 +44,7 @@ class EditorHarness extends TodayHarness {
     clock: () => testNow,
     tools: tools,
     voice: voice,
+    openVoice: openVoice,
   );
 
   /// Pumps Today; + opens the editor on top, as in the app.

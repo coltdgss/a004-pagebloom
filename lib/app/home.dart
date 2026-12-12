@@ -14,6 +14,7 @@ import '../features/lock/lock_ports.dart';
 import '../features/profile/photo_source.dart';
 import '../features/profile/profile_screen.dart';
 import '../features/settings/settings_screen.dart';
+import '../features/shortcuts/app_shortcuts.dart';
 import '../features/stats/stats_screen.dart';
 import '../features/today/today_screen.dart';
 import '../features/widget/widget_launch.dart';
@@ -59,12 +60,14 @@ class PagebloomHome extends StatelessWidget {
     BuildContext context,
     String mode, {
     DateTime? day,
+    bool voice = false,
   }) async {
     final id = await Navigator.of(context).push<String>(
       MaterialPageRoute(
         builder: (_) => EditorScreen(
           mode: mode,
           initialDate: day,
+          openVoice: voice,
           reader: services.entries,
           writer: services.writer,
           drafts: services.drafts,
@@ -139,84 +142,99 @@ class PagebloomHome extends StatelessWidget {
         final p = await services.profile.load();
         if (context.mounted) _newPage(context, p?.mainMode ?? profile.mainMode);
       },
-      child: AppShell(
-        pages: {
-          AppTab.today: TodayScreen(
-            profile: profile,
-            profiles: services.profile,
-            entries: services.entries,
-            settings: services.settings,
-            analytics: services.analytics,
-            onNewPage: (mode) => _newPage(context, mode),
-            // SCR-09 page view arrives in T-014.
-            onOpenEntry: (_) {},
-            onOpenProfile: (p) => _openProfile(context, p),
-            insight: TodayInsight(
-              service: services.insights,
-              actions: _insightActions(context),
-              onUsed: _logInsightUse,
-              changes: services.entries.watchLiveDates(),
-            ),
-          ),
-          AppTab.history: HistoryScreen(
-            entries: services.entries,
-            settings: services.settings,
-            analytics: services.analytics,
-            onOpenEntry: (_) {}, // SCR-09 page view arrives in T-014.
-            onNewPage: () async {
-              final p = await services.profile.load();
-              if (context.mounted) {
-                _newPage(context, p?.mainMode ?? profile.mainMode);
-              }
-            },
-            onCalendar: () => _openCalendar(context),
-          ),
-          AppTab.stats: StatsScreen(
-            entries: services.entries,
-            settings: services.settings,
-            analytics: services.analytics,
-            mode: profile.mainMode,
-            insights: InsightsList(
-              service: services.insights,
-              actions: _insightActions(context),
-              onUsed: _logInsightUse,
-            ),
-            // AD-02 banner slot arrives with T-024.
-          ),
-          AppTab.settings: SettingsScreen(
-            profiles: services.profile,
-            lock: services.lock,
-            biometrics: biometrics,
-            privacy: services.privacy,
-            settings: services.settings,
-            entries: services.entries,
-            analytics: services.analytics,
-            version: version,
-            reminder: services.reminder,
-            insights: services.insights,
-            onOpenBackup: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => BackupScreen(
-                  backup: services.backup,
-                  files: SystemBackupFiles(),
-                  settings: services.settings,
-                  analytics: services.analytics,
-                  onRestart: () => RestartScope.restart(context),
-                ),
-              ),
-            ),
-            onOpenProfile: (p) => _openProfile(context, p),
-            onOpenTrash: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => TrashScreen(
-                  entries: services.entries,
-                  trash: services.trash,
-                ),
-              ),
-            ),
-            // Terms and Privacy policy rows appear once LEG-004 texts are bundled.
-          ),
+      child: ShortcutListener(
+        port: SystemShortcuts(),
+        settings: services.settings,
+        analytics: services.analytics,
+        onShortcut: (s) async {
+          final p = await services.profile.load();
+          if (context.mounted) {
+            _newPage(
+              context,
+              p?.mainMode ?? profile.mainMode,
+              voice: s == AppShortcut.voice,
+            );
+          }
         },
+        child: AppShell(
+          pages: {
+            AppTab.today: TodayScreen(
+              profile: profile,
+              profiles: services.profile,
+              entries: services.entries,
+              settings: services.settings,
+              analytics: services.analytics,
+              onNewPage: (mode) => _newPage(context, mode),
+              // SCR-09 page view arrives in T-014.
+              onOpenEntry: (_) {},
+              onOpenProfile: (p) => _openProfile(context, p),
+              insight: TodayInsight(
+                service: services.insights,
+                actions: _insightActions(context),
+                onUsed: _logInsightUse,
+                changes: services.entries.watchLiveDates(),
+              ),
+            ),
+            AppTab.history: HistoryScreen(
+              entries: services.entries,
+              settings: services.settings,
+              analytics: services.analytics,
+              onOpenEntry: (_) {}, // SCR-09 page view arrives in T-014.
+              onNewPage: () async {
+                final p = await services.profile.load();
+                if (context.mounted) {
+                  _newPage(context, p?.mainMode ?? profile.mainMode);
+                }
+              },
+              onCalendar: () => _openCalendar(context),
+            ),
+            AppTab.stats: StatsScreen(
+              entries: services.entries,
+              settings: services.settings,
+              analytics: services.analytics,
+              mode: profile.mainMode,
+              insights: InsightsList(
+                service: services.insights,
+                actions: _insightActions(context),
+                onUsed: _logInsightUse,
+              ),
+              // AD-02 banner slot arrives with T-024.
+            ),
+            AppTab.settings: SettingsScreen(
+              profiles: services.profile,
+              lock: services.lock,
+              biometrics: biometrics,
+              privacy: services.privacy,
+              settings: services.settings,
+              entries: services.entries,
+              analytics: services.analytics,
+              version: version,
+              reminder: services.reminder,
+              insights: services.insights,
+              onOpenBackup: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => BackupScreen(
+                    backup: services.backup,
+                    files: SystemBackupFiles(),
+                    settings: services.settings,
+                    analytics: services.analytics,
+                    onRestart: () => RestartScope.restart(context),
+                  ),
+                ),
+              ),
+              onOpenProfile: (p) => _openProfile(context, p),
+              onOpenTrash: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => TrashScreen(
+                    entries: services.entries,
+                    trash: services.trash,
+                  ),
+                ),
+              ),
+              // Terms and Privacy policy rows appear once LEG-004 texts are bundled.
+            ),
+          },
+        ),
       ),
     );
   }
