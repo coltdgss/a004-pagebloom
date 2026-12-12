@@ -26,6 +26,7 @@ import '../features/reminder/reminder_service.dart';
 import '../features/review/review_trigger.dart';
 import '../features/trash/trash_service.dart';
 import '../features/voice/voice_ports.dart';
+import '../features/widget/home_widget_sync.dart';
 import '../features/voice/voice_service.dart';
 
 /// TBL-07-backed store for the shared core's privacy state.
@@ -70,6 +71,10 @@ class AppServices {
     ),
   );
   late final BackupService backup = BackupService(db: db, media: media);
+  late final HomeWidgetSync homeWidget = HomeWidgetSync(
+    entries: entries,
+    port: SystemHomeWidget(),
+  );
   late final ReminderService reminder = ReminderService(
     settings: settings,
     entries: entries,

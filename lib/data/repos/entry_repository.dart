@@ -36,6 +36,15 @@ class EntryReader {
     return q.map((r) => r.read(date)!).watch();
   }
 
+  /// Distinct local dates with a live entry, once (BAT-04 widget refresh).
+  Future<List<String>> liveDates() {
+    final date = _db.entries.localDate;
+    final q = _db.selectOnly(_db.entries, distinct: true)
+      ..addColumns([date])
+      ..where(_db.entries.deletedAt.isNull());
+    return q.map((r) => r.read(date)!).get();
+  }
+
   /// Live pages and the number of distinct days with a page (FN-22 eligibility).
   Future<({int pages, int days})> liveStats() async {
     final row = await _db

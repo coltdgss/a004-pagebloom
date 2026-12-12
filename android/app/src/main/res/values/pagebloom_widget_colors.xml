@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="pagebloom_widget_surface">#FFF6F7FB</color>
+    <color name="pagebloom_widget_text">#FF0A1C2A</color>
+    <color name="pagebloom_widget_accent">#FF0A1C2A</color>
+    <color name="pagebloom_widget_on_accent">#FFFFFFFF</color>
+</resources>
