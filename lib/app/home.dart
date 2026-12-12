@@ -8,6 +8,7 @@ import '../features/lock/lock_ports.dart';
 import '../features/profile/photo_source.dart';
 import '../features/profile/profile_screen.dart';
 import '../features/settings/settings_screen.dart';
+import '../features/stats/stats_screen.dart';
 import '../features/today/today_screen.dart';
 import '../features/trash/trash_screen.dart';
 import 'bootstrap.dart';
@@ -119,6 +120,13 @@ class PagebloomHome extends StatelessWidget {
             }
           },
           onCalendar: () => _openCalendar(context),
+        ),
+        AppTab.stats: StatsScreen(
+          entries: services.entries,
+          settings: services.settings,
+          analytics: services.analytics,
+          mode: profile.mainMode,
+          // AD-02 banner slot arrives with T-024.
         ),
         AppTab.settings: SettingsScreen(
           profiles: services.profile,
