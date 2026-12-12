@@ -8,6 +8,7 @@ import 'package:pagebloom/data/repos/entry_repository.dart';
 import 'package:pagebloom/features/editor/draft_store.dart';
 import 'package:pagebloom/features/editor/editor_screen.dart';
 import 'package:pagebloom/features/today/today_screen.dart';
+import 'package:pagebloom/features/voice/voice_service.dart';
 
 import '../gss/fakes.dart';
 import '../today/today_fakes.dart';
@@ -30,6 +31,7 @@ class EditorHarness extends TodayHarness {
     String? entryId,
     EntryWriter? writer,
     List<EditorTool> tools = const [],
+    VoiceService? voice,
   }) => EditorScreen(
     mode: mode,
     entryId: entryId,
@@ -39,6 +41,7 @@ class EditorHarness extends TodayHarness {
     analytics: allowed,
     clock: () => testNow,
     tools: tools,
+    voice: voice,
   );
 
   /// Pumps Today; + opens the editor on top, as in the app.

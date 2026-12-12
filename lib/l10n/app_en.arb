@@ -974,5 +974,15 @@
   "@lockPinMismatch": {
     "description": "SCR-13 Lock setup mismatch (new copy, CR-009); max 32 chars; tone plain",
     "x-spec-key": "lock.pinMismatch"
+  },
+  "voiceChip": "Voice note, {seconds} seconds, play",
+  "@voiceChip": {
+    "description": "SCR-06 ITEM-10 voice chip screen-reader label (text in the spec, new key, CR-009); max 40 chars; tone plain",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    },
+    "x-spec-key": "voice.chip"
   }
 }

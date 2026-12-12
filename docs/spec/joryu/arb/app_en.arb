@@ -790,5 +790,14 @@
  "lock.pinMismatch": "PINs don't match. Try again.",
  "@lock.pinMismatch": {
   "description": "SCR-13 Lock setup mismatch (new copy, CR-009); max 32 chars; tone plain"
+ },
+ "voice.chip": "Voice note, {seconds} seconds, play",
+ "@voice.chip": {
+  "description": "SCR-06 ITEM-10 voice chip screen-reader label (text in the spec, new key, CR-009); max 40 chars; tone plain",
+  "placeholders": {
+   "seconds": {
+    "type": "int"
+   }
+  }
  }
 }
