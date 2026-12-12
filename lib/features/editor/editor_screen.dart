@@ -9,7 +9,10 @@ import '../../l10n/gen/app_localizations.dart';
 import '../../theme/brand.dart';
 import '../../theme/glyphs.dart';
 import '../insights/streak.dart';
+import '../insights/feature_use.dart';
 import '../insights/mood.dart';
+import '../voice/voice_panel.dart';
+import '../voice/voice_service.dart';
 import 'draft_store.dart';
 import 'past_date_picker.dart';
 import 'tags.dart';
@@ -36,6 +39,7 @@ class EditorScreen extends StatefulWidget {
     this.entryId,
     this.initialDate,
     this.tools = const [],
+    this.voice,
     this.clock = DateTime.now,
     this.autosaveEvery = const Duration(seconds: 2),
   });
@@ -53,6 +57,9 @@ class EditorScreen extends StatefulWidget {
   /// New page on a past day (from Calendar).
   final DateTime? initialDate;
   final List<EditorTool> tools;
+
+  /// Voice notes (T-012); null hides the Voice tool.
+  final VoiceService? voice;
   final DateTime Function() clock;
   final Duration autosaveEvery;
 
@@ -88,6 +95,10 @@ class _EditorScreenState extends State<EditorScreen>
   bool _tagWarned = false;
   ParsedTags _tags = const ParsedTags([]);
   Timer? _autosave;
+  final List<VoiceClip> _clips = [];
+  final Set<String> _removedMedia = {};
+  bool _voiceOpen = false;
+  String? _playing;
 
   DateTime _initialTime() {
     final now = widget.clock();
@@ -107,6 +118,7 @@ class _EditorScreenState extends State<EditorScreen>
   @override
   void dispose() {
     _autosave?.cancel();
+    widget.voice?.stopPlaying();
     _text.dispose();
     _shake.dispose();
     super.dispose();
@@ -121,6 +133,7 @@ class _EditorScreenState extends State<EditorScreen>
         _createdAt = e.createdAt.toLocal();
         _text.text = e.body;
       }
+      _clips.addAll(await _savedClips());
     }
     final draft = await widget.drafts.read();
     if (draft != null && draft.entryId == widget.entryId) {
@@ -128,12 +141,98 @@ class _EditorScreenState extends State<EditorScreen>
       _mood = draft.mood;
       _createdAt = draft.createdAt;
       _text.text = draft.body;
+      _removedMedia.addAll(draft.removedMedia);
+      _clips
+        ..removeWhere((c) => _removedMedia.contains(c.mediaId))
+        ..addAll([
+          for (final c in draft.voice)
+            VoiceClip(
+              fileName: c.fileName,
+              durationMs: c.durationMs,
+              bytes: c.bytes,
+            ),
+        ]);
       _dirty = true;
       if (mounted) _showDraftRestored();
     }
     if (!mounted) return;
     setState(() => _loaded = true);
     _autosave = Timer.periodic(widget.autosaveEvery, (_) => _saveDraft());
+  }
+
+  Future<List<VoiceClip>> _savedClips() async {
+    if (widget.entryId == null) return const [];
+    return [
+      for (final m in await widget.reader.media(widget.entryId!))
+        if (m.kind == 'voice')
+          VoiceClip(
+            fileName: m.fileName,
+            durationMs: m.durationMs ?? 0,
+            bytes: m.bytes,
+            mediaId: m.id,
+          ),
+    ];
+  }
+
+  Iterable<VoiceClip> get _pendingClips =>
+      _clips.where((c) => c.mediaId == null);
+
+  /// Clips that never reached a saved page are deleted with the draft.
+  Future<void> _discardPending() async {
+    await widget.voice?.stopPlaying();
+    await widget.voice?.discard(_pendingClips.toList());
+    _clips.removeWhere((c) => c.mediaId == null);
+  }
+
+  void _openVoice() {
+    FocusScope.of(context).unfocus(); // the panel replaces the keyboard
+    setState(() => _voiceOpen = true);
+  }
+
+  void _addClip(VoiceClip clip) {
+    if (!mounted) {
+      widget.voice?.discard([clip]);
+      return;
+    }
+    setState(() {
+      _clips.add(clip);
+      _dirty = true;
+    });
+    _saveDraft();
+    logFeatureUseOncePerDay(
+      widget.drafts.settings,
+      widget.analytics,
+      'A004-FN-02',
+      localDateKey(widget.clock()),
+    );
+  }
+
+  Future<void> _playClip(VoiceClip clip) async {
+    final voice = widget.voice;
+    if (voice == null) return;
+    if (_playing == clip.fileName) {
+      await voice.stopPlaying();
+      if (mounted) setState(() => _playing = null);
+      return;
+    }
+    setState(() => _playing = clip.fileName);
+    await voice.play(
+      clip,
+      onDone: () {
+        if (mounted) setState(() => _playing = null);
+      },
+    );
+  }
+
+  void _removeClip(VoiceClip clip) {
+    if (_playing == clip.fileName) widget.voice?.stopPlaying();
+    setState(() {
+      _clips.remove(clip);
+      if (clip.mediaId != null) _removedMedia.add(clip.mediaId!);
+      _dirty = true;
+    });
+    if (clip.mediaId == null) widget.voice?.discard([clip]);
+    _saveDraft();
   }
 
   void _showDraftRestored() {
@@ -152,7 +251,9 @@ class _EditorScreenState extends State<EditorScreen>
 
   /// ITEM-SCR06-11 Undo: drop the draft and go back to the saved state.
   Future<void> _undoDraft() async {
+    await _discardPending();
     await widget.drafts.clear();
+    final saved = await _savedClips();
     final e = widget.entryId == null
         ? null
         : await widget.reader.byId(widget.entryId!);
@@ -161,7 +262,13 @@ class _EditorScreenState extends State<EditorScreen>
     _mood = e?.mood;
     _createdAt = e?.createdAt.toLocal() ?? _initialTime();
     _text.text = e?.body ?? '';
-    setState(() => _dirty = false);
+    setState(() {
+      _clips
+        ..clear()
+        ..addAll(saved);
+      _removedMedia.clear();
+      _dirty = false;
+    });
   }
 
   Future<void> _saveDraft() async {
@@ -173,6 +280,11 @@ class _EditorScreenState extends State<EditorScreen>
         createdAt: _createdAt,
         mood: _mood,
         entryId: widget.entryId,
+        voice: [
+          for (final c in _pendingClips)
+            DraftClip(c.fileName, c.durationMs, c.bytes),
+        ],
+        removedMedia: _removedMedia.toList(),
       ),
     );
   }
@@ -237,6 +349,16 @@ class _EditorScreenState extends State<EditorScreen>
       body: _text.text,
       tags: _tags.tags,
       createdAt: _createdAt,
+      addMedia: [
+        for (final c in _pendingClips)
+          NewMedia(
+            kind: 'voice',
+            fileName: c.fileName,
+            bytes: c.bytes,
+            durationMs: c.durationMs,
+          ),
+      ],
+      removeMediaIds: _removedMedia.toList(),
     );
     try {
       final id = widget.entryId;
@@ -244,7 +366,8 @@ class _EditorScreenState extends State<EditorScreen>
       if (id == null) {
         savedId = await widget.writer.create(draft);
       } else {
-        await widget.writer.update(id, draft);
+        final gone = await widget.writer.update(id, draft);
+        await widget.voice?.media.delete(gone);
         savedId = id;
       }
       _dirty = false;
@@ -268,6 +391,7 @@ class _EditorScreenState extends State<EditorScreen>
     final nav = Navigator.of(context);
     if (!_dirty || await _confirmDiscard()) {
       _dirty = false;
+      await _discardPending();
       await widget.drafts.clear();
       if (mounted) nav.pop();
     }
@@ -305,6 +429,11 @@ class _EditorScreenState extends State<EditorScreen>
       ml.formatTimeOfDay(TimeOfDay.fromDateTime(_createdAt)),
     ].join(' · ');
     final length = _text.text.length;
+    final tools = [
+      if (widget.voice != null)
+        EditorTool((l) => l.editorVoice, GssGlyph.mic, _openVoice),
+      ...widget.tools,
+    ];
     return PopScope(
       canPop: !_dirty,
       onPopInvokedWithResult: (didPop, _) {
@@ -371,6 +500,26 @@ class _EditorScreenState extends State<EditorScreen>
                 child: ListView(
                   padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
                   children: [
+                    // Voice chips sit above the text so a new clip stays in view
+                    // while the recorder panel covers the bottom of the page.
+                    if (_clips.isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 12),
+                        child: Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          children: [
+                            for (final c in _clips)
+                              VoiceChip(
+                                key: ValueKey('editor.voice.${c.fileName}'),
+                                clip: c,
+                                playing: _playing == c.fileName,
+                                onPlay: () => _playClip(c),
+                                onRemove: () => _removeClip(c),
+                              ),
+                          ],
+                        ),
+                      ),
                     Container(
                       decoration: BoxDecoration(
                         color: theme.colorScheme.surfaceContainerLow,
@@ -435,7 +584,14 @@ class _EditorScreenState extends State<EditorScreen>
                     ),
                   ),
                 ),
-              if (widget.tools.isNotEmpty) _Toolbar(tools: widget.tools),
+              if (_voiceOpen && widget.voice != null)
+                VoicePanel(
+                  service: widget.voice!,
+                  onClip: _addClip,
+                  onClose: () => setState(() => _voiceOpen = false),
+                )
+              else if (tools.isNotEmpty)
+                _Toolbar(tools: tools),
             ],
           ),
         ),

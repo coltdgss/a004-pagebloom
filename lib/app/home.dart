@@ -54,6 +54,7 @@ class PagebloomHome extends StatelessWidget {
           writer: services.writer,
           drafts: services.drafts,
           analytics: services.analytics,
+          voice: services.voice,
         ),
       ),
     );

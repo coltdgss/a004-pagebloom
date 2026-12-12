@@ -19,6 +19,8 @@ import '../features/editor/draft_store.dart';
 import '../features/lock/lock_service.dart';
 import '../features/profile/profile_service.dart';
 import '../features/trash/trash_service.dart';
+import '../features/voice/voice_ports.dart';
+import '../features/voice/voice_service.dart';
 
 /// TBL-07-backed store for the shared core's privacy state.
 class SettingsPrivacyStore implements PrivacyStore {
@@ -51,6 +53,12 @@ class AppServices {
   late final DraftStore drafts = DraftStore(settings);
   late final TrashService trash = TrashService(writer, media);
   late final LockService lock = LockService(settings);
+  late final VoiceService voice = VoiceService(
+    media: media,
+    recorder: SystemRecorder(),
+    player: SystemPlayer(),
+    mic: const SystemMicPermission(),
+  );
 
   static Future<AppServices> open() async {
     final support = await getApplicationSupportDirectory(); // app-private

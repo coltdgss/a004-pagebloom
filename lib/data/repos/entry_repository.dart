@@ -144,6 +144,8 @@ class EntryDraft {
     this.stickerJson,
     this.tags = const [],
     this.createdAt,
+    this.addMedia = const [],
+    this.removeMediaIds = const [],
   });
 
   final String mode;
@@ -158,6 +160,28 @@ class EntryDraft {
 
   /// Page date/time when the user back-dates it (SCR-06 date button); null = now.
   final DateTime? createdAt;
+
+  /// Files already encrypted into the media store, attached on save (TBL-02).
+  final List<NewMedia> addMedia;
+
+  /// media_item ids removed from the page on save.
+  final List<String> removeMediaIds;
+}
+
+/// A media_item row to add (the file is already in the media store).
+class NewMedia {
+  const NewMedia({
+    required this.kind,
+    required this.fileName,
+    required this.bytes,
+    this.durationMs,
+  });
+
+  /// CODE-MEDIA: photo | scan | voice.
+  final String kind;
+  final String fileName;
+  final int bytes;
+  final int? durationMs;
 }
 
 /// REPO-ENTRY-W: writes the entry aggregate. Every write is one transaction.
@@ -191,28 +215,58 @@ class EntryWriter {
           ),
         );
     await _setTags(id, d.tags);
+    await _addMedia(id, d.addMedia);
     return id;
   });
 
-  Future<void> update(String id, EntryDraft d) => _db.transaction(() async {
-    await (_db.update(_db.entries)..where((e) => e.id.equals(id))).write(
-      EntriesCompanion(
-        localDate: Value(d.localDate),
-        createdAt: d.createdAt == null
-            ? const Value.absent()
-            : Value(d.createdAt!),
-        mode: Value(d.mode),
-        mood: Value(d.mood),
-        body: Value(d.body),
-        layoutId: Value(d.layoutId),
-        frameId: Value(d.frameId),
-        colour: Value(d.colour),
-        stickerJson: Value(d.stickerJson),
-        updatedAt: Value(_clock()),
-      ),
-    );
-    await _setTags(id, d.tags);
-  });
+  /// Returns the file names of removed media, to delete from the file store.
+  Future<List<String>> update(String id, EntryDraft d) =>
+      _db.transaction(() async {
+        await (_db.update(_db.entries)..where((e) => e.id.equals(id))).write(
+          EntriesCompanion(
+            localDate: Value(d.localDate),
+            createdAt: d.createdAt == null
+                ? const Value.absent()
+                : Value(d.createdAt!),
+            mode: Value(d.mode),
+            mood: Value(d.mood),
+            body: Value(d.body),
+            layoutId: Value(d.layoutId),
+            frameId: Value(d.frameId),
+            colour: Value(d.colour),
+            stickerJson: Value(d.stickerJson),
+            updatedAt: Value(_clock()),
+          ),
+        );
+        await _setTags(id, d.tags);
+        await _addMedia(id, d.addMedia);
+        if (d.removeMediaIds.isEmpty) return const <String>[];
+        final gone =
+            _db.mediaItems.entryId.equals(id) &
+            _db.mediaItems.id.isIn(d.removeMediaIds);
+        final files = await (_db.select(
+          _db.mediaItems,
+        )..where((_) => gone)).map((m) => m.fileName).get();
+        await (_db.delete(_db.mediaItems)..where((_) => gone)).go();
+        return files;
+      });
+
+  Future<void> _addMedia(String entryId, List<NewMedia> items) async {
+    for (final m in items) {
+      await _db
+          .into(_db.mediaItems)
+          .insert(
+            MediaItemsCompanion.insert(
+              id: _newId(),
+              entryId: entryId,
+              kind: m.kind,
+              fileName: m.fileName,
+              bytes: m.bytes,
+              durationMs: Value(m.durationMs),
+            ),
+          );
+    }
+  }
 
   /// Moves an entry to Trash.
   Future<void> moveToTrash(String id) =>

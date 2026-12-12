@@ -14,7 +14,7 @@ Generated from `docs/spec/joryu/_db/registry.yaml` at P5 (2026-12-12). One task 
 - [ ] T-009 Editor: text, mood, tags, date (after T-002, T-008) · in review: draft PR · docs/tasks/T-009.md
 - [ ] T-010 Layouts and frame families (after T-009) · docs/tasks/T-010.md
 - [ ] T-011 Photos in frames (after T-004, T-010) · docs/tasks/T-011.md
-- [ ] T-012 Voice notes (after T-004, T-009) · docs/tasks/T-012.md
+- [ ] T-012 Voice notes (after T-004, T-009) · docs/tasks/T-012.md · in review: draft PR
 - [ ] T-013 Paper page scan (after T-011) · docs/tasks/T-013.md
 - [ ] T-014 Page view and image export (after T-010) · docs/tasks/T-014.md
 - [ ] T-015 History list and search (after T-008) · in review: draft PR · docs/tasks/T-015.md

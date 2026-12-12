@@ -11,6 +11,8 @@ class EditorDraft {
     required this.createdAt,
     this.mood,
     this.entryId,
+    this.voice = const [],
+    this.removedMedia = const [],
   });
 
   final String mode;
@@ -21,12 +23,20 @@ class EditorDraft {
   /// Null for a new page.
   final String? entryId;
 
+  /// Voice clips recorded but not saved yet: file name, length (ms), size.
+  final List<DraftClip> voice;
+
+  /// media_item ids removed from the page but not saved yet.
+  final List<String> removedMedia;
+
   Map<String, Object?> toJson() => {
     'mode': mode,
     'body': body,
     'createdAt': createdAt.toIso8601String(),
     'mood': mood,
     'entryId': entryId,
+    'voice': [for (final c in voice) c.toJson()],
+    'removedMedia': removedMedia,
   };
 
   static EditorDraft? fromJson(String raw) {
@@ -38,6 +48,14 @@ class EditorDraft {
         createdAt: DateTime.parse(m['createdAt']! as String),
         mood: m['mood'] as int?,
         entryId: m['entryId'] as String?,
+        voice: [
+          for (final c in (m['voice'] as List<Object?>?) ?? const [])
+            DraftClip.fromJson(c! as Map<String, Object?>),
+        ],
+        removedMedia: [
+          for (final id in (m['removedMedia'] as List<Object?>?) ?? const [])
+            id! as String,
+        ],
       );
     } on Object {
       return null; // a broken draft is dropped, never shown
@@ -45,18 +63,36 @@ class EditorDraft {
   }
 }
 
+class DraftClip {
+  const DraftClip(this.fileName, this.durationMs, this.bytes);
+  final String fileName;
+  final int durationMs;
+  final int bytes;
+
+  Map<String, Object?> toJson() => {
+    'f': fileName,
+    'ms': durationMs,
+    'b': bytes,
+  };
+
+  static DraftClip fromJson(Map<String, Object?> m) =>
+      DraftClip(m['f']! as String, m['ms']! as int, m['b']! as int);
+}
+
 class DraftStore {
-  DraftStore(this._settings);
-  final SettingsRepository _settings;
+  DraftStore(this.settings);
+
+  /// TBL-07, also used for once-a-day feature-use marks.
+  final SettingsRepository settings;
 
   static const key = 'editor.draft';
 
   Future<EditorDraft?> read() async {
-    final raw = await _settings.read(key);
+    final raw = await settings.read(key);
     return raw == null || raw.isEmpty ? null : EditorDraft.fromJson(raw);
   }
 
-  Future<void> write(EditorDraft d) => _settings.write(key, jsonEncode(d));
+  Future<void> write(EditorDraft d) => settings.write(key, jsonEncode(d));
 
-  Future<void> clear() => _settings.write(key, '');
+  Future<void> clear() => settings.write(key, '');
 }

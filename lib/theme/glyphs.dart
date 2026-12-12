@@ -13,6 +13,10 @@ enum GssGlyph {
   back,
   chevronLeft,
   chevronRight,
+  chevronDown,
+  mic,
+  play,
+  stop,
 }
 
 class GlyphIcon extends StatelessWidget {
@@ -124,6 +128,33 @@ class _GlyphPainter extends CustomPainter {
         canvas.drawLine(const Offset(6, 6), const Offset(18, 18), stroke);
         canvas.drawLine(const Offset(18, 10), const Offset(18, 18), stroke);
         canvas.drawLine(const Offset(10, 18), const Offset(18, 18), stroke);
+      case GssGlyph.chevronDown: // collapse the panel
+        canvas.drawLine(const Offset(6, 9), const Offset(12, 15), stroke);
+        canvas.drawLine(const Offset(12, 15), const Offset(18, 9), stroke);
+      case GssGlyph.mic: // capsule on a stand
+        final body = sig(const Rect.fromLTWH(9, 3, 6, 11), 3);
+        if (filled) canvas.drawRRect(body, fill);
+        canvas.drawRRect(body, stroke);
+        canvas.drawArc(
+          const Rect.fromLTWH(5.5, 5, 13, 12.5),
+          0.15,
+          2.84,
+          false,
+          stroke,
+        );
+        canvas.drawLine(const Offset(12, 17.5), const Offset(12, 21), stroke);
+      case GssGlyph.play: // rounded triangle
+        final tri = Path()
+          ..moveTo(8, 5.5)
+          ..lineTo(18.5, 12)
+          ..lineTo(8, 18.5)
+          ..close();
+        canvas.drawPath(tri, fill);
+        canvas.drawPath(tri, stroke);
+      case GssGlyph.stop: // square with the signature corner
+        final sq = sig(const Rect.fromLTWH(6.5, 6.5, 11, 11), 3);
+        canvas.drawRRect(sq, fill);
+        canvas.drawRRect(sq, stroke);
     }
   }
 
