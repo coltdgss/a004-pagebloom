@@ -1,0 +1,563 @@
+import 'dart:async';
+
+import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/gss/analytics.dart';
+import '../../data/repos/entry_repository.dart';
+import '../../l10n/gen/app_localizations.dart';
+import '../../theme/brand.dart';
+import '../../theme/glyphs.dart';
+import '../insights/streak.dart';
+import '../insights/mood.dart';
+import 'draft_store.dart';
+import 'past_date_picker.dart';
+import 'tags.dart';
+
+/// A capture tool on the editor toolbar (ITEM-SCR06-08). Tools arrive with their
+/// tasks (Voice T-012, Photo T-011, Scan T-013, Layout/Frames T-010); a tool
+/// without a handler is not shown, so the toolbar never has a dead button.
+class EditorTool {
+  const EditorTool(this.label, this.glyph, this.onTap);
+  final String Function(AppLocalizations) label;
+  final GssGlyph glyph;
+  final VoidCallback onTap;
+}
+
+/// SCR-06 Editor (FN-01): date, mood, text with #tags, Save. No ads (RULE-04).
+class EditorScreen extends StatefulWidget {
+  const EditorScreen({
+    super.key,
+    required this.mode,
+    required this.reader,
+    required this.writer,
+    required this.drafts,
+    required this.analytics,
+    this.entryId,
+    this.initialDate,
+    this.tools = const [],
+    this.clock = DateTime.now,
+    this.autosaveEvery = const Duration(seconds: 2),
+  });
+
+  /// CODE-MODE of a new page (from the Today switch).
+  final String mode;
+  final EntryReader reader;
+  final EntryWriter writer;
+  final DraftStore drafts;
+  final GssAnalytics analytics;
+
+  /// Edit an existing page (from Page view).
+  final String? entryId;
+
+  /// New page on a past day (from Calendar).
+  final DateTime? initialDate;
+  final List<EditorTool> tools;
+  final DateTime Function() clock;
+  final Duration autosaveEvery;
+
+  static const maxChars = 10000;
+  static const counterFrom = 9500;
+
+  static const closeKey = ValueKey('editor.close');
+  static const saveKey = ValueKey('editor.save');
+  static const dateKey = ValueKey('editor.date');
+  static const textKey = ValueKey('editor.text');
+  static const moodRowKey = ValueKey('editor.moods');
+  static const counterKey = ValueKey('editor.counter');
+  static ValueKey<String> moodKey(int level) => ValueKey('editor.mood.$level');
+  static ValueKey<String> tagKey(String tag) => ValueKey('editor.tag.$tag');
+
+  @override
+  State<EditorScreen> createState() => _EditorScreenState();
+}
+
+class _EditorScreenState extends State<EditorScreen>
+    with SingleTickerProviderStateMixin {
+  final _text = TextEditingController();
+  late final AnimationController _shake = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 360),
+  );
+  late String _mode = widget.mode;
+  late DateTime _createdAt = _initialTime();
+  int? _mood;
+  bool _loaded = false;
+  bool _saving = false;
+  bool _dirty = false;
+  bool _tagWarned = false;
+  ParsedTags _tags = const ParsedTags([]);
+  Timer? _autosave;
+
+  DateTime _initialTime() {
+    final now = widget.clock();
+    final d = widget.initialDate;
+    return d == null
+        ? now
+        : DateTime(d.year, d.month, d.day, now.hour, now.minute);
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _text.addListener(_onText);
+    _load();
+  }
+
+  @override
+  void dispose() {
+    _autosave?.cancel();
+    _text.dispose();
+    _shake.dispose();
+    super.dispose();
+  }
+
+  Future<void> _load() async {
+    if (widget.entryId != null) {
+      final e = await widget.reader.byId(widget.entryId!);
+      if (e != null) {
+        _mode = e.mode;
+        _mood = e.mood;
+        _createdAt = e.createdAt.toLocal();
+        _text.text = e.body;
+      }
+    }
+    final draft = await widget.drafts.read();
+    if (draft != null && draft.entryId == widget.entryId) {
+      _mode = draft.mode;
+      _mood = draft.mood;
+      _createdAt = draft.createdAt;
+      _text.text = draft.body;
+      _dirty = true;
+      if (mounted) _showDraftRestored();
+    }
+    if (!mounted) return;
+    setState(() => _loaded = true);
+    _autosave = Timer.periodic(widget.autosaveEvery, (_) => _saveDraft());
+  }
+
+  void _showDraftRestored() {
+    final l10n = AppLocalizations.of(context);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          duration: const Duration(seconds: 4),
+          content: Text(l10n.editorDraftRestored),
+          action: SnackBarAction(label: l10n.editorUndo, onPressed: _undoDraft),
+        ),
+      );
+    });
+  }
+
+  /// ITEM-SCR06-11 Undo: drop the draft and go back to the saved state.
+  Future<void> _undoDraft() async {
+    await widget.drafts.clear();
+    final e = widget.entryId == null
+        ? null
+        : await widget.reader.byId(widget.entryId!);
+    if (!mounted) return;
+    _mode = e?.mode ?? widget.mode;
+    _mood = e?.mood;
+    _createdAt = e?.createdAt.toLocal() ?? _initialTime();
+    _text.text = e?.body ?? '';
+    setState(() => _dirty = false);
+  }
+
+  Future<void> _saveDraft() async {
+    if (!_dirty || _saving) return;
+    await widget.drafts.write(
+      EditorDraft(
+        mode: _mode,
+        body: _text.text,
+        createdAt: _createdAt,
+        mood: _mood,
+        entryId: widget.entryId,
+      ),
+    );
+  }
+
+  void _onText() {
+    final parsed = parseTags(_text.text);
+    if (parsed.overLimit && !_tagWarned) {
+      _tagWarned = true;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(AppLocalizations.of(context).msgTagLimit)),
+      );
+    } else if (!parsed.overLimit) {
+      _tagWarned = false;
+    }
+    setState(() {
+      _tags = parsed;
+      if (_loaded) _dirty = true;
+    });
+  }
+
+  void _pickMood(int level) => setState(() {
+    _mood = level;
+    _dirty = true;
+  });
+
+  /// EVT-SCR06-09: past dates only; the time of day is kept.
+  Future<void> _pickDate() async {
+    final now = widget.clock();
+    final picked = await showPastDatePicker(
+      context,
+      initial: _createdAt.isAfter(now) ? now : _createdAt,
+      today: now,
+    );
+    if (picked == null || !mounted) return;
+    setState(() {
+      _createdAt = DateTime(
+        picked.year,
+        picked.month,
+        picked.day,
+        _createdAt.hour,
+        _createdAt.minute,
+      );
+      _dirty = true;
+    });
+  }
+
+  /// EVT-SCR06-02.
+  Future<void> _save() async {
+    if (_saving) return; // double tap → one save
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    if (_mood == null) {
+      _shake.forward(from: 0);
+      messenger.showSnackBar(SnackBar(content: Text(l10n.msgV01)));
+      return;
+    }
+    setState(() => _saving = true);
+    final draft = EntryDraft(
+      mode: _mode,
+      mood: _mood!,
+      localDate: localDateKey(_createdAt),
+      body: _text.text,
+      tags: _tags.tags,
+      createdAt: _createdAt,
+    );
+    try {
+      final id = widget.entryId;
+      final String savedId;
+      if (id == null) {
+        savedId = await widget.writer.create(draft);
+      } else {
+        await widget.writer.update(id, draft);
+        savedId = id;
+      }
+      _dirty = false;
+      await widget.drafts.clear();
+      await widget.analytics.logEvent('gss_core_action', {
+        'action': 'entry_saved',
+      });
+      if (mounted) Navigator.of(context).pop(savedId);
+    } on Object {
+      // MSG-E-12: the draft stays (autosave keeps running).
+      _saving = false;
+      await _saveDraft();
+      if (!mounted) return;
+      setState(() {});
+      messenger.showSnackBar(SnackBar(content: Text(l10n.msgE12)));
+    }
+  }
+
+  /// EVT-SCR06-07: confirm when there are unsaved changes (MSG-W-02).
+  Future<void> _close() async {
+    final nav = Navigator.of(context);
+    if (!_dirty || await _confirmDiscard()) {
+      _dirty = false;
+      await widget.drafts.clear();
+      if (mounted) nav.pop();
+    }
+  }
+
+  Future<bool> _confirmDiscard() async {
+    final l10n = AppLocalizations.of(context);
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: widget.entryId == null ? null : Text(l10n.dialogDiscardEdit),
+        content: Text(l10n.msgW02),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(c, false),
+            child: Text(l10n.dialogKeepEditing),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(c, true),
+            child: Text(l10n.dialogDiscardNew),
+          ),
+        ],
+      ),
+    );
+    return ok ?? false;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final ml = MaterialLocalizations.of(context);
+    final dateLabel = [
+      ml.formatMediumDate(_createdAt),
+      ml.formatTimeOfDay(TimeOfDay.fromDateTime(_createdAt)),
+    ].join(' · ');
+    final length = _text.text.length;
+    return PopScope(
+      canPop: !_dirty,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _close();
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          leading: IconButton(
+            key: EditorScreen.closeKey,
+            tooltip: l10n.editorClose,
+            onPressed: _close,
+            icon: const GlyphIcon(GssGlyph.close),
+          ),
+          titleSpacing: 0,
+          title: TextButton(
+            key: EditorScreen.dateKey,
+            onPressed: _pickDate,
+            child: FittedBox(fit: BoxFit.scaleDown, child: Text(dateLabel)),
+          ),
+          actions: [
+            Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: TextButton(
+                key: EditorScreen.saveKey,
+                style: TextButton.styleFrom(
+                  minimumSize: const Size(64, 48),
+                  foregroundColor: _mood == null
+                      ? theme.colorScheme.onSurface.withValues(alpha: 0.38)
+                      : null,
+                ),
+                onPressed: _loaded ? _save : null,
+                child: _saving
+                    ? const SizedBox.square(
+                        dimension: 20,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : Text(l10n.editorSave),
+              ),
+            ),
+          ],
+        ),
+        body: SafeArea(
+          top: false,
+          child: Column(
+            children: [
+              AnimatedBuilder(
+                animation: _shake,
+                builder: (context, child) {
+                  final t = _shake.value;
+                  final dx = t == 0 ? 0.0 : 6 * (1 - t) * _wave(t);
+                  return Transform.translate(
+                    offset: Offset(dx, 0),
+                    child: child,
+                  );
+                },
+                child: _MoodRow(
+                  key: EditorScreen.moodRowKey,
+                  mode: _mode,
+                  selected: _mood,
+                  onPick: _pickMood,
+                ),
+              ),
+              Expanded(
+                child: ListView(
+                  padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
+                  children: [
+                    Container(
+                      decoration: BoxDecoration(
+                        color: theme.colorScheme.surfaceContainerLow,
+                        borderRadius: Brand.signature(16),
+                      ),
+                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+                      child: TextField(
+                        key: EditorScreen.textKey,
+                        controller: _text,
+                        enabled: _loaded,
+                        maxLines: null,
+                        minLines: 8,
+                        keyboardType: TextInputType.multiline,
+                        textCapitalization: TextCapitalization.sentences,
+                        inputFormatters: [
+                          LengthLimitingTextInputFormatter(
+                            EditorScreen.maxChars,
+                          ),
+                        ],
+                        style: theme.textTheme.bodyLarge,
+                        decoration: InputDecoration(
+                          border: InputBorder.none,
+                          hintText: l10n.editorPlaceholder,
+                        ),
+                      ),
+                    ),
+                    if (_tags.tags.isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 12),
+                        child: Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          children: [
+                            for (final t in _tags.tags)
+                              InputChip(
+                                key: EditorScreen.tagKey(t),
+                                label: Text(
+                                  t,
+                                ), // "#" prefix needs an ARB key (CR candidate)
+                                deleteIcon: const GlyphIcon(
+                                  GssGlyph.close,
+                                  size: 18,
+                                ),
+                                onDeleted: () =>
+                                    _text.text = removeTag(_text.text, t),
+                              ),
+                          ],
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              if (length >= EditorScreen.counterFrom)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
+                  child: Align(
+                    alignment: Alignment.centerRight,
+                    child: Text(
+                      l10n.editorCharCount(length),
+                      key: EditorScreen.counterKey,
+                      style: theme.textTheme.labelMedium,
+                    ),
+                  ),
+                ),
+              if (widget.tools.isNotEmpty) _Toolbar(tools: widget.tools),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  static double _wave(double t) {
+    const cycles = 3;
+    final x = (t * cycles * 2) % 2;
+    return x < 1 ? (x * 2 - 1) : (3 - x * 2);
+  }
+}
+
+/// ITEM-SCR06-04: 5 chips, colour + word (RULE-01), 48 dp targets.
+class _MoodRow extends StatelessWidget {
+  const _MoodRow({
+    super.key,
+    required this.mode,
+    required this.selected,
+    required this.onPick,
+  });
+  final String mode;
+  final int? selected;
+  final ValueChanged<int> onPick;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+      child: Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: [
+          for (var level = 1; level <= 5; level++)
+            Semantics(
+              selected: selected == level,
+              button: true,
+              child: InkWell(
+                key: EditorScreen.moodKey(level),
+                borderRadius: BorderRadius.circular(999),
+                onTap: () => onPick(level),
+                child: Container(
+                  constraints: const BoxConstraints(minHeight: 48),
+                  padding: const EdgeInsets.symmetric(horizontal: 14),
+                  decoration: BoxDecoration(
+                    color: selected == level
+                        ? Brand.mood(level).withValues(alpha: 0.28)
+                        : null,
+                    borderRadius: BorderRadius.circular(999),
+                    border: Border.all(
+                      color: Brand.mood(level),
+                      width: selected == level ? 2 : 1,
+                    ),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Container(
+                        width: 12,
+                        height: 12,
+                        decoration: BoxDecoration(
+                          color: Brand.mood(level),
+                          shape: BoxShape.circle,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Text(
+                        moodWord(l10n, mode, level),
+                        style: theme.textTheme.labelLarge?.copyWith(
+                          fontWeight: selected == level
+                              ? FontWeight.w700
+                              : FontWeight.w500,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// ITEM-SCR06-08: labelled 56 dp buttons; labels wrap at large font, never hidden.
+class _Toolbar extends StatelessWidget {
+  const _Toolbar({required this.tools});
+  final List<EditorTool> tools;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return Material(
+      color: Theme.of(context).colorScheme.surfaceContainer,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 4),
+        child: Row(
+          children: [
+            for (final t in tools)
+              Expanded(
+                child: InkWell(
+                  onTap: t.onTap,
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(minHeight: 56),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        GlyphIcon(t.glyph),
+                        Text(t.label(l10n), textAlign: TextAlign.center),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}

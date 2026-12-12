@@ -11,6 +11,7 @@ import '../../data/repos/settings_repository.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../theme/brand.dart';
 import '../../theme/glyphs.dart';
+import '../insights/mood.dart';
 import '../insights/streak.dart';
 import '../profile/avatars.dart';
 import '../profile/profile_service.dart';
@@ -406,25 +407,6 @@ class _PageCard extends StatelessWidget {
       ),
     );
   }
-}
-
-/// Mood word per mode and level (RULE-01: colour is never the only signal).
-String moodWord(AppLocalizations l10n, String mode, int level) {
-  final work = [
-    l10n.moodWork1,
-    l10n.moodWork2,
-    l10n.moodWork3,
-    l10n.moodWork4,
-    l10n.moodWork5,
-  ];
-  final personal = [
-    l10n.moodPersonal1,
-    l10n.moodPersonal2,
-    l10n.moodPersonal3,
-    l10n.moodPersonal4,
-    l10n.moodPersonal5,
-  ];
-  return (mode == 'work' ? work : personal)[level.clamp(1, 5) - 1];
 }
 
 /// ITEM-SCR05-06: text pointing at +, no extra button (one primary action).

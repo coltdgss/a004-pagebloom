@@ -79,6 +79,7 @@ class EntryDraft {
     this.colour,
     this.stickerJson,
     this.tags = const [],
+    this.createdAt,
   });
 
   final String mode;
@@ -90,6 +91,9 @@ class EntryDraft {
   final String? colour;
   final String? stickerJson;
   final List<String> tags;
+
+  /// Page date/time when the user back-dates it (SCR-06 date button); null = now.
+  final DateTime? createdAt;
 }
 
 /// REPO-ENTRY-W: writes the entry aggregate. Every write is one transaction.
@@ -110,7 +114,7 @@ class EntryWriter {
         .insert(
           EntriesCompanion.insert(
             id: id,
-            createdAt: now,
+            createdAt: d.createdAt ?? now,
             updatedAt: now,
             localDate: d.localDate,
             mode: d.mode,
@@ -130,6 +134,9 @@ class EntryWriter {
     await (_db.update(_db.entries)..where((e) => e.id.equals(id))).write(
       EntriesCompanion(
         localDate: Value(d.localDate),
+        createdAt: d.createdAt == null
+            ? const Value.absent()
+            : Value(d.createdAt!),
         mode: Value(d.mode),
         mood: Value(d.mood),
         body: Value(d.body),

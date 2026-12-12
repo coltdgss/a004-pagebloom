@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../data/repos/profile_repository.dart';
+import '../features/editor/editor_screen.dart';
 import '../features/profile/photo_source.dart';
 import '../features/profile/profile_screen.dart';
 import '../features/today/today_screen.dart';
@@ -33,6 +34,21 @@ class PagebloomHome extends StatelessWidget {
     return saved == true ? services.profile.load() : null;
   }
 
+  /// EVT-SCR05-01 → SCR-06 (new page in the switch mode).
+  void _newPage(BuildContext context, String mode) {
+    Navigator.of(context).push<String>(
+      MaterialPageRoute(
+        builder: (_) => EditorScreen(
+          mode: mode,
+          reader: services.entries,
+          writer: services.writer,
+          drafts: services.drafts,
+          analytics: services.analytics,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return AppShell(
@@ -43,8 +59,8 @@ class PagebloomHome extends StatelessWidget {
           entries: services.entries,
           settings: services.settings,
           analytics: services.analytics,
-          // SCR-06 editor and SCR-09 page view arrive in T-009 and T-014.
-          onNewPage: (_) {},
+          onNewPage: (mode) => _newPage(context, mode),
+          // SCR-09 page view arrives in T-014.
           onOpenEntry: (_) {},
           onOpenProfile: (p) => _openProfile(context, p),
         ),
