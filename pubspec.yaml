@@ -24,3 +24,7 @@ flutter:
   generate: true
   # GSS Glyphs replace Material Icons in release builds (UI framework UI-1.1), so the font is not bundled.
   uses-material-design: false
+  fonts:
+    - family: PlusJakartaSans   # OFL 1.1, see ASSETS.md
+      fonts:
+        - asset: assets/fonts/PlusJakartaSans.ttf
