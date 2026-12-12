@@ -16,7 +16,8 @@ import '../core/gss/stickers/sticker_wallet.dart';
 import '../core/gss/rating.dart';
 import '../data/db/app_database.dart';
 import '../data/db/data_key.dart';
-import '../data/db/encrypted_executor.dart';
+import '../data/db/encrypted_executor.dart'
+    if (dart.library.js_interop) '../data/db/encrypted_executor_web.dart';
 import '../data/media/media_store.dart';
 import '../data/repos/branch_repository.dart';
 import '../data/repos/entry_repository.dart';
@@ -54,6 +55,16 @@ class AppServices {
     this.privacy,
     this.profile,
   );
+
+  /// Builds the services from parts that are already open. Used by the
+  /// browser preview (lib/demo), which has no SQLCipher or Android plugins.
+  AppServices.fromParts({
+    required this.db,
+    required this.media,
+    required this.analytics,
+    required this.privacy,
+    required this.profile,
+  });
 
   final AppDatabase db;
   final MediaStore media;
