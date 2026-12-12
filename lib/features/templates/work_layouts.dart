@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 

@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'dart:math' as math;
 
 /// CR-016 block kinds. Stored by [name]; never rename a value.
-enum BlockKind { text, photo, voice, mood, checklist, quote, divider }
+enum BlockKind { text, photo, voice, mood, checklist, quote, divider, heading }
 
 /// One checklist line.
 class CheckItem {
@@ -136,6 +136,7 @@ abstract final class PageBlocks {
       switch (b.kind) {
         case BlockKind.text:
         case BlockKind.quote:
+        case BlockKind.heading:
           if (b.text.trim().isNotEmpty) parts.add(b.text.trim());
         case BlockKind.checklist:
           final lines = [

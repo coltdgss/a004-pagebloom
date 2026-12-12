@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 import 'package:material_ui/material_ui.dart';
 
 /// SCR-07 ITEM-04 page colours (CR-008 item 2, proposed). Page colours are not mood

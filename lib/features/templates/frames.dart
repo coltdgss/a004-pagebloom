@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
@@ -42,8 +43,12 @@ enum FrameFamily {
 
 /// Paints a frame family behind the page content at any size.
 class FramePainter extends CustomPainter {
-  const FramePainter(this.family);
+  const FramePainter(this.family, {this.base});
   final FrameFamily family;
+
+  /// Page colour chosen by the user (SCR-07 ITEM-04); null keeps the family's.
+  final Color? base;
+  Color get _base => base ?? family.base;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -58,7 +63,7 @@ class FramePainter extends CustomPainter {
     );
     canvas.save();
     canvas.clipRRect(rr);
-    canvas.drawRect(rect, Paint()..color = family.base);
+    canvas.drawRect(rect, Paint()..color = _base);
     switch (family) {
       case FrameFamily.scrapbook:
         _scrapbook(canvas, w, h);
@@ -405,7 +410,7 @@ class FramePainter extends CustomPainter {
     // stamp with perforated edge and a heart
     final s = Rect.fromLTWH(w * .66, h * .05, w * .22, w * .26);
     c.drawRect(s, _fill(Colors.white));
-    final perf = _fill(family.base);
+    final perf = _fill(_base);
     for (var x = s.left; x <= s.right; x += w * .03) {
       c.drawCircle(Offset(x, s.top), w * .008, perf);
       c.drawCircle(Offset(x, s.bottom), w * .008, perf);
@@ -434,7 +439,7 @@ class FramePainter extends CustomPainter {
     final band = _fill(const Color(0xFF1E2430));
     c.drawRect(Rect.fromLTWH(0, 0, w * .14, h), band);
     c.drawRect(Rect.fromLTWH(w * .86, 0, w * .14, h), band);
-    final hole = _fill(family.base);
+    final hole = _fill(_base);
     for (var y = h * .03; y < h; y += h * .07) {
       for (final x in [w * .045, w * .895]) {
         c.drawRRect(
@@ -455,7 +460,7 @@ class FramePainter extends CustomPainter {
         ..shader = LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [Brand.yellow.withValues(alpha: .45), family.base],
+          colors: [Brand.yellow.withValues(alpha: .45), _base],
         ).createShader(Rect.fromLTWH(0, 0, w, h * .5)),
     );
     final sun = Offset(w * .18, h * .11);
@@ -476,7 +481,8 @@ class FramePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(FramePainter old) => old.family != family;
+  bool shouldRepaint(FramePainter old) =>
+      old.family != family || old.base != base;
 }
 
 /// Shared shapes for frames and stickers.

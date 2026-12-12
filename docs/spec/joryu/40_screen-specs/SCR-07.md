@@ -29,8 +29,8 @@ Sheet: handle, title, tabs (Layouts|Frames for Personal also Stickers), grid, co
 | ITEM-SCR07-01 | Sheet handle + title | header | — | "Layouts" (Work) / "Frames" (Personal) | by mode | — | — |
 | ITEM-SCR07-02 | Layout grid (Work) | grid 3 cols | — | 6 layouts: Daily log, Meeting note, Checklist, Weekly plan, Project log, Blank grid | current | Template catalogue | tap → apply |
 | ITEM-SCR07-03 | Frame family grid (Personal) | grid 2 cols | — | 10 families with thumbnail; locked packs show 'Ad' badge | current | Template catalogue + TBL-05 | tap → apply / → SCR-16 |
-| ITEM-SCR07-04 | Colour row | 8 swatches 48 dp, label = colour name | — | page colours Paper, Blush, Sky, Sage, Sand, Lilac, Night, Custom (separate from mood colours) | frame default | TBL-01.colour | yes |
-| ITEM-SCR07-05 | Stickers tab | tab + grid | — | original GSS sticker set | — | TBL-01.sticker_json | drag onto page |
+| ITEM-SCR07-04 | Colour row | 7 swatches 48 dp, label = colour name | — | page colours Paper, Blush, Sky, Sage, Sand, Lilac, Night (separate from mood colours); Custom later (A004-CR-008) | frame default | TBL-01.colour | yes |
+| ITEM-SCR07-05 | Stickers tab | editor toolbar Stickers tool → sticker sheet (A004-CR-008, T-032) | — | original GSS sticker set | — | TBL-01.sticker_json | drag onto page |
 
 ## 3a. Element rationale (§0.0)
 | Element | Parent | W1 Purpose | W3 User | W6 Moment | W8 Why this form | W10 Without it | H5 Measure |

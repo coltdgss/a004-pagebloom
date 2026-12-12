@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 // CR-010 samples for the Owner (A004-DEC-11): the three new themes next to
 // Classic, and the 12 Korean/Japanese word stickers. Labels are the proposed
 // English names (they become ARB keys with the CR-008 batch).

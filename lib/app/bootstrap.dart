@@ -75,6 +75,7 @@ class AppServices {
       analytics: analytics,
     ),
   );
+
   /// CR-017/CR-018 stickers. Store and rewarded ads stay off until T-024 and
   /// T-025 connect their adapters; free stickers work from day one.
   late final StickerWallet stickerWallet = StickerWallet(

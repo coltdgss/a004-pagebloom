@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 // CR-008 samples for the Owner: frame families, page colours, Work layouts and
 // stickers rendered by the app's own painters. Labels here are the proposed
 // English names (they become ARB keys once CR-008 is approved).
