@@ -22,6 +22,8 @@ class Entries extends Table {
   TextColumn get frameId => text().nullable()();
   TextColumn get colour => text().nullable()();
   TextColumn get stickerJson => text().nullable()();
+  // v2 (CR-016): ordered blocks as JSON; null = page saved before blocks.
+  TextColumn get blocksJson => text().nullable()();
   DateTimeColumn get deletedAt => dateTime().nullable()();
   DateTimeColumn get updatedAt => dateTime()();
 

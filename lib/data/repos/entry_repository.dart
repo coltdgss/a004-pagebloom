@@ -3,6 +3,7 @@ import 'package:drift/drift.dart';
 import 'package:uuid/uuid.dart';
 
 import '../db/app_database.dart';
+import '../page_blocks.dart';
 
 /// REPO-ENTRY-R: reads the entry aggregate (entry, media_item, tag, entry_tag).
 class EntryReader {
@@ -184,6 +185,7 @@ class EntryDraft {
     this.frameId,
     this.colour,
     this.stickerJson,
+    this.blocksJson,
     this.tags = const [],
     this.createdAt,
     this.addMedia = const [],
@@ -198,7 +200,15 @@ class EntryDraft {
   final String? frameId;
   final String? colour;
   final String? stickerJson;
+
+  /// CR-016 block list (PageBlocks.encode). When set, the writer stores
+  /// PageBlocks.plainText of it as `body`, so search and export keep working.
+  final String? blocksJson;
   final List<String> tags;
+
+  String get storedBody => blocksJson == null
+      ? body
+      : PageBlocks.plainText(PageBlocks.decode(blocksJson!));
 
   /// Page date/time when the user back-dates it (SCR-06 date button); null = now.
   final DateTime? createdAt;
@@ -249,11 +259,12 @@ class EntryWriter {
             localDate: d.localDate,
             mode: d.mode,
             mood: d.mood,
-            body: Value(d.body),
+            body: Value(d.storedBody),
             layoutId: Value(d.layoutId),
             frameId: Value(d.frameId),
             colour: Value(d.colour),
             stickerJson: Value(d.stickerJson),
+            blocksJson: Value(d.blocksJson),
           ),
         );
     await _setTags(id, d.tags);
@@ -272,11 +283,12 @@ class EntryWriter {
                 : Value(d.createdAt!),
             mode: Value(d.mode),
             mood: Value(d.mood),
-            body: Value(d.body),
+            body: Value(d.storedBody),
             layoutId: Value(d.layoutId),
             frameId: Value(d.frameId),
             colour: Value(d.colour),
             stickerJson: Value(d.stickerJson),
+            blocksJson: Value(d.blocksJson),
             updatedAt: Value(_clock()),
           ),
         );

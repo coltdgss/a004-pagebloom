@@ -1328,5 +1328,80 @@
   "@shortcutVoice": {
     "description": "Launcher shortcut label (FN-24); also in android strings.xml (new key, CR-013)",
     "x-spec-key": "shortcut.voice"
+  },
+  "blockAdd": "Add block",
+  "@blockAdd": {
+    "description": "Editor toolbar tool that opens the block list (ITEM-SCR06-13, CR-016) (new key)",
+    "x-spec-key": "block.add"
+  },
+  "blockText": "Text",
+  "@blockText": {
+    "description": "Block kind name (CR-016) (new key)",
+    "x-spec-key": "block.text"
+  },
+  "blockQuote": "Quote",
+  "@blockQuote": {
+    "description": "Block kind name (CR-016) (new key)",
+    "x-spec-key": "block.quote"
+  },
+  "blockChecklist": "Checklist",
+  "@blockChecklist": {
+    "description": "Block kind name (CR-016) (new key)",
+    "x-spec-key": "block.checklist"
+  },
+  "blockDivider": "Divider",
+  "@blockDivider": {
+    "description": "Block kind name; also the screen reader label of a divider (CR-016) (new key)",
+    "x-spec-key": "block.divider"
+  },
+  "blockPhoto": "Photo",
+  "@blockPhoto": {
+    "description": "Block kind name (CR-016) (new key)",
+    "x-spec-key": "block.photo"
+  },
+  "blockVoice": "Voice note",
+  "@blockVoice": {
+    "description": "Block kind name (CR-016) (new key)",
+    "x-spec-key": "block.voice"
+  },
+  "blockMood": "Mood",
+  "@blockMood": {
+    "description": "Block kind name (CR-016) (new key)",
+    "x-spec-key": "block.mood"
+  },
+  "blockOptions": "Block options",
+  "@blockOptions": {
+    "description": "Tooltip of the per-block menu button (ITEM-SCR06-14, CR-016) (new key)",
+    "x-spec-key": "block.options"
+  },
+  "blockMoveUp": "Move up",
+  "@blockMoveUp": {
+    "description": "Block menu action (ITEM-SCR06-14, CR-016) (new key)",
+    "x-spec-key": "block.moveUp"
+  },
+  "blockMoveDown": "Move down",
+  "@blockMoveDown": {
+    "description": "Block menu action (ITEM-SCR06-14, CR-016) (new key)",
+    "x-spec-key": "block.moveDown"
+  },
+  "blockRemove": "Remove block",
+  "@blockRemove": {
+    "description": "Block menu action (ITEM-SCR06-14, CR-016) (new key)",
+    "x-spec-key": "block.remove"
+  },
+  "blockTextHint": "Keep writing…",
+  "@blockTextHint": {
+    "description": "Hint in an extra text block (CR-016) (new key)",
+    "x-spec-key": "block.textHint"
+  },
+  "blockQuoteHint": "A line worth keeping",
+  "@blockQuoteHint": {
+    "description": "Hint in a quote block (CR-016) (new key)",
+    "x-spec-key": "block.quoteHint"
+  },
+  "blockItemHint": "List item",
+  "@blockItemHint": {
+    "description": "Hint in a checklist row (CR-016) (new key)",
+    "x-spec-key": "block.itemHint"
   }
 }

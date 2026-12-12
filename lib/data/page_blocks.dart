@@ -1,0 +1,235 @@
+// © 2026 G-SS CO.,LTD
+import 'dart:convert';
+import 'dart:math' as math;
+
+/// CR-016 block kinds. Stored by [name]; never rename a value.
+enum BlockKind { text, photo, voice, mood, checklist, quote, divider }
+
+/// One checklist line.
+class CheckItem {
+  const CheckItem(this.text, {this.done = false});
+  final String text;
+  final bool done;
+
+  CheckItem copyWith({String? text, bool? done}) =>
+      CheckItem(text ?? this.text, done: done ?? this.done);
+
+  Map<String, Object?> toJson() => {'t': text, if (done) 'd': true};
+  static CheckItem fromJson(Map<String, Object?> j) =>
+      CheckItem(j['t'] as String? ?? '', done: j['d'] == true);
+
+  @override
+  bool operator ==(Object other) =>
+      other is CheckItem && other.text == text && other.done == done;
+  @override
+  int get hashCode => Object.hash(text, done);
+}
+
+/// One block of a page (CR-016). Photo and voice blocks point at a media row.
+class PageBlock {
+  const PageBlock({
+    required this.id,
+    required this.kind,
+    this.text = '',
+    this.mediaId,
+    this.items = const [],
+  });
+
+  final String id;
+  final BlockKind kind;
+
+  /// Text and quote content.
+  final String text;
+
+  /// TBL-02 media_item id for photo and voice blocks.
+  final String? mediaId;
+
+  /// Checklist lines.
+  final List<CheckItem> items;
+
+  bool get isMedia => kind == BlockKind.photo || kind == BlockKind.voice;
+
+  PageBlock copyWith({String? text, String? mediaId, List<CheckItem>? items}) =>
+      PageBlock(
+        id: id,
+        kind: kind,
+        text: text ?? this.text,
+        mediaId: mediaId ?? this.mediaId,
+        items: items ?? this.items,
+      );
+
+  Map<String, Object?> toJson() => {
+    'id': id,
+    'k': kind.name,
+    if (text.isNotEmpty) 't': text,
+    if (mediaId != null) 'm': mediaId,
+    if (items.isNotEmpty) 'i': [for (final i in items) i.toJson()],
+  };
+
+  /// Unknown kinds from a newer app version are kept as empty text blocks
+  /// with the same id, so nothing crashes and the id stays stable.
+  static PageBlock fromJson(Map<String, Object?> j) {
+    final kind = BlockKind.values.where((k) => k.name == j['k']).firstOrNull;
+    return PageBlock(
+      id: j['id'] as String? ?? '',
+      kind: kind ?? BlockKind.text,
+      text: j['t'] as String? ?? '',
+      mediaId: j['m'] as String?,
+      items: [
+        for (final i in (j['i'] as List<Object?>? ?? const []))
+          CheckItem.fromJson((i as Map).cast<String, Object?>()),
+      ],
+    );
+  }
+}
+
+/// The legacy media a page had before blocks (TBL-02 rows, in slot order).
+typedef LegacyMedia = ({String id, String kind});
+
+/// Block list codec and the rules that keep `entry.body` in step.
+abstract final class PageBlocks {
+  static const formatVersion = 1;
+
+  static String encode(List<PageBlock> blocks) => jsonEncode({
+    'v': formatVersion,
+    'b': [for (final b in blocks) b.toJson()],
+  });
+
+  static List<PageBlock> decode(String json) {
+    final j = jsonDecode(json);
+    if (j is! Map) return const [];
+    return [
+      for (final b in (j['b'] as List<Object?>? ?? const []))
+        PageBlock.fromJson((b as Map).cast<String, Object?>()),
+    ];
+  }
+
+  /// A page saved before CR-016: one text block with the body, then one block
+  /// per photo, scan or voice item. Nothing is lost (NFR-MIG-01).
+  static List<PageBlock> fromLegacy(String body, List<LegacyMedia> media) => [
+    PageBlock(id: 'legacy-text', kind: BlockKind.text, text: body),
+    for (final m in media)
+      PageBlock(
+        id: 'legacy-${m.id}',
+        kind: m.kind == 'voice' ? BlockKind.voice : BlockKind.photo,
+        mediaId: m.id,
+      ),
+  ];
+
+  /// Blocks of a stored page: the saved list, or the legacy shape.
+  static List<PageBlock> load({
+    required String? blocksJson,
+    required String body,
+    required List<LegacyMedia> media,
+  }) {
+    if (blocksJson == null || blocksJson.isEmpty) {
+      return fromLegacy(body, media);
+    }
+    return decode(blocksJson);
+  }
+
+  /// Plain text of a page, kept in `entry.body` so search, insights counts,
+  /// text export and backup keep working. Text, quote and checklist only.
+  static String plainText(List<PageBlock> blocks) {
+    final parts = <String>[];
+    for (final b in blocks) {
+      switch (b.kind) {
+        case BlockKind.text:
+        case BlockKind.quote:
+          if (b.text.trim().isNotEmpty) parts.add(b.text.trim());
+        case BlockKind.checklist:
+          final lines = [
+            for (final i in b.items)
+              if (i.text.trim().isNotEmpty) i.text.trim(),
+          ];
+          if (lines.isNotEmpty) parts.add(lines.join('\n'));
+        case BlockKind.photo:
+        case BlockKind.voice:
+        case BlockKind.mood:
+        case BlockKind.divider:
+          break;
+      }
+    }
+    return parts.join('\n\n');
+  }
+
+  /// Moves the block at [from] to [to] (indexes in the list after removal,
+  /// as Flutter's reorderable list reports them once adjusted).
+  static List<PageBlock> move(List<PageBlock> blocks, int from, int to) {
+    final out = [...blocks];
+    final b = out.removeAt(from);
+    out.insert(to.clamp(0, out.length), b);
+    return out;
+  }
+}
+
+/// One sticker on the free layer above the blocks (CR-016). Position is a
+/// fraction of the page width and height so it survives screen sizes.
+class StickerPlacement {
+  const StickerPlacement({
+    required this.id,
+    required this.stickerId,
+    this.x = 0.5,
+    this.y = 0.2,
+    this.scale = 1,
+    this.rotation = 0,
+  });
+
+  static const minScale = 0.5;
+  static const maxScale = 3.0;
+
+  final String id;
+  final String stickerId;
+  final double x;
+  final double y;
+  final double scale;
+
+  /// Radians.
+  final double rotation;
+
+  StickerPlacement copyWith({
+    double? x,
+    double? y,
+    double? scale,
+    double? rotation,
+  }) => StickerPlacement(
+    id: id,
+    stickerId: stickerId,
+    x: (x ?? this.x).clamp(0.0, 1.0),
+    y: (y ?? this.y).clamp(0.0, 1.0),
+    scale: (scale ?? this.scale).clamp(minScale, maxScale),
+    rotation: (rotation ?? this.rotation) % (2 * math.pi),
+  );
+
+  Map<String, Object?> toJson() => {
+    'id': id,
+    's': stickerId,
+    'x': x,
+    'y': y,
+    'z': scale,
+    'r': rotation,
+  };
+
+  static StickerPlacement fromJson(Map<String, Object?> j) => StickerPlacement(
+    id: j['id'] as String? ?? '',
+    stickerId: j['s'] as String? ?? '',
+    x: (j['x'] as num?)?.toDouble() ?? 0.5,
+    y: (j['y'] as num?)?.toDouble() ?? 0.2,
+    scale: (j['z'] as num?)?.toDouble() ?? 1,
+    rotation: (j['r'] as num?)?.toDouble() ?? 0,
+  );
+
+  /// Stored in `entry.sticker_json` (TBL-01, existing column).
+  static String encode(List<StickerPlacement> s) =>
+      jsonEncode([for (final p in s) p.toJson()]);
+
+  static List<StickerPlacement> decode(String? json) {
+    if (json == null || json.isEmpty) return const [];
+    final j = jsonDecode(json);
+    if (j is! List) return const [];
+    return [
+      for (final p in j)
+        if (p is Map) StickerPlacement.fromJson(p.cast<String, Object?>()),
+    ];
+  }
+}

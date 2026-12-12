@@ -12,7 +12,7 @@ Generated from `docs/spec/joryu/_db/registry.yaml` at P5 (2026-12-12). One task 
 - [ ] T-007 App shell, navigation and brand pack (after T-001) · in review: draft PR · docs/tasks/T-007.md
 - [ ] T-008 Today screen (after T-003, T-007) · in review: draft PR · docs/tasks/T-008.md
 - [ ] T-009 Editor: text, mood, tags, date (after T-002, T-008) · in review: draft PR · docs/tasks/T-009.md
-- [ ] T-031 Page blocks with drag to reorder + sticker layer (after T-009; CR-016, before T-010) · docs/tasks/T-031.md
+- [x] T-031 Page blocks with drag to reorder + sticker layer (after T-009; CR-016, before T-010) · docs/tasks/T-031.md · in review: draft PR
 - [ ] T-010 Layouts and frame families (after T-009) · docs/tasks/T-010.md
 - [ ] T-011 Photos in frames (after T-004, T-010) · docs/tasks/T-011.md
 - [ ] T-012 Voice notes (after T-004, T-009) · docs/tasks/T-012.md · in review: draft PR

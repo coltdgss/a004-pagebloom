@@ -21,6 +21,8 @@
 | AC-FN01-01 | FN-01 | On Today, device in airplane mode | Tap +, pick a mood, type one line, tap Save | The entry appears at the top of Today within ≤ 1 s, the day streak goes +1, and event gss_core_action is logged | PROVISIONAL | — |
 | AC-FN01-02 | FN-01 | Composing, no mood picked | Tap Save | Nothing is saved, the mood row shakes lightly and MSG-V-01 "Pick a mood to save." is shown | CONFIRMED | CR-005 |
 | AC-FN01-03 | FN-01 | An entry is saved | Inspect the DB file and the logs | The content is encrypted; logs and Crashlytics contain no entry text | PROVISIONAL | — |
+| AC-FN01-04 | FN-01 | A new page has a text block, a quote block and a checklist block | The user moves the quote above the text with Move up (or by dragging) and saves | Reopening shows quote, text, checklist in that order; the stored body text follows the same order; the main text block cannot be removed | CONFIRMED | CR-016 |
+| AC-FN01-05 | FN-01 | A page saved by the previous app version (schema v1) with text and a voice clip | The app updates to schema v2 and the page is opened and saved again | The text and the voice clip are intact; the page reads as a text block followed by a voice block | CONFIRMED | CR-016 |
 | AC-FN02-01 | FN-02 | Microphone permission granted | Hold the record button in the voice panel, then release | The clip is attached to the page, shows its duration and can be played back | CONFIRMED | CR-005 |
 | AC-FN02-02 | FN-02 | Recording | The 3-minute mark is reached | Recording stops automatically, the recorded part is kept, and "3-minute limit" is shown | PROVISIONAL | — |
 | AC-FN02-03 | FN-02 | Microphone permission denied | Tap Voice | An explanation and a link to system Settings are shown; text writing still works normally | PROVISIONAL | — |

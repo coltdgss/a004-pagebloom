@@ -9,9 +9,13 @@ import 'package:pagebloom/features/editor/editor_screen.dart';
 import 'package:pagebloom/features/today/today_screen.dart';
 import 'package:pagebloom/data/db/encrypted_executor.dart';
 import 'package:pagebloom/data/repos/entry_repository.dart';
+import 'package:pagebloom/data/page_blocks.dart';
+import 'package:pagebloom/features/editor/block_list.dart';
+import 'package:material_ui/material_ui.dart' as m show IconButton, TextField;
 
 import '../app/editor/editor_fakes.dart';
 import '../app/trash/trash_fakes.dart';
+import '../app/today/today_fakes.dart' show testNow;
 
 import 'package:pagebloom/features/trash/trash_screen.dart';
 
@@ -192,6 +196,90 @@ void main() {
       expect(await h.mediaOf(id), isEmpty);
       expect(h.media.files, isEmpty);
       expect(find.byKey(TrashScreen.emptyKey), findsOneWidget);
+      await h.finish(tester);
+    });
+    testWidgets('A004-AC-FN01-04', (tester) async {
+      // Given: A new page has a text block, a quote block and a checklist block
+      // When:  The user moves the quote above the text with Move up (or by dragging) and saves
+      // Then:  Reopening shows quote, text, checklist in that order; the stored body text
+      //        follows the same order; the main text block cannot be removed
+      final h = EditorHarness();
+      addTearDown(h.db.close);
+      await h.pumpEditor(tester, h.editor());
+      await tester.tap(find.byKey(EditorScreen.moodKey(4)));
+      await tester.enterText(find.byKey(EditorScreen.textKey), 'Walked home');
+      for (final k in [BlockKind.quote, BlockKind.checklist]) {
+        await tester.tap(find.text('Add block'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(BlockList.addKindKey(k)));
+        await tester.pumpAndSettle();
+      }
+      Finder hint(String t) => find.byWidgetPredicate(
+        (w) => w is m.TextField && w.decoration?.hintText == t,
+      );
+      await tester.enterText(hint('A line worth keeping'), 'Be kind');
+      await tester.enterText(hint('List item'), 'Milk');
+      final menus = find.byWidgetPredicate(
+        (w) => w is m.IconButton && w.tooltip == 'Block options',
+      );
+      await tester.tap(menus.at(1));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(BlockList.moveUpKey));
+      await tester.pumpAndSettle();
+      await tester.tap(menus.at(1)); // now the main text
+      await tester.pumpAndSettle();
+      expect(find.byKey(BlockList.removeKey), findsNothing);
+      await tester.tapAt(const Offset(10, 10));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(EditorScreen.saveKey));
+      await tester.pumpAndSettle();
+      final row = (await h.reader.byLocalDate('2026-12-12')).single;
+      expect(PageBlocks.decode(row.blocksJson!).map((b) => b.kind), [
+        BlockKind.quote,
+        BlockKind.text,
+        BlockKind.checklist,
+      ]);
+      expect(row.body, 'Be kind\n\nWalked home\n\nMilk');
+      await h.pumpEditor(tester, h.editor(entryId: row.id));
+      expect(find.text('Be kind'), findsOneWidget);
+      await h.finish(tester);
+    });
+
+    testWidgets('A004-AC-FN01-05', (tester) async {
+      // Given: A page saved by the previous app version (schema v1) with text and a voice clip
+      // When:  The app updates to schema v2 and the page is opened and saved again
+      // Then:  The text and the voice clip are intact; the page reads as a text block
+      //        followed by a voice block
+      // The v1 -> v2 schema step itself is checked in test/app/data/migration_test.dart.
+      final h = EditorHarness();
+      addTearDown(h.db.close);
+      final id = await EntryWriter(h.db, clock: () => testNow).create(
+        const EntryDraft(
+          mode: 'personal',
+          mood: 3,
+          localDate: '2026-12-12',
+          body: 'Before blocks',
+          addMedia: [
+            NewMedia(
+              kind: 'voice',
+              fileName: 'v.bin',
+              bytes: 9,
+              durationMs: 4000,
+            ),
+          ],
+        ),
+      );
+      expect((await h.reader.byId(id))!.blocksJson, isNull); // as a v1 row
+      await h.pumpEditor(tester, h.editor(entryId: id));
+      await tester.tap(find.byKey(EditorScreen.saveKey));
+      await tester.pumpAndSettle();
+      final row = (await h.reader.byId(id))!;
+      expect(row.body, 'Before blocks');
+      expect(PageBlocks.decode(row.blocksJson!).map((b) => b.kind), [
+        BlockKind.text,
+        BlockKind.voice,
+      ]);
+      expect((await h.reader.media(id)).single.fileName, 'v.bin');
       await h.finish(tester);
     });
   });
