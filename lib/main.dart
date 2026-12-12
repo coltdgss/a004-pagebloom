@@ -12,6 +12,8 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final s = await AppServices.open();
   final photos = SystemPhotoPicker();
+  // BAT-02 at app start (idempotent); a WorkManager schedule is a CR candidate.
+  s.trash.purge();
   runApp(
     PagebloomApp(
       flavor: currentFlavor(),

@@ -9,9 +9,14 @@ import '../insights/mood.dart';
 /// time, mood chip (colour + word, RULE-01), first line. TalkBack reads
 /// 'mood, time, first line'.
 class EntryCard extends StatelessWidget {
-  const EntryCard({super.key, required this.entry, required this.onTap});
+  const EntryCard({super.key, required this.entry, this.onTap, this.footer});
   final EntryRow entry;
-  final VoidCallback onTap;
+
+  /// Null for a card that only shows the page (Trash).
+  final VoidCallback? onTap;
+
+  /// Extra row under the text (Trash: days left and actions).
+  final Widget? footer;
 
   static ValueKey<String> cardKey(String id) => ValueKey('entry.card.$id');
 
@@ -23,67 +28,73 @@ class EntryCard extends StatelessWidget {
         .formatTimeOfDay(TimeOfDay.fromDateTime(entry.createdAt.toLocal()));
     final firstLine = entry.body.split('\n').first.trim();
     final colour = Brand.mood(entry.mood);
-    return Semantics(
-      button: true,
-      label: [word, time, if (firstLine.isNotEmpty) firstLine].join(', '),
-      excludeSemantics: true,
-      child: Material(
-        color: theme.colorScheme.surfaceContainerLow,
-        shape: RoundedRectangleBorder(borderRadius: Brand.signature(16)),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          key: cardKey(entry.id),
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
+    return Material(
+      color: theme.colorScheme.surfaceContainerLow,
+      shape: RoundedRectangleBorder(borderRadius: Brand.signature(16)),
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Semantics(
+            button: onTap != null,
+            label: [word, time, if (firstLine.isNotEmpty) firstLine].join(', '),
+            excludeSemantics: true,
+            child: InkWell(
+              key: cardKey(entry.id),
+              onTap: onTap,
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 4,
-                      ),
-                      decoration: BoxDecoration(
-                        color: colour.withValues(alpha: 0.18),
-                        borderRadius: BorderRadius.circular(999),
-                        border: Border.all(color: colour),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Container(
-                            width: 10,
-                            height: 10,
-                            decoration: BoxDecoration(
-                              color: colour,
-                              shape: BoxShape.circle,
-                            ),
+                    Row(
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 4,
                           ),
-                          const SizedBox(width: 6),
-                          Text(word, style: theme.textTheme.labelLarge),
-                        ],
-                      ),
+                          decoration: BoxDecoration(
+                            color: colour.withValues(alpha: 0.18),
+                            borderRadius: BorderRadius.circular(999),
+                            border: Border.all(color: colour),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Container(
+                                width: 10,
+                                height: 10,
+                                decoration: BoxDecoration(
+                                  color: colour,
+                                  shape: BoxShape.circle,
+                                ),
+                              ),
+                              const SizedBox(width: 6),
+                              Text(word, style: theme.textTheme.labelLarge),
+                            ],
+                          ),
+                        ),
+                        const Spacer(),
+                        Text(time, style: theme.textTheme.labelMedium),
+                      ],
                     ),
-                    const Spacer(),
-                    Text(time, style: theme.textTheme.labelMedium),
+                    if (firstLine.isNotEmpty) ...[
+                      const SizedBox(height: 10),
+                      Text(
+                        firstLine,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodyLarge,
+                      ),
+                    ],
                   ],
                 ),
-                if (firstLine.isNotEmpty) ...[
-                  const SizedBox(height: 10),
-                  Text(
-                    firstLine,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.bodyLarge,
-                  ),
-                ],
-              ],
+              ),
             ),
           ),
-        ),
+          ?footer,
+        ],
       ),
     );
   }
