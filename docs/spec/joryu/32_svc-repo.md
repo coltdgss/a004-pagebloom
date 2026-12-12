@@ -21,6 +21,7 @@ Granularity: SVC per use case; REPO per aggregate, read/write split; BFF N/A.
 | SVC-11 | BackupService | password export/import of TBL-01..08 + media (AES-GCM, Argon2id m=64 MiB t=3 p=1, password >= 8 chars); import replaces after confirm; consent, age, holdout, PIN never restored (asked again); temp files deleted after share | REPO-ENTRY-R, REPO-ENTRY-W, REPO-PROFILE-R, REPO-PROFILE-W, REPO-TEMPLATE-R, REPO-TEMPLATE-W, REPO-SETTINGS-R, REPO-SETTINGS-W |
 | SVC-12 | PrivacyService (gss_core) | age group (store signal, else birth year), UMP, GPC/Do-not-sell; ads and analytics SDKs start only after age + consent known (analytics consent mode default denied) | REPO-SETTINGS-R, REPO-SETTINGS-W |
 | SVC-13 | AnalyticsService (gss_core) | gss_* events, no content (RULE-07), off under 13; Crashlytics: no custom keys with content, exception messages scrubbed of SQL, paths and user text | REPO-SETTINGS-R |
+| SVC-15 | TreeService (CR-020) | Builds the History tree (branches, then Year > Month > Day > pages, newest first) and moves pages between branches; branch names are user content (RULE-07) | REPO-BRANCH, REPO-ENTRY-R |
 
 | REPO | Scope | Tables |
 |---|---|---|
@@ -34,3 +35,4 @@ Granularity: SVC per use case; REPO per aggregate, read/write split; BFF N/A.
 | REPO-SETTINGS-W | Settings write | TBL-07 |
 | REPO-ENTITLEMENT-R | Entitlement cache read | TBL-08 |
 | REPO-ENTITLEMENT-W | Entitlement cache write | TBL-08 |
+| REPO-BRANCH | Branch read and write, entry.branch_id (CR-020) | TBL-09, TBL-01 |

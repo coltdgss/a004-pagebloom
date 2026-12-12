@@ -18,6 +18,7 @@ import '../data/db/app_database.dart';
 import '../data/db/data_key.dart';
 import '../data/db/encrypted_executor.dart';
 import '../data/media/media_store.dart';
+import '../data/repos/branch_repository.dart';
 import '../data/repos/entry_repository.dart';
 import '../data/repos/profile_repository.dart';
 import '../data/repos/settings_repository.dart';
@@ -62,6 +63,7 @@ class AppServices {
   late final EntryReader entries = EntryReader(db);
   late final SettingsRepository settings = SettingsRepository(db);
   late final EntryWriter writer = EntryWriter(db);
+  late final BranchRepository branches = BranchRepository(db);
   late final DraftStore drafts = DraftStore(settings);
   late final TrashService trash = TrashService(writer, media);
   late final LockService lock = LockService(settings);

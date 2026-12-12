@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pagebloom/app/app.dart';
+import 'package:pagebloom/data/repos/branch_repository.dart';
 import 'package:pagebloom/data/repos/entry_repository.dart';
 import 'package:pagebloom/features/export/export_service.dart';
 import 'package:pagebloom/features/export/share_preview.dart';
@@ -60,6 +61,8 @@ class PageHarness extends TodayHarness {
     ),
   );
 
+  late final branches = BranchRepository(db);
+
   PageViewScreen screen(String id) => PageViewScreen(
     entryId: id,
     reader: reader,
@@ -71,6 +74,7 @@ class PageHarness extends TodayHarness {
     clock: () => testNow,
     onEdit: (id) async => edited.add(id),
     onShared: shared.add,
+    branches: branches,
   );
 
   Future<void> pumpPage(WidgetTester tester, String id) async {

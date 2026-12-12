@@ -101,6 +101,7 @@ class PagebloomHome extends StatelessWidget {
             media: services.media,
             exporter: ExportService(version: version.split(' ').first),
             share: SystemShare(),
+            branches: services.branches,
             // AD-03 interstitial after a share arrives with T-024.
             onEdit: (id) => _editPage(c, id),
           ),
@@ -127,13 +128,13 @@ class PagebloomHome extends StatelessWidget {
     await services.homeWidget.sync();
   }
 
-  /// EVT-SCR10-03 → SCR-11; the List segment comes back.
-  Future<void> _openCalendar(BuildContext context) async {
+  /// EVT-SCR10-03 → SCR-11; completes with the view picked there.
+  Future<HistoryView?> _openCalendar(BuildContext context) async {
     final p = await services.profile.load();
     final mode = p?.mainMode ?? profile.mainMode;
-    if (!context.mounted) return;
-    await Navigator.of(context).push(
-      MaterialPageRoute<void>(
+    if (!context.mounted) return null;
+    return Navigator.of(context).push(
+      MaterialPageRoute<HistoryView>(
         builder: (c) => CalendarScreen(
           entries: services.entries,
           settings: services.settings,
@@ -141,7 +142,8 @@ class PagebloomHome extends StatelessWidget {
           mode: mode,
           onOpenEntry: (id) => _openPage(c, id),
           onWriteForDay: (day) => _newPage(c, mode, day: day),
-          onList: () => Navigator.of(c).pop(),
+          onList: () => Navigator.of(c).pop(HistoryView.list),
+          onTree: () => Navigator.of(c).pop(HistoryView.tree),
         ),
       ),
     );
@@ -228,6 +230,7 @@ class PagebloomHome extends StatelessWidget {
                 }
               },
               onCalendar: () => _openCalendar(context),
+              branches: services.branches,
             ),
             AppTab.stats: StatsScreen(
               entries: services.entries,

@@ -6,6 +6,7 @@ import 'package:pagebloom/data/page_blocks.dart';
 import 'package:pagebloom/features/export/export_service.dart';
 import 'package:pagebloom/features/export/share_preview.dart';
 import 'package:pagebloom/features/page/page_view_screen.dart';
+import 'package:pagebloom/features/tree/branch_dialogs.dart';
 
 import '../shell/shell_test.dart' show loadBrandFont;
 import '../stickers/sticker_shop_test.dart' show phone;
@@ -27,6 +28,34 @@ void main() {
       find.byType(MaterialApp),
       matchesGoldenFile('../../../docs/screens/T-014/scr09_page.png'),
     );
+    await h.finish(tester);
+  });
+
+  testWidgets('Move to branch: pick a branch or make one (FN-27)', (
+    tester,
+  ) async {
+    phone(tester);
+    final h = PageHarness();
+    addTearDown(h.db.close);
+    final id = await h.addRich();
+    final work = await h.branches.create('Work');
+    await h.pumpPage(tester, id);
+    await tester.tap(find.byKey(PageViewScreen.moveKey));
+    await tester.pumpAndSettle();
+    expect(find.text('Move to branch'), findsWidgets);
+    await tester.tap(find.byKey(BranchKeys.pick(work)));
+    await tester.pumpAndSettle();
+    expect((await h.reader.byId(id))!.branchId, work);
+    // New branch from the sheet: the page goes straight into it.
+    await tester.tap(find.byKey(PageViewScreen.moveKey));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(BranchKeys.newInSheet));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(BranchKeys.nameField), 'Trips');
+    await tester.tap(find.byKey(BranchKeys.save));
+    await tester.pumpAndSettle();
+    final trips = (await h.branches.all()).firstWhere((b) => b.name == 'Trips');
+    expect((await h.reader.byId(id))!.branchId, trips.id);
     await h.finish(tester);
   });
 

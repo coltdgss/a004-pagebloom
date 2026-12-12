@@ -2194,6 +2194,8 @@
   - A004-ITEM-SCR09-04
   - A004-ITEM-SCR09-05
   - A004-ITEM-SCR09-07
+  - A004-EVT-SCR09-05
+  - A004-ITEM-SCR09-11
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -2228,6 +2230,22 @@
   - A004-ITEM-SCR10-06
   - A004-EVT-SCR10-05
   - A004-ITEM-SCR10-07
+  - A004-EVT-SCR10-06
+  - A004-EVT-SCR10-07
+  - A004-EVT-SCR10-08
+  - A004-EVT-SCR10-09
+  - A004-EVT-SCR10-10
+  - A004-ITEM-SCR10-08
+  - A004-ITEM-SCR10-09
+  - A004-ITEM-SCR10-10
+  - A004-ITEM-SCR10-11
+  - A004-ITEM-SCR10-12
+  - A004-ITEM-SCR10-13
+  - A004-ITEM-SCR10-14
+  - A004-ITEM-SCR10-15
+  - A004-ITEM-SCR10-16
+  - A004-ITEM-SCR10-17
+  - A004-ITEM-SCR10-18
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -2897,7 +2915,7 @@
 - id: A004-TBL-01
   type: TBL
   name: entry
-  columns: id TEXT PK (UUIDv7), created_at, local_date, mode CODE-MODE, mood INT 1-5, body TEXT (plain text of the blocks), layout_id, frame_id, colour, sticker_json (sticker layer), blocks_json NULL (v2, CR-016), deleted_at NULL, updated_at
+  columns: id TEXT PK (UUIDv7), created_at, local_date, mode CODE-MODE, mood INT 1-5, body TEXT (plain text of the blocks), layout_id, frame_id, colour, sticker_json (sticker layer), blocks_json NULL (v2, CR-016), branch_id NULL (v3, CR-020), deleted_at NULL, updated_at
   indexes: idx(local_date), idx(deleted_at)
   storage: DB (SQLCipher)
   retention: Trash 30 days then purge
@@ -2906,6 +2924,7 @@
   parents:
   - A004-REPO-ENTRY-R
   - A004-REPO-ENTRY-W
+  - A004-REPO-BRANCH
   children:
   - A004-CODE-MODE
   - A004-CODE-MOOD
@@ -11492,6 +11511,7 @@
   - A004-AC-FN27-03
   - A004-AC-FN27-04
   - A004-T-034
+  - A004-SVC-15
   label: CONFIRMED
   source: CR-019/CR-020 2026-12-12 (A004-DEC-20)
   cr: A004-CR-020
@@ -11624,3 +11644,524 @@
   children: []
   label: CONFIRMED
   source: CR-019/CR-020 2026-12-12 (A004-DEC-20)
+- id: A004-ITEM-SCR10-08
+  type: ITEM
+  name: Tree segment
+  control: segmented button segment 48 dp
+  required: —
+  format: '"Tree"'
+  default: —
+  source_data: history.view setting
+  editable: 'yes'
+  parent_fn: FN-27
+  doc: 40_screen-specs/SCR-10
+  rationale:
+    W1: Third History view next to List and Calendar (CR-020)
+    W3: People who sort pages on SCR-10
+    W6: Top of History
+    W8: Same segment control as List / Calendar; the last view is remembered
+    W10: User cannot find the tree
+    H5: AC FN27-01
+    W2: segment
+    H1: tap
+  label: CONFIRMED
+  source: CR-020 2026-12-12 (A004-DEC-20)
+  cr: A004-CR-020
+  parents:
+  - A004-SCR-10
+  children: []
+- id: A004-ITEM-SCR10-09
+  type: ITEM
+  name: New branch button
+  control: tonal button 48 dp with + glyph
+  required: —
+  format: '"New branch"'
+  default: —
+  source_data: —
+  editable: 'yes'
+  parent_fn: FN-27
+  doc: 40_screen-specs/SCR-10
+  rationale:
+    W1: Start organising without leaving History
+    W3: People who sort pages on SCR-10
+    W6: Top of the tree
+    W8: 'Tonal, not primary: writing stays the main action'
+    W10: No way to make the first branch
+    H5: AC FN27-02
+    W2: button
+    H1: tap
+  label: CONFIRMED
+  source: CR-020 2026-12-12 (A004-DEC-20)
+  cr: A004-CR-020
+  parents:
+  - A004-SCR-10
+  children: []
+- id: A004-ITEM-SCR10-10
+  type: ITEM
+  name: Drag hint
+  control: body small text
+  required: —
+  format: '"Hold a page and drag it onto a branch"'
+  default: —
+  source_data: —
+  editable: 'no'
+  parent_fn: FN-27
+  doc: 40_screen-specs/SCR-10
+  rationale:
+    W1: Teach the drag gesture once branches exist
+    W3: People who sort pages on SCR-10
+    W6: Next to New branch, only when a branch exists
+    W8: Plain text; the move button is the visible alternative
+    W10: Users never discover drag
+    H5: AC FN27-02
+    W2: text
+    H1: read
+  label: CONFIRMED
+  source: CR-020 2026-12-12 (A004-DEC-20)
+  cr: A004-CR-020
+  parents:
+  - A004-SCR-10
+  children: []
+- id: A004-ITEM-SCR10-11
+  type: ITEM
+  name: Branch node
+  control: 'tree row 48 dp: colour dot, name, page count, chevron'
+  required: —
+  format: name + "{n} pages"
+  default: —
+  source_data: TBL-09 name, colour; count of TBL-01 rows
+  editable: 'yes'
+  parent_fn: FN-27
+  doc: 40_screen-specs/SCR-10
+  rationale:
+    W1: Show the user-made grouping on the vertical line
+    W3: People who sort pages on SCR-10
+    W6: Roots of the tree, sub-branches one column in
+    W8: Dot uses the page colour with a ring for contrast; drop target for drag
+    W10: Branch pages are lost among dates
+    H5: AC FN27-02
+    W2: tree node
+    H1: tap to collapse; drop a page
+  label: CONFIRMED
+  source: CR-020 2026-12-12 (A004-DEC-20)
+  cr: A004-CR-020
+  parents:
+  - A004-SCR-10
+  children: []
+- id: A004-ITEM-SCR10-12
+  type: ITEM
+  name: No branch node
+  control: 'tree row 48 dp: hollow dot, label, page count'
+  required: —
+  format: '"No branch" + "{n} pages"'
+  default: —
+  source_data: TBL-01 rows with branch_id NULL
+  editable: 'yes'
+  parent_fn: FN-27
+  doc: 40_screen-specs/SCR-10
+  rationale:
+    W1: Pages outside any branch stay visible and reachable
+    W3: People who sort pages on SCR-10
+    W6: Last root when branches exist
+    W8: Hollow dot marks it as not a user branch; drop target to take a page out
+    W10: Pages vanish after a branch is deleted
+    H5: AC FN27-03
+    W2: tree node
+    H1: tap to collapse; drop a page
+  label: CONFIRMED
+  source: CR-020 2026-12-12 (A004-DEC-20)
+  cr: A004-CR-020
+  parents:
+  - A004-SCR-10
+  children: []
+- id: A004-ITEM-SCR10-13
+  type: ITEM
+  name: Date nodes
+  control: 'tree rows: year, month (with year inside branches), day header'
+  required: —
+  format: '"2026" / "December" / "Sat, Dec 12"'
+  default: —
+  source_data: TBL-01 local_date
+  editable: 'no'
+  parent_fn: FN-27
+  doc: 40_screen-specs/SCR-10
+  rationale:
+    W1: Keep the diary chronological inside every branch
+    W3: People who sort pages on SCR-10
+    W6: Under each branch or at the root
+    W8: Newest first; the newest 3 months start open so long diaries open short
+    W10: A long diary becomes one endless list
+    H5: AC FN27-01
+    W2: tree node
+    H1: tap year or month to collapse
+  label: CONFIRMED
+  source: CR-020 2026-12-12 (A004-DEC-20)
+  cr: A004-CR-020
+  parents:
+  - A004-SCR-10
+  children: []
+- id: A004-ITEM-SCR10-14
+  type: ITEM
+  name: Page row
+  control: 'row 48 dp: mood bar, first line, time'
+  required: —
+  format: first line or "Untitled page"
+  default: —
+  source_data: TBL-01 body, mood, created_at
+  editable: 'yes'
+  parent_fn: FN-27
+  doc: 40_screen-specs/SCR-10
+  rationale:
+    W1: Open a page from the tree; long press starts a drag
+    W3: People who sort pages on SCR-10
+    W6: Under its day
+    W8: Compact row so deep branches fit 360 dp; mood bar keeps RULE-01 colour cue
+    W10: Tree shows dates but no way into pages
+    H5: AC FN27-01
+    W2: row
+    H1: tap opens SCR-09; long press drags
+  label: CONFIRMED
+  source: CR-020 2026-12-12 (A004-DEC-20)
+  cr: A004-CR-020
+  parents:
+  - A004-SCR-10
+  children: []
+- id: A004-ITEM-SCR10-15
+  type: ITEM
+  name: Move to branch button
+  control: icon button 48 dp, branch glyph
+  required: —
+  format: tooltip "Move to branch"
+  default: —
+  source_data: —
+  editable: 'yes'
+  parent_fn: FN-27
+  doc: 40_screen-specs/SCR-10
+  rationale:
+    W1: Move without drag (accessibility, one hand)
+    W3: People who sort pages on SCR-10
+    W6: End of every page row
+    W8: Visible alternative to the drag gesture; TalkBack reachable
+    W10: Drag is the only way to move a page
+    H5: AC FN27-02
+    W2: icon button
+    H1: tap opens the branch sheet
+  label: CONFIRMED
+  source: CR-020 2026-12-12 (A004-DEC-20)
+  cr: A004-CR-020
+  parents:
+  - A004-SCR-10
+  children: []
+- id: A004-ITEM-SCR10-16
+  type: ITEM
+  name: Branch options menu
+  control: icon button 48 dp, more glyph, popup
+  required: —
+  format: Edit branch, Move up, Move down, Delete branch
+  default: —
+  source_data: TBL-09
+  editable: 'yes'
+  parent_fn: FN-27
+  doc: 40_screen-specs/SCR-10
+  rationale:
+    W1: Rename, recolour, reorder and delete in one place
+    W3: People who sort pages on SCR-10
+    W6: End of every branch row
+    W8: Popup keeps rare actions out of the way
+    W10: Order and names cannot be fixed later
+    H5: AC FN27-02; AC FN27-03
+    W2: menu
+    H1: tap, pick an action
+  label: CONFIRMED
+  source: CR-020 2026-12-12 (A004-DEC-20)
+  cr: A004-CR-020
+  parents:
+  - A004-SCR-10
+  children: []
+- id: A004-ITEM-SCR10-17
+  type: ITEM
+  name: Branch dialog
+  control: 'dialog: name field (max 40), 7 colour swatches 48 dp, Inside picker'
+  required: —
+  format: '"New branch" / "Edit branch"'
+  default: —
+  source_data: TBL-09 name, colour, parent_id
+  editable: 'yes'
+  parent_fn: FN-27
+  doc: 40_screen-specs/SCR-10
+  rationale:
+    W1: Make or change a branch with name, colour and parent
+    W3: People who sort pages on SCR-10
+    W6: Over the tree
+    W8: Inside lists only top-level branches, so the tree stays two levels deep
+    W10: Branches nest without limit and the tree overflows
+    H5: AC FN27-02
+    W2: dialog
+    H1: type, pick, Save
+  label: CONFIRMED
+  source: CR-020 2026-12-12 (A004-DEC-20)
+  cr: A004-CR-020
+  parents:
+  - A004-SCR-10
+  children: []
+- id: A004-ITEM-SCR10-18
+  type: ITEM
+  name: Delete branch confirm
+  control: dialog with Cancel and Delete
+  required: —
+  format: '"Delete {name}?" + "Its pages stay. They move to No branch."'
+  default: —
+  source_data: —
+  editable: 'yes'
+  parent_fn: FN-27
+  doc: 40_screen-specs/SCR-10
+  rationale:
+    W1: Say plainly that deleting a branch never deletes pages
+    W3: People who sort pages on SCR-10
+    W6: After Delete branch
+    W8: Plain dialog; Delete is not red because nothing is lost
+    W10: User fears losing pages or loses them
+    H5: AC FN27-03
+    W2: dialog
+    H1: tap Delete or Cancel
+  label: CONFIRMED
+  source: CR-020 2026-12-12 (A004-DEC-20)
+  cr: A004-CR-020
+  parents:
+  - A004-SCR-10
+  children: []
+- id: A004-ITEM-SCR09-11
+  type: ITEM
+  name: Move to branch button
+  control: icon button 48 dp, branch glyph
+  required: —
+  format: tooltip "Move to branch"
+  default: —
+  source_data: TBL-01 branch_id
+  editable: 'yes'
+  parent_fn: FN-27
+  doc: 40_screen-specs/SCR-09
+  rationale:
+    W1: Sort a page while reading it (CR-020)
+    W3: Users reading a page on SCR-09
+    W6: Bottom bar, before Trash
+    W8: Same glyph as on the tree rows; opens the shared branch sheet
+    W10: User must go back to History to sort a page
+    H5: AC FN27-02
+    W2: icon button
+    H1: tap opens the branch sheet
+  label: CONFIRMED
+  source: CR-020 2026-12-12 (A004-DEC-20)
+  cr: A004-CR-020
+  parents:
+  - A004-SCR-09
+  children: []
+- id: A004-EVT-SCR10-06
+  type: EVT
+  name: Switch to Tree
+  trigger: Tap Tree segment
+  svc: SVC-15
+  msg: ''
+  next: tree view
+  local_only: true
+  doc: 31_events
+  source: CR-020 2026-12-12 (A004-DEC-20)
+  cr: A004-CR-020
+  rationale:
+    W1: Show the line tree
+    W3: People who sort pages on SCR-10
+    W6: Tap Tree
+    W8: Segment control
+    W10: Tree hidden
+    H5: AC FN27-01
+    W2: Switch to Tree
+    H1: Calls SVC-15; next tree view
+  parents:
+  - A004-SCR-10
+  children:
+  - A004-SVC-15
+  label: CONFIRMED
+- id: A004-EVT-SCR10-07
+  type: EVT
+  name: Save branch
+  trigger: Tap Save in the branch dialog
+  svc: SVC-15
+  msg: ''
+  next: tree refresh
+  local_only: true
+  doc: 31_events
+  source: CR-020 2026-12-12 (A004-DEC-20)
+  cr: A004-CR-020
+  rationale:
+    W1: Create or edit a branch
+    W3: People who sort pages on SCR-10
+    W6: Tap Save
+    W8: Dialog confirm
+    W10: Empty name saved
+    H5: AC FN27-02
+    W2: Save branch
+    H1: Calls SVC-15; next tree refresh
+  parents:
+  - A004-SCR-10
+  children:
+  - A004-SVC-15
+  label: CONFIRMED
+- id: A004-EVT-SCR10-08
+  type: EVT
+  name: Branch option
+  trigger: Pick Edit, Move up, Move down or Delete
+  svc: SVC-15
+  msg: ''
+  next: dialog or tree refresh
+  local_only: true
+  doc: 31_events
+  source: CR-020 2026-12-12 (A004-DEC-20)
+  cr: A004-CR-020
+  rationale:
+    W1: Change order, name or remove a branch
+    W3: People who sort pages on SCR-10
+    W6: Pick a menu item
+    W8: Popup menu
+    W10: Delete removes pages
+    H5: AC FN27-03
+    W2: Branch option
+    H1: Calls SVC-15; next dialog or tree refresh
+  parents:
+  - A004-SCR-10
+  children:
+  - A004-SVC-15
+  label: CONFIRMED
+- id: A004-EVT-SCR10-09
+  type: EVT
+  name: Drop page on branch
+  trigger: Long press a page row and release on a branch node
+  svc: SVC-15
+  msg: ''
+  next: tree refresh
+  local_only: true
+  doc: 31_events
+  source: CR-020 2026-12-12 (A004-DEC-20)
+  cr: A004-CR-020
+  rationale:
+    W1: Move a page by drag
+    W3: People who sort pages on SCR-10
+    W6: Release on a branch
+    W8: Drag and drop
+    W10: Page lands in the wrong branch
+    H5: AC FN27-02
+    W2: Drop page on branch
+    H1: Calls SVC-15; next tree refresh
+  parents:
+  - A004-SCR-10
+  children:
+  - A004-SVC-15
+  label: CONFIRMED
+- id: A004-EVT-SCR10-10
+  type: EVT
+  name: Move page from tree
+  trigger: Tap a page row move button
+  svc: SVC-15
+  msg: ''
+  next: branch sheet
+  local_only: true
+  doc: 31_events
+  source: CR-020 2026-12-12 (A004-DEC-20)
+  cr: A004-CR-020
+  rationale:
+    W1: Move a page without drag
+    W3: People who sort pages on SCR-10
+    W6: Tap move button
+    W8: Bottom sheet list
+    W10: No accessible way to move
+    H5: AC FN27-02
+    W2: Move page from tree
+    H1: Calls SVC-15; next branch sheet
+  parents:
+  - A004-SCR-10
+  children:
+  - A004-SVC-15
+  label: CONFIRMED
+- id: A004-EVT-SCR09-05
+  type: EVT
+  name: Move page from Page view
+  trigger: Tap Move to branch
+  svc: SVC-15
+  msg: ''
+  next: branch sheet
+  local_only: true
+  doc: 31_events
+  source: CR-020 2026-12-12 (A004-DEC-20)
+  cr: A004-CR-020
+  rationale:
+    W1: Sort the page being read
+    W3: Users reading a page on SCR-09
+    W6: Tap Move to branch
+    W8: Bottom sheet list
+    W10: Page cannot be sorted here
+    H5: AC FN27-02
+    W2: Move page from Page view
+    H1: Calls SVC-15; next branch sheet
+  parents:
+  - A004-SCR-09
+  children:
+  - A004-SVC-15
+  label: CONFIRMED
+- id: A004-SVC-15
+  type: SVC
+  name: TreeService
+  does: Builds the History tree (branches, then Year > Month > Day > pages, newest first) from TBL-01 and TBL-09 and moves pages between branches; never reads page text beyond the first line shown on screen
+  doc: 32_svc-repo
+  parents:
+  - A004-FN-27
+  - A004-EVT-SCR10-06
+  - A004-EVT-SCR10-07
+  - A004-EVT-SCR10-08
+  - A004-EVT-SCR10-09
+  - A004-EVT-SCR10-10
+  - A004-EVT-SCR09-05
+  children:
+  - A004-REPO-BRANCH
+  - A004-REPO-ENTRY-R
+  label: CONFIRMED
+  source: CR-020 2026-12-12 (A004-DEC-20)
+  cr: A004-CR-020
+- id: A004-REPO-BRANCH
+  type: REPO
+  name: Branch read and write (branch, entry.branch_id)
+  doc: 32_svc-repo
+  parents:
+  - A004-SVC-15
+  children:
+  - A004-TBL-09
+  - A004-TBL-01
+  label: CONFIRMED
+  source: CR-020 2026-12-12 (A004-DEC-20)
+  cr: A004-CR-020
+- id: A004-TBL-09
+  type: TBL
+  name: branch
+  columns: id TEXT PK (UUIDv7), name TEXT (1-40 chars, user content), colour TEXT NULL (page colour id), parent_id TEXT NULL FK branch.id ON DELETE SET NULL (two levels), sort INT, created_at
+  indexes: PK only (a diary has few branches)
+  storage: DB (SQLCipher)
+  retention: until the user deletes the branch or all data
+  owner: user (on device)
+  doc: 35_table-definitions
+  parents:
+  - A004-REPO-BRANCH
+  children: []
+  label: CONFIRMED
+  source: CR-020 2026-12-12 (A004-DEC-20)
+  cr: A004-CR-020
+  crud:
+    C:
+    - A004-FN-27
+    R:
+    - A004-FN-27
+    - A004-FN-20
+    U:
+    - A004-FN-27
+    D:
+    - A004-FN-27
+    - A004-FN-20
+  personal: true
+  crud_source: T-034 2026-12-12; R/D by FN-20 backup, restore and delete all

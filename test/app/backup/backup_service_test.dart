@@ -5,6 +5,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pagebloom/data/repos/branch_repository.dart';
 import 'package:pagebloom/features/backup/backup_file.dart';
 import 'package:pagebloom/features/backup/backup_service.dart';
 
@@ -54,6 +55,26 @@ void main() {
       'u13',
     ); // device keeps its own
     expect(await b.settings.read('lock.pin_hash'), isNull); // PIN not restored
+  });
+
+  test('branches come back with their pages (CR-020), parents first', () async {
+    final id = await a.seed();
+    final br = BranchRepository(a.db);
+    final work = await br.create('Work', colour: 'sky');
+    final proj = await br.create('Project A', colour: 'sage', parentId: work);
+    await br.moveEntry(id, proj);
+    final f = a.file('tree.pbk');
+    await a.backup.export(f, 'correct horse');
+
+    final b = BackupHarness();
+    addTearDown(() => b.db.close());
+    await BranchRepository(b.db).create('Old branch');
+    await b.backup.import(f, 'correct horse');
+    final got = await BranchRepository(b.db).all();
+    expect([for (final x in got) x.name], ['Work', 'Project A']);
+    expect(got.last.parentId, work);
+    expect(got.last.colour, 'sage');
+    expect((await b.reader.byId(id))!.branchId, proj);
   });
 
   test('wrong password: refused, existing data untouched', () async {

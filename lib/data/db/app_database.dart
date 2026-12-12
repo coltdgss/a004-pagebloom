@@ -17,6 +17,7 @@ part 'app_database.g.dart';
     Profiles,
     Settings,
     Entitlements,
+    Branches,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -24,7 +25,7 @@ class AppDatabase extends _$AppDatabase {
 
   /// Bump with a step in [migration] and a schema dump (drift_schemas/, NFR-MIG-01).
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -36,6 +37,12 @@ class AppDatabase extends _$AppDatabase {
         // as one text block plus their media (PageBlocks.fromLegacy), so no row
         // is rewritten and nothing can be lost.
         await m.addColumn(entries, entries.blocksJson);
+      }
+      if (from < 3) {
+        // v3 (CR-020): line tree. A new table and a nullable column; every
+        // existing page keeps its row and shows under its date, No branch.
+        await m.createTable(branches);
+        await m.addColumn(entries, entries.branchId);
       }
     },
     beforeOpen: (details) async {
