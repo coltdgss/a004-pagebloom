@@ -45,8 +45,8 @@ class PagebloomHome extends StatelessWidget {
   }
 
   /// EVT-SCR05-01 → SCR-06 (new page in the switch mode).
-  void _newPage(BuildContext context, String mode) {
-    Navigator.of(context).push<String>(
+  Future<void> _newPage(BuildContext context, String mode) async {
+    final id = await Navigator.of(context).push<String>(
       MaterialPageRoute(
         builder: (_) => EditorScreen(
           mode: mode,
@@ -55,9 +55,12 @@ class PagebloomHome extends StatelessWidget {
           drafts: services.drafts,
           analytics: services.analytics,
           voice: services.voice,
+          onSaveError: services.review.saveFailed,
         ),
       ),
     );
+    // EVT-SCR21-01: a successful save may lead to the store's review sheet.
+    if (id != null) await services.review.afterSave(id);
   }
 
   @override

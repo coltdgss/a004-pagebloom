@@ -32,4 +32,4 @@ Generated from `docs/spec/joryu/_db/registry.yaml` at P5 (2026-12-12). One task 
 ## P1 (Should)
 - [ ] T-021 Daily reminder (after T-020) · docs/tasks/T-021.md
 - [ ] T-022 Home-screen widget (after T-017, T-021) · docs/tasks/T-022.md
-- [ ] T-027 Rating prompt (after T-009) · docs/tasks/T-027.md
+- [ ] T-027 Rating prompt (after T-009) · docs/tasks/T-027.md · in review: draft PR

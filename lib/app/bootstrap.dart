@@ -4,10 +4,12 @@ import 'package:path_provider/path_provider.dart';
 
 import '../core/gss/adapters/mobile_ads_adapter.dart';
 import '../core/gss/adapters/noop_ports.dart';
+import '../core/gss/adapters/review_adapters.dart';
 import '../core/gss/adapters/ump_consent_adapter.dart';
 import '../core/gss/analytics.dart';
 import '../core/gss/ports.dart';
 import '../core/gss/privacy_service.dart';
+import '../core/gss/rating.dart';
 import '../data/db/app_database.dart';
 import '../data/db/data_key.dart';
 import '../data/db/encrypted_executor.dart';
@@ -18,6 +20,7 @@ import '../data/repos/settings_repository.dart';
 import '../features/editor/draft_store.dart';
 import '../features/lock/lock_service.dart';
 import '../features/profile/profile_service.dart';
+import '../features/review/review_trigger.dart';
 import '../features/trash/trash_service.dart';
 import '../features/voice/voice_ports.dart';
 import '../features/voice/voice_service.dart';
@@ -53,6 +56,16 @@ class AppServices {
   late final DraftStore drafts = DraftStore(settings);
   late final TrashService trash = TrashService(writer, media);
   late final LockService lock = LockService(settings);
+  late final ReviewTrigger review = ReviewTrigger(
+    reader: entries,
+    analytics: analytics,
+    rating: RatingService(
+      store: SettingsPrivacyStore(settings),
+      review: InAppReviewAdapter(),
+      network: ConnectivityNetwork(),
+      analytics: analytics,
+    ),
+  );
   late final VoiceService voice = VoiceService(
     media: media,
     recorder: SystemRecorder(),
