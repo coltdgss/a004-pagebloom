@@ -8,18 +8,29 @@ environment:
   sdk: ^3.14.3
 
 dependencies:
+  cryptography: ^2.9.0
+  drift: ^2.36.0
   flutter:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
+  flutter_secure_storage: ^11.2.0
   google_mobile_ads: ^9.3.0
+  image: ^4.13.1
+  image_picker: ^1.2.4
   intl: any
   material_ui: ^1.1.0
+  path: ^1.9.1
+  path_provider: ^2.1.6
+  sqlite3: ^3.9.3
+  uuid: ^4.7.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+  drift_dev: ^2.36.0
+  build_runner: ^2.17.1
 
 flutter:
   generate: true
@@ -29,3 +40,9 @@ flutter:
     - family: PlusJakartaSans   # OFL 1.1, see ASSETS.md
       fonts:
         - asset: assets/fonts/PlusJakartaSans.ttf
+
+# NFR-SEC-02 / ADR-0002: package:sqlite3 bundles the SQLCipher build instead of plain SQLite.
+hooks:
+  user_defines:
+    sqlite3:
+      source: sqlcipher

@@ -10,13 +10,16 @@ import 'package:pagebloom/theme/brand.dart';
 
 Future<void> loadBrandFont() async {
   final bytes = File('assets/fonts/PlusJakartaSans.ttf').readAsBytesSync();
-  await (FontLoader(Brand.fontFamily)
-        ..addFont(Future.value(ByteData.view(bytes.buffer))))
-      .load();
+  await (FontLoader(
+    Brand.fontFamily,
+  )..addFont(Future.value(ByteData.view(bytes.buffer)))).load();
 }
 
-Future<void> pumpShell(WidgetTester tester,
-    {double scale = 1, Brightness brightness = Brightness.light}) async {
+Future<void> pumpShell(
+  WidgetTester tester, {
+  double scale = 1,
+  Brightness brightness = Brightness.light,
+}) async {
   tester.view.physicalSize = const Size(360, 640);
   tester.view.devicePixelRatio = 1;
   tester.platformDispatcher.textScaleFactorTestValue = scale;
@@ -30,7 +33,9 @@ Future<void> pumpShell(WidgetTester tester,
 void main() {
   setUpAll(loadBrandFont);
 
-  testWidgets('four tabs with labels from the ARB, Today first', (tester) async {
+  testWidgets('four tabs with labels from the ARB, Today first', (
+    tester,
+  ) async {
     await pumpShell(tester);
     for (final label in ['Today', 'History', 'Stats', 'Settings']) {
       expect(find.text(label), findsOneWidget);
@@ -39,9 +44,14 @@ void main() {
     expect(bar.selectedIndex, AppTab.today.index);
   });
 
-  testWidgets('tab bar is 64 dp and every tab target is at least 48 dp', (tester) async {
+  testWidgets('tab bar is 64 dp and every tab target is at least 48 dp', (
+    tester,
+  ) async {
     await pumpShell(tester);
-    expect(tester.getSize(find.byType(NavigationBar)).height, Brand.tabBarHeight);
+    expect(
+      tester.getSize(find.byType(NavigationBar)).height,
+      Brand.tabBarHeight,
+    );
     for (final d in tester.widgetList(find.byType(NavigationDestination))) {
       final size = tester.getSize(find.byWidget(d));
       expect(size.height >= 48 && size.width >= 48, isTrue);
@@ -52,12 +62,16 @@ void main() {
     await pumpShell(tester);
     await tester.tap(find.text('Stats'));
     await tester.pumpAndSettle();
-    expect(tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
-        AppTab.stats.index);
+    expect(
+      tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
+      AppTab.stats.index,
+    );
   });
 
   for (final b in Brightness.values) {
-    testWidgets('200% font scale at 360x640, ${b.name}: no overflow', (tester) async {
+    testWidgets('200% font scale at 360x640, ${b.name}: no overflow', (
+      tester,
+    ) async {
       await pumpShell(tester, scale: 2, brightness: b);
       expect(tester.takeException(), isNull);
     });
@@ -78,8 +92,10 @@ void main() {
     ]) {
       testWidgets('shell $name', (tester) async {
         await pumpShell(tester, brightness: b, scale: scale);
-        await expectLater(find.byType(AppShell),
-            matchesGoldenFile('../../../docs/screens/T-007/shell_$name.png'));
+        await expectLater(
+          find.byType(AppShell),
+          matchesGoldenFile('../../../docs/screens/T-007/shell_$name.png'),
+        );
       });
     }
   });

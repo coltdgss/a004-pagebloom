@@ -1,28 +1,28 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'app/app.dart';
+import 'app/bootstrap.dart';
 import 'app/flavor.dart';
 import 'app/shell/app_shell.dart';
-import 'core/gss/adapters/memory_store.dart';
-import 'core/gss/adapters/mobile_ads_adapter.dart';
-import 'core/gss/adapters/noop_ports.dart';
-import 'core/gss/adapters/ump_consent_adapter.dart';
-import 'core/gss/analytics.dart';
-import 'core/gss/privacy_service.dart';
 import 'features/onboarding/entry_gate.dart';
+import 'features/profile/photo_source.dart';
+import 'features/profile/profile_gate.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  final analytics = GssAnalytics(NoopAnalyticsPort());
-  final privacy = PrivacyService(
-    store: MemoryPrivacyStore(),
-    ageSignal: NoAgeSignalPort(),
-    consent: UmpConsentAdapter(),
-    ads: MobileAdsAdapter(),
-    analytics: analytics,
+  final s = await AppServices.open();
+  runApp(
+    PagebloomApp(
+      flavor: currentFlavor(),
+      home: EntryGate(
+        privacy: s.privacy,
+        analytics: s.analytics,
+        child: ProfileGate(
+          service: s.profile,
+          photos: SystemPhotoPicker(),
+          builder: (_, _) => const AppShell(),
+        ),
+      ),
+    ),
   );
-  runApp(PagebloomApp(
-    flavor: currentFlavor(),
-    home: EntryGate(privacy: privacy, analytics: analytics, child: const AppShell()),
-  ));
 }

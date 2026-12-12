@@ -1,0 +1,180 @@
+import 'package:drift/drift.dart';
+import 'package:uuid/uuid.dart';
+
+import '../db/app_database.dart';
+
+/// REPO-ENTRY-R: reads the entry aggregate (entry, media_item, tag, entry_tag).
+class EntryReader {
+  EntryReader(this._db);
+  final AppDatabase _db;
+
+  Future<EntryRow?> byId(String id) => (_db.select(
+    _db.entries,
+  )..where((e) => e.id.equals(id))).getSingleOrNull();
+
+  /// Live entries (not in Trash), newest first.
+  Stream<List<EntryRow>> watchLive() =>
+      (_db.select(_db.entries)
+            ..where((e) => e.deletedAt.isNull())
+            ..orderBy([(e) => OrderingTerm.desc(e.createdAt)]))
+          .watch();
+
+  Future<List<EntryRow>> byLocalDate(String localDate) =>
+      (_db.select(_db.entries)
+            ..where((e) => e.localDate.equals(localDate) & e.deletedAt.isNull())
+            ..orderBy([(e) => OrderingTerm.desc(e.createdAt)]))
+          .get();
+
+  Future<List<EntryRow>> trash() =>
+      (_db.select(_db.entries)
+            ..where((e) => e.deletedAt.isNotNull())
+            ..orderBy([(e) => OrderingTerm.desc(e.deletedAt)]))
+          .get();
+
+  Future<List<MediaItemRow>> media(String entryId) => (_db.select(
+    _db.mediaItems,
+  )..where((m) => m.entryId.equals(entryId))).get();
+
+  Future<List<String>> tags(String entryId) {
+    final q =
+        _db.select(_db.tags).join([
+            innerJoin(
+              _db.entryTags,
+              _db.entryTags.tagId.equalsExp(_db.tags.id),
+            ),
+          ])
+          ..where(_db.entryTags.entryId.equals(entryId))
+          ..orderBy([OrderingTerm.asc(_db.tags.name)]);
+    return q.map((r) => r.readTable(_db.tags).name).get();
+  }
+}
+
+/// Fields the editor sets on an entry.
+class EntryDraft {
+  const EntryDraft({
+    required this.mode,
+    required this.mood,
+    required this.localDate,
+    this.body = '',
+    this.layoutId,
+    this.frameId,
+    this.colour,
+    this.stickerJson,
+    this.tags = const [],
+  });
+
+  final String mode;
+  final int mood;
+  final String localDate;
+  final String body;
+  final String? layoutId;
+  final String? frameId;
+  final String? colour;
+  final String? stickerJson;
+  final List<String> tags;
+}
+
+/// REPO-ENTRY-W: writes the entry aggregate. Every write is one transaction.
+class EntryWriter {
+  EntryWriter(this._db, {DateTime Function()? clock, String Function()? newId})
+    : _clock = clock ?? DateTime.now,
+      _newId = newId ?? const Uuid().v7;
+
+  final AppDatabase _db;
+  final DateTime Function() _clock;
+  final String Function() _newId;
+
+  Future<String> create(EntryDraft d) => _db.transaction(() async {
+    final now = _clock();
+    final id = _newId();
+    await _db
+        .into(_db.entries)
+        .insert(
+          EntriesCompanion.insert(
+            id: id,
+            createdAt: now,
+            updatedAt: now,
+            localDate: d.localDate,
+            mode: d.mode,
+            mood: d.mood,
+            body: Value(d.body),
+            layoutId: Value(d.layoutId),
+            frameId: Value(d.frameId),
+            colour: Value(d.colour),
+            stickerJson: Value(d.stickerJson),
+          ),
+        );
+    await _setTags(id, d.tags);
+    return id;
+  });
+
+  Future<void> update(String id, EntryDraft d) => _db.transaction(() async {
+    await (_db.update(_db.entries)..where((e) => e.id.equals(id))).write(
+      EntriesCompanion(
+        localDate: Value(d.localDate),
+        mode: Value(d.mode),
+        mood: Value(d.mood),
+        body: Value(d.body),
+        layoutId: Value(d.layoutId),
+        frameId: Value(d.frameId),
+        colour: Value(d.colour),
+        stickerJson: Value(d.stickerJson),
+        updatedAt: Value(_clock()),
+      ),
+    );
+    await _setTags(id, d.tags);
+  });
+
+  /// Moves an entry to Trash.
+  Future<void> moveToTrash(String id) =>
+      (_db.update(_db.entries)..where((e) => e.id.equals(id))).write(
+        EntriesCompanion(deletedAt: Value(_clock())),
+      );
+
+  Future<void> restore(String id) =>
+      (_db.update(_db.entries)..where((e) => e.id.equals(id))).write(
+        const EntriesCompanion(deletedAt: Value(null)),
+      );
+
+  /// BAT-02: deletes entries in Trash for more than [age]. Returns the media file names
+  /// to delete from the file store. Idempotent.
+  Future<List<String>> purgeTrash({Duration age = const Duration(days: 30)}) =>
+      _db.transaction(() async {
+        final cutoff = _clock().subtract(age);
+        final old = await (_db.select(
+          _db.entries,
+        )..where((e) => e.deletedAt.isSmallerThanValue(cutoff))).get();
+        if (old.isEmpty) return const <String>[];
+        final ids = old.map((e) => e.id).toList();
+        final files = await (_db.select(
+          _db.mediaItems,
+        )..where((m) => m.entryId.isIn(ids))).map((m) => m.fileName).get();
+        await (_db.delete(_db.entries)..where((e) => e.id.isIn(ids))).go();
+        return files;
+      });
+
+  Future<void> _setTags(String entryId, List<String> names) async {
+    await (_db.delete(
+      _db.entryTags,
+    )..where((t) => t.entryId.equals(entryId))).go();
+    for (final raw in names.toSet()) {
+      final name = raw.trim().toLowerCase();
+      if (name.isEmpty) continue;
+      await _db
+          .into(_db.tags)
+          .insert(
+            TagsCompanion.insert(name: name),
+            mode: InsertMode.insertOrIgnore,
+          );
+      final tag = await (_db.select(
+        _db.tags,
+      )..where((t) => t.name.equals(name))).getSingle();
+      await _db
+          .into(_db.entryTags)
+          .insert(
+            EntryTagsCompanion.insert(entryId: entryId, tagId: tag.id),
+            mode: InsertMode.insertOrIgnore,
+          );
+    }
+  }
+}
