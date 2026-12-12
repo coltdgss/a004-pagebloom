@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'brand.dart';
+import 'glyphs.dart';
 
 /// Light and dark themes (M3 + brand pack). Dark mode follows the system.
 abstract final class AppTheme {
@@ -20,6 +21,11 @@ abstract final class AppTheme {
         );
     final shape = RoundedRectangleBorder(borderRadius: Brand.signature(12));
     return ThemeData(
+      // Back/close buttons draw GSS Glyphs; no icon font ships (UI-1.1).
+      actionIconTheme: ActionIconThemeData(
+        backButtonIconBuilder: (_) => const GlyphIcon(GssGlyph.back),
+        closeButtonIconBuilder: (_) => const GlyphIcon(GssGlyph.close),
+      ),
       useMaterial3: true,
       colorScheme: scheme,
       fontFamily: Brand.fontFamily,

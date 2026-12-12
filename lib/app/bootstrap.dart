@@ -15,6 +15,7 @@ import '../data/media/media_store.dart';
 import '../data/repos/entry_repository.dart';
 import '../data/repos/profile_repository.dart';
 import '../data/repos/settings_repository.dart';
+import '../features/editor/draft_store.dart';
 import '../features/profile/profile_service.dart';
 
 /// TBL-07-backed store for the shared core's privacy state.
@@ -44,6 +45,8 @@ class AppServices {
   final ProfileService profile;
   late final EntryReader entries = EntryReader(db);
   late final SettingsRepository settings = SettingsRepository(db);
+  late final EntryWriter writer = EntryWriter(db);
+  late final DraftStore drafts = DraftStore(settings);
 
   static Future<AppServices> open() async {
     final support = await getApplicationSupportDirectory(); // app-private

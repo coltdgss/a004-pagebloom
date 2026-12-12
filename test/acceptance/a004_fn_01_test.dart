@@ -2,9 +2,14 @@
 // A004-FN-01: Ghi mục: chữ, tâm trạng 5 mức, #tag
 import 'dart:io';
 
+import 'package:flutter/widgets.dart' show Transform;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pagebloom/features/editor/editor_screen.dart';
+import 'package:pagebloom/features/today/today_screen.dart';
 import 'package:pagebloom/data/db/encrypted_executor.dart';
 import 'package:pagebloom/data/repos/entry_repository.dart';
+
+import '../app/editor/editor_fakes.dart';
 
 void main() {
   group('A004-FN-01 Ghi mục: chữ, tâm trạng 5 mức, #tag', () {
@@ -12,13 +17,60 @@ void main() {
       // Given: On Today, device in airplane mode
       // When:  Tap +, pick a mood, type one line, tap Save
       // Then:  The entry appears at the top of Today within ≤ 1 s, the day streak goes +1, and event gss_core_action is logged
-      fail('Not implemented: A004-AC-FN01-01');
+      // Implemented in A004-T-009. Offline by design: no network code path exists.
+      final h = EditorHarness();
+      addTearDown(h.db.close);
+      await h.allowAnalytics();
+      await h.addPage(daysAgo: 1); // yesterday → streak 1 before today's page
+      await h.pumpTodayWithEditor(tester);
+      expect(find.text('1-day streak'), findsOneWidget);
+      await tester.tap(find.byKey(TodayScreen.newPageKey));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(EditorScreen.moodKey(4)));
+      await tester.enterText(
+        find.byKey(EditorScreen.textKey),
+        'Walked by the river',
+      );
+      final started = DateTime.now();
+      await tester.tap(find.byKey(EditorScreen.saveKey));
+      await tester.pumpAndSettle();
+      expect(DateTime.now().difference(started).inMilliseconds, lessThan(1000));
+      expect(find.byType(EditorScreen), findsNothing);
+      final rows = await h.reader.byLocalDate('2026-12-12');
+      expect(rows, hasLength(1));
+      expect(find.byKey(TodayScreen.cardKey(rows.single.id)), findsOneWidget);
+      expect(find.text('Walked by the river'), findsOneWidget);
+      expect(find.text('2-day streak'), findsOneWidget);
+      expect(h.port.events, contains('gss_core_action'));
+      await h.finish(tester);
     });
     testWidgets('A004-AC-FN01-02', (tester) async {
       // Given: Composing, no mood picked
       // When:  Tap Save
       // Then:  Nothing is saved, the mood row shakes lightly and MSG-V-01 "Pick a mood to save." is shown
-      fail('Not implemented: A004-AC-FN01-02');
+      // Implemented in A004-T-009.
+      final h = EditorHarness();
+      addTearDown(h.db.close);
+      await h.pumpEditor(tester, h.editor());
+      await tester.enterText(find.byKey(EditorScreen.textKey), 'No mood yet');
+      await tester.tap(find.byKey(EditorScreen.saveKey));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 120));
+      // The mood row is mid-shake.
+      final shaken = tester.widget<Transform>(
+        find
+            .ancestor(
+              of: find.byKey(EditorScreen.moodRowKey),
+              matching: find.byType(Transform),
+            )
+            .first,
+      );
+      expect(shaken.transform.getTranslation().x, isNot(0));
+      expect(find.text('Pick a mood to save.'), findsOneWidget);
+      await tester.pumpAndSettle();
+      expect(find.byType(EditorScreen), findsOneWidget);
+      expect(await h.reader.byLocalDate('2026-12-12'), isEmpty);
+      await h.finish(tester);
     });
     testWidgets('A004-AC-FN01-03', (tester) async {
       // Given: An entry is saved
