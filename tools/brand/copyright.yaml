@@ -13,7 +13,7 @@ lines:
   draft_overlay: "DRAFT · {holder}{separator}{brand_suffix}"
 draft_overlay:
   opacity: [0.08, 0.12]           # diagonal tile, never hides content needed for review
-  use: 0.08                       # A004: Owner 2026-12-12 15:36 asked for a fainter mark; lowest allowed value
+  use: 0.03                       # A004: Owner 2026-12-12 15:37 "barely visible, must look closely" (below the 8-12% skill range by Owner decision)
   angle_deg: -30
   marker: "gss-watermark"         # class or data attribute that check_copyright.py looks for in HTML mockups
 exempt:                           # globs (relative to each scanned path) skipped by CPR-01: owner-supplied originals

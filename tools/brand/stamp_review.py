@@ -3,7 +3,7 @@
 
 Usage: python3 tools/brand/stamp_review.py <out_dir> <image.png> [<image.png> ...]
 
-Adds a diagonal tiled overlay "DRAFT · G-SS CO.,LTD | Labs" at the opacity in copyright.yaml (A004: 8%)
+Adds a diagonal tiled overlay "DRAFT · G-SS CO.,LTD | Labs" at the opacity in copyright.yaml (A004: 3%)
 (-30 degrees), the design line "© <year> G-SS CO.,LTD | Labs" in the bottom-right
 corner, and a PNG Copyright text chunk. Holder text comes from
 tools/brand/copyright.yaml. Originals (test goldens) are never touched: only
