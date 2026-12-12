@@ -12,6 +12,7 @@ import '../data/db/app_database.dart';
 import '../data/db/data_key.dart';
 import '../data/db/encrypted_executor.dart';
 import '../data/media/media_store.dart';
+import '../data/repos/entry_repository.dart';
 import '../data/repos/profile_repository.dart';
 import '../data/repos/settings_repository.dart';
 import '../features/profile/profile_service.dart';
@@ -41,6 +42,8 @@ class AppServices {
   final GssAnalytics analytics;
   final PrivacyService privacy;
   final ProfileService profile;
+  late final EntryReader entries = EntryReader(db);
+  late final SettingsRepository settings = SettingsRepository(db);
 
   static Future<AppServices> open() async {
     final support = await getApplicationSupportDirectory(); // app-private
