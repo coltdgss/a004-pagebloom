@@ -4,6 +4,7 @@ import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../export/export_service.dart';
 import '../../core/gss/analytics.dart';
 import '../../core/gss/consent.dart';
 import '../../core/gss/privacy_service.dart';
@@ -103,6 +104,7 @@ class SettingsScreen extends StatefulWidget {
   static const reminderKey = ValueKey('settings.reminder');
   static const insightsKey = ValueKey('settings.insights');
   static const backupKey = ValueKey('settings.backup');
+  static const imageDetailsKey = ValueKey('settings.imageDetails');
 
   /// Same TBL-07 key the backup screen writes (ITEM-SCR13-04).
   static const lastBackupKey = 'backup.last_export';
@@ -117,6 +119,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Uint8List? _photo;
   bool _lockOn = false;
   bool? _moodSymbols;
+  bool _imageDetails = true;
   TimeOfDay? _reminder;
   bool _insightsOn = true;
   String? _lastBackup;
@@ -136,6 +139,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final reminder = await widget.reminder?.time();
     final insightsOn = await widget.insights?.enabled() ?? true;
     final lastBackup = await widget.settings.read(SettingsScreen.lastBackupKey);
+    final imageDetails = await ExportSettings(widget.settings).metadata();
     if (!mounted) return;
     setState(() {
       _profile = p;
@@ -145,6 +149,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       _reminder = reminder;
       _insightsOn = insightsOn;
       _lastBackup = lastBackup;
+      _imageDetails = imageDetails;
     });
   }
 
@@ -439,6 +444,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   await widget.insights!.setEnabled(on);
                 },
               ),
+            // ITEM-SCR13-12 (RULE-12, AC FN07-05): on by default.
+            GssSwitchRow(
+              key: SettingsScreen.imageDetailsKey,
+              title: l10n.settingsImageDetails,
+              subtitle: l10n.settingsImageDetailsSub,
+              value: _imageDetails,
+              onChanged: (on) async {
+                setState(() => _imageDetails = on);
+                await ExportSettings(widget.settings).setMetadata(on);
+              },
+            ),
           ],
         ),
         GssSettingsGroup(

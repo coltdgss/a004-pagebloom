@@ -6,6 +6,8 @@ import '../features/backup/backup_ports.dart';
 import '../features/backup/backup_screen.dart';
 import '../features/calendar/calendar_screen.dart';
 import '../features/editor/editor_screen.dart';
+import '../features/export/export_service.dart';
+import '../features/page/page_view_screen.dart';
 import '../features/history/history_screen.dart';
 import '../features/insights/feature_use.dart';
 import '../features/insights/insight_view.dart';
@@ -86,6 +88,45 @@ class PagebloomHome extends StatelessWidget {
     await services.review.afterSave(id);
   }
 
+  /// SCR-09 Page view from Today, History, Calendar or an insight card.
+  Future<void> _openPage(BuildContext context, String id) =>
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (c) => PageViewScreen(
+            entryId: id,
+            reader: services.entries,
+            writer: services.writer,
+            settings: services.settings,
+            analytics: services.analytics,
+            media: services.media,
+            exporter: ExportService(version: version.split(' ').first),
+            share: SystemShare(),
+            // AD-03 interstitial after a share arrives with T-024.
+            onEdit: (id) => _editPage(c, id),
+          ),
+        ),
+      );
+
+  /// EVT-SCR09-03 → SCR-06 on the saved page.
+  Future<void> _editPage(BuildContext context, String id) async {
+    await Navigator.of(context).push<String>(
+      MaterialPageRoute(
+        builder: (_) => EditorScreen(
+          mode: 'personal', // replaced by the page's own mode on load
+          entryId: id,
+          reader: services.entries,
+          writer: services.writer,
+          drafts: services.drafts,
+          analytics: services.analytics,
+          voice: services.voice,
+          onSaveError: services.review.saveFailed,
+          stickers: services.stickers,
+        ),
+      ),
+    );
+    await services.homeWidget.sync();
+  }
+
   /// EVT-SCR10-03 → SCR-11; the List segment comes back.
   Future<void> _openCalendar(BuildContext context) async {
     final p = await services.profile.load();
@@ -98,7 +139,7 @@ class PagebloomHome extends StatelessWidget {
           settings: services.settings,
           analytics: services.analytics,
           mode: mode,
-          onOpenEntry: (_) {}, // SCR-09 page view arrives in T-014.
+          onOpenEntry: (id) => _openPage(c, id),
           onWriteForDay: (day) => _newPage(c, mode, day: day),
           onList: () => Navigator.of(c).pop(),
         ),
@@ -110,7 +151,7 @@ class PagebloomHome extends StatelessWidget {
   InsightActions _insightActions(BuildContext context) => InsightActions(
     moveReminder: (m) =>
         services.reminder.enable(TimeOfDay(hour: m ~/ 60, minute: m % 60)),
-    openPage: (_) {}, // SCR-09 page view arrives in T-014.
+    openPage: (id) => _openPage(context, id),
     pickTime: () async {
       final now = await services.reminder.time();
       if (!context.mounted) return;
@@ -166,8 +207,7 @@ class PagebloomHome extends StatelessWidget {
               settings: services.settings,
               analytics: services.analytics,
               onNewPage: (mode) => _newPage(context, mode),
-              // SCR-09 page view arrives in T-014.
-              onOpenEntry: (_) {},
+              onOpenEntry: (id) => _openPage(context, id),
               onOpenProfile: (p) => _openProfile(context, p),
               insight: TodayInsight(
                 service: services.insights,
@@ -180,7 +220,7 @@ class PagebloomHome extends StatelessWidget {
               entries: services.entries,
               settings: services.settings,
               analytics: services.analytics,
-              onOpenEntry: (_) {}, // SCR-09 page view arrives in T-014.
+              onOpenEntry: (id) => _openPage(context, id),
               onNewPage: () async {
                 final p = await services.profile.load();
                 if (context.mounted) {

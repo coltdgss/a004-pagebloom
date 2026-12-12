@@ -23,6 +23,9 @@ enum GssGlyph {
   sticker,
   lock,
   layout,
+  share,
+  trash,
+  edit,
 }
 
 class GlyphIcon extends StatelessWidget {
@@ -184,6 +187,37 @@ class _GlyphPainter extends CustomPainter {
         canvas.drawRRect(page, stroke);
         canvas.drawLine(const Offset(4, 9.5), const Offset(20, 9.5), stroke);
         canvas.drawLine(const Offset(12, 9.5), const Offset(12, 20), stroke);
+      case GssGlyph.share: // arrow up out of an open tray
+        final tray = Path()
+          ..moveTo(6, 11)
+          ..lineTo(5, 11)
+          ..lineTo(5, 20)
+          ..lineTo(19, 20)
+          ..lineTo(19, 11)
+          ..lineTo(18, 11);
+        canvas.drawPath(tray, stroke);
+        canvas.drawLine(const Offset(12, 4), const Offset(12, 15), stroke);
+        canvas.drawLine(const Offset(8, 8), const Offset(12, 4), stroke);
+        canvas.drawLine(const Offset(16, 8), const Offset(12, 4), stroke);
+      case GssGlyph.trash: // bin with lid and two lines
+        final bin = sig(const Rect.fromLTWH(6, 7, 12, 14), 3);
+        if (filled) canvas.drawRRect(bin, fill);
+        canvas.drawRRect(bin, stroke);
+        canvas.drawLine(const Offset(4, 7), const Offset(20, 7), stroke);
+        canvas.drawLine(const Offset(10, 4), const Offset(14, 4), stroke);
+        canvas.drawLine(const Offset(10, 11), const Offset(10, 17), stroke);
+        canvas.drawLine(const Offset(14, 11), const Offset(14, 17), stroke);
+      case GssGlyph.edit: // pencil on a line
+        final pen = Path()
+          ..moveTo(5, 19)
+          ..lineTo(6, 15)
+          ..lineTo(16, 5)
+          ..lineTo(19, 8)
+          ..lineTo(9, 18)
+          ..close();
+        if (filled) canvas.drawPath(pen, fill);
+        canvas.drawPath(pen, stroke);
+        canvas.drawLine(const Offset(14, 7), const Offset(17, 10), stroke);
       case GssGlyph.lock: // padlock with the signature corner
         final body = sig(const Rect.fromLTWH(5, 10, 14, 11), 3);
         if (filled) canvas.drawRRect(body, fill);

@@ -1,0 +1,314 @@
+// © 2026 G-SS CO.,LTD
+// A004-T-014 SCR-09 ITEM-02/06: the read-only page, shared by Page view and export.
+import 'dart:typed_data';
+
+import 'package:material_ui/material_ui.dart';
+
+import '../../data/db/app_database.dart';
+import '../../data/media/media_store.dart';
+import '../../data/page_blocks.dart';
+import '../../data/repos/entry_repository.dart';
+import '../../l10n/gen/app_localizations.dart';
+import '../../theme/brand.dart';
+import '../../theme/glyphs.dart';
+import '../insights/mood.dart';
+import '../stickers/sticker_picker.dart';
+import '../templates/frames.dart';
+import '../templates/template_catalog.dart';
+
+/// Everything one page needs to draw, read once from TBL-01/02.
+class PageData {
+  const PageData({
+    required this.entry,
+    required this.blocks,
+    this.voiceMs = const {},
+    this.photos = const {},
+    this.stickers = const [],
+  });
+
+  final EntryRow entry;
+  final List<PageBlock> blocks;
+
+  /// media_item id → voice length.
+  final Map<String, int> voiceMs;
+
+  /// media_item id → decrypted photo or scan (memory only, never written out).
+  final Map<String, Uint8List> photos;
+  final List<StickerPlacement> stickers;
+
+  /// Null when the page is gone or in Trash.
+  static Future<PageData?> load(
+    EntryReader reader,
+    String id, {
+    MediaStore? media,
+  }) async {
+    final e = await reader.byId(id);
+    if (e == null || e.deletedAt != null) return null;
+    final rows = await reader.media(id);
+    final photos = <String, Uint8List>{};
+    if (media != null) {
+      for (final m in rows.where((m) => m.kind != 'voice')) {
+        try {
+          photos[m.id] = await media.read(m.fileName);
+        } on Object {
+          // A missing or damaged photo is left out of the page.
+        }
+      }
+    }
+    return PageData(
+      entry: e,
+      blocks: PageBlocks.load(
+        blocksJson: e.blocksJson,
+        body: e.body,
+        media: [for (final m in rows) (id: m.id, kind: m.kind)],
+      ),
+      voiceMs: {
+        for (final m in rows)
+          if (m.kind == 'voice') m.id: m.durationMs ?? 0,
+      },
+      photos: photos,
+      stickers: StickerPlacement.decode(e.stickerJson),
+    );
+  }
+}
+
+/// "0:32" for a voice note.
+String voiceLength(int ms) {
+  final s = (ms / 1000).round();
+  return '${s ~/ 60}:${(s % 60).toString().padLeft(2, '0')}';
+}
+
+/// The page as saved: frame and colour (Personal), mood chip and date, blocks
+/// and stickers. Voice notes show as "voice 0:32" (AC FN07-02).
+class PageRender extends StatelessWidget {
+  const PageRender({super.key, required this.data});
+  final PageData data;
+
+  static const voiceKey = ValueKey('page.voice');
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final e = data.entry;
+    final personal = e.mode != 'work';
+    final frame = personal ? frameById(e.frameId) : null;
+    final colour = personal ? colourById(e.colour) : null;
+    final light = theme.brightness == Brightness.light;
+    final paper = colour?.color ?? frame?.base ?? theme.colorScheme.surface;
+    final ink =
+        colour?.onColor ??
+        frame?.onColor ??
+        (light ? Brand.navy : theme.colorScheme.onSurface);
+    final text = theme.textTheme.apply(bodyColor: ink, displayColor: ink);
+    final ml = MaterialLocalizations.of(context);
+    final when = e.createdAt.toLocal();
+    final date = [
+      ml.formatFullDate(when),
+      ml.formatTimeOfDay(TimeOfDay.fromDateTime(when)),
+    ].join(' · ');
+    final mood = Brand.mood(e.mood);
+
+    Widget body(double w) {
+      // A framed page is at least 3:4 so the art keeps its proportions, and
+      // the text sits inside the frame's content area.
+      final h0 = w * 4 / 3;
+      final i = frame?.contentInsets;
+      return Padding(
+        padding: i == null
+            ? const EdgeInsets.fromLTRB(20, 20, 20, 24)
+            : EdgeInsets.fromLTRB(
+                w * i.left,
+                h0 * i.top,
+                w * i.right,
+                h0 * i.bottom,
+              ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // ITEM-SCR09-06: same chip as Today, colour + word (RULE-01).
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              decoration: BoxDecoration(
+                color: Color.alphaBlend(mood.withValues(alpha: .28), paper),
+                border: Border.all(color: mood),
+                borderRadius: BorderRadius.circular(999),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    width: 10,
+                    height: 10,
+                    decoration: BoxDecoration(
+                      color: mood,
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                  const SizedBox(width: 6),
+                  Text(
+                    moodWord(l10n, e.mode, e.mood),
+                    style: text.labelLarge?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(date, style: text.titleMedium),
+            const SizedBox(height: 16),
+            for (final b in data.blocks) ..._block(context, l10n, text, ink, b),
+          ],
+        ),
+      );
+    }
+
+    return ClipRRect(
+      borderRadius: Brand.signature(20),
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: frame != null
+                ? CustomPaint(painter: FramePainter(frame, base: colour?.color))
+                : ColoredBox(color: paper),
+          ),
+          LayoutBuilder(
+            builder: (context, c) => ConstrainedBox(
+              constraints: BoxConstraints(
+                minWidth: c.maxWidth,
+                minHeight: frame == null ? 0 : c.maxWidth * 4 / 3,
+              ),
+              child: DefaultTextStyle.merge(
+                style: TextStyle(color: ink),
+                child: IconTheme.merge(
+                  data: IconThemeData(color: ink),
+                  child: body(c.maxWidth),
+                ),
+              ),
+            ),
+          ),
+          if (data.stickers.isNotEmpty)
+            Positioned.fill(
+              child: LayoutBuilder(
+                builder: (context, c) => Stack(
+                  children: [
+                    for (final s in data.stickers)
+                      Positioned(
+                        left: s.x * c.maxWidth - 48 * s.scale,
+                        top: s.y * c.maxHeight - 48 * s.scale,
+                        width: 96 * s.scale,
+                        height: 96 * s.scale,
+                        child: Transform.rotate(
+                          angle: s.rotation,
+                          child: stickerArt(s.stickerId),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Iterable<Widget> _block(
+    BuildContext context,
+    AppLocalizations l10n,
+    TextTheme text,
+    Color ink,
+    PageBlock b,
+  ) sync* {
+    const gap = SizedBox(height: 12);
+    switch (b.kind) {
+      case BlockKind.text:
+        if (b.text.trim().isEmpty) return;
+        yield Text(b.text, style: text.bodyLarge);
+        yield gap;
+      case BlockKind.heading:
+        if (b.text.trim().isEmpty) return;
+        yield Text(
+          b.text,
+          style: text.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+        );
+        yield const SizedBox(height: 4);
+      case BlockKind.quote:
+        if (b.text.trim().isEmpty) return;
+        yield Container(
+          padding: const EdgeInsets.only(left: 12),
+          decoration: BoxDecoration(
+            border: Border(left: BorderSide(color: ink, width: 3)),
+          ),
+          child: Text(
+            b.text,
+            style: text.bodyLarge?.copyWith(fontStyle: FontStyle.italic),
+          ),
+        );
+        yield gap;
+      case BlockKind.checklist:
+        final items = b.items.where((i) => i.text.trim().isNotEmpty);
+        if (items.isEmpty) return;
+        for (final i in items) {
+          yield Padding(
+            padding: const EdgeInsets.only(bottom: 6),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  width: 18,
+                  height: 18,
+                  margin: const EdgeInsets.only(top: 3, right: 10),
+                  decoration: BoxDecoration(
+                    color: i.done ? Brand.mint : null,
+                    border: Border.all(color: ink, width: 1.5),
+                    borderRadius: BorderRadius.circular(5),
+                  ),
+                ),
+                Expanded(
+                  child: Text(
+                    i.text,
+                    style: text.bodyLarge?.copyWith(
+                      decoration: i.done ? TextDecoration.lineThrough : null,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          );
+        }
+        yield const SizedBox(height: 6);
+      case BlockKind.divider:
+        yield Divider(color: ink.withValues(alpha: .4), height: 24);
+      case BlockKind.voice:
+        final ms = data.voiceMs[b.mediaId] ?? 0;
+        yield Container(
+          key: voiceKey,
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          decoration: BoxDecoration(
+            border: Border.all(color: ink.withValues(alpha: .5)),
+            borderRadius: BorderRadius.circular(999),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const GlyphIcon(GssGlyph.mic, size: 18),
+              const SizedBox(width: 6),
+              Text(l10n.pageVoiceNote(voiceLength(ms)), style: text.labelLarge),
+            ],
+          ),
+        );
+        yield gap;
+      case BlockKind.photo:
+        final bytes = data.photos[b.mediaId];
+        if (bytes == null) return;
+        yield ClipRRect(
+          borderRadius: Brand.signature(12),
+          child: Image.memory(bytes, fit: BoxFit.cover),
+        );
+        yield gap;
+      case BlockKind.mood:
+        return; // the mood chip at the top already shows it
+    }
+  }
+}

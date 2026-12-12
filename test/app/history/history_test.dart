@@ -26,24 +26,25 @@ void main() {
     addTearDown(tester.platformDispatcher.clearAllTestValues);
   }
 
-  testWidgets('empty: No pages yet + Write your first page, no search, no ads', (
-    tester,
-  ) async {
-    phone(tester);
-    final h = HistoryHarness();
-    addTearDown(h.db.close);
-    await h.pumpHistory(tester, withAds: true);
-    expect(find.text('No pages yet'), findsOneWidget);
-    expect(find.byKey(HistoryScreen.searchKey), findsNothing);
-    expect(h.ads, isEmpty);
-    await expectLater(
-      find.byType(HistoryScreen),
-      matchesGoldenFile('../../../docs/screens/T-015/scr10_empty_light.png'),
-    );
-    await tester.tap(find.byKey(HistoryScreen.firstPageKey));
-    expect(h.firstPageTaps, 1);
-    await h.finish(tester);
-  });
+  testWidgets(
+    'empty: No pages yet + Write your first page, no search, no ads',
+    (tester) async {
+      phone(tester);
+      final h = HistoryHarness();
+      addTearDown(h.db.close);
+      await h.pumpHistory(tester, withAds: true);
+      expect(find.text('No pages yet'), findsOneWidget);
+      expect(find.byKey(HistoryScreen.searchKey), findsNothing);
+      expect(h.ads, isEmpty);
+      await expectLater(
+        find.byType(HistoryScreen),
+        matchesGoldenFile('../../../docs/screens/T-015/scr10_empty_light.png'),
+      );
+      await tester.tap(find.byKey(HistoryScreen.firstPageKey));
+      expect(h.firstPageTaps, 1);
+      await h.finish(tester);
+    },
+  );
 
   testWidgets('list: day headers newest first, top tags, open a card', (
     tester,

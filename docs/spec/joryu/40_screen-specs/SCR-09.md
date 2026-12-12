@@ -16,7 +16,7 @@
 
 | Action | Destination |
 |---|---|
-| Share | system share sheet |
+| Share | share preview (CR-014) → Confirm → system share sheet |
 | Edit | SCR-06 |
 | Delete | Trash + back |
 | Back | origin |
@@ -33,7 +33,10 @@ Top: back · Content: page render · Bottom bar: Share, Edit, Delete. Interstiti
 | ITEM-SCR09-03 | Share button | button | — | "Share" with share glyph | — | — | → EVT-SCR09-01 |
 | ITEM-SCR09-04 | Edit button | button | — | "Edit" | — | — | → SCR-06 |
 | ITEM-SCR09-05 | Delete button | icon button | — | trash glyph, label "Move to Trash" for TalkBack | — | — | → EVT-SCR09-02 |
-| ITEM-SCR09-07 | Small app mark switch | switch row 48 dp | — | "Add small app mark" | off; remembers last choice (TBL-07 export.app_mark) | TBL-07 | yes |
+| ITEM-SCR09-07 | Small app mark switch | switch row 48 dp, in the share preview (CR-014) | — | "Add small app mark" | off; remembers last choice (TBL-07 export.app_mark) | TBL-07 | yes |
+| ITEM-SCR09-08 | Share preview crop frame | draggable frame, 48 dp corner handle in Free | — | dims what is left out | whole page | — | yes |
+| ITEM-SCR09-09 | Crop shape chips | 4 chips 48 dp | — | "Whole page", "Square", "Story" (9:16), "Free" | Whole page | — | yes |
+| ITEM-SCR09-10 | Confirm button | filled button 52 dp | — | "Confirm"; progress while building | — | — | → share sheet |
 
 ## 3a. Element rationale (§0.0)
 | Element | Parent | W1 Purpose | W3 User | W6 Moment | W8 Why this form | W10 Without it | H5 Measure |
@@ -73,6 +76,8 @@ None.
 | page.moveToTrash | Move to Trash | 20 | plain |
 | dialog.cancel | Cancel | 10 | plain |
 | page.appMark | Add small app mark | 24 | plain |
+| page.voiceNote | voice {duration} | 14 | plain |
+| share.title / share.whole / share.square / share.story / share.free / share.hint / share.confirm / share.resize | Share page / Whole page / Square / Story / Free / Drag the frame to choose what to share. / Confirm / Resize the frame | 12–48 | plain |
 
 ## 8. What-ifs
 Double tap Share → one export · Share sheet dismissed without a target → no interstitial · Very long page → one tall image up to 1080×4000 px, longer pages split (Q-P4-03)
@@ -112,3 +117,4 @@ None
 | 0.1 | 2026-12-11 | First draft, wave W0 |
 | 0.2 | 2026-12-11 | Review fixes (RV-010) |
 | 0.3 | 2026-12-12 | CR-012: small app mark switch, RULE-12 metadata, AC FN07-04/05 |
+| 0.4 | 2026-12-12 | CR-014: share preview with crop frame, shape chips, Confirm; image built in memory (T-014) |
