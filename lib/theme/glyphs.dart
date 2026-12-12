@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 /// GSS Glyphs used by Pagebloom so far (UI-1.1: own icon set on a 24 grid, 1.75 stroke,
 /// signature corner). Drawn in code, so no third-party icon font ships.
-enum GssGlyph { today, history, stats, settings }
+enum GssGlyph { today, history, stats, settings, add, pointDownRight }
 
 class GlyphIcon extends StatelessWidget {
   const GlyphIcon(this.glyph, {super.key, this.size = 24, this.filled = false});
@@ -93,6 +93,13 @@ class _GlyphPainter extends CustomPainter {
           );
           canvas.drawRRect(knob, stroke);
         }
+      case GssGlyph.add: // plus with round caps
+        canvas.drawLine(const Offset(12, 5), const Offset(12, 19), stroke);
+        canvas.drawLine(const Offset(5, 12), const Offset(19, 12), stroke);
+      case GssGlyph.pointDownRight: // arrow towards the New page button
+        canvas.drawLine(const Offset(6, 6), const Offset(18, 18), stroke);
+        canvas.drawLine(const Offset(18, 10), const Offset(18, 18), stroke);
+        canvas.drawLine(const Offset(10, 18), const Offset(18, 18), stroke);
     }
   }
 

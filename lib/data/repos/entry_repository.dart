@@ -25,6 +25,24 @@ class EntryReader {
             ..orderBy([(e) => OrderingTerm.desc(e.createdAt)]))
           .get();
 
+  /// Distinct local dates (yyyy-MM-dd) that have at least one live entry,
+  /// newest first. Watched so streaks refresh after a save or a delete.
+  Stream<List<String>> watchLiveDates() {
+    final date = _db.entries.localDate;
+    final q = _db.selectOnly(_db.entries, distinct: true)
+      ..addColumns([date])
+      ..where(_db.entries.deletedAt.isNull())
+      ..orderBy([OrderingTerm.desc(date)]);
+    return q.map((r) => r.read(date)!).watch();
+  }
+
+  /// Live entries of one local day, newest first, watched.
+  Stream<List<EntryRow>> watchByLocalDate(String localDate) =>
+      (_db.select(_db.entries)
+            ..where((e) => e.localDate.equals(localDate) & e.deletedAt.isNull())
+            ..orderBy([(e) => OrderingTerm.desc(e.createdAt)]))
+          .watch();
+
   Future<List<EntryRow>> trash() =>
       (_db.select(_db.entries)
             ..where((e) => e.deletedAt.isNotNull())
