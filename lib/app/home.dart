@@ -3,9 +3,12 @@ import 'package:material_ui/material_ui.dart';
 import '../data/repos/profile_repository.dart';
 import '../features/editor/editor_screen.dart';
 import '../features/history/history_screen.dart';
+import '../features/lock/lock_ports.dart';
 import '../features/profile/photo_source.dart';
 import '../features/profile/profile_screen.dart';
+import '../features/settings/settings_screen.dart';
 import '../features/today/today_screen.dart';
+import '../features/trash/trash_screen.dart';
 import 'bootstrap.dart';
 import 'shell/app_shell.dart';
 
@@ -16,11 +19,17 @@ class PagebloomHome extends StatelessWidget {
     required this.services,
     required this.profile,
     required this.photos,
+    required this.version,
+    required this.biometrics,
   });
 
   final AppServices services;
   final Profile profile;
   final PhotoSource photos;
+
+  /// "1.0.0 (100)" for Settings and Legal.
+  final String version;
+  final BiometricPort biometrics;
 
   Future<Profile?> _openProfile(BuildContext context, Profile current) async {
     final saved = await Navigator.of(context).push<bool>(
@@ -76,6 +85,24 @@ class PagebloomHome extends StatelessWidget {
               _newPage(context, p?.mainMode ?? profile.mainMode);
             }
           },
+        ),
+        AppTab.settings: SettingsScreen(
+          profiles: services.profile,
+          lock: services.lock,
+          biometrics: biometrics,
+          privacy: services.privacy,
+          settings: services.settings,
+          entries: services.entries,
+          analytics: services.analytics,
+          version: version,
+          onOpenProfile: (p) => _openProfile(context, p),
+          onOpenTrash: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) =>
+                  TrashScreen(entries: services.entries, trash: services.trash),
+            ),
+          ),
+          // Terms and Privacy policy rows appear once LEG-004 texts are bundled.
         ),
       },
     );

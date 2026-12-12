@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 import 'app/app.dart';
 import 'app/bootstrap.dart';
@@ -14,6 +15,9 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final s = await AppServices.open();
   final photos = SystemPhotoPicker();
+  final biometrics = LocalAuthBiometrics();
+  final info = await PackageInfo.fromPlatform();
+  final version = '${info.version} (${info.buildNumber})';
   // BAT-02 at app start (idempotent); a WorkManager schedule is a CR candidate.
   s.trash.purge();
   runApp(
@@ -21,15 +25,20 @@ Future<void> main() async {
       flavor: currentFlavor(),
       home: LockGate(
         lock: s.lock,
-        biometrics: LocalAuthBiometrics(),
+        biometrics: biometrics,
         child: EntryGate(
           privacy: s.privacy,
           analytics: s.analytics,
           child: ProfileGate(
             service: s.profile,
             photos: photos,
-            builder: (_, p) =>
-                PagebloomHome(services: s, profile: p, photos: photos),
+            builder: (_, p) => PagebloomHome(
+              services: s,
+              profile: p,
+              photos: photos,
+              version: version,
+              biometrics: biometrics,
+            ),
           ),
         ),
       ),

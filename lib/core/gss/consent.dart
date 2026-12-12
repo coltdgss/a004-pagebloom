@@ -26,3 +26,9 @@ class ConsentSnapshot {
   /// A Privacy options entry point must be shown (AC FN19-03).
   final bool privacyOptionsRequired;
 }
+
+/// The Privacy options form could not be shown (offline or consent service error).
+/// The app shows its own "offline" message (SCR-13 state, MSG-E-15).
+class PrivacyOptionsUnavailable implements Exception {
+  const PrivacyOptionsUnavailable();
+}

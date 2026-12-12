@@ -959,5 +959,20 @@
   "@lockBiometric": {
     "description": "SCR-01 Lock ITEM-04 screen-reader label (new copy, CR-009); max 28 chars; tone plain",
     "x-spec-key": "lock.biometric"
+  },
+  "lockNewPin": "Choose a 4-digit PIN",
+  "@lockNewPin": {
+    "description": "SCR-13 Lock setup step 1 (new copy, CR-009); max 28 chars; tone plain",
+    "x-spec-key": "lock.newPin"
+  },
+  "lockConfirmPin": "Enter the same PIN again",
+  "@lockConfirmPin": {
+    "description": "SCR-13 Lock setup step 2 (new copy, CR-009); max 28 chars; tone plain",
+    "x-spec-key": "lock.confirmPin"
+  },
+  "lockPinMismatch": "PINs don't match. Try again.",
+  "@lockPinMismatch": {
+    "description": "SCR-13 Lock setup mismatch (new copy, CR-009); max 32 chars; tone plain",
+    "x-spec-key": "lock.pinMismatch"
   }
 }

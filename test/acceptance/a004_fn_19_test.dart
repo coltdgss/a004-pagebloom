@@ -12,7 +12,10 @@ import 'package:pagebloom/core/gss/analytics.dart';
 import 'package:pagebloom/core/gss/ports.dart';
 import 'package:pagebloom/core/gss/privacy_service.dart';
 
+import 'package:pagebloom/features/settings/settings_screen.dart';
+
 import '../app/gss/fakes.dart';
+import '../app/settings/settings_fakes.dart';
 
 void main() {
   group('A004-FN-19 Mở app lần đầu: tuổi, UMP, chọn chế độ; mục Quyền riêng tư trong Cài đặt', () {
@@ -84,7 +87,20 @@ void main() {
       // Given: Any state
       // When:  Open Settings
       // Then:  A Privacy options item reopens the UMP form
-      fail('Not implemented: A004-AC-FN19-03');
+      // Implemented in A004-T-020 (SCR-13 ITEM-06, EVT-SCR13-03).
+      final h = SettingsHarness(afterOptions: consentNoPersonal);
+      addTearDown(h.db.close);
+      await h.pumpSettings(tester);
+      expect(h.consent.calls, ['gather']); // start-up consent
+      final row = find.byKey(SettingsScreen.privacyOptionsKey);
+      expect(row, findsOneWidget); // reachable in one tap from the Settings tab
+      await tester.tap(row);
+      await tester.pumpAndSettle();
+      expect(h.consent.calls, ['gather', 'options']);
+      // The new choice is applied at once: personalised ads are withdrawn.
+      expect(h.ads.settings!.nonPersonalised, isTrue);
+      expect(h.adsLog.last, 'ads.update');
+      await h.finish(tester);
     });
     testWidgets('A004-AC-FN19-04', (tester) async {
       // Given: No age signal from the store
@@ -118,7 +134,29 @@ void main() {
       // Given: User in the US or device sends GPC
       // When:  Open Privacy options
       // Then:  'Do not sell or share my info' button shown and ads switch to non-personalized
-      fail('Not implemented: A004-AC-FN19-05');
+      // Implemented in A004-T-020. The button is part of the UMP US-states message
+      // inside the Privacy options form (needs that message enabled in AdMob Privacy
+      // & messaging, an Owner account step). Here: the user opts out in that form.
+      final h = SettingsHarness(afterOptions: consentNoPersonal);
+      addTearDown(h.db.close);
+      await h.pumpSettings(tester);
+      expect(h.ads.settings!.nonPersonalised, isFalse); // adult, full consent
+      await tester.tap(find.byKey(SettingsScreen.privacyOptionsKey));
+      await tester.pumpAndSettle();
+      expect(h.ads.settings!.nonPersonalised, isTrue);
+
+      // GPC / explicit opt-out signal: non-personalised even with full consent,
+      // and the choice survives a restart.
+      final g = SettingsHarness();
+      addTearDown(g.db.close);
+      await g.pumpSettings(tester);
+      expect(g.ads.settings!.nonPersonalised, isFalse);
+      await g.privacy.setDoNotSell(true);
+      expect(g.ads.settings!.nonPersonalised, isTrue);
+      expect(g.store.data[PrivacyService.doNotSellKey], 'true');
+      await g.privacy.start();
+      expect(g.privacy.decision.personalisedAds, isFalse);
+      await h.finish(tester);
     });
   });
 }
