@@ -100,6 +100,13 @@ class EntryReader {
       .watch()
       .map((rows) => [for (final r in rows) r.read<String>('name')]);
 
+  /// Pages in Trash, oldest deletion first (SCR-19), watched.
+  Stream<List<EntryRow>> watchTrash() =>
+      (_db.select(_db.entries)
+            ..where((e) => e.deletedAt.isNotNull())
+            ..orderBy([(e) => OrderingTerm.asc(e.deletedAt)]))
+          .watch();
+
   Future<List<EntryRow>> trash() =>
       (_db.select(_db.entries)
             ..where((e) => e.deletedAt.isNotNull())
@@ -217,6 +224,21 @@ class EntryWriter {
       (_db.update(_db.entries)..where((e) => e.id.equals(id))).write(
         const EntriesCompanion(deletedAt: Value(null)),
       );
+
+  /// SCR-19 Delete now: removes one page from Trash for good. Returns its media
+  /// file names to delete from the file store. A page not in Trash is kept.
+  Future<List<String>> deleteNow(String id) => _db.transaction(() async {
+    final row =
+        await (_db.select(_db.entries)
+              ..where((e) => e.id.equals(id) & e.deletedAt.isNotNull()))
+            .getSingleOrNull();
+    if (row == null) return const <String>[];
+    final files = await (_db.select(
+      _db.mediaItems,
+    )..where((m) => m.entryId.equals(id))).map((m) => m.fileName).get();
+    await (_db.delete(_db.entries)..where((e) => e.id.equals(id))).go();
+    return files;
+  });
 
   /// BAT-02: deletes entries in Trash for more than [age]. Returns the media file names
   /// to delete from the file store. Idempotent.

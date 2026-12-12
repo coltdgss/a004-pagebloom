@@ -3,6 +3,7 @@
 import 'dart:io';
 
 import 'package:flutter/widgets.dart' show Transform;
+import 'package:material_ui/material_ui.dart' show TextButton;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pagebloom/features/editor/editor_screen.dart';
 import 'package:pagebloom/features/today/today_screen.dart';
@@ -10,6 +11,9 @@ import 'package:pagebloom/data/db/encrypted_executor.dart';
 import 'package:pagebloom/data/repos/entry_repository.dart';
 
 import '../app/editor/editor_fakes.dart';
+import '../app/trash/trash_fakes.dart';
+
+import 'package:pagebloom/features/trash/trash_screen.dart';
 
 void main() {
   group('A004-FN-01 Ghi mục: chữ, tâm trạng 5 mức, #tag', () {
@@ -121,19 +125,74 @@ void main() {
       // Given: A page is in Trash for more than 30 days
       // When:  Daily purge job runs
       // Then:  Page, its photos and voice files are deleted for good
-      fail('Not implemented: A004-AC-TR-01');
+      // Implemented in A004-T-018 (BAT-02).
+      final h = TrashHarness();
+      addTearDown(h.db.close);
+      final old = await h.pageWithMedia('old');
+      final recent = await h.pageWithMedia('recent');
+      final oldFiles = await h.mediaOf(old);
+      await h.writer.moveToTrash(old);
+      h.now = h.now.add(const Duration(days: 20));
+      await h.writer.moveToTrash(recent);
+      h.now = h.now.add(const Duration(days: 10, hours: 1)); // old: 30 d 1 h
+      expect(await h.trash.purge(), 2);
+      expect(await h.reader.byId(old), isNull);
+      expect(await h.mediaOf(old), isEmpty);
+      for (final f in oldFiles) {
+        expect(h.media.files.containsKey(f), isFalse);
+      }
+      expect(await h.reader.byId(recent), isNotNull); // 10 days only
+      expect(await h.trash.purge(), 0); // idempotent
     });
     testWidgets('A004-AC-TR-02', (tester) async {
       // Given: A page is in Trash
       // When:  User taps Restore
       // Then:  Page returns to History on its original date with all media
-      fail('Not implemented: A004-AC-TR-02');
+      // Implemented in A004-T-018.
+      final h = TrashHarness();
+      addTearDown(h.db.close);
+      final id = await h.pageWithMedia('back again', daysAgo: 4);
+      await h.writer.moveToTrash(id);
+      await h.pumpTrash(tester);
+      await tester.tap(find.byKey(TrashScreen.restoreKey(id)));
+      await tester.pumpAndSettle();
+      expect(find.byKey(TrashScreen.emptyKey), findsOneWidget);
+      final row = (await h.reader.byId(id))!;
+      expect(row.deletedAt, isNull);
+      expect(row.localDate, '2026-12-08');
+      expect(await h.mediaOf(id), hasLength(2));
+      expect(h.media.files, hasLength(2));
+      await h.finish(tester);
     });
     testWidgets('A004-AC-TR-03', (tester) async {
       // Given: A page is in Trash
       // When:  User taps Delete now and confirms MSG-W-05
       // Then:  Page and its photos and voice files are deleted at once; Cancel changes nothing
-      fail('Not implemented: A004-AC-TR-03');
+      // Implemented in A004-T-018.
+      final h = TrashHarness();
+      addTearDown(h.db.close);
+      final id = await h.pageWithMedia('remove me');
+      await h.writer.moveToTrash(id);
+      await h.pumpTrash(tester);
+      await tester.tap(find.byKey(TrashScreen.deleteKey(id)));
+      await tester.pumpAndSettle();
+      expect(
+        find.text("Delete this page for good? This can't be undone."),
+        findsOneWidget,
+      );
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+      expect(await h.reader.byId(id), isNotNull);
+      expect(h.media.files, hasLength(2));
+      await tester.tap(find.byKey(TrashScreen.deleteKey(id)));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(TextButton, 'Delete now').last);
+      await tester.pumpAndSettle();
+      expect(await h.reader.byId(id), isNull);
+      expect(await h.mediaOf(id), isEmpty);
+      expect(h.media.files, isEmpty);
+      expect(find.byKey(TrashScreen.emptyKey), findsOneWidget);
+      await h.finish(tester);
     });
   });
 }

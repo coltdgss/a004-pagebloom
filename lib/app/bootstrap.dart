@@ -17,6 +17,7 @@ import '../data/repos/profile_repository.dart';
 import '../data/repos/settings_repository.dart';
 import '../features/editor/draft_store.dart';
 import '../features/profile/profile_service.dart';
+import '../features/trash/trash_service.dart';
 
 /// TBL-07-backed store for the shared core's privacy state.
 class SettingsPrivacyStore implements PrivacyStore {
@@ -47,6 +48,7 @@ class AppServices {
   late final SettingsRepository settings = SettingsRepository(db);
   late final EntryWriter writer = EntryWriter(db);
   late final DraftStore drafts = DraftStore(settings);
+  late final TrashService trash = TrashService(writer, media);
 
   static Future<AppServices> open() async {
     final support = await getApplicationSupportDirectory(); // app-private
