@@ -1086,5 +1086,65 @@
  "shortcut.voice": "Voice note",
  "@shortcut.voice": {
   "description": "Launcher shortcut label (FN-24); also in android strings.xml (new key, CR-013)"
+ },
+ "block.add": "Add block",
+ "@block.add": {
+  "description": "Editor toolbar tool that opens the block list (ITEM-SCR06-13, CR-016) (new key)"
+ },
+ "block.text": "Text",
+ "@block.text": {
+  "description": "Block kind name (CR-016) (new key)"
+ },
+ "block.quote": "Quote",
+ "@block.quote": {
+  "description": "Block kind name (CR-016) (new key)"
+ },
+ "block.checklist": "Checklist",
+ "@block.checklist": {
+  "description": "Block kind name (CR-016) (new key)"
+ },
+ "block.divider": "Divider",
+ "@block.divider": {
+  "description": "Block kind name; also the screen reader label of a divider (CR-016) (new key)"
+ },
+ "block.photo": "Photo",
+ "@block.photo": {
+  "description": "Block kind name (CR-016) (new key)"
+ },
+ "block.voice": "Voice note",
+ "@block.voice": {
+  "description": "Block kind name (CR-016) (new key)"
+ },
+ "block.mood": "Mood",
+ "@block.mood": {
+  "description": "Block kind name (CR-016) (new key)"
+ },
+ "block.options": "Block options",
+ "@block.options": {
+  "description": "Tooltip of the per-block menu button (ITEM-SCR06-14, CR-016) (new key)"
+ },
+ "block.moveUp": "Move up",
+ "@block.moveUp": {
+  "description": "Block menu action (ITEM-SCR06-14, CR-016) (new key)"
+ },
+ "block.moveDown": "Move down",
+ "@block.moveDown": {
+  "description": "Block menu action (ITEM-SCR06-14, CR-016) (new key)"
+ },
+ "block.remove": "Remove block",
+ "@block.remove": {
+  "description": "Block menu action (ITEM-SCR06-14, CR-016) (new key)"
+ },
+ "block.textHint": "Keep writing…",
+ "@block.textHint": {
+  "description": "Hint in an extra text block (CR-016) (new key)"
+ },
+ "block.quoteHint": "A line worth keeping",
+ "@block.quoteHint": {
+  "description": "Hint in a quote block (CR-016) (new key)"
+ },
+ "block.itemHint": "List item",
+ "@block.itemHint": {
+  "description": "Hint in a checklist row (CR-016) (new key)"
  }
 }

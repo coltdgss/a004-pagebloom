@@ -41,6 +41,9 @@ Top bar: Close, date/time, Save · Mood row · Canvas (layout/frame with text, s
 | ITEM-SCR06-11 | Draft banner | snackbar | — | "Draft restored" + Undo | after process death | autosave | Undo discards draft |
 | ITEM-SCR06-12 | Character counter | text | — | "9,612 / 10,000" from 9,500 chars | hidden | — | no |
 | ITEM-SCR06-10 | Voice chip | chip 48 dp, label "Voice note, 32 seconds, play" | no | play icon + "0:32" | — | TBL-02 voice | remove via long-press |
+| ITEM-SCR06-13 | Add block tool | toolbar button 56 dp + bottom sheet | no | "Add block" -> Text, Quote, Checklist, Divider | always on the toolbar | entry.blocks_json | adds a block at the end (CR-016) |
+| ITEM-SCR06-14 | Block handle and menu | long-press drag + 48 dp menu (Move up, Move down, Remove) | no | chevron right of each block | hidden with one block | blocks_json order | lead text block cannot be removed (CR-016) |
+| ITEM-SCR06-15 | Sticker layer | free layer; drag, pinch, twist (15° snap), long-press removes | no | positions as fractions of page size | empty | entry.sticker_json | picker arrives in T-032 / T-010 (CR-016) |
 
 ## 3a. Element rationale (§0.0)
 | Element | Parent | W1 Purpose | W3 User | W6 Moment | W8 Why this form | W10 Without it | H5 Measure |
@@ -57,6 +60,9 @@ Top bar: Close, date/time, Save · Mood row · Canvas (layout/frame with text, s
 | ITEM-SCR06-11 | FN-01 | Show that unsaved work came back | Users after a crash/kill | Top of canvas, 4 s | Snackbar: informs without blocking | User unsure which version they see | Draft restore count |
 | ITEM-SCR06-12 | FN-01 | Warn before the page limit | Long writers | Under text | Appears late, no clutter for most users | Text silently cut at limit | — |
 | ITEM-SCR06-10 | FN-02 | Play back a voice note on the page | Users with voice notes | In canvas | Compact chip keeps text visible | Voice note not findable | AC FN02-01 |
+| ITEM-SCR06-13 | FN-01 | Build a page from parts | Every writer | Toolbar, first tool | Short list, no icons to learn | Too many blocks | AC FN01-04 |
+| ITEM-SCR06-14 | FN-01 | Free arrangement | All users incl. screen reader | Right edge of each block | Menu is the accessible twin of drag | Accidental drag, removing main text | AC FN01-04 |
+| ITEM-SCR06-15 | FN-01 | Stickers anywhere | Personal mode decorators | Over the page | Same look on every phone | Sticker covers text | T-032 |
 
 ## 4. Events
 | EVT | Trigger | Service | Message | Next |

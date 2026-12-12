@@ -24,15 +24,19 @@ class AppDatabase extends _$AppDatabase {
 
   /// Bump with a step in [migration] and a schema dump (drift_schemas/, NFR-MIG-01).
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (m) => m.createAll(),
-    // v1 is the first schema. Later steps go here as `from1To2` etc. A failed step
-    // throws; BAT-01 keeps the old file untouched and shows MSG-E-09.
+    // A failed step throws; BAT-01 keeps the old file untouched and shows MSG-E-09.
     onUpgrade: (m, from, to) async {
-      throw UnsupportedError('No migration from $from to $to');
+      if (from < 2) {
+        // v2 (CR-016): page blocks. Old pages keep blocks_json null and are read
+        // as one text block plus their media (PageBlocks.fromLegacy), so no row
+        // is rewritten and nothing can be lost.
+        await m.addColumn(entries, entries.blocksJson);
+      }
     },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');

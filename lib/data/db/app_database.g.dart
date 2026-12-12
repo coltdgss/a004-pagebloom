@@ -110,6 +110,17 @@ class $EntriesTable extends Entries with TableInfo<$EntriesTable, EntryRow> {
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _blocksJsonMeta = const VerificationMeta(
+    'blocksJson',
+  );
+  @override
+  late final GeneratedColumn<String> blocksJson = GeneratedColumn<String>(
+    'blocks_json',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _deletedAtMeta = const VerificationMeta(
     'deletedAt',
   );
@@ -144,6 +155,7 @@ class $EntriesTable extends Entries with TableInfo<$EntriesTable, EntryRow> {
     frameId,
     colour,
     stickerJson,
+    blocksJson,
     deletedAt,
     updatedAt,
   ];
@@ -229,6 +241,12 @@ class $EntriesTable extends Entries with TableInfo<$EntriesTable, EntryRow> {
         ),
       );
     }
+    if (data.containsKey('blocks_json')) {
+      context.handle(
+        _blocksJsonMeta,
+        blocksJson.isAcceptableOrUnknown(data['blocks_json']!, _blocksJsonMeta),
+      );
+    }
     if (data.containsKey('deleted_at')) {
       context.handle(
         _deletedAtMeta,
@@ -292,6 +310,10 @@ class $EntriesTable extends Entries with TableInfo<$EntriesTable, EntryRow> {
         DriftSqlType.string,
         data['${effectivePrefix}sticker_json'],
       ),
+      blocksJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}blocks_json'],
+      ),
       deletedAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}deleted_at'],
@@ -320,6 +342,7 @@ class EntryRow extends DataClass implements Insertable<EntryRow> {
   final String? frameId;
   final String? colour;
   final String? stickerJson;
+  final String? blocksJson;
   final DateTime? deletedAt;
   final DateTime updatedAt;
   const EntryRow({
@@ -333,6 +356,7 @@ class EntryRow extends DataClass implements Insertable<EntryRow> {
     this.frameId,
     this.colour,
     this.stickerJson,
+    this.blocksJson,
     this.deletedAt,
     required this.updatedAt,
   });
@@ -356,6 +380,9 @@ class EntryRow extends DataClass implements Insertable<EntryRow> {
     }
     if (!nullToAbsent || stickerJson != null) {
       map['sticker_json'] = Variable<String>(stickerJson);
+    }
+    if (!nullToAbsent || blocksJson != null) {
+      map['blocks_json'] = Variable<String>(blocksJson);
     }
     if (!nullToAbsent || deletedAt != null) {
       map['deleted_at'] = Variable<DateTime>(deletedAt);
@@ -384,6 +411,9 @@ class EntryRow extends DataClass implements Insertable<EntryRow> {
       stickerJson: stickerJson == null && nullToAbsent
           ? const Value.absent()
           : Value(stickerJson),
+      blocksJson: blocksJson == null && nullToAbsent
+          ? const Value.absent()
+          : Value(blocksJson),
       deletedAt: deletedAt == null && nullToAbsent
           ? const Value.absent()
           : Value(deletedAt),
@@ -407,6 +437,7 @@ class EntryRow extends DataClass implements Insertable<EntryRow> {
       frameId: serializer.fromJson<String?>(json['frameId']),
       colour: serializer.fromJson<String?>(json['colour']),
       stickerJson: serializer.fromJson<String?>(json['stickerJson']),
+      blocksJson: serializer.fromJson<String?>(json['blocksJson']),
       deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
     );
@@ -425,6 +456,7 @@ class EntryRow extends DataClass implements Insertable<EntryRow> {
       'frameId': serializer.toJson<String?>(frameId),
       'colour': serializer.toJson<String?>(colour),
       'stickerJson': serializer.toJson<String?>(stickerJson),
+      'blocksJson': serializer.toJson<String?>(blocksJson),
       'deletedAt': serializer.toJson<DateTime?>(deletedAt),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
     };
@@ -441,6 +473,7 @@ class EntryRow extends DataClass implements Insertable<EntryRow> {
     Value<String?> frameId = const Value.absent(),
     Value<String?> colour = const Value.absent(),
     Value<String?> stickerJson = const Value.absent(),
+    Value<String?> blocksJson = const Value.absent(),
     Value<DateTime?> deletedAt = const Value.absent(),
     DateTime? updatedAt,
   }) => EntryRow(
@@ -454,6 +487,7 @@ class EntryRow extends DataClass implements Insertable<EntryRow> {
     frameId: frameId.present ? frameId.value : this.frameId,
     colour: colour.present ? colour.value : this.colour,
     stickerJson: stickerJson.present ? stickerJson.value : this.stickerJson,
+    blocksJson: blocksJson.present ? blocksJson.value : this.blocksJson,
     deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
     updatedAt: updatedAt ?? this.updatedAt,
   );
@@ -471,6 +505,9 @@ class EntryRow extends DataClass implements Insertable<EntryRow> {
       stickerJson: data.stickerJson.present
           ? data.stickerJson.value
           : this.stickerJson,
+      blocksJson: data.blocksJson.present
+          ? data.blocksJson.value
+          : this.blocksJson,
       deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
     );
@@ -489,6 +526,7 @@ class EntryRow extends DataClass implements Insertable<EntryRow> {
           ..write('frameId: $frameId, ')
           ..write('colour: $colour, ')
           ..write('stickerJson: $stickerJson, ')
+          ..write('blocksJson: $blocksJson, ')
           ..write('deletedAt: $deletedAt, ')
           ..write('updatedAt: $updatedAt')
           ..write(')'))
@@ -507,6 +545,7 @@ class EntryRow extends DataClass implements Insertable<EntryRow> {
     frameId,
     colour,
     stickerJson,
+    blocksJson,
     deletedAt,
     updatedAt,
   );
@@ -524,6 +563,7 @@ class EntryRow extends DataClass implements Insertable<EntryRow> {
           other.frameId == this.frameId &&
           other.colour == this.colour &&
           other.stickerJson == this.stickerJson &&
+          other.blocksJson == this.blocksJson &&
           other.deletedAt == this.deletedAt &&
           other.updatedAt == this.updatedAt);
 }
@@ -539,6 +579,7 @@ class EntriesCompanion extends UpdateCompanion<EntryRow> {
   final Value<String?> frameId;
   final Value<String?> colour;
   final Value<String?> stickerJson;
+  final Value<String?> blocksJson;
   final Value<DateTime?> deletedAt;
   final Value<DateTime> updatedAt;
   final Value<int> rowid;
@@ -553,6 +594,7 @@ class EntriesCompanion extends UpdateCompanion<EntryRow> {
     this.frameId = const Value.absent(),
     this.colour = const Value.absent(),
     this.stickerJson = const Value.absent(),
+    this.blocksJson = const Value.absent(),
     this.deletedAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.rowid = const Value.absent(),
@@ -568,6 +610,7 @@ class EntriesCompanion extends UpdateCompanion<EntryRow> {
     this.frameId = const Value.absent(),
     this.colour = const Value.absent(),
     this.stickerJson = const Value.absent(),
+    this.blocksJson = const Value.absent(),
     this.deletedAt = const Value.absent(),
     required DateTime updatedAt,
     this.rowid = const Value.absent(),
@@ -588,6 +631,7 @@ class EntriesCompanion extends UpdateCompanion<EntryRow> {
     Expression<String>? frameId,
     Expression<String>? colour,
     Expression<String>? stickerJson,
+    Expression<String>? blocksJson,
     Expression<DateTime>? deletedAt,
     Expression<DateTime>? updatedAt,
     Expression<int>? rowid,
@@ -603,6 +647,7 @@ class EntriesCompanion extends UpdateCompanion<EntryRow> {
       if (frameId != null) 'frame_id': frameId,
       if (colour != null) 'colour': colour,
       if (stickerJson != null) 'sticker_json': stickerJson,
+      if (blocksJson != null) 'blocks_json': blocksJson,
       if (deletedAt != null) 'deleted_at': deletedAt,
       if (updatedAt != null) 'updated_at': updatedAt,
       if (rowid != null) 'rowid': rowid,
@@ -620,6 +665,7 @@ class EntriesCompanion extends UpdateCompanion<EntryRow> {
     Value<String?>? frameId,
     Value<String?>? colour,
     Value<String?>? stickerJson,
+    Value<String?>? blocksJson,
     Value<DateTime?>? deletedAt,
     Value<DateTime>? updatedAt,
     Value<int>? rowid,
@@ -635,6 +681,7 @@ class EntriesCompanion extends UpdateCompanion<EntryRow> {
       frameId: frameId ?? this.frameId,
       colour: colour ?? this.colour,
       stickerJson: stickerJson ?? this.stickerJson,
+      blocksJson: blocksJson ?? this.blocksJson,
       deletedAt: deletedAt ?? this.deletedAt,
       updatedAt: updatedAt ?? this.updatedAt,
       rowid: rowid ?? this.rowid,
@@ -674,6 +721,9 @@ class EntriesCompanion extends UpdateCompanion<EntryRow> {
     if (stickerJson.present) {
       map['sticker_json'] = Variable<String>(stickerJson.value);
     }
+    if (blocksJson.present) {
+      map['blocks_json'] = Variable<String>(blocksJson.value);
+    }
     if (deletedAt.present) {
       map['deleted_at'] = Variable<DateTime>(deletedAt.value);
     }
@@ -699,6 +749,7 @@ class EntriesCompanion extends UpdateCompanion<EntryRow> {
           ..write('frameId: $frameId, ')
           ..write('colour: $colour, ')
           ..write('stickerJson: $stickerJson, ')
+          ..write('blocksJson: $blocksJson, ')
           ..write('deletedAt: $deletedAt, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('rowid: $rowid')
@@ -2869,6 +2920,7 @@ typedef $$EntriesTableCreateCompanionBuilder = EntriesCompanion Function({
   Value<String?> frameId,
   Value<String?> colour,
   Value<String?> stickerJson,
+  Value<String?> blocksJson,
   Value<DateTime?> deletedAt,
   required DateTime updatedAt,
   Value<int> rowid,
@@ -2884,6 +2936,7 @@ typedef $$EntriesTableUpdateCompanionBuilder = EntriesCompanion Function({
   Value<String?> frameId,
   Value<String?> colour,
   Value<String?> stickerJson,
+  Value<String?> blocksJson,
   Value<DateTime?> deletedAt,
   Value<DateTime> updatedAt,
   Value<int> rowid,
@@ -2986,6 +3039,11 @@ class $$EntriesTableFilterComposer
 
   ColumnFilters<String> get stickerJson => $composableBuilder(
     column: $table.stickerJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get blocksJson => $composableBuilder(
+    column: $table.blocksJson,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -3109,6 +3167,11 @@ class $$EntriesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get blocksJson => $composableBuilder(
+    column: $table.blocksJson,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
     column: $table.deletedAt,
     builder: (column) => ColumnOrderings(column),
@@ -3158,6 +3221,11 @@ class $$EntriesTableAnnotationComposer
 
   GeneratedColumn<String> get stickerJson => $composableBuilder(
     column: $table.stickerJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get blocksJson => $composableBuilder(
+    column: $table.blocksJson,
     builder: (column) => column,
   );
 
@@ -3256,6 +3324,7 @@ class $$EntriesTableTableManager
                 Value<String?> frameId = const Value.absent(),
                 Value<String?> colour = const Value.absent(),
                 Value<String?> stickerJson = const Value.absent(),
+                Value<String?> blocksJson = const Value.absent(),
                 Value<DateTime?> deletedAt = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
@@ -3270,6 +3339,7 @@ class $$EntriesTableTableManager
                 frameId: frameId,
                 colour: colour,
                 stickerJson: stickerJson,
+                blocksJson: blocksJson,
                 deletedAt: deletedAt,
                 updatedAt: updatedAt,
                 rowid: rowid,
@@ -3286,6 +3356,7 @@ class $$EntriesTableTableManager
                 Value<String?> frameId = const Value.absent(),
                 Value<String?> colour = const Value.absent(),
                 Value<String?> stickerJson = const Value.absent(),
+                Value<String?> blocksJson = const Value.absent(),
                 Value<DateTime?> deletedAt = const Value.absent(),
                 required DateTime updatedAt,
                 Value<int> rowid = const Value.absent(),
@@ -3300,6 +3371,7 @@ class $$EntriesTableTableManager
                 frameId: frameId,
                 colour: colour,
                 stickerJson: stickerJson,
+                blocksJson: blocksJson,
                 deletedAt: deletedAt,
                 updatedAt: updatedAt,
                 rowid: rowid,

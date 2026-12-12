@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/gss/analytics.dart';
+import '../../data/page_blocks.dart';
 import '../../data/repos/entry_repository.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../theme/brand.dart';
@@ -14,6 +15,7 @@ import '../insights/feature_use.dart';
 import '../insights/mood.dart';
 import '../voice/voice_panel.dart';
 import '../voice/voice_service.dart';
+import 'block_list.dart';
 import 'draft_store.dart';
 import 'past_date_picker.dart';
 import 'tags.dart';
@@ -109,6 +111,80 @@ class _EditorScreenState extends State<EditorScreen>
   late bool _voiceOpen = widget.openVoice && widget.voice != null;
   String? _playing;
 
+  // CR-016 blocks. The lead text block is edited through [_text]; media blocks
+  // keep their saved place and are written back around the editable blocks.
+  String _leadId = 'lead';
+  List<PageBlock> _blocks = const [PageBlock(id: 'lead', kind: BlockKind.text)];
+  List<(int, PageBlock)> _mediaBlocks = const [];
+  int _seq = 0;
+
+  /// Sticker layer (CR-016) is kept as saved until the picker arrives (T-032).
+  String? _stickerJson;
+
+  String _newBlockId() =>
+      'b${widget.clock().microsecondsSinceEpoch.toRadixString(36)}${_seq++}';
+
+  /// Splits a stored block list into editable blocks and media anchors, and
+  /// picks the first text block as the lead (one is added if none exists).
+  void _applyBlocks(List<PageBlock> all) {
+    final editable = <PageBlock>[];
+    final media = <(int, PageBlock)>[];
+    for (var i = 0; i < all.length; i++) {
+      if (all[i].isMedia) {
+        media.add((i, all[i]));
+      } else {
+        editable.add(all[i]);
+      }
+    }
+    var lead = editable.where((b) => b.kind == BlockKind.text).firstOrNull;
+    if (lead == null) {
+      lead = PageBlock(id: _newBlockId(), kind: BlockKind.text);
+      editable.insert(0, lead);
+    }
+    _leadId = lead.id;
+    _blocks = editable;
+    _mediaBlocks = media;
+    _text.text = lead.text;
+  }
+
+  /// The full block list as it will be saved.
+  List<PageBlock> _allBlocks() {
+    final out = [
+      for (final b in _blocks)
+        b.id == _leadId ? b.copyWith(text: _text.text) : b,
+    ];
+    for (final (i, b) in _mediaBlocks) {
+      if (_removedMedia.contains(b.mediaId)) continue;
+      out.insert(i.clamp(0, out.length), b);
+    }
+    return out;
+  }
+
+  String _blocksJson() => PageBlocks.encode(_allBlocks());
+
+  Future<void> _addBlock() async {
+    final kind = await pickBlockKind(context);
+    if (kind == null || !mounted) return;
+    setState(() {
+      _blocks = [
+        ..._blocks,
+        PageBlock(
+          id: _newBlockId(),
+          kind: kind,
+          items: kind == BlockKind.checklist ? const [CheckItem('')] : const [],
+        ),
+      ];
+      _dirty = true;
+    });
+  }
+
+  // The lead block's text lives in [_text]; its copy in [_blocks] is refreshed
+  // only when saving (_allBlocks), so never read it back here.
+  void _onBlocks(List<PageBlock> next) => setState(() {
+    _blocks = next;
+    _dirty = true;
+  });
+
   DateTime _initialTime() {
     final now = widget.clock();
     final d = widget.initialDate;
@@ -140,7 +216,15 @@ class _EditorScreenState extends State<EditorScreen>
         _mode = e.mode;
         _mood = e.mood;
         _createdAt = e.createdAt.toLocal();
-        _text.text = e.body;
+        _stickerJson = e.stickerJson;
+        final media = await widget.reader.media(widget.entryId!);
+        _applyBlocks(
+          PageBlocks.load(
+            blocksJson: e.blocksJson,
+            body: e.body,
+            media: [for (final m in media) (id: m.id, kind: m.kind)],
+          ),
+        );
       }
       _clips.addAll(await _savedClips());
     }
@@ -149,7 +233,13 @@ class _EditorScreenState extends State<EditorScreen>
       _mode = draft.mode;
       _mood = draft.mood;
       _createdAt = draft.createdAt;
-      _text.text = draft.body;
+      if (draft.blocksJson != null) {
+        final media = _mediaBlocks;
+        _applyBlocks(PageBlocks.decode(draft.blocksJson!));
+        if (_mediaBlocks.isEmpty) _mediaBlocks = media;
+      } else {
+        _text.text = draft.body;
+      }
       _removedMedia.addAll(draft.removedMedia);
       _clips
         ..removeWhere((c) => _removedMedia.contains(c.mediaId))
@@ -270,7 +360,17 @@ class _EditorScreenState extends State<EditorScreen>
     _mode = e?.mode ?? widget.mode;
     _mood = e?.mood;
     _createdAt = e?.createdAt.toLocal() ?? _initialTime();
-    _text.text = e?.body ?? '';
+    final media = e == null ? const [] : await widget.reader.media(e.id);
+    if (!mounted) return;
+    _applyBlocks(
+      e == null
+          ? [PageBlock(id: _newBlockId(), kind: BlockKind.text)]
+          : PageBlocks.load(
+              blocksJson: e.blocksJson,
+              body: e.body,
+              media: [for (final m in media) (id: m.id, kind: m.kind)],
+            ),
+    );
     setState(() {
       _clips
         ..clear()
@@ -286,6 +386,7 @@ class _EditorScreenState extends State<EditorScreen>
       EditorDraft(
         mode: _mode,
         body: _text.text,
+        blocksJson: _blocksJson(),
         createdAt: _createdAt,
         mood: _mood,
         entryId: widget.entryId,
@@ -356,6 +457,8 @@ class _EditorScreenState extends State<EditorScreen>
       mood: _mood!,
       localDate: localDateKey(_createdAt),
       body: _text.text,
+      blocksJson: _blocksJson(),
+      stickerJson: _stickerJson,
       tags: _tags.tags,
       createdAt: _createdAt,
       addMedia: [
@@ -440,6 +543,7 @@ class _EditorScreenState extends State<EditorScreen>
     ].join(' · ');
     final length = _text.text.length;
     final tools = [
+      EditorTool((l) => l.blockAdd, GssGlyph.add, _addBlock),
       if (widget.voice != null)
         EditorTool((l) => l.editorVoice, GssGlyph.mic, _openVoice),
       ...widget.tools,
@@ -530,29 +634,35 @@ class _EditorScreenState extends State<EditorScreen>
                           ],
                         ),
                       ),
-                    Container(
-                      decoration: BoxDecoration(
-                        color: theme.colorScheme.surfaceContainerLow,
-                        borderRadius: Brand.signature(16),
-                      ),
-                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-                      child: TextField(
-                        key: EditorScreen.textKey,
-                        controller: _text,
-                        enabled: _loaded,
-                        maxLines: null,
-                        minLines: 8,
-                        keyboardType: TextInputType.multiline,
-                        textCapitalization: TextCapitalization.sentences,
-                        inputFormatters: [
-                          LengthLimitingTextInputFormatter(
-                            EditorScreen.maxChars,
+                    BlockList(
+                      blocks: _blocks,
+                      leadId: _leadId,
+                      enabled: _loaded,
+                      onChanged: _onBlocks,
+                      leadField: Container(
+                        decoration: BoxDecoration(
+                          color: theme.colorScheme.surfaceContainerLow,
+                          borderRadius: Brand.signature(16),
+                        ),
+                        padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+                        child: TextField(
+                          key: EditorScreen.textKey,
+                          controller: _text,
+                          enabled: _loaded,
+                          maxLines: null,
+                          minLines: 8,
+                          keyboardType: TextInputType.multiline,
+                          textCapitalization: TextCapitalization.sentences,
+                          inputFormatters: [
+                            LengthLimitingTextInputFormatter(
+                              EditorScreen.maxChars,
+                            ),
+                          ],
+                          style: theme.textTheme.bodyLarge,
+                          decoration: InputDecoration(
+                            border: InputBorder.none,
+                            hintText: l10n.editorPlaceholder,
                           ),
-                        ],
-                        style: theme.textTheme.bodyLarge,
-                        decoration: InputDecoration(
-                          border: InputBorder.none,
-                          hintText: l10n.editorPlaceholder,
                         ),
                       ),
                     ),

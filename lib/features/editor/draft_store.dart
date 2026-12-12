@@ -14,6 +14,7 @@ class EditorDraft {
     this.entryId,
     this.voice = const [],
     this.removedMedia = const [],
+    this.blocksJson,
   });
 
   final String mode;
@@ -30,6 +31,9 @@ class EditorDraft {
   /// media_item ids removed from the page but not saved yet.
   final List<String> removedMedia;
 
+  /// CR-016 block list (PageBlocks.encode); null in drafts from before blocks.
+  final String? blocksJson;
+
   Map<String, Object?> toJson() => {
     'mode': mode,
     'body': body,
@@ -38,6 +42,7 @@ class EditorDraft {
     'entryId': entryId,
     'voice': [for (final c in voice) c.toJson()],
     'removedMedia': removedMedia,
+    if (blocksJson != null) 'blocks': blocksJson,
   };
 
   static EditorDraft? fromJson(String raw) {
@@ -57,6 +62,7 @@ class EditorDraft {
           for (final id in (m['removedMedia'] as List<Object?>?) ?? const [])
             id! as String,
         ],
+        blocksJson: m['blocks'] as String?,
       );
     } on Object {
       return null; // a broken draft is dropped, never shown

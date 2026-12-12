@@ -99,6 +99,8 @@
   - A004-T-003
   - A004-T-009
   - A004-T-018
+  - A004-AC-FN01-04
+  - A004-AC-FN01-05
 - id: A004-FN-02
   type: FN
   name: Ghi âm gắn vào trang, tối đa 3 phút
@@ -641,6 +643,60 @@
     when: Kiểm tra file DB và log
     then: Nội dung được mã hóa; log và Crashlytics không chứa chữ của mục
   cr007: A004-CR-007
+- id: A004-AC-FN01-04
+  type: AC
+  given: A new page has a text block, a quote block and a checklist block
+  when: The user moves the quote above the text with Move up (or by dragging) and saves
+  then: Reopening shows quote, text, checklist in that order; the stored body text follows the same order; the main text block cannot be removed
+  label: CONFIRMED
+  source: CR-016 2026-12-12 (A004-DEC-16)
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-01
+  children:
+  - A004-TC-FN01-04
+  cr: A004-CR-016
+- id: A004-TC-FN01-04
+  type: TC
+  name: Verify AC-FN01-04
+  level: ST (system test)
+  viewpoints: display, input, events, accessibility (menu without drag)
+  steps: Given a new page with text, quote and checklist blocks; When Move up on the quote, then Save
+  expected: Order quote, text, checklist after reopening; body text in the same order; no Remove on the main text
+  automation: test/acceptance/a004_fn_01_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN01-04
+  children: []
+  label: CONFIRMED
+  source: CR-016 2026-12-12 (A004-DEC-16)
+- id: A004-AC-FN01-05
+  type: AC
+  given: A page saved by the previous app version (schema v1) with text and a voice clip
+  when: The app updates to schema v2 and the page is opened and saved again
+  then: The text and the voice clip are intact; the page reads as a text block followed by a voice block
+  label: CONFIRMED
+  source: CR-016 2026-12-12 (A004-DEC-16), NFR-MIG-01
+  doc: 25_acceptance-criteria
+  parents:
+  - A004-FN-01
+  children:
+  - A004-TC-FN01-05
+  cr: A004-CR-016
+- id: A004-TC-FN01-05
+  type: TC
+  name: Verify AC-FN01-05
+  level: ST (system test)
+  viewpoints: migration, data integrity
+  steps: Given a v1 page with text and voice; When migrate to v2, open and save
+  expected: Text and voice intact; blocks text then voice
+  automation: test/acceptance/a004_fn_01_test.dart
+  doc: 53_test-viewpoints-cases
+  parents:
+  - A004-AC-FN01-05
+  children: []
+  label: CONFIRMED
+  source: CR-016 2026-12-12 (A004-DEC-16)
 - id: A004-AC-FN02-01
   type: AC
   given: Microphone permission granted
@@ -2032,6 +2088,9 @@
   - A004-ITEM-SCR06-11
   - A004-ITEM-SCR06-12
   - A004-ITEM-SCR06-10
+  - A004-ITEM-SCR06-13
+  - A004-ITEM-SCR06-14
+  - A004-ITEM-SCR06-15
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -2824,7 +2883,7 @@
 - id: A004-TBL-01
   type: TBL
   name: entry
-  columns: id TEXT PK (UUIDv7), created_at, local_date, mode CODE-MODE, mood INT 1-5, body TEXT, layout_id, frame_id, colour, sticker_json, deleted_at NULL, updated_at
+  columns: id TEXT PK (UUIDv7), created_at, local_date, mode CODE-MODE, mood INT 1-5, body TEXT (plain text of the blocks), layout_id, frame_id, colour, sticker_json (sticker layer), blocks_json NULL (v2, CR-016), deleted_at NULL, updated_at
   indexes: idx(local_date), idx(deleted_at)
   storage: DB (SQLCipher)
   retention: Trash 30 days then purge
@@ -5440,6 +5499,84 @@
   children: []
   label: PROVISIONAL
   source: P4 W0 2026-12-11
+- id: A004-ITEM-SCR06-13
+  type: ITEM
+  name: Add block tool
+  control: toolbar button 56 dp + bottom sheet
+  required: 'no'
+  format: '"Add block" -> Text, Quote, Checklist, Divider'
+  default: always on the toolbar
+  source_data: entry.blocks_json
+  editable: adds a block at the end of the page
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Let users build a page from parts instead of one text box (Owner 16:07)
+    W3: Every writer; Personal and Work modes
+    W6: Toolbar, first tool, so it is found without a tutorial
+    W8: 'Bottom sheet list: 4 kinds fit one screen, no icons to learn'
+    W10: Too many blocks; empty blocks are dropped from the body text
+    H5: share of pages with 2+ blocks
+    W2: Text, Quote, Checklist, Divider (photo and voice come from their own tools)
+    H1: tap Add block, pick a kind
+  parents:
+  - A004-SCR-06
+  children: []
+  label: CONFIRMED
+  source: CR-016 2026-12-12 (A004-DEC-16)
+  cr: A004-CR-016
+- id: A004-ITEM-SCR06-14
+  type: ITEM
+  name: Block handle and menu
+  control: long-press drag + menu button 48 dp (Move up, Move down, Remove)
+  required: 'no'
+  format: chevron button on the right of each block when the page has 2+ blocks
+  default: hidden with one block
+  source_data: entry.blocks_json order
+  editable: reorder or remove; the lead text block cannot be removed
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Free arrangement of the page (CR-016)
+    W3: All users, including screen reader and switch users (menu works without drag)
+    W6: Right edge of every block, only once there is something to arrange
+    W8: 'Long-press drag is the platform habit; the menu is the accessible twin'
+    W10: Accidental drag while scrolling (long-press delay), removing the main text (blocked)
+    H5: reorder count per page
+    W2: Move up, Move down, Remove block
+    H1: long-press and drag, or tap the chevron
+  parents:
+  - A004-SCR-06
+  children: []
+  label: CONFIRMED
+  source: CR-016 2026-12-12 (A004-DEC-16)
+  cr: A004-CR-016
+- id: A004-ITEM-SCR06-15
+  type: ITEM
+  name: Sticker layer
+  control: free layer above blocks; drag, pinch, twist (15 degree snap), long-press to remove
+  required: 'no'
+  format: stickers placed by fraction of page size
+  default: empty; shown once a sticker is placed (picker in T-032 / T-010)
+  source_data: entry.sticker_json
+  editable: move, scale 0.5-3x, rotate, remove
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Stickers go anywhere on the page, not only between blocks (Owner 16:07)
+    W3: Personal mode users decorating pages
+    W6: Over the page content, under the toolbar
+    W8: 'Fractions of page size, so a page looks the same on every phone'
+    W10: Sticker covers text (user moves it; long-press removes)
+    H5: stickers per page, pack attach rate (CR-017)
+    W2: sticker art from packs
+    H1: drag, pinch, twist, long-press
+  parents:
+  - A004-SCR-06
+  children: []
+  label: CONFIRMED
+  source: CR-016 2026-12-12 (A004-DEC-16)
+  cr: A004-CR-016
 - id: A004-ITEM-SCR07-01
   type: ITEM
   name: Sheet handle + title
