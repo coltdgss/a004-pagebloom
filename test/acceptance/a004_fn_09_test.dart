@@ -7,6 +7,9 @@ import '../app/history/history_fakes.dart';
 import '../app/today/today_fakes.dart';
 
 import 'package:pagebloom/features/history/history_screen.dart';
+import 'package:pagebloom/features/stats/stats_screen.dart';
+
+import '../app/stats/stats_fakes.dart';
 
 void main() {
   group('A004-FN-09 Hôm nay, Lịch sử, chuỗi ngày, Thống kê 7/30 ngày', () {
@@ -14,7 +17,22 @@ void main() {
       // Given: Entries exist in the last 30 days
       // When:  Open Stats
       // Then:  The 7- and 30-day charts show the correct entry count per mood level
-      fail('Not implemented: A004-AC-FN09-01');
+      // Implemented in A004-T-017 (lib/features/stats).
+      final h = StatsHarness();
+      addTearDown(h.db.close);
+      for (final (ago, mood) in [(0, 5), (2, 5), (4, 1), (10, 3), (25, 1)]) {
+        await h.addPage(daysAgo: ago, mood: mood);
+      }
+      await h.pumpStats(tester);
+      List<String> counts() => [
+        for (var l = 1; l <= 5; l++)
+          tester.getSemantics(find.byKey(StatsScreen.moodBarKey(l))).value,
+      ];
+      expect(counts(), ['1', '0', '0', '0', '2']);
+      await tester.tap(find.text('30 days'));
+      await tester.pumpAndSettle();
+      expect(counts(), ['2', '0', '1', '0', '2']);
+      await h.finish(tester);
     });
     testWidgets('A004-AC-FN09-02', (tester) async {
       // Given: Exactly 1 day missed
