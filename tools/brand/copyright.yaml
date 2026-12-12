@@ -19,4 +19,3 @@ draft_overlay:
 exempt:                           # globs (relative to each scanned path) skipped by CPR-01: owner-supplied originals
   - "**/source/**"                # keep originals untouched; add the line to exported copies (piexif.insert, no re-encode)
   - "**/*_SRC_*"
-  - "**/mipmap-*/ic_launcher*.png"  # Flutter template icon (BSD-3, not ours); replaced by the Pagebloom icon before release
