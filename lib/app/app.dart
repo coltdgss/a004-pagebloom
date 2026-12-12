@@ -3,6 +3,8 @@ import 'package:flutter_localizations/flutter_localizations.dart'
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/gen/app_localizations.dart';
+import '../theme/app_theme.dart';
+import 'shell/app_shell.dart';
 import 'flavor.dart';
 
 /// Root widget (A004-T-001). Screens, theme and gss_core wiring arrive in later tasks.
@@ -12,7 +14,8 @@ class PagebloomApp extends StatelessWidget {
 
   final Flavor flavor;
 
-  /// First screen; replaced by the app shell from A004-T-007.
+  /// First screen. Defaults to the tab shell; the entry gate (T-005) and Lock (SCR-01)
+  /// will sit in front of it.
   final Widget? home;
 
   @override
@@ -25,7 +28,10 @@ class PagebloomApp extends StatelessWidget {
         GlobalWidgetsLocalizations.delegate,
       ],
       supportedLocales: AppLocalizations.supportedLocales,
-      home: home ?? const Scaffold(body: SizedBox.shrink()),
+      theme: AppTheme.light(),
+      darkTheme: AppTheme.dark(),
+      themeMode: ThemeMode.system,
+      home: home ?? const AppShell(),
     );
   }
 }
