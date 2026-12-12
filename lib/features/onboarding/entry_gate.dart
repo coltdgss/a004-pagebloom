@@ -48,11 +48,11 @@ class _EntryGateState extends State<EntryGate> {
       year,
     ); // EVT-SCR02-02, then UMP (EVT-SCR03-01)
     // Logged only once the band allows analytics; never the year (SCR-02 10d).
-    await widget.analytics.log('gss_onboarding_step', {
+    await widget.analytics.logEvent('gss_onboarding_step', {
       'step': 'age',
       'index': 0,
     });
-    await widget.analytics.log('gss_onboarding_step', {
+    await widget.analytics.logEvent('gss_onboarding_step', {
       'step': 'consent',
       'index': 1,
     });

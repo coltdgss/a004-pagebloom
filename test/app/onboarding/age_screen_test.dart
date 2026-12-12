@@ -9,8 +9,11 @@ import '../shell/shell_test.dart' show loadBrandFont;
 void main() {
   setUpAll(loadBrandFont);
 
-  Future<List<int>> pump(WidgetTester tester,
-      {Brightness b = Brightness.light, double scale = 1}) async {
+  Future<List<int>> pump(
+    WidgetTester tester, {
+    Brightness b = Brightness.light,
+    double scale = 1,
+  }) async {
     tester.view.physicalSize = const Size(360, 640);
     tester.view.devicePixelRatio = 1;
     tester.platformDispatcher.platformBrightnessTestValue = b;
@@ -18,24 +21,30 @@ void main() {
     addTearDown(tester.view.reset);
     addTearDown(tester.platformDispatcher.clearAllTestValues);
     final chosen = <int>[];
-    await tester.pumpWidget(PagebloomApp(
-      home: AgeCheckScreen(
-        title: 'What year were you born?',
-        continueLabel: 'Continue',
-        now: DateTime(2026, 12, 12),
-        onYearChosen: chosen.add,
+    await tester.pumpWidget(
+      PagebloomApp(
+        home: AgeCheckScreen(
+          title: 'What year were you born?',
+          continueLabel: 'Continue',
+          now: DateTime(2026, 12, 12),
+          onYearChosen: chosen.add,
+        ),
       ),
-    ));
+    );
     await tester.pumpAndSettle();
     return chosen;
   }
 
-  testWidgets('Continue only after a year; one tap only (no double submit)',
-      (tester) async {
+  testWidgets('Continue only after a year; one tap only (no double submit)', (
+    tester,
+  ) async {
     final chosen = await pump(tester);
     await tester.tap(find.byKey(AgeCheckScreen.continueKey));
     expect(chosen, isEmpty);
-    await tester.drag(find.byKey(AgeCheckScreen.wheelKey), const Offset(0, -48.0 * 21));
+    await tester.drag(
+      find.byKey(AgeCheckScreen.wheelKey),
+      const Offset(0, -48.0 * 21),
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(AgeCheckScreen.continueKey));
     await tester.pump();
@@ -51,15 +60,22 @@ void main() {
   group('screenshots', () {
     testWidgets('age empty (light)', (tester) async {
       await pump(tester);
-      await expectLater(find.byType(AgeCheckScreen),
-          matchesGoldenFile('../../../docs/screens/T-005/scr02_empty_light.png'));
+      await expectLater(
+        find.byType(AgeCheckScreen),
+        matchesGoldenFile('../../../docs/screens/T-005/scr02_empty_light.png'),
+      );
     });
     testWidgets('age picked (dark)', (tester) async {
       await pump(tester, b: Brightness.dark);
-      await tester.drag(find.byKey(AgeCheckScreen.wheelKey), const Offset(0, -48.0 * 21));
+      await tester.drag(
+        find.byKey(AgeCheckScreen.wheelKey),
+        const Offset(0, -48.0 * 21),
+      );
       await tester.pumpAndSettle();
-      await expectLater(find.byType(AgeCheckScreen),
-          matchesGoldenFile('../../../docs/screens/T-005/scr02_picked_dark.png'));
+      await expectLater(
+        find.byType(AgeCheckScreen),
+        matchesGoldenFile('../../../docs/screens/T-005/scr02_picked_dark.png'),
+      );
     });
   });
 }

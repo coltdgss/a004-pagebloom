@@ -1,0 +1,73 @@
+import 'dart:io';
+
+import 'package:path_provider/path_provider.dart';
+
+import '../core/gss/adapters/mobile_ads_adapter.dart';
+import '../core/gss/adapters/noop_ports.dart';
+import '../core/gss/adapters/ump_consent_adapter.dart';
+import '../core/gss/analytics.dart';
+import '../core/gss/ports.dart';
+import '../core/gss/privacy_service.dart';
+import '../data/db/app_database.dart';
+import '../data/db/data_key.dart';
+import '../data/db/encrypted_executor.dart';
+import '../data/media/media_store.dart';
+import '../data/repos/profile_repository.dart';
+import '../data/repos/settings_repository.dart';
+import '../features/profile/profile_service.dart';
+
+/// TBL-07-backed store for the shared core's privacy state.
+class SettingsPrivacyStore implements PrivacyStore {
+  SettingsPrivacyStore(this._settings);
+  final SettingsRepository _settings;
+  @override
+  Future<String?> read(String key) => _settings.read(key);
+  @override
+  Future<void> write(String key, String value) => _settings.write(key, value);
+}
+
+/// Everything the app needs at start (BAT-01 step 1: open the encrypted DB).
+class AppServices {
+  AppServices._(
+    this.db,
+    this.media,
+    this.analytics,
+    this.privacy,
+    this.profile,
+  );
+
+  final AppDatabase db;
+  final MediaStore media;
+  final GssAnalytics analytics;
+  final PrivacyService privacy;
+  final ProfileService profile;
+
+  static Future<AppServices> open() async {
+    final support = await getApplicationSupportDirectory(); // app-private
+    final db = openEncryptedDatabase(
+      File('${support.path}/pagebloom.db'),
+      await SecureDataKeyStore().loadOrCreate(),
+    );
+    final media = MediaStore(
+      Directory('${support.path}/media'),
+      await SecureDataKeyStore(name: SecureDataKeyStore.mediaKeyName)
+          .loadOrCreate(),
+    );
+    await media.cleanTemp();
+    final analytics = GssAnalytics(NoopAnalyticsPort());
+    final privacy = PrivacyService(
+      store: SettingsPrivacyStore(SettingsRepository(db)),
+      ageSignal: NoAgeSignalPort(),
+      consent: UmpConsentAdapter(),
+      ads: MobileAdsAdapter(),
+      analytics: analytics,
+    );
+    return AppServices._(
+      db,
+      media,
+      analytics,
+      privacy,
+      ProfileService(ProfileRepository(db), media),
+    );
+  }
+}

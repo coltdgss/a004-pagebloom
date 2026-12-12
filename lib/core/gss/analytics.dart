@@ -25,7 +25,10 @@ class GssAnalytics {
   }
 
   /// Logs a catalogue event. Returns false when the event was dropped.
-  Future<bool> log(String name, [Map<String, Object> params = const {}]) async {
+  Future<bool> logEvent(
+    String name, [
+    Map<String, Object> params = const {},
+  ]) async {
     if (!_enabled) return false;
     final spec = gssEventCatalogue[name];
     if (spec == null) {

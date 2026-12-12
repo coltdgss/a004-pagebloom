@@ -17,6 +17,7 @@ dependencies:
   flutter_secure_storage: ^11.2.0
   google_mobile_ads: ^9.3.0
   image: ^4.13.1
+  image_picker: ^1.2.4
   intl: any
   material_ui: ^1.1.0
   path: ^1.9.1

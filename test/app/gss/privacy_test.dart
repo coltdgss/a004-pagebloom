@@ -157,22 +157,25 @@ void main() {
     test('drops everything when not allowed', () async {
       await a.apply(decide(AgeBand.u13, consentOk));
       expect(
-        await a.log('gss_core_action', {'action': 'entry_saved'}),
+        await a.logEvent('gss_core_action', {'action': 'entry_saved'}),
         isFalse,
       );
       expect(port.events, isEmpty);
     });
     test('rejects names outside the catalogue', () {
-      expect(() => a.log('entry_text'), throwsArgumentError);
+      expect(() => a.logEvent('entry_text'), throwsArgumentError);
     });
     test('rejects free text in params (RULE-07)', () {
       expect(
-        () => a.log('gss_core_action', {'action': 'I felt sad today'}),
+        () => a.logEvent('gss_core_action', {'action': 'I felt sad today'}),
         throwsArgumentError,
       );
     });
     test('accepts code values', () async {
-      expect(await a.log('gss_core_action', {'action': 'entry_saved'}), isTrue);
+      expect(
+        await a.logEvent('gss_core_action', {'action': 'entry_saved'}),
+        isTrue,
+      );
     });
   });
 }

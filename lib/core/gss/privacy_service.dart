@@ -93,9 +93,9 @@ class PrivacyService {
     }
     await _apply();
     final band = _band!.analyticsBand;
-    if (band != null) await analytics.log('gss_age_band', {'band': band});
+    if (band != null) await analytics.logEvent('gss_age_band', {'band': band});
     if (_band != AgeBand.u13) {
-      await analytics.log('gss_consent_result', {
+      await analytics.logEvent('gss_consent_result', {
         'ump_status': _consent.canRequestAds ? 'can_request' : 'blocked',
         'personalized': decision.personalisedAds,
         'region_group': _consent.privacyOptionsRequired ? 'regulated' : 'other',
