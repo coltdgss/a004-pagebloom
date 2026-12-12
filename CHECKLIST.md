@@ -36,4 +36,4 @@ Generated from `docs/spec/joryu/_db/registry.yaml` at P5 (2026-12-12). One task 
 - [ ] T-027 Rating prompt (after T-009) · docs/tasks/T-027.md · in review: draft PR
 - [x] T-029 Insights and smart suggestions (after T-017, T-021; CR-013) · docs/tasks/T-029.md · in review: draft PR
 - [x] T-030 App shortcuts (after T-022; CR-013) · docs/tasks/T-030.md · in review: draft PR
-- [ ] T-032 Character sticker samples and sticker store (after T-031; CR-017, samples first) · docs/tasks/T-032.md
+- [x] T-032 Character stickers and sticker store (after T-031; CR-017, CR-018) · docs/tasks/T-032.md · in review: draft PR (store and rewarded adapters connect in T-025/T-024)

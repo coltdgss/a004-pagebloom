@@ -17,3 +17,24 @@ class NoAgeSignalPort implements AgeSignalPort {
   @override
   Future<int?> minAge() async => null;
 }
+
+/// Until T-024: no rewarded ads, so the watch option stays hidden.
+class NoRewardedAdPort implements RewardedAdPort {
+  @override
+  Future<bool> isReady(String placement) async => false;
+  @override
+  Future<bool> show(String placement) async => false;
+}
+
+/// Until T-025: the store is not connected, so buy options stay hidden.
+class NoStorePort implements StorePort {
+  @override
+  Future<bool> available() async => false;
+  @override
+  Future<Map<String, String>> prices(Set<String> productIds) async => const {};
+  @override
+  Future<StorePurchaseResult> buy(String productId) async =>
+      StorePurchaseResult.failed;
+  @override
+  Future<Set<String>> owned() async => const {};
+}

@@ -10,6 +10,9 @@ import '../core/gss/adapters/ump_consent_adapter.dart';
 import '../core/gss/analytics.dart';
 import '../core/gss/ports.dart';
 import '../core/gss/privacy_service.dart';
+import '../core/gss/stickers/sticker_catalog.dart';
+import '../core/gss/stickers/sticker_shop.dart';
+import '../core/gss/stickers/sticker_wallet.dart';
 import '../core/gss/rating.dart';
 import '../data/db/app_database.dart';
 import '../data/db/data_key.dart';
@@ -72,6 +75,25 @@ class AppServices {
       analytics: analytics,
     ),
   );
+  /// CR-017/CR-018 stickers. Store and rewarded ads stay off until T-024 and
+  /// T-025 connect their adapters; free stickers work from day one.
+  late final StickerWallet stickerWallet = StickerWallet(
+    SettingsPrivacyStore(settings),
+    StickerCatalog.standard(),
+  );
+  late final StickerShop stickers = StickerShop(
+    wallet: stickerWallet,
+    store: NoStorePort(),
+    rewardedAds: NoRewardedAdPort(),
+    gates: () {
+      final d = privacy.decision;
+      return ShopGates(
+        purchases: d.purchasesVisible,
+        rewarded: d.rewardedOffered,
+      );
+    },
+    productPrefix: 'pagebloom',
+  );
   late final BackupService backup = BackupService(db: db, media: media);
   late final HomeWidgetSync homeWidget = HomeWidgetSync(
     entries: entries,
@@ -115,12 +137,14 @@ class AppServices {
       ads: MobileAdsAdapter(),
       analytics: analytics,
     );
-    return AppServices._(
+    final services = AppServices._(
       db,
       media,
       analytics,
       privacy,
       ProfileService(ProfileRepository(db), media),
     );
+    await services.stickerWallet.load();
+    return services;
   }
 }

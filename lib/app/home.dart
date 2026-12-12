@@ -74,6 +74,7 @@ class PagebloomHome extends StatelessWidget {
           analytics: services.analytics,
           voice: services.voice,
           onSaveError: services.review.saveFailed,
+          stickers: services.stickers,
         ),
       ),
     );

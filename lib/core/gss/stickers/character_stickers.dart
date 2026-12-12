@@ -402,11 +402,7 @@ class CharacterPainter extends CustomPainter {
     _drawExtrasFront(canvas, line);
     // micro mark: inside the body at its lower-right, a darker tone of the
     // body colour, 6% of the short edge (BRM-09b).
-    paintGssMicroMark(
-      canvas,
-      markRectForBody,
-      Color.lerp(s.fill, ink, 0.32)!,
-    );
+    paintGssMicroMark(canvas, markRectForBody, Color.lerp(s.fill, ink, 0.32)!);
     canvas.restore();
   }
 

@@ -2,8 +2,8 @@
 // A004-T-032: character sticker samples (CR-017), two packs of 12.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:pagebloom/features/stickers/character_stickers.dart';
-import 'package:pagebloom/features/stickers/gss_micro_mark.dart';
+import 'package:pagebloom/core/gss/stickers/character_stickers.dart';
+import 'package:pagebloom/core/gss/stickers/gss_micro_mark.dart';
 
 Widget sheet(StickerPack pack, Color bg) {
   final items = characterStickers.where((s) => s.pack == pack).toList();

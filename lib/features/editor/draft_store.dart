@@ -15,6 +15,7 @@ class EditorDraft {
     this.voice = const [],
     this.removedMedia = const [],
     this.blocksJson,
+    this.stickerJson,
   });
 
   final String mode;
@@ -34,6 +35,9 @@ class EditorDraft {
   /// CR-016 block list (PageBlocks.encode); null in drafts from before blocks.
   final String? blocksJson;
 
+  /// CR-016 sticker layer (StickerPlacement.encode); null when none.
+  final String? stickerJson;
+
   Map<String, Object?> toJson() => {
     'mode': mode,
     'body': body,
@@ -43,6 +47,7 @@ class EditorDraft {
     'voice': [for (final c in voice) c.toJson()],
     'removedMedia': removedMedia,
     if (blocksJson != null) 'blocks': blocksJson,
+    if (stickerJson != null) 'stickers': stickerJson,
   };
 
   static EditorDraft? fromJson(String raw) {
@@ -63,6 +68,7 @@ class EditorDraft {
             id! as String,
         ],
         blocksJson: m['blocks'] as String?,
+        stickerJson: m['stickers'] as String?,
       );
     } on Object {
       return null; // a broken draft is dropped, never shown

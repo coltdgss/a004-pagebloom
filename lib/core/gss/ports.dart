@@ -54,3 +54,23 @@ abstract interface class PrivacyStore {
   Future<String?> read(String key);
   Future<void> write(String key, String value);
 }
+
+/// Rewarded ads (T-024 wires the AdMob adapter). [show] resolves true only
+/// when the user earned the reward.
+abstract interface class RewardedAdPort {
+  Future<bool> isReady(String placement);
+  Future<bool> show(String placement);
+}
+
+enum StorePurchaseResult { purchased, cancelled, pending, failed }
+
+/// Play Billing for one-time products (T-025 wires the adapter). Prices are
+/// localised strings from the store; the app never sets its own price text.
+abstract interface class StorePort {
+  Future<bool> available();
+  Future<Map<String, String>> prices(Set<String> productIds);
+  Future<StorePurchaseResult> buy(String productId);
+
+  /// Product ids the store says this user owns (restore on a new phone).
+  Future<Set<String>> owned();
+}
