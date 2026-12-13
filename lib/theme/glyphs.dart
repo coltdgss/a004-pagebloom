@@ -28,6 +28,8 @@ enum GssGlyph {
   edit,
   branch,
   more,
+  focus,
+  focusExit,
 }
 
 class GlyphIcon extends StatelessWidget {
@@ -209,6 +211,26 @@ class _GlyphPainter extends CustomPainter {
         canvas.drawLine(const Offset(10, 4), const Offset(14, 4), stroke);
         canvas.drawLine(const Offset(10, 11), const Offset(10, 17), stroke);
         canvas.drawLine(const Offset(14, 11), const Offset(14, 17), stroke);
+      case GssGlyph.focus: // four corners pointing out: open the page wide
+      case GssGlyph.focusExit: // four corners pointing in: bring tools back
+        final out = glyph == GssGlyph.focus;
+        for (final (cx, cy, sx, sy) in const [
+          (4.0, 4.0, 1.0, 1.0),
+          (20.0, 4.0, -1.0, 1.0),
+          (4.0, 20.0, 1.0, -1.0),
+          (20.0, 20.0, -1.0, -1.0),
+        ]) {
+          // Corner point: on the edge (out) or 5 units in (in).
+          final px = out ? cx : cx + 5 * sx;
+          final py = out ? cy : cy + 5 * sy;
+          final dx = out ? 5 * sx : -5 * sx;
+          final dy = out ? 5 * sy : -5 * sy;
+          final corner = Path()
+            ..moveTo(px + dx, py)
+            ..lineTo(px, py)
+            ..lineTo(px, py + dy);
+          canvas.drawPath(corner, stroke);
+        }
       case GssGlyph.more: // three dots in a row: more actions
         for (final x in const [6.0, 12.0, 18.0]) {
           canvas.drawCircle(Offset(x, 12), 1.8, Paint()..color = color);

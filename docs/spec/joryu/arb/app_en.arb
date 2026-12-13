@@ -1750,5 +1750,17 @@
     "example": "Toast"
    }
   }
+ },
+ "editor.focusOn": "Focus mode",
+ "@editor.focusOn": {
+  "description": "SCR-06 top bar button that hides the tools so the page fills the screen; max 20 chars; tone plain (CR-023)"
+ },
+ "editor.focusOff": "Show tools",
+ "@editor.focusOff": {
+  "description": "SCR-06 top bar button that leaves focus mode; max 20 chars; tone plain (CR-023)"
+ },
+ "editor.moodChange": "Change mood",
+ "@editor.moodChange": {
+  "description": "SCR-06 hint on the small mood chip after a mood is picked; tap opens the five moods again; max 20 chars; tone plain (CR-023)"
  }
 }

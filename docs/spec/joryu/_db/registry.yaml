@@ -2100,6 +2100,8 @@
   - A004-ITEM-SCR06-15
   - A004-ITEM-SCR06-16
   - A004-ITEM-SCR06-17
+  - A004-ITEM-SCR06-18
+  - A004-ITEM-SCR06-19
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -12245,4 +12247,56 @@
   cr: A004-CR-021
   parents:
   - A004-SCR-10
+  children: []
+- id: A004-ITEM-SCR06-18
+  type: ITEM
+  name: Focus mode button
+  control: icon button 48x48 dp in the top bar, tooltip "Focus mode" / "Show tools"
+  required: —
+  format: four corners out / in
+  default: —
+  source_data: editor focus state
+  editable: tap
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Give the whole screen to the page while writing (Owner 13/12, Samsung Notes level)
+    W3: Everyone writing a page
+    W6: Top bar, left of Save
+    W8: One tap in and out; close and Save stay so nothing is trapped
+    W10: User cannot find the tools again
+    H5: Focus mode sessions per page
+    W2: icon button
+    H1: tap
+  label: PROVISIONAL
+  source: CR-023 2026-12-13 (A004-DEC-23)
+  cr: A004-CR-023
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR06-19
+  type: ITEM
+  name: Mood chip
+  control: 'chip 48 dp target: colour dot + mood word + chevron, hint "Change mood"'
+  required: —
+  format: picked mood word
+  default: —
+  source_data: editor mood
+  editable: tap opens the five moods
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: After the mood is picked the five chips fold into one so the page gets the room (Owner 13/12)
+    W3: Everyone writing a page
+    W6: Top of the page, under the top bar
+    W8: Colour + word kept (RULE-01); one tap reopens the row
+    W10: User cannot change the mood
+    H5: Mood changes after the first pick
+    W2: chip
+    H1: tap
+  label: PROVISIONAL
+  source: CR-023 2026-12-13 (A004-DEC-23)
+  cr: A004-CR-023
+  parents:
+  - A004-SCR-06
   children: []
