@@ -1,10 +1,18 @@
 // © 2026 G-SS CO.,LTD
 // A004-CR-023 phase A: the page fills the screen, tools step aside.
+import 'package:flutter/rendering.dart' show RenderEditable;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pagebloom/features/editor/block_list.dart';
 import 'package:pagebloom/features/editor/editor_screen.dart';
 import 'package:pagebloom/data/page_blocks.dart';
+import 'package:pagebloom/data/repos/entry_repository.dart';
+import 'package:pagebloom/features/page/page_render.dart';
+import 'package:pagebloom/features/templates/frames.dart';
+import 'package:pagebloom/features/templates/template_picker.dart';
+import 'package:pagebloom/app/app.dart';
+
+import '../today/today_fakes.dart' show testNow;
 
 import '../shell/shell_test.dart' show loadBrandFont;
 import 'editor_fakes.dart';
@@ -174,5 +182,99 @@ void main() {
     await tester.pump();
     expect(menus, findsNWidgets(3));
     await h.finish(tester);
+  });
+
+  testWidgets('Android check 13/12: a scroll that starts at the top hides '
+      'the tools', (tester) async {
+    screen(tester, const Size(360, 640));
+    final h = EditorHarness();
+    addTearDown(h.db.close);
+    await h.pumpEditor(tester, h.editor());
+    await tester.tap(find.byKey(EditorScreen.moodKey(3)));
+    await tester.enterText(
+      find.byKey(EditorScreen.textKey),
+      List.filled(60, 'A long line').join('\n'),
+    );
+    await tester.pumpAndSettle();
+    // Back to the very top first, then one slow scroll down.
+    await tester.dragFrom(const Offset(8, 300), const Offset(0, 3000));
+    await tester.pumpAndSettle();
+    expect(shown(tester, EditorScreen.toolbarKey), isTrue);
+    final g = await tester.startGesture(const Offset(8, 400));
+    for (var i = 0; i < 10; i++) {
+      await g.moveBy(const Offset(0, -12));
+      await tester.pump(const Duration(milliseconds: 30));
+    }
+    await g.up();
+    await tester.pumpAndSettle();
+    expect(shown(tester, EditorScreen.toolbarKey), isFalse);
+    await h.finish(tester);
+  });
+
+  testWidgets('Android check 13/12: on the Notebook frame each line of text '
+      'sits on a rule, in the Editor and in Page view', (tester) async {
+    screen(tester, const Size(360, 640));
+    final h = EditorHarness();
+    addTearDown(h.db.close);
+    await h.pumpEditor(tester, h.editor());
+    await tester.tap(find.byKey(EditorScreen.moodKey(3)));
+    await tester.tap(find.text('Frames'));
+    await tester.pumpAndSettle();
+    final tile = find.byKey(TemplatePicker.frameKey('notebook'));
+    await tester.ensureVisible(tile);
+    await tester.tap(tile);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(TemplatePicker.doneKey));
+    await tester.pumpAndSettle();
+    final gap = FrameFamily.notebook.ruleGap(360)!;
+    final field = tester.widget<TextField>(find.byKey(EditorScreen.textKey));
+    final style = field.style!;
+    expect(style.fontSize! * style.height!, closeTo(gap, .01));
+    // Rules start where the text starts.
+    final rulesTop = tester.getTopLeft(find.byKey(EditorScreen.rulesKey)).dy;
+    final textTop = tester.getTopLeft(find.byKey(EditorScreen.textKey)).dy;
+    expect((rulesTop - textTop).abs(), lessThan(1));
+    // The rendered line height equals the gap: 3 lines are 3 gaps tall.
+    await tester.enterText(find.byKey(EditorScreen.textKey), 'One\nTwo\nThree');
+    await tester.pump();
+    final editable = tester.allRenderObjects
+        .whereType<RenderEditable>()
+        .firstWhere((r) => r.text?.toPlainText() == 'One\nTwo\nThree');
+    final line1 = editable.getLocalRectForCaret(const TextPosition(offset: 0));
+    final line3 = editable.getLocalRectForCaret(const TextPosition(offset: 8));
+    expect(line3.top - line1.top, closeTo(2 * gap, 1));
+    await expectLater(
+      find.byType(EditorScreen),
+      matchesGoldenFile('../../../docs/screens/CR-023/scr06_notebook.png'),
+    );
+    await h.finish(tester);
+
+    // Page view uses the same line height.
+    final id = await EntryWriter(h.db, clock: () => testNow).create(
+      const EntryDraft(
+        mode: 'personal',
+        mood: 3,
+        localDate: '2026-12-12',
+        body: 'One\nTwo lines of words on the rules\nThree',
+        frameId: 'notebook',
+      ),
+    );
+    final data = (await tester.runAsync(() => PageData.load(h.reader, id)))!;
+    await tester.pumpWidget(
+      PagebloomApp(
+        home: Scaffold(
+          body: SizedBox(width: 360, child: PageRender(data: data)),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await expectLater(
+      find.byType(PageRender),
+      matchesGoldenFile('../../../docs/screens/CR-023/scr09_notebook.png'),
+    );
+    final text = tester.widget<Text>(find.textContaining('Two lines'));
+    expect(text.style!.fontSize! * text.style!.height!, closeTo(gap, .01));
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 1));
   });
 }
