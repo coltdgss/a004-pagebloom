@@ -206,38 +206,38 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
         ),
       ),
       const SizedBox(height: 20),
-      SizedBox(
-        height: 64,
-        child: ListView(
-          scrollDirection: Axis.horizontal,
-          children: [
-            if (_photo != null)
-              _AvatarChoice(
-                selected: _avatarKind == 'own_photo',
-                label: l10n.profileUsePhoto,
-                onTap: () {},
-                child: AvatarView(avatarRef: _avatarRef, photo: _photo),
-              ),
-            for (final (i, ref) in SystemAvatars.welcomeRow.indexed)
-              _AvatarChoice(
-                key: WelcomeScreen.avatarKey(ref),
-                selected: _avatarKind == 'system' && _avatarRef == ref,
-                label: l10n.profileTitle,
-                value: '${i + 1}', // proper avatar label needs an ARB key (CR proposed in PR)
-                onTap: () async {
-                  if (_avatarKind == 'own_photo') {
-                    await widget.service.discardPhoto(_avatarRef);
-                  }
-                  setState(() {
-                    _avatarKind = 'system';
-                    _avatarRef = ref;
-                    _photo = null;
-                  });
-                },
-                child: AvatarView(avatarRef: ref),
-              ),
-          ],
-        ),
+      // All avatars stay in view: they wrap to a second line on narrow
+      // phones instead of running off the edge (Android check 13/12).
+      Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: [
+          if (_photo != null)
+            _AvatarChoice(
+              selected: _avatarKind == 'own_photo',
+              label: l10n.profileUsePhoto,
+              onTap: () {},
+              child: AvatarView(avatarRef: _avatarRef, photo: _photo),
+            ),
+          for (final (i, ref) in SystemAvatars.welcomeRow.indexed)
+            _AvatarChoice(
+              key: WelcomeScreen.avatarKey(ref),
+              selected: _avatarKind == 'system' && _avatarRef == ref,
+              label: l10n.profileTitle,
+              value: '${i + 1}', // proper avatar label needs an ARB key (CR proposed in PR)
+              onTap: () async {
+                if (_avatarKind == 'own_photo') {
+                  await widget.service.discardPhoto(_avatarRef);
+                }
+                setState(() {
+                  _avatarKind = 'system';
+                  _avatarRef = ref;
+                  _photo = null;
+                });
+              },
+              child: AvatarView(avatarRef: ref),
+            ),
+        ],
       ),
       const SizedBox(height: 8),
       Align(
@@ -353,7 +353,6 @@ class _AvatarChoice extends StatelessWidget {
       child: GestureDetector(
         onTap: onTap,
         child: Container(
-          margin: const EdgeInsets.only(right: 8),
           padding: const EdgeInsets.all(2),
           decoration: BoxDecoration(
             borderRadius: Brand.signature(20),
