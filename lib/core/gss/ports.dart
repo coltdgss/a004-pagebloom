@@ -74,3 +74,10 @@ abstract interface class StorePort {
   /// Product ids the store says this user owns (restore on a new phone).
   Future<Set<String>> owned();
 }
+
+/// Where an app keeps what the user owns (TBL-08 in the app). One row per
+/// product id; never holds a raw purchase token.
+abstract interface class EntitlementStore {
+  Future<bool> owns(String sku);
+  Future<void> grant(String sku);
+}

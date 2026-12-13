@@ -108,7 +108,12 @@ class AdService {
     required this.loader,
     required this.units,
     bool Function()? adFree,
+    this.changes,
   }) : adFree = adFree ?? (() => false);
+
+  /// Fires when [adFree] may have changed (purchase, restore); slots on
+  /// screen then drop their ad at once, without a restart (AC FN12-01).
+  final Listenable? changes;
 
   /// Current request settings, or null when no ad request is allowed
   /// (PrivacyService.adSettings).

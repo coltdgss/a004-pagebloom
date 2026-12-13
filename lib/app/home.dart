@@ -18,6 +18,7 @@ import '../features/insights/insight_view.dart';
 import '../features/insights/streak.dart';
 import '../features/lock/lock_ports.dart';
 import '../features/profile/photo_source.dart';
+import '../features/purchase/remove_ads.dart';
 import '../features/profile/profile_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/shortcuts/app_shortcuts.dart';
@@ -88,6 +89,9 @@ class PagebloomHome extends StatelessWidget {
           onSaveError: services.review.saveFailed,
           stickers: services.stickers,
           framePacks: services.framePacks,
+          onRemoveAds: services.removeAds.offered
+              ? () => _removeAds(context)
+              : null,
         ),
       ),
     );
@@ -119,6 +123,19 @@ class PagebloomHome extends StatelessWidget {
         ),
       );
 
+  /// SCR-15 from Settings or an unlock sheet (never under 13). Logs
+  /// gss_feature_use for FN-12 once the purchase went through.
+  Future<void> _removeAds(BuildContext context) => openRemoveAds(
+    context,
+    services.removeAds,
+    onPurchased: () => logFeatureUseOncePerDay(
+      services.settings,
+      services.analytics,
+      'FN-12',
+      localDateKey(DateTime.now()),
+    ),
+  );
+
   /// AD-03: after a finished share, an interstitial may show (RULE-05 pacing),
   /// never for a page in a low mood (P-021: mood 1-2).
   void _afterShare(int mood) => unawaited(services.placements.afterShare(mood));
@@ -140,6 +157,9 @@ class PagebloomHome extends StatelessWidget {
           onSaveError: services.review.saveFailed,
           stickers: services.stickers,
           framePacks: services.framePacks,
+          onRemoveAds: services.removeAds.offered
+              ? () => _removeAds(context)
+              : null,
         ),
       ),
     );
@@ -275,6 +295,9 @@ class PagebloomHome extends StatelessWidget {
               reminder: services.reminder,
               insights: services.insights,
               appearance: appearance,
+              removeAds: services.removeAds,
+              onRemoveAds: () => _removeAds(context),
+              onRestored: services.stickers.restore,
               onOpenBackup: () => Navigator.of(context).push(
                 MaterialPageRoute<void>(
                   builder: (_) => BackupScreen(

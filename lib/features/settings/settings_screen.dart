@@ -4,6 +4,8 @@ import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/gss/billing/ad_free.dart';
+
 import '../../theme/appearance.dart';
 import '../templates/themes.dart';
 
@@ -58,6 +60,9 @@ class SettingsScreen extends StatefulWidget {
     this.appearance,
     this.onOpenBackup,
     this.pickTime,
+    this.removeAds,
+    this.onRemoveAds,
+    this.onRestored,
     this.clock = DateTime.now,
   });
 
@@ -88,6 +93,18 @@ class SettingsScreen extends StatefulWidget {
 
   /// ITEM-SCR13-13 Personal insights switch (FN-23). Null hides the row.
   final InsightsService? insights;
+
+  /// FN-12 Purchases group (T-025). Null hides the group; it is also hidden
+  /// under 13 (RULE-11, AC FN12-04).
+  final AdFreeEntitlement? removeAds;
+
+  /// Opens SCR-15.
+  final Future<void> Function()? onRemoveAds;
+
+  /// After Restore purchases (sticker packs are restored there too).
+  final Future<void> Function()? onRestored;
+  static const removeAdsKey = ValueKey('settings.removeAds');
+  static const restoreKey = ValueKey('settings.restore');
 
   /// CR-010 Appearance > Theme. Null hides the group.
   final Appearance? appearance;
@@ -219,6 +236,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   /// EVT-SCR13-03: the UMP Privacy options form; offline → MSG-E-15.
+  /// EVT-SCR13-04: rebuilds what the store account owns (AC FN12-03).
+  Future<void> _restore(AdFreeEntitlement ent) async {
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final found = await ent.restore();
+    await widget.onRestored?.call();
+    messenger.showSnackBar(
+      SnackBar(content: Text(found ? l10n.restoreDone : l10n.restoreNone)),
+    );
+  }
+
   Future<void> _privacyOptions() async {
     if (_busy) return;
     _busy = true;
@@ -585,6 +613,32 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
           ],
         ),
+        if (widget.removeAds case final ent?
+            when widget.privacy.decision.purchasesVisible)
+          ListenableBuilder(
+            listenable: ent,
+            builder: (context, _) => GssSettingsGroup(
+              title: l10n.settingsGroupPurchases,
+              children: [
+                if (ent.owned)
+                  GssSettingsRow(
+                    key: SettingsScreen.removeAdsKey,
+                    title: l10n.settingsAdsRemoved,
+                  )
+                else
+                  GssSettingsRow(
+                    key: SettingsScreen.removeAdsKey,
+                    title: l10n.settingsRemoveAds,
+                    onTap: widget.onRemoveAds,
+                  ),
+                GssSettingsRow(
+                  key: SettingsScreen.restoreKey,
+                  title: l10n.settingsRestore,
+                  onTap: () => _restore(ent),
+                ),
+              ],
+            ),
+          ),
         GssSettingsGroup(
           title: l10n.settingsGroupAbout,
           children: [
