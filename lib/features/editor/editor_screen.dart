@@ -64,6 +64,7 @@ class EditorScreen extends StatefulWidget {
     this.framePacks,
     this.onRemoveAds,
     this.clock = DateTime.now,
+    this.showTips = false,
     this.autosaveEvery = const Duration(seconds: 2),
   });
 
@@ -115,6 +116,9 @@ class EditorScreen extends StatefulWidget {
   static const pageScrollKey = ValueKey('editor.page');
   static const pageBackgroundKey = ValueKey('editor.pageBackground');
   final DateTime Function() clock;
+
+  /// CR-028 ITEM-SCR06-24: first-use tool tips (on in the app).
+  final bool showTips;
   final Duration autosaveEvery;
 
   static const maxChars = 10000;
@@ -128,6 +132,26 @@ class EditorScreen extends StatefulWidget {
   static const moodRowKey = ValueKey('editor.moods');
   static const counterKey = ValueKey('editor.counter');
   static ValueKey<String> moodKey(int level) => ValueKey('editor.mood.$level');
+
+  /// CR-028 keys.
+  static const anotherPromptKey = ValueKey('editor.anotherPrompt');
+  static const reasonsKey = ValueKey('editor.reasons');
+  static ValueKey<String> reasonKey(int i) => ValueKey('editor.reason.$i');
+  static const tipKey = ValueKey('editor.tip');
+
+  /// TBL-07 key: tools whose first-use tip was shown (CR-028).
+  static const hintsKey = 'hints.seen';
+
+  /// CR-028 ITEM-SCR06-23: reason chips write ordinary #tags.
+  static final List<String Function(AppLocalizations)> reasons = [
+    (l) => l.reasonWork,
+    (l) => l.reasonStudy,
+    (l) => l.reasonFamily,
+    (l) => l.reasonFriends,
+    (l) => l.reasonHealth,
+    (l) => l.reasonSleep,
+    (l) => l.reasonWeather,
+  ];
 
   /// CR-023: the small chip that stands for the picked mood.
   static const moodChipKey = ValueKey('editor.moodChip');
@@ -166,6 +190,9 @@ class _EditorScreenState extends State<EditorScreen>
   bool _moodOpen = false;
   bool _chrome = true;
   bool _focus = false;
+
+  /// CR-028: which writing prompt of the time-of-day set shows (ITEM-SCR06-22).
+  int _promptIndex = 0;
 
   // CR-023 phase B: the page pen layer and its tools. Undo and Redo keep the
   // changes made since the editor opened.
@@ -491,6 +518,7 @@ class _EditorScreenState extends State<EditorScreen>
   @override
   void initState() {
     super.initState();
+    _lastText = _text.text;
     _text.addListener(_onText);
     _load();
   }
@@ -576,6 +604,17 @@ class _EditorScreenState extends State<EditorScreen>
     }
     if (!mounted) return;
     setState(() => _loaded = true);
+    // CR-028: a new, empty page opens ready to type (not with a screen reader,
+    // which should start at the top of the screen).
+    if (widget.entryId == null &&
+        _text.text.isEmpty &&
+        _blocks.length <= 1 &&
+        !MediaQuery.of(context).accessibleNavigation) {
+      // After this frame: the field is enabled only once loaded.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted && _text.text.isEmpty) _textFocus.requestFocus();
+      });
+    }
     _autosave = Timer.periodic(widget.autosaveEvery, (_) => _saveDraft());
   }
 
@@ -989,7 +1028,13 @@ class _EditorScreenState extends State<EditorScreen>
     );
   }
 
+  /// The text at the last change; the controller also notifies when only the
+  /// cursor moves (focus, taps), which is not an edit.
+  String? _lastText;
+
   void _onText() {
+    final changed = _lastText != _text.text;
+    _lastText = _text.text;
     final parsed = parseTags(_text.text);
     if (parsed.overLimit && !_tagWarned) {
       _tagWarned = true;
@@ -1001,8 +1046,77 @@ class _EditorScreenState extends State<EditorScreen>
     }
     setState(() {
       _tags = parsed;
-      if (_loaded) _dirty = true;
+      if (_loaded && changed) _dirty = true;
     });
+  }
+
+  /// CR-028 ITEM-SCR06-22: prompts by time of day; never AI, never stored.
+  String _prompt(AppLocalizations l) {
+    final h = _createdAt.hour;
+    final set = h < 11
+        ? [
+            l.editorPromptMorning1,
+            l.editorPromptMorning2,
+            l.editorPromptMorning3,
+            l.editorPromptMorning4,
+          ]
+        : h < 17
+        ? [
+            l.editorPromptDay1,
+            l.editorPromptDay2,
+            l.editorPromptDay3,
+            l.editorPromptDay4,
+          ]
+        : [
+            l.editorPromptEvening1,
+            l.editorPromptEvening2,
+            l.editorPromptEvening3,
+            l.editorPromptEvening4,
+          ];
+    return set[(_promptIndex + _createdAt.day) % set.length];
+  }
+
+  void _toggleReason(String word) {
+    if (!_loaded) return;
+    final has = _tags.tags.any((t) => t.toLowerCase() == word.toLowerCase());
+    final text = has
+        ? removeTag(_text.text, word)
+        : (_text.text.isEmpty ||
+                  _text.text.endsWith(' ') ||
+                  _text.text.endsWith('\n')
+              ? '${_text.text}#$word'
+              : '${_text.text} #$word');
+    _text.value = TextEditingValue(
+      text: text,
+      selection: TextSelection.collapsed(offset: text.length),
+    );
+  }
+
+  /// CR-028 ITEM-SCR06-24: a one-line tip the first time a tool is used.
+
+  Future<void> _tipOnce(
+    String id,
+    String Function(AppLocalizations) text,
+  ) async {
+    if (!widget.showTips) return;
+    final settings = widget.drafts.settings;
+    final seen = (await settings.read(EditorScreen.hintsKey) ?? '')
+        .split(',')
+        .where((e) => e.isNotEmpty)
+        .toSet();
+    if (!seen.add(id)) return;
+    await settings.write(
+      EditorScreen.hintsKey,
+      (seen.toList()..sort()).join(','),
+    );
+    if (!mounted) return;
+    ScaffoldMessenger.maybeOf(context)?.showSnackBar(
+      SnackBar(
+        key: EditorScreen.tipKey,
+        content: Text(text(AppLocalizations.of(context))),
+        duration: const Duration(seconds: 4),
+      ),
+    );
   }
 
   void _pickMood(int level) => setState(() {
@@ -1029,6 +1143,7 @@ class _EditorScreenState extends State<EditorScreen>
   }
 
   void _setFocus(bool on) {
+    if (on) _tipOnce('focus', (l) => l.tipFocus);
     setState(() {
       _focus = on;
       _chrome = true;
@@ -1175,24 +1290,51 @@ class _EditorScreenState extends State<EditorScreen>
     final keyboard = MediaQuery.viewInsetsOf(context).bottom > 0;
     final showChrome = !_focus && _chrome;
     final showTools = showChrome && !keyboard;
+    final reasonWords = {
+      for (final r in EditorScreen.reasons) r(l10n).toLowerCase(),
+    };
+    final showReasons =
+        _loaded &&
+        _mood != null &&
+        !_moodOpen &&
+        _tags.tags.every((t) => reasonWords.contains(t.toLowerCase()));
+    final showPrompt = _loaded && widget.entryId == null && _text.text.isEmpty;
     final tools = [
       // T-011: capture tools first; with more than five, the rest sit
       // behind More so each slot keeps a readable label at 360 dp.
       if (widget.voice != null)
-        EditorTool((l) => l.editorVoice, GssGlyph.mic, _openVoice),
+        EditorTool((l) => l.editorVoice, GssGlyph.mic, () {
+          _tipOnce('voice', (l) => l.tipVoice);
+          _openVoice();
+        }),
       if (widget.photos != null)
-        EditorTool((l) => l.editorPhoto, GssGlyph.photo, _addPhotos),
-      EditorTool((l) => l.penTool, GssGlyph.edit, _enterPen),
+        EditorTool((l) => l.editorPhoto, GssGlyph.photo, () {
+          _tipOnce('photos', (l) => l.tipPhotos);
+          _addPhotos();
+        }),
+      EditorTool((l) => l.penTool, GssGlyph.edit, () {
+        _enterPen();
+        _tipOnce('pen', (l) => l.tipPen);
+      }),
       EditorTool(
         (l) => _mode == 'work' ? l.pickerLayouts : l.pickerFrames,
         GssGlyph.layout,
-        _openTemplates,
+        () {
+          _tipOnce('frames', (l) => l.tipFrames);
+          _openTemplates();
+        },
       ),
       if (widget.stickers != null)
-        EditorTool((l) => l.stickerTool, GssGlyph.sticker, _addSticker),
+        EditorTool((l) => l.stickerTool, GssGlyph.sticker, () {
+          _tipOnce('stickers', (l) => l.tipStickers);
+          _addSticker();
+        }),
       EditorTool((l) => l.blockAdd, GssGlyph.add, _addBlock),
       if (widget.photos != null && widget.scanner != null)
-        EditorTool((l) => l.editorScan, GssGlyph.scan, _scan),
+        EditorTool((l) => l.editorScan, GssGlyph.scan, () {
+          _tipOnce('scan', (l) => l.tipScan);
+          _scan();
+        }),
       ...widget.tools,
     ];
     return PopScope(
@@ -1297,6 +1439,20 @@ class _EditorScreenState extends State<EditorScreen>
                     onPick: _pickMood,
                     onOpen: () => setState(() => _moodOpen = true),
                   ),
+                ),
+              ),
+              // CR-028: reason chips after a mood, Another prompt while empty.
+              _Fold(
+                show: showChrome && !_penMode && (showReasons || showPrompt),
+                child: _PromptBar(
+                  reasons: showReasons
+                      ? [for (final r in EditorScreen.reasons) r(l10n)]
+                      : const [],
+                  selected: {for (final t in _tags.tags) t.toLowerCase()},
+                  onReason: _toggleReason,
+                  onAnotherPrompt: showPrompt
+                      ? () => setState(() => _promptIndex++)
+                      : null,
                 ),
               ),
               Expanded(
@@ -1455,8 +1611,9 @@ class _EditorScreenState extends State<EditorScreen>
                                                 contentPadding: _ruleGap == null
                                                     ? null
                                                     : EdgeInsets.zero,
-                                                hintText:
-                                                    l10n.editorPlaceholder,
+                                                hintText: widget.entryId == null
+                                                    ? _prompt(l10n)
+                                                    : l10n.editorPlaceholder,
                                               ),
                                             ),
                                           ),
@@ -1901,6 +2058,80 @@ class _Inked extends StatelessWidget {
     return Theme(
       data: theme.copyWith(textTheme: text),
       child: child,
+    );
+  }
+}
+
+/// CR-028 ITEM-SCR06-22/23: a quiet row under the mood: reason chips and the
+/// Another prompt button.
+class _PromptBar extends StatelessWidget {
+  const _PromptBar({
+    required this.reasons,
+    required this.selected,
+    required this.onReason,
+    required this.onAnotherPrompt,
+  });
+
+  final List<String> reasons;
+  final Set<String> selected;
+  final ValueChanged<String> onReason;
+  final VoidCallback? onAnotherPrompt;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final another = onAnotherPrompt == null
+        ? null
+        : TextButton(
+            key: EditorScreen.anotherPromptKey,
+            onPressed: onAnotherPrompt,
+            style: TextButton.styleFrom(
+              minimumSize: const Size(48, 40),
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+            ),
+            child: Text(l10n.editorAnotherPrompt),
+          );
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(16, 0, 8, 4),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: reasons.isEmpty
+                    ? const SizedBox(height: 40)
+                    : Text(
+                        l10n.editorReasons,
+                        key: EditorScreen.reasonsKey,
+                        style: theme.textTheme.labelMedium,
+                      ),
+              ),
+              ?another,
+            ],
+          ),
+          if (reasons.isNotEmpty)
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                children: [
+                  for (var i = 0; i < reasons.length; i++)
+                    Padding(
+                      padding: const EdgeInsets.only(right: 8),
+                      child: FilterChip(
+                        key: EditorScreen.reasonKey(i),
+                        label: Text(reasons[i]),
+                        selected: selected.contains(reasons[i].toLowerCase()),
+                        onSelected: (_) => onReason(reasons[i]),
+                      ),
+                    ),
+                ],
+              ),
+            ),
+        ],
+      ),
     );
   }
 }

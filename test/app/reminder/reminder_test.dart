@@ -10,6 +10,14 @@ import 'package:pagebloom/features/settings/settings_screen.dart';
 import '../shell/shell_test.dart' show loadBrandFont;
 import 'reminder_fakes.dart';
 
+const reminderLines = [
+  "Time for today's page",
+  'A minute for your page?',
+  'How was today? Jot one line.',
+  'Your page is waiting for you.',
+  'One small note before bed?',
+];
+
 void main() {
   setUpAll(loadBrandFont);
 
@@ -38,8 +46,10 @@ void main() {
       expect(s, hasLength(8));
       expect(s.first.at, at(0, 20));
       expect(s.last.at, at(7, 20));
+      // CR-028: fixed lines that rotate by day, never diary content.
+      expect({for (final n in s) n.text}.length, greaterThan(1));
       for (final n in s) {
-        expect(n.text, "Time for today's page");
+        expect(reminderLines, contains(n.text));
         expect(n.text.contains('secret'), isFalse);
         expect(n.channelName, 'Daily reminder');
       }

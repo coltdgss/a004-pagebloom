@@ -14,7 +14,7 @@ void main() {
     testWidgets('A004-AC-FN11-01', (tester) async {
       // Given: Reminder set for 20:00 and no entry today
       // When:  Device clock reaches 20:00
-      // Then:  A local notification shows a fixed prompt ("Time for today's page") with no diary text, mood or tag
+      // Then:  A local notification shows one of the fixed reminder lines (MSG-I-05 or notif.prompt2..5, rotating by day, CR-028) with no diary text, mood or tag
       // Implemented in A004-T-021 (ReminderService, BAT-03): the system shows
       // what we schedule, so the check is on the scheduled notification.
       final h = ReminderHarness();
@@ -23,9 +23,17 @@ void main() {
       await h.reminder.enable(const TimeOfDay(hour: 20, minute: 0));
       final today = h.notifications.scheduled.first;
       expect(today.at, at(0, 20));
-      expect(today.text, "Time for today's page");
+      const lines = [
+        "Time for today's page",
+        'A minute for your page?',
+        'How was today? Jot one line.',
+        'Your page is waiting for you.',
+        'One small note before bed?',
+      ];
+      expect(lines, contains(today.text));
       for (final n in h.notifications.scheduled) {
-        expect(n.text, "Time for today's page");
+        expect(lines, contains(n.text));
+        expect(n.text.contains('private'), isFalse);
       }
     });
     testWidgets('A004-AC-FN11-02', (tester) async {

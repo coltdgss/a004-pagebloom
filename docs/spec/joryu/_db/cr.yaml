@@ -244,3 +244,13 @@
   note: "Owner rule 13/12 (via GSS-11): money or performance features must show in G-001 before merge. gss_ad_cohort is in GIC since gss-core e82efb0 (Owner 14:27). When CR-027 is approved, the registry COHORT element gets the same g001 block." 
   size: S
   proposal: accept
+- id: A004-CR-028
+  title: "Wave 1 friendlier features: writing prompt, mood reasons, insights first, first-use tips, varied reminder"
+  requester: Owner (2026-12-13, agreed to the feature upgrade proposal)
+  status: approved
+  decided: A004-DEC-24
+  date: '2026-12-13'
+  content: "1) SCR-06 new page: once loaded the text field takes focus (keyboard up) unless the page already has blocks or a screen reader is on; the empty field shows a writing prompt picked from a fixed set by time of day (morning before 11, day 11-17, evening after 17), never AI and never stored; a small Another prompt button under it cycles the set while the text is empty (ITEM-SCR06-22). 2) After a mood is picked on a page without tags, a row 'What shaped it?' shows reason chips Work, Study, Family, Friends, Health, Sleep, Weather; a tap adds #Work (etc.) to the end of the text, a second tap removes it. They are ordinary #tags, so the existing FN-23 mood-by-tag insight and History search use them; nothing new is stored and nothing leaves the device (ADR-0004, RULE-07) (ITEM-SCR06-23). 3) SCR-12 Stats shows the insight sentences first, above the charts (conclusion first). 4) First use of Pen, Photos, Scan, Voice, Frames, Stickers and Focus shows a one-line tip once (snackbar, 4 s); seen tips are kept in TBL-07 hints.seen (ITEM-SCR06-24). 5) The daily reminder text rotates through 5 lines by day; every line stays content-free (RULE-07)."
+  impact: "SCR-06 (new ITEM-SCR06-22..24), SCR-12 order, SVC reminder copy, TBL-07 key hints.seen, ARB editor.prompt.*, editor.anotherPrompt, editor.reasons*, reason.*, tip.*, notif.prompt2..5, tests test/app/editor, stats, reminder"
+  size: M
+  proposal: accept
