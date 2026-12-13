@@ -39,13 +39,16 @@ class _AgeCheckScreenState extends State<AgeCheckScreen> {
 
   int _index = AgeCheckScreen.blankAt;
   bool _busy = false;
-  late final _wheel = FixedExtentScrollController(initialItem: AgeCheckScreen.blankAt);
+  late final _wheel = FixedExtentScrollController(
+    initialItem: AgeCheckScreen.blankAt,
+  );
 
   int get _years => 101; // current year back to current - 100 (SCR-02 ITEM-01)
 
   /// Year shown at wheel row [i]; null for the empty slot.
-  int? _yearAt(int i) =>
-      i == AgeCheckScreen.blankAt ? null : widget.now.year - (i < AgeCheckScreen.blankAt ? i : i - 1);
+  int? _yearAt(int i) => i == AgeCheckScreen.blankAt
+      ? null
+      : widget.now.year - (i < AgeCheckScreen.blankAt ? i : i - 1);
   int? get _year => _yearAt(_index);
 
   @override
@@ -92,7 +95,9 @@ class _AgeCheckScreenState extends State<AgeCheckScreen> {
                             fontWeight: i == _index
                                 ? FontWeight.w800
                                 : FontWeight.w500,
-                            color: i == AgeCheckScreen.blankAt || i != _index ? muted : null,
+                            color: i == AgeCheckScreen.blankAt || i != _index
+                                ? muted
+                                : null,
                           ),
                         ),
                       ),

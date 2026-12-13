@@ -289,6 +289,11 @@ void main() {
     final h = ShopHarness();
     await eh.pumpEditor(tester, eh.editor(stickers: h.shop));
     await tester.tap(find.byKey(EditorScreen.moodKey(4)));
+    await tester.enterText(
+      find.byKey(EditorScreen.textKey),
+      'Words that must stay readable\nSecond line of the page',
+    );
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Stickers'));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(StickerPicker.tileKey('goofy.toast')));
@@ -326,6 +331,14 @@ void main() {
       ),
     );
     expect(sticker.top, greaterThanOrEqualTo(date.bottom));
+    final words = tester.getRect(
+      find.descendant(
+        of: find.byType(PageRender),
+        matching: find.textContaining('Second line'),
+      ),
+    );
+    // Not over the words either: the sticker sits below the text.
+    expect(sticker.top, greaterThanOrEqualTo(words.bottom));
     await eh.finish(tester);
   });
 }
