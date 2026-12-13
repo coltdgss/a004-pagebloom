@@ -104,6 +104,44 @@ class GoogleAdLoader implements AdLoaderPort {
     ad.show(onUserEarnedReward: (_, _) => earned = true);
     return done.future;
   }
+
+  @override
+  Future<bool> showInterstitial(String unitId, AdRequestSettings settings) {
+    final done = Completer<bool>();
+    Timer? timer;
+    InterstitialAd.load(
+      adUnitId: unitId,
+      request: MobileAdsAdapter.adRequest(settings),
+      adLoadCallback: InterstitialAdLoadCallback(
+        onAdLoaded: (ad) {
+          if (done.isCompleted) {
+            ad.dispose(); // too late: the moment after the share has passed
+            return;
+          }
+          timer?.cancel();
+          ad.fullScreenContentCallback = FullScreenContentCallback(
+            onAdDismissedFullScreenContent: (a) {
+              a.dispose();
+              if (!done.isCompleted) done.complete(true);
+            },
+            onAdFailedToShowFullScreenContent: (a, _) {
+              a.dispose();
+              if (!done.isCompleted) done.complete(false);
+            },
+          );
+          ad.show();
+        },
+        onAdFailedToLoad: (_) {
+          if (!done.isCompleted) done.complete(false);
+        },
+      ),
+    );
+    // A slow load is dropped: the ad never appears long after the share.
+    timer = Timer(const Duration(seconds: 5), () {
+      if (!done.isCompleted) done.complete(false);
+    });
+    return done.future;
+  }
 }
 
 class _Loaded implements LoadedAd {

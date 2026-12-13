@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:pagebloom/app/app.dart';
 import 'package:pagebloom/core/gss/age.dart';
 import 'package:pagebloom/core/gss/analytics.dart';
+import 'package:pagebloom/features/ads/frame_packs.dart';
 import 'package:pagebloom/core/gss/privacy_policy.dart';
 import 'package:pagebloom/data/repos/entry_repository.dart';
 import 'package:pagebloom/features/editor/draft_store.dart';
@@ -40,6 +41,7 @@ class EditorHarness extends TodayHarness {
     ScanPort? scanner,
     bool openVoice = false,
     StickerShop? stickers,
+    FramePacks? framePacks,
   }) => EditorScreen(
     mode: mode,
     entryId: entryId,
@@ -54,6 +56,7 @@ class EditorHarness extends TodayHarness {
     scanner: scanner,
     openVoice: openVoice,
     stickers: stickers,
+    framePacks: framePacks,
   );
 
   /// Pumps Today; + opens the editor on top, as in the app.

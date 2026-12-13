@@ -4,6 +4,7 @@ import 'dart:ui' show Tristate;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:pagebloom/core/gss/screens/unlock_sheet.dart';
 import 'package:pagebloom/features/editor/editor_screen.dart';
 import 'package:pagebloom/features/stickers/sticker_picker.dart';
 import 'package:pagebloom/features/templates/frames.dart';
@@ -11,6 +12,7 @@ import 'package:pagebloom/features/templates/page_colours.dart';
 import 'package:pagebloom/features/templates/template_picker.dart';
 import 'package:pagebloom/theme/brand.dart';
 
+import '../app/ads/ad_fakes.dart';
 import '../app/editor/editor_fakes.dart';
 import '../app/shell/shell_test.dart' show loadBrandFont;
 import '../app/stickers/sticker_fakes.dart';
@@ -120,17 +122,32 @@ void main() {
       // When:  Pick a frame from the pack
       // Then:  A network-needed notice is shown; the 10 built-in frame
       //        families still work
-      // A004-CR-008 item 5 (A004-DEC-19) moves downloadable packs and their
-      // notice to A004-T-024. Here: the 10 built-in families need no network
-      // (no network fake exists in the app at all) and each one applies.
+      // A004-T-024 (CR-025): the extra pack is drawn in code, so nothing is
+      // ever downloaded. Offline, the only network step is the rewarded ad:
+      // Watch then shows MSG-I-04 and the pack stays locked (AC-AD04-02).
+      // The 10 built-in families need no network and each one applies.
       phone(tester);
       final eh = EditorHarness();
       addTearDown(eh.db.close);
-      await eh.pumpEditor(tester, eh.editor());
+      final w = AdWorld(eh.settings)..loader.fill = false; // offline
+      await w.packs.load();
+      await eh.pumpEditor(tester, eh.editor(framePacks: w.packs));
       await tester.tap(find.text('Frames'));
       await tester.pumpAndSettle();
-      expect(find.text('Needs internet'), findsNothing);
-      for (final f in FrameFamily.values) {
+      final neon = find.byKey(TemplatePicker.frameKey(FrameFamily.neonGrid.id));
+      await tester.ensureVisible(neon);
+      await tester.pumpAndSettle();
+      await tester.tap(neon);
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(GssUnlockSheet.watchKey));
+      await tester.pumpAndSettle();
+      expect(
+        find.text('No ad available right now. Try again later.'),
+        findsOneWidget,
+      );
+      Navigator.of(tester.element(find.byType(GssUnlockSheet))).pop();
+      await tester.pumpAndSettle();
+      for (final f in FrameFamily.values.where((f) => f.pack == null)) {
         final tile = find.byKey(TemplatePicker.frameKey(f.id));
         await tester.ensureVisible(tile);
         await tester.tap(tile);

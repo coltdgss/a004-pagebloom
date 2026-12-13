@@ -2,7 +2,9 @@
 // A004-T-010 SCR-07 Layout & frame picker (FN-05, FN-06, CR-008).
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/gss/screens/unlock_sheet.dart';
 import '../../l10n/gen/app_localizations.dart';
+import '../ads/frame_packs.dart';
 import '../../theme/brand.dart';
 import '../../theme/glyphs.dart';
 import 'frames.dart';
@@ -43,12 +45,21 @@ Future<void> showTemplatePicker(
   required String mode,
   required PageLook current,
   required ValueChanged<PageLook> onApply,
+  FramePacks? packs,
+  VoidCallback? onRemoveAds,
+  ValueChanged<String>? onUnlocked,
 }) => showModalBottomSheet<void>(
   context: context,
   isScrollControlled: true,
   showDragHandle: true,
-  builder: (_) =>
-      TemplatePicker(mode: mode, initial: current, onApply: onApply),
+  builder: (_) => TemplatePicker(
+    mode: mode,
+    initial: current,
+    onApply: onApply,
+    packs: packs,
+    onRemoveAds: onRemoveAds,
+    onUnlocked: onUnlocked,
+  ),
 );
 
 class TemplatePicker extends StatefulWidget {
@@ -57,11 +68,23 @@ class TemplatePicker extends StatefulWidget {
     required this.mode,
     required this.initial,
     required this.onApply,
+    this.packs,
+    this.onRemoveAds,
+    this.onUnlocked,
   });
 
   final String mode;
   final PageLook initial;
   final ValueChanged<PageLook> onApply;
+
+  /// T-024 extra frame packs; null leaves them out of the sheet.
+  final FramePacks? packs;
+
+  /// SCR-16 "Remove ads instead" (opens SCR-15); null hides it.
+  final VoidCallback? onRemoveAds;
+
+  /// A pack was unlocked by an earned reward (gss_feature_use FN-13).
+  final ValueChanged<String>? onUnlocked;
 
   static const sheetKey = ValueKey('picker.sheet');
   static const closeKey = ValueKey('picker.close');
@@ -77,6 +100,58 @@ class TemplatePicker extends StatefulWidget {
 
 class _TemplatePickerState extends State<TemplatePicker> {
   late PageLook _look = widget.initial;
+
+  bool _locked(FrameFamily f) =>
+      widget.packs != null && !widget.packs!.isOpen(f);
+
+  /// SCR-16 (STD-SCR-07): value first, then a user-started rewarded ad.
+  Future<void> _unlock(FrameFamily f) async {
+    final packs = widget.packs!;
+    final l = AppLocalizations.of(context);
+    final pack = f.pack!;
+    if (!packs.canOfferAd) {
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(l.msgI04)));
+      return;
+    }
+    final members = [
+      for (final m in FrameFamily.values)
+        if (m.pack == pack) m,
+    ];
+    final ok = await showModalBottomSheet<bool>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (_) => GssUnlockSheet(
+        title: l.unlockTitle(l.packDreamy),
+        body: l.unlockForFree,
+        watchLabel: l.unlockWatch,
+        noAdMessage: l.msgI04,
+        onWatch: () => packs.watchToUnlock(pack),
+        altLabel: widget.onRemoveAds == null ? null : l.unlockRemoveAds,
+        onAlt: widget.onRemoveAds,
+        preview: Row(
+          children: [
+            for (final (i, m) in members.indexed) ...[
+              if (i > 0) const SizedBox(width: 8),
+              Expanded(
+                child: ClipRRect(
+                  borderRadius: Brand.signature(12),
+                  child: AspectRatio(
+                    aspectRatio: 3 / 4,
+                    child: CustomPaint(painter: FramePainter(m)),
+                  ),
+                ),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+    if (!mounted || ok != true) return;
+    widget.onUnlocked?.call(pack);
+    _apply(_look.withFrame(f.id));
+  }
 
   void _apply(PageLook next) {
     if (next == _look) return;
@@ -216,18 +291,24 @@ class _TemplatePickerState extends State<TemplatePicker> {
               ),
             ),
             for (final f in FrameFamily.values)
-              _Tile(
-                key: TemplatePicker.frameKey(f.id),
-                label: frameName(l, f),
-                selected: _look.frameId == f.id,
-                onTap: () => _apply(_look.withFrame(f.id)),
-                thumb: AspectRatio(
-                  aspectRatio: 3 / 4,
-                  child: CustomPaint(
-                    painter: FramePainter(f, base: colour?.color),
+              if (f.pack == null || widget.packs != null)
+                _Tile(
+                  key: TemplatePicker.frameKey(f.id),
+                  label: frameName(l, f),
+                  semanticsLabel: _locked(f)
+                      ? l.frameLocked(frameName(l, f))
+                      : null,
+                  locked: _locked(f),
+                  selected: _look.frameId == f.id,
+                  onTap: () =>
+                      _locked(f) ? _unlock(f) : _apply(_look.withFrame(f.id)),
+                  thumb: AspectRatio(
+                    aspectRatio: 3 / 4,
+                    child: CustomPaint(
+                      painter: FramePainter(f, base: colour?.color),
+                    ),
                   ),
                 ),
-              ),
           ],
         ),
         const SizedBox(height: 20),
@@ -283,8 +364,12 @@ class _Tile extends StatelessWidget {
     required this.selected,
     required this.onTap,
     required this.thumb,
+    this.locked = false,
+    this.semanticsLabel,
   });
 
+  final bool locked;
+  final String? semanticsLabel;
   final String label;
   final bool selected;
   final VoidCallback onTap;
@@ -296,7 +381,7 @@ class _Tile extends StatelessWidget {
     return Semantics(
       button: true,
       selected: selected,
-      label: label,
+      label: semanticsLabel ?? label,
       excludeSemantics: true,
       child: InkWell(
         onTap: onTap,
@@ -317,7 +402,35 @@ class _Tile extends StatelessWidget {
                 ),
                 child: ClipRRect(
                   borderRadius: Brand.signature(14),
-                  child: thumb,
+                  child: locked
+                      ? Stack(
+                          children: [
+                            Opacity(opacity: .55, child: thumb),
+                            Positioned(
+                              right: 6,
+                              top: 6,
+                              child: DecoratedBox(
+                                decoration: BoxDecoration(
+                                  color: theme.colorScheme.surface,
+                                  shape: BoxShape.circle,
+                                ),
+                                child: Padding(
+                                  padding: const EdgeInsets.all(4),
+                                  child: IconTheme(
+                                    data: IconThemeData(
+                                      color: theme.colorScheme.onSurface,
+                                    ),
+                                    child: const GlyphIcon(
+                                      GssGlyph.lock,
+                                      size: 16,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        )
+                      : thumb,
                 ),
               ),
               const SizedBox(height: 6),

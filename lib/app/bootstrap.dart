@@ -3,10 +3,13 @@ import 'dart:io';
 
 import 'package:path_provider/path_provider.dart';
 
+import '../core/gss/adapters/google_ad_loader.dart';
 import '../core/gss/adapters/mobile_ads_adapter.dart';
 import '../core/gss/adapters/noop_ports.dart';
 import '../core/gss/adapters/review_adapters.dart';
 import '../core/gss/adapters/ump_consent_adapter.dart';
+import '../core/gss/ads/ad_service.dart';
+import '../core/gss/age.dart';
 import '../core/gss/analytics.dart';
 import '../core/gss/ports.dart';
 import '../core/gss/privacy_service.dart';
@@ -22,6 +25,8 @@ import '../data/repos/branch_repository.dart';
 import '../data/repos/entry_repository.dart';
 import '../data/repos/profile_repository.dart';
 import '../data/repos/settings_repository.dart';
+import '../features/ads/ad_placements.dart';
+import '../features/ads/frame_packs.dart';
 import '../features/backup/backup_service.dart';
 import '../features/editor/draft_store.dart';
 import '../features/lock/lock_service.dart';
@@ -47,6 +52,32 @@ class SettingsPrivacyStore implements PrivacyStore {
   Future<void> write(String key, String value) => _settings.write(key, value);
 }
 
+/// A004 ad unit names (gss-app.yaml ad_units) mapped to AdMob ids. Dev builds
+/// use Google's test units only; prod stays empty, so no ad is requested,
+/// until the Owner creates the AdMob app and its units.
+AdUnits pagebloomAdUnits({required bool dev}) => AdUnits(
+  dev
+      ? {
+          'A004_native_history': AdUnits.testIds[GssAdFormat.native]!,
+          'A004_banner_stats': AdUnits.testIds[GssAdFormat.banner]!,
+          'A004_interstitial_export':
+              AdUnits.testIds[GssAdFormat.interstitial]!,
+          'A004_rewarded_framepack': AdUnits.testIds[GssAdFormat.rewarded]!,
+          'A004_rewarded_sticker': AdUnits.testIds[GssAdFormat.rewarded]!,
+        }
+      : const {},
+);
+
+/// TBL-07-backed store for interstitial pacing.
+class SettingsPacingStore implements AdPacingStore {
+  SettingsPacingStore(this._settings);
+  final SettingsRepository _settings;
+  @override
+  Future<String?> read(String key) => _settings.read(key);
+  @override
+  Future<void> write(String key, String value) => _settings.write(key, value);
+}
+
 /// Everything the app needs at start (BAT-01 step 1: open the encrypted DB).
 class AppServices {
   AppServices._(
@@ -54,14 +85,38 @@ class AppServices {
     this.media,
     this.analytics,
     this.privacy,
-    this.profile,
-  );
+    this.profile, {
+    required bool devAds,
+  }) : adUnits = pagebloomAdUnits(dev: devAds);
 
   final AppDatabase db;
   final MediaStore media;
   final GssAnalytics analytics;
   final PrivacyService privacy;
   final ProfileService profile;
+  final AdUnits adUnits;
+
+  /// Remove ads (T-025) and the ad-free holdout cohort (T-026) plug in here.
+  bool Function() adFree = () => false;
+
+  /// IF-ADMOB placements (T-024).
+  late final AdService ads = AdService(
+    settings: () => privacy.adSettings,
+    loader: GoogleAdLoader(),
+    units: adUnits,
+    adFree: () => adFree(),
+  );
+  late final InterstitialPacing pacing = InterstitialPacing(
+    SettingsPacingStore(settings),
+  );
+  late final AdPlacements placements = AdPlacements(ads, pacing);
+  late final FramePacks framePacks = FramePacks(
+    settings: settings,
+    adFree: () => adFree(),
+    under13: () => privacy.band == AgeBand.u13,
+    rewardedOffered: () => privacy.decision.rewardedOffered,
+    rewarded: ads.rewarded(AdPlacements.framePackUnit),
+  );
   late final EntryReader entries = EntryReader(db);
   late final SettingsRepository settings = SettingsRepository(db);
   late final EntryWriter writer = EntryWriter(db);
@@ -80,8 +135,8 @@ class AppServices {
     ),
   );
 
-  /// CR-017/CR-018 stickers. Store and rewarded ads stay off until T-024 and
-  /// T-025 connect their adapters; free stickers work from day one.
+  /// CR-017/CR-018 stickers. Rewarded unlocks use AD-05 (T-024); the store
+  /// stays off until T-025 connects billing.
   late final StickerWallet stickerWallet = StickerWallet(
     SettingsPrivacyStore(settings),
     StickerCatalog.standard(),
@@ -89,7 +144,7 @@ class AppServices {
   late final StickerShop stickers = StickerShop(
     wallet: stickerWallet,
     store: NoStorePort(),
-    rewardedAds: NoRewardedAdPort(),
+    rewardedAds: ads.rewarded(AdPlacements.stickerUnit),
     gates: () {
       final d = privacy.decision;
       return ShopGates(
@@ -127,7 +182,7 @@ class AppServices {
     mic: const SystemMicPermission(),
   );
 
-  static Future<AppServices> open() async {
+  static Future<AppServices> open({bool devAds = true}) async {
     final support = await getApplicationSupportDirectory(); // app-private
     final db = openEncryptedDatabase(
       File('${support.path}/pagebloom.db'),
@@ -153,8 +208,10 @@ class AppServices {
       analytics,
       privacy,
       ProfileService(ProfileRepository(db), media),
+      devAds: devAds,
     );
     await services.stickerWallet.load();
+    await services.framePacks.load();
     return services;
   }
 }

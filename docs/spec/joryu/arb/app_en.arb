@@ -1942,5 +1942,38 @@
  "theme.pickerTitle": "Choose a theme",
  "@theme.pickerTitle": {
   "description": "SCR-13 theme sheet title (CR-010); max 28 chars"
+ },
+ "msg.i04": "No ad available right now. Try again later.",
+ "@msg.i04": {
+  "description": "MSG-I-04 (T-024)"
+ },
+ "frame.neonGrid": "Neon grid",
+ "@frame.neonGrid": {
+  "description": "SCR-07 frame family name in the Dreamy pack; max 14 chars (T-024)"
+ },
+ "frame.fairyGarden": "Fairy garden",
+ "@frame.fairyGarden": {
+  "description": "SCR-07 frame family name in the Dreamy pack; max 14 chars (T-024)"
+ },
+ "frame.pinkStage": "Pink stage",
+ "@frame.pinkStage": {
+  "description": "SCR-07 frame family name in the Dreamy pack; max 14 chars (T-024)"
+ },
+ "pack.dreamy": "Dreamy frames",
+ "@pack.dreamy": {
+  "description": "SCR-07/SCR-16 name of the extra frame pack; max 20 chars (T-024)"
+ },
+ "unlock.forFree": "Watch one short ad and keep these frames for good.",
+ "@unlock.forFree": {
+  "description": "SCR-16 line under the pack preview; max 60 chars (T-024)"
+ },
+ "frame.locked": "{name}, locked",
+ "@frame.locked": {
+  "description": "SCR-07 screen reader label of a locked frame tile; max 30 chars (T-024)",
+  "placeholders": {
+   "name": {
+    "type": "String"
+   }
+  }
  }
 }

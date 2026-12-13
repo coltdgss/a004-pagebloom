@@ -29,6 +29,58 @@ abstract interface class AdLoaderPort {
 
   /// Shows the prepared rewarded ad; true only when the reward was earned.
   Future<bool> showRewarded(String unitId);
+
+  /// Loads and shows an interstitial; true when one was shown.
+  Future<bool> showInterstitial(String unitId, AdRequestSettings settings);
+}
+
+/// Store for interstitial pacing (TBL-07 in the app).
+abstract interface class AdPacingStore {
+  Future<String?> read(String key);
+  Future<void> write(String key, String value);
+}
+
+/// RULE-05 pacing for an interstitial placement: at most one per [gap] and
+/// [perDay] a day, counted on this device only.
+class InterstitialPacing {
+  InterstitialPacing(
+    this.store, {
+    this.gap = const Duration(minutes: 5),
+    this.perDay = 3,
+    DateTime Function()? clock,
+  }) : clock = clock ?? DateTime.now;
+
+  final AdPacingStore store;
+  final Duration gap;
+  final int perDay;
+  final DateTime Function() clock;
+
+  static const lastKey = 'ad_last_interstitial_at';
+  static const todayKey = 'ad_interstitials_today';
+
+  static String _day(DateTime t) =>
+      '${t.year}-${t.month.toString().padLeft(2, '0')}-'
+      '${t.day.toString().padLeft(2, '0')}';
+
+  Future<bool> mayShow() async {
+    final now = clock();
+    final last = DateTime.tryParse(await store.read(lastKey) ?? '');
+    if (last != null && now.difference(last) < gap) return false;
+    return await _countToday(now) < perDay;
+  }
+
+  Future<int> _countToday(DateTime now) async {
+    final raw = (await store.read(todayKey) ?? '').split('|');
+    return raw.length == 2 && raw[0] == _day(now)
+        ? int.tryParse(raw[1]) ?? 0
+        : 0;
+  }
+
+  Future<void> shown() async {
+    final now = clock();
+    await store.write(lastKey, now.toIso8601String());
+    await store.write(todayKey, '${_day(now)}|${await _countToday(now) + 1}');
+  }
 }
 
 /// Unit names (gss-app.yaml ad_units) to AdMob unit ids for this build.
@@ -89,6 +141,19 @@ class AdService {
   }
 
   RewardedAdPort rewarded(String unit) => _Rewarded(this, unit);
+
+  /// An interstitial on [unit] if the gate and [pacing] allow; true when shown.
+  Future<bool> interstitial(String unit, InterstitialPacing pacing) async {
+    final s = allowed(unit);
+    if (s == null || !await pacing.mayShow()) return false;
+    try {
+      final shown = await loader.showInterstitial(units.idFor(unit)!, s);
+      if (shown) await pacing.shown();
+      return shown;
+    } on Object {
+      return false; // no fill or offline: nothing happens
+    }
+  }
 }
 
 class _Rewarded implements RewardedAdPort {

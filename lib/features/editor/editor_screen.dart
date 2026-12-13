@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/gss/analytics.dart';
 import '../../core/gss/stickers/sticker_shop.dart';
 import '../../data/page_blocks.dart';
+import '../ads/frame_packs.dart';
 import '../../data/repos/entry_repository.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../theme/brand.dart';
@@ -60,6 +61,8 @@ class EditorScreen extends StatefulWidget {
     this.openVoice = false,
     this.onSaveError,
     this.stickers,
+    this.framePacks,
+    this.onRemoveAds,
     this.clock = DateTime.now,
     this.autosaveEvery = const Duration(seconds: 2),
   });
@@ -100,6 +103,13 @@ class EditorScreen extends StatefulWidget {
 
   /// Sticker picker and unlocks (T-032); null hides the Stickers tool.
   final StickerShop? stickers;
+
+  /// Extra frame packs and their rewarded unlock (T-024, AD-04); null hides
+  /// the pack frames.
+  final FramePacks? framePacks;
+
+  /// Opens Remove ads (T-025) from an unlock offer.
+  final VoidCallback? onRemoveAds;
 
   static const stickerLayerKey = ValueKey('editor.stickers');
   static const pageScrollKey = ValueKey('editor.page');
@@ -294,6 +304,16 @@ class _EditorScreenState extends State<EditorScreen>
     mode: _mode,
     current: _look,
     onApply: _applyLook,
+    packs: widget.framePacks,
+    onRemoveAds: widget.onRemoveAds,
+    onUnlocked: (_) => unawaited(
+      logFeatureUseOncePerDay(
+        widget.drafts.settings,
+        widget.analytics,
+        'A004-FN-13',
+        localDateKey(widget.clock()),
+      ),
+    ),
   );
 
   /// EVT-SCR07-01: applies at once. A new Work layout rebuilds the sections and
