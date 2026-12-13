@@ -47,6 +47,14 @@ abstract interface class AdsSdkPort {
 abstract interface class AnalyticsPort {
   Future<void> setCollectionEnabled(bool enabled);
   Future<void> logEvent(String name, Map<String, Object> params);
+
+  /// A GA4 user property: attached to every later event of this install.
+  Future<void> setUserProperty(String name, String? value);
+}
+
+/// Remote Config values a GSS app reads (IF-RC). Null = not fetched.
+abstract interface class RemoteConfigPort {
+  Future<double?> number(String key);
 }
 
 /// Small key-value store for privacy state (backed by TBL-07 settings in the app).

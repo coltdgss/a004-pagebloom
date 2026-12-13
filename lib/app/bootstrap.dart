@@ -12,6 +12,7 @@ import '../core/gss/adapters/ump_consent_adapter.dart';
 import '../core/gss/ads/ad_service.dart';
 import '../core/gss/age.dart';
 import '../core/gss/billing/ad_free.dart';
+import '../core/gss/experiments/holdout.dart';
 import '../core/gss/analytics.dart';
 import '../core/gss/ports.dart';
 import '../core/gss/privacy_service.dart';
@@ -111,8 +112,16 @@ class AppServices {
     purchasesVisible: () => privacy.decision.purchasesVisible,
   );
 
-  /// No ads: Remove ads bought (T-025); the holdout cohort joins in T-026.
-  bool adFree() => removeAds.owned;
+  /// FN-21 ad-free holdout, 5% of new installs (T-026). Remote Config can
+  /// change the share once the Owner's Firebase project exists.
+  late final HoldoutCohort holdout = HoldoutCohort(
+    store: SettingsPrivacyStore(settings),
+    remote: NoRemoteConfigPort(),
+    analytics: analytics,
+  );
+
+  /// No ads: holdout cohort (T-026) or Remove ads bought (T-025).
+  bool adFree() => holdout.inHoldout || removeAds.owned;
 
   /// IF-ADMOB placements (T-024).
   late final AdService ads = AdService(
@@ -227,6 +236,7 @@ class AppServices {
       devAds: devAds,
     );
     await services.stickerWallet.load();
+    await services.holdout.load();
     await services.removeAds.load();
     await services.framePacks.load();
     return services;
