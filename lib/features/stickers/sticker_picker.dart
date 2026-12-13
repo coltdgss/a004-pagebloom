@@ -27,6 +27,36 @@ String packName(AppLocalizations l, String packId) => switch (packId) {
   _ => l.stickerTitle,
 };
 
+/// Screen reader name of a sticker (Android check 13/12: every tile used to
+/// read only "Sticker").
+String stickerName(AppLocalizations l, String id) => switch (id) {
+  'goofy.toast' => l.stickerCharGoofyToast,
+  'goofy.mochi' => l.stickerCharGoofyMochi,
+  'goofy.bean' => l.stickerCharGoofyBean,
+  'goofy.cloud' => l.stickerCharGoofyCloud,
+  'goofy.egg' => l.stickerCharGoofyEgg,
+  'goofy.potato' => l.stickerCharGoofyPotato,
+  'goofy.dumpling' => l.stickerCharGoofyDumpling,
+  'goofy.frog' => l.stickerCharGoofyFrog,
+  'goofy.milk' => l.stickerCharGoofyMilk,
+  'goofy.drop' => l.stickerCharGoofyDrop,
+  'goofy.sock' => l.stickerCharGoofySock,
+  'goofy.sprout' => l.stickerCharGoofySprout,
+  'grump.sheet' => l.stickerCharGrumpSheet,
+  'grump.cyclops' => l.stickerCharGrumpCyclops,
+  'grump.bat' => l.stickerCharGrumpBat,
+  'grump.shroom' => l.stickerCharGrumpShroom,
+  'grump.zombiecat' => l.stickerCharGrumpZombiecat,
+  'grump.pumpkin' => l.stickerCharGrumpPumpkin,
+  'grump.eyeball' => l.stickerCharGrumpEyeball,
+  'grump.tooth' => l.stickerCharGrumpTooth,
+  'grump.devil' => l.stickerCharGrumpDevil,
+  'grump.bunny' => l.stickerCharGrumpBunny,
+  'grump.slime' => l.stickerCharGrumpSlime,
+  'grump.mummy' => l.stickerCharGrumpMummy,
+  _ => l.stickerItem,
+};
+
 /// Opens the picker; resolves to the chosen sticker id, or null.
 Future<String?> showStickerPicker(BuildContext context, StickerShop shop) =>
     showModalBottomSheet<String>(
@@ -316,8 +346,13 @@ class _StickerPickerState extends State<StickerPicker> {
                       style: theme.textTheme.bodySmall,
                     ),
                     const SizedBox(height: 4),
-                    LinearProgressIndicator(
-                      value: wallet.collected / shop.catalog.total,
+                    // The text above already says "6 of 24 collected"; the
+                    // bar is drawn only, so a screen reader does not add a
+                    // percentage (Android check 13/12).
+                    ExcludeSemantics(
+                      child: LinearProgressIndicator(
+                        value: wallet.collected / shop.catalog.total,
+                      ),
                     ),
                   ],
                 ),
@@ -330,22 +365,32 @@ class _StickerPickerState extends State<StickerPicker> {
                   style: theme.textTheme.labelLarge,
                 ),
               ),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  for (final id in p.stickerIds)
-                    if (wallet.owns(id) || showLocked)
-                      _Tile(
-                        key: StickerPicker.tileKey(id),
-                        id: id,
-                        locked: !wallet.owns(id),
-                        label: wallet.owns(id)
-                            ? l.stickerItem
-                            : l.stickerLocked,
-                        onTap: () => _tap(id),
-                      ),
-                ],
+              // Even columns across the whole sheet width (Android check
+              // 13/12: fixed 72 dp tiles left a gap on the right).
+              LayoutBuilder(
+                builder: (context, c) {
+                  const gap = 8.0;
+                  final cols = ((c.maxWidth + gap) / 80).floor().clamp(3, 8);
+                  final side = (c.maxWidth - gap * (cols - 1)) / cols;
+                  return Wrap(
+                    spacing: gap,
+                    runSpacing: gap,
+                    children: [
+                      for (final id in p.stickerIds)
+                        if (wallet.owns(id) || showLocked)
+                          _Tile(
+                            key: StickerPicker.tileKey(id),
+                            id: id,
+                            side: side,
+                            locked: !wallet.owns(id),
+                            label: wallet.owns(id)
+                                ? stickerName(l, id)
+                                : l.stickerLockedName(stickerName(l, id)),
+                            onTap: () => _tap(id),
+                          ),
+                    ],
+                  );
+                },
               ),
             ],
           ],
@@ -362,8 +407,10 @@ class _Tile extends StatelessWidget {
     required this.locked,
     required this.label,
     required this.onTap,
+    this.side = 72,
   });
   final String id;
+  final double side;
   final bool locked;
   final String label;
   final VoidCallback onTap;
@@ -379,13 +426,13 @@ class _Tile extends StatelessWidget {
         onTap: onTap,
         borderRadius: Brand.signature(14),
         child: SizedBox.square(
-          dimension: 72,
+          dimension: side,
           child: Stack(
             children: [
               Center(
                 child: Opacity(
                   opacity: locked ? 0.45 : 1,
-                  child: stickerArt(id, size: 64),
+                  child: stickerArt(id, size: side * .88),
                 ),
               ),
               if (locked)

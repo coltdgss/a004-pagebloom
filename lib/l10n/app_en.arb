@@ -2009,5 +2009,136 @@
   "@treeUndo": {
     "description": "SCR-09/10 snackbar action; max 8 chars; tone plain (CR-021)",
     "x-spec-key": "tree.undo"
+  },
+  "stickerCharGoofyToast": "Toast",
+  "@stickerCharGoofyToast": {
+    "description": "Screen reader name of character sticker goofy.toast; max 16 chars (Android check 13/12)",
+    "x-spec-key": "sticker.char.goofyToast"
+  },
+  "stickerCharGoofyMochi": "Mochi",
+  "@stickerCharGoofyMochi": {
+    "description": "Screen reader name of character sticker goofy.mochi; max 16 chars (Android check 13/12)",
+    "x-spec-key": "sticker.char.goofyMochi"
+  },
+  "stickerCharGoofyBean": "Bean",
+  "@stickerCharGoofyBean": {
+    "description": "Screen reader name of character sticker goofy.bean; max 16 chars (Android check 13/12)",
+    "x-spec-key": "sticker.char.goofyBean"
+  },
+  "stickerCharGoofyCloud": "Cloud",
+  "@stickerCharGoofyCloud": {
+    "description": "Screen reader name of character sticker goofy.cloud; max 16 chars (Android check 13/12)",
+    "x-spec-key": "sticker.char.goofyCloud"
+  },
+  "stickerCharGoofyEgg": "Egg",
+  "@stickerCharGoofyEgg": {
+    "description": "Screen reader name of character sticker goofy.egg; max 16 chars (Android check 13/12)",
+    "x-spec-key": "sticker.char.goofyEgg"
+  },
+  "stickerCharGoofyPotato": "Potato",
+  "@stickerCharGoofyPotato": {
+    "description": "Screen reader name of character sticker goofy.potato; max 16 chars (Android check 13/12)",
+    "x-spec-key": "sticker.char.goofyPotato"
+  },
+  "stickerCharGoofyDumpling": "Dumpling",
+  "@stickerCharGoofyDumpling": {
+    "description": "Screen reader name of character sticker goofy.dumpling; max 16 chars (Android check 13/12)",
+    "x-spec-key": "sticker.char.goofyDumpling"
+  },
+  "stickerCharGoofyFrog": "Frog",
+  "@stickerCharGoofyFrog": {
+    "description": "Screen reader name of character sticker goofy.frog; max 16 chars (Android check 13/12)",
+    "x-spec-key": "sticker.char.goofyFrog"
+  },
+  "stickerCharGoofyMilk": "Milk carton",
+  "@stickerCharGoofyMilk": {
+    "description": "Screen reader name of character sticker goofy.milk; max 16 chars (Android check 13/12)",
+    "x-spec-key": "sticker.char.goofyMilk"
+  },
+  "stickerCharGoofyDrop": "Water drop",
+  "@stickerCharGoofyDrop": {
+    "description": "Screen reader name of character sticker goofy.drop; max 16 chars (Android check 13/12)",
+    "x-spec-key": "sticker.char.goofyDrop"
+  },
+  "stickerCharGoofySock": "Sock",
+  "@stickerCharGoofySock": {
+    "description": "Screen reader name of character sticker goofy.sock; max 16 chars (Android check 13/12)",
+    "x-spec-key": "sticker.char.goofySock"
+  },
+  "stickerCharGoofySprout": "Sprout",
+  "@stickerCharGoofySprout": {
+    "description": "Screen reader name of character sticker goofy.sprout; max 16 chars (Android check 13/12)",
+    "x-spec-key": "sticker.char.goofySprout"
+  },
+  "stickerCharGrumpSheet": "Sheet ghost",
+  "@stickerCharGrumpSheet": {
+    "description": "Screen reader name of character sticker grump.sheet; max 16 chars (Android check 13/12)",
+    "x-spec-key": "sticker.char.grumpSheet"
+  },
+  "stickerCharGrumpCyclops": "Cyclops",
+  "@stickerCharGrumpCyclops": {
+    "description": "Screen reader name of character sticker grump.cyclops; max 16 chars (Android check 13/12)",
+    "x-spec-key": "sticker.char.grumpCyclops"
+  },
+  "stickerCharGrumpBat": "Bat",
+  "@stickerCharGrumpBat": {
+    "description": "Screen reader name of character sticker grump.bat; max 16 chars (Android check 13/12)",
+    "x-spec-key": "sticker.char.grumpBat"
+  },
+  "stickerCharGrumpShroom": "Mushroom",
+  "@stickerCharGrumpShroom": {
+    "description": "Screen reader name of character sticker grump.shroom; max 16 chars (Android check 13/12)",
+    "x-spec-key": "sticker.char.grumpShroom"
+  },
+  "stickerCharGrumpZombiecat": "Zombie cat",
+  "@stickerCharGrumpZombiecat": {
+    "description": "Screen reader name of character sticker grump.zombiecat; max 16 chars (Android check 13/12)",
+    "x-spec-key": "sticker.char.grumpZombiecat"
+  },
+  "stickerCharGrumpPumpkin": "Pumpkin",
+  "@stickerCharGrumpPumpkin": {
+    "description": "Screen reader name of character sticker grump.pumpkin; max 16 chars (Android check 13/12)",
+    "x-spec-key": "sticker.char.grumpPumpkin"
+  },
+  "stickerCharGrumpEyeball": "Eyeball",
+  "@stickerCharGrumpEyeball": {
+    "description": "Screen reader name of character sticker grump.eyeball; max 16 chars (Android check 13/12)",
+    "x-spec-key": "sticker.char.grumpEyeball"
+  },
+  "stickerCharGrumpTooth": "Tooth",
+  "@stickerCharGrumpTooth": {
+    "description": "Screen reader name of character sticker grump.tooth; max 16 chars (Android check 13/12)",
+    "x-spec-key": "sticker.char.grumpTooth"
+  },
+  "stickerCharGrumpDevil": "Little devil",
+  "@stickerCharGrumpDevil": {
+    "description": "Screen reader name of character sticker grump.devil; max 16 chars (Android check 13/12)",
+    "x-spec-key": "sticker.char.grumpDevil"
+  },
+  "stickerCharGrumpBunny": "Grumpy bunny",
+  "@stickerCharGrumpBunny": {
+    "description": "Screen reader name of character sticker grump.bunny; max 16 chars (Android check 13/12)",
+    "x-spec-key": "sticker.char.grumpBunny"
+  },
+  "stickerCharGrumpSlime": "Slime",
+  "@stickerCharGrumpSlime": {
+    "description": "Screen reader name of character sticker grump.slime; max 16 chars (Android check 13/12)",
+    "x-spec-key": "sticker.char.grumpSlime"
+  },
+  "stickerCharGrumpMummy": "Mummy",
+  "@stickerCharGrumpMummy": {
+    "description": "Screen reader name of character sticker grump.mummy; max 16 chars (Android check 13/12)",
+    "x-spec-key": "sticker.char.grumpMummy"
+  },
+  "stickerLockedName": "{name}, locked",
+  "@stickerLockedName": {
+    "description": "Screen reader label for a locked sticker tile: name, then locked (Android check 13/12)",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Toast"
+      }
+    },
+    "x-spec-key": "sticker.lockedName"
   }
 }

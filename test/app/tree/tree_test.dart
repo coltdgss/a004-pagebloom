@@ -251,9 +251,8 @@ void main() {
     await tester.pumpAndSettle();
     expect((await h.reader.byId(b))!.branchId, all.first.id);
     expect(find.text('Moved to Work'), findsOneWidget);
-    ScaffoldMessenger.of(
-      tester.element(find.byType(HistoryScreen)),
-    ).removeCurrentSnackBar();
+    ScaffoldMessenger.of(tester.element(find.byType(HistoryScreen)))
+        .removeCurrentSnackBar();
     await tester.pumpAndSettle();
 
     await expectLater(

@@ -115,53 +115,104 @@ class PageRender extends StatelessWidget {
       // the text sits inside the frame's content area.
       final h0 = w * 4 / 3;
       final i = frame?.contentInsets;
-      return Padding(
-        padding: i == null
-            ? const EdgeInsets.fromLTRB(20, 20, 20, 24)
-            : EdgeInsets.fromLTRB(
-                w * i.left,
-                h0 * i.top,
-                w * i.right,
-                h0 * i.bottom,
-              ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // ITEM-SCR09-06: same chip as Today, colour + word (RULE-01).
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              decoration: BoxDecoration(
-                color: Color.alphaBlend(mood.withValues(alpha: .28), paper),
-                border: Border.all(color: mood),
-                borderRadius: BorderRadius.circular(999),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Container(
-                    width: 10,
-                    height: 10,
-                    decoration: BoxDecoration(
-                      color: mood,
-                      shape: BoxShape.circle,
-                    ),
+      final pad = i == null
+          ? const EdgeInsets.fromLTRB(20, 20, 20, 24)
+          : EdgeInsets.fromLTRB(
+              w * i.left,
+              h0 * i.top,
+              w * i.right,
+              h0 * i.bottom,
+            );
+      // Stickers are placed in the Editor relative to the top of its page,
+      // which starts with the blocks (the mood and date sit above it there).
+      // So here they are placed relative to the blocks too, below the mood
+      // chip and date, never on top of them. editorTop matches the Editor's
+      // own top padding (EditorScreen._contentPadding).
+      final editorTop = i == null ? 4.0 : h0 * i.top;
+      double top(StickerPlacement s) => s.y * w - editorTop - 48 * s.scale;
+      var low = 0.0;
+      for (final s in data.stickers) {
+        final bottom = top(s) + 96 * s.scale;
+        if (bottom > low) low = bottom;
+      }
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: EdgeInsets.fromLTRB(pad.left, pad.top, pad.right, 16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // ITEM-SCR09-06: same chip as Today, colour + word (RULE-01).
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 6,
                   ),
-                  const SizedBox(width: 6),
-                  Text(
-                    moodWord(l10n, e.mode, e.mood),
-                    style: text.labelLarge?.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
+                  decoration: BoxDecoration(
+                    color: Color.alphaBlend(mood.withValues(alpha: .28), paper),
+                    border: Border.all(color: mood),
+                    borderRadius: BorderRadius.circular(999),
                   ),
-                ],
-              ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Container(
+                        width: 10,
+                        height: 10,
+                        decoration: BoxDecoration(
+                          color: mood,
+                          shape: BoxShape.circle,
+                        ),
+                      ),
+                      const SizedBox(width: 6),
+                      Text(
+                        moodWord(l10n, e.mode, e.mood),
+                        style: text.labelLarge?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(date, style: text.titleMedium),
+              ],
             ),
-            const SizedBox(height: 8),
-            Text(date, style: text.titleMedium),
-            const SizedBox(height: 16),
-            for (final b in data.blocks) ..._block(context, l10n, text, ink, b),
-          ],
-        ),
+          ),
+          Stack(
+            clipBehavior: Clip.none,
+            children: [
+              SizedBox(height: low),
+              Padding(
+                padding: EdgeInsets.fromLTRB(
+                  pad.left,
+                  0,
+                  pad.right,
+                  pad.bottom,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    for (final b in data.blocks)
+                      ..._block(context, l10n, text, ink, b),
+                  ],
+                ),
+              ),
+              for (final s in data.stickers)
+                Positioned(
+                  left: s.x * w - 48 * s.scale,
+                  top: top(s),
+                  width: 96 * s.scale,
+                  height: 96 * s.scale,
+                  child: Transform.rotate(
+                    angle: s.rotation,
+                    child: stickerArt(s.stickerId),
+                  ),
+                ),
+            ],
+          ),
+        ],
       );
     }
 
@@ -189,28 +240,6 @@ class PageRender extends StatelessWidget {
               ),
             ),
           ),
-          if (data.stickers.isNotEmpty)
-            Positioned.fill(
-              child: LayoutBuilder(
-                builder: (context, c) => Stack(
-                  children: [
-                    for (final s in data.stickers)
-                      Positioned(
-                        left: s.x * c.maxWidth - 48 * s.scale,
-                        top:
-                            s.y * c.maxWidth -
-                            48 * s.scale, // CR-022: page widths
-                        width: 96 * s.scale,
-                        height: 96 * s.scale,
-                        child: Transform.rotate(
-                          angle: s.rotation,
-                          child: stickerArt(s.stickerId),
-                        ),
-                      ),
-                  ],
-                ),
-              ),
-            ),
         ],
       ),
     );

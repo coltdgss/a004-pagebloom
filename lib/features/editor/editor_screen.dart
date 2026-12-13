@@ -1,5 +1,6 @@
 // © 2026 G-SS CO.,LTD
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
@@ -174,7 +175,19 @@ class _EditorScreenState extends State<EditorScreen>
 
   /// CR-022: the page scrolls with its stickers; new ones land in view.
   final _scroll = ScrollController();
+  final _contentKey = GlobalKey();
   Size _view = Size.zero;
+
+  /// Page height the stickers need (their lowest edge plus a margin).
+  double _stickerRoom(double w) {
+    var low = 0.0;
+    for (final s in _stickers) {
+      final bottom = s.y * w + 48 * s.scale + 16;
+      if (bottom > low) low = bottom;
+    }
+    return low;
+  }
+
   String? get _stickerJson =>
       _stickers.isEmpty ? null : StickerPlacement.encode(_stickers);
 
@@ -183,23 +196,39 @@ class _EditorScreenState extends State<EditorScreen>
     if (shop == null) return;
     final id = await showStickerPicker(context, shop);
     if (!mounted || id == null) return;
+    // New stickers land just below the words, toward the right, a little
+    // apart from the last one: never over the text or the mood and date
+    // (Android check 13/12). The page grows to fit and scrolls to show it.
+    final n = _stickers.length % 5;
+    final w = _view.width;
+    final box = _contentKey.currentContext?.findRenderObject() as RenderBox?;
+    final textBottom = box?.size.height ?? _view.height * .4;
+    final y = w <= 0 ? 0.6 : (textBottom + 56) / w + 0.06 * n;
     setState(() {
-      // New stickers land in the upper part of what is on screen now, a
-      // little apart from the last one.
-      final n = _stickers.length % 5;
-      final w = _view.width;
-      final offset = _scroll.hasClients ? _scroll.offset : 0.0;
-      final top = w <= 0 ? 0.3 : (offset + _view.height * .2) / w;
       _stickers = [
         ..._stickers,
         StickerPlacement(
           id: 's${_newBlockId()}',
           stickerId: id,
-          x: 0.3 + 0.1 * n,
-          y: top + 0.08 * n,
+          x: 0.72 - 0.1 * n,
+          y: y,
         ),
       ];
       _dirty = true;
+    });
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !_scroll.hasClients || w <= 0) return;
+      final target = (y * w - _view.height * .6).clamp(
+        0.0,
+        _scroll.position.maxScrollExtent,
+      );
+      if (target > _scroll.offset) {
+        _scroll.animateTo(
+          target,
+          duration: const Duration(milliseconds: 250),
+          curve: Curves.easeOut,
+        );
+      }
     });
   }
 
@@ -748,7 +777,10 @@ class _EditorScreenState extends State<EditorScreen>
                         controller: _scroll,
                         child: ConstrainedBox(
                           constraints: BoxConstraints(
-                            minHeight: view.maxHeight,
+                            minHeight: math.max(
+                              view.maxHeight,
+                              _stickerRoom(view.maxWidth),
+                            ),
                           ),
                           child: Stack(
                             children: [
@@ -758,6 +790,7 @@ class _EditorScreenState extends State<EditorScreen>
                                   child: bg,
                                 ),
                               Padding(
+                                key: _contentKey,
                                 padding: _contentPadding(view.maxWidth),
                                 child: Column(
                                   crossAxisAlignment:
@@ -867,7 +900,7 @@ class _EditorScreenState extends State<EditorScreen>
                                     builder: (id) => stickerArt(id),
                                     onChanged: _onStickers,
                                     removeLabel: l10n.stickerRemoveHint,
-                                    label: l10n.stickerItem,
+                                    labelOf: (id) => stickerName(l10n, id),
                                   ),
                                 ),
                             ],

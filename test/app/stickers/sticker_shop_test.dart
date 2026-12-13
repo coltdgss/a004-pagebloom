@@ -8,6 +8,9 @@ import 'package:pagebloom/core/gss/stickers/sticker_wallet.dart';
 import 'package:pagebloom/features/editor/editor_screen.dart';
 import 'package:pagebloom/features/stickers/sticker_picker.dart';
 import 'package:pagebloom/app/app.dart';
+import 'package:pagebloom/core/gss/stickers/character_stickers.dart';
+import 'package:pagebloom/features/entries/entry_card.dart';
+import 'package:pagebloom/features/page/page_render.dart';
 
 import '../editor/editor_fakes.dart';
 import '../shell/shell_test.dart' show loadBrandFont;
@@ -145,7 +148,8 @@ void main() {
       final h = ShopHarness();
       await pumpPicker(tester, h.shop);
       expect(find.text('6 of 24 collected'), findsOneWidget);
-      expect(find.bySemanticsLabel('Locked sticker'), findsWidgets);
+      expect(find.bySemanticsLabel(RegExp(r', locked$')), findsWidgets);
+      expect(find.bySemanticsLabel('Toast'), findsOneWidget);
       await expectLater(
         find.byType(MaterialApp),
         matchesGoldenFile('../../../docs/screens/T-032/sticker_picker.png'),
@@ -214,9 +218,12 @@ void main() {
       phone(tester);
       final h = ShopHarness(gates: ShopGates.none);
       await pumpPicker(tester, h.shop);
-      expect(find.bySemanticsLabel('Locked sticker'), findsNothing);
+      expect(find.bySemanticsLabel(RegExp(r', locked$')), findsNothing);
       expect(find.byKey(StickerPicker.progressKey), findsNothing);
-      expect(find.bySemanticsLabel('Sticker'), findsNWidgets(6));
+      expect(
+        find.bySemanticsLabel('Toast'),
+        findsOneWidget,
+      ); // free starter, named
     });
   });
 
@@ -271,6 +278,67 @@ void main() {
     await tester.pumpAndSettle();
     final after = tester.getCenter(sticker.first).dy;
     expect(after - before, greaterThan(150));
+    await eh.finish(tester);
+  });
+
+  testWidgets('Android check 13/12: a new sticker sits below the mood and '
+      'date in Page view, and list cards show the page look', (tester) async {
+    phone(tester);
+    final eh = EditorHarness();
+    addTearDown(eh.db.close);
+    final h = ShopHarness();
+    await eh.pumpEditor(tester, eh.editor(stickers: h.shop));
+    await tester.tap(find.byKey(EditorScreen.moodKey(4)));
+    await tester.enterText(
+      find.byKey(EditorScreen.textKey),
+      'Words that must stay readable\nSecond line of the page',
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Stickers'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(StickerPicker.tileKey('goofy.toast')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(EditorScreen.saveKey));
+    await tester.pumpAndSettle();
+    final row = (await eh.reader.byLocalDate('2026-12-12')).single;
+    final data = (await tester.runAsync(
+      () => PageData.load(eh.reader, row.id),
+    ))!;
+    await tester.pumpWidget(
+      PagebloomApp(
+        home: Scaffold(
+          body: ListView(
+            children: [
+              EntryCard(entry: row),
+              PageRender(data: data),
+            ],
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('entry.thumb')), findsOneWidget);
+    final date = tester.getRect(
+      find.descendant(
+        of: find.byType(PageRender),
+        matching: find.textContaining('2026'),
+      ),
+    );
+    final sticker = tester.getRect(
+      find.descendant(
+        of: find.byType(PageRender),
+        matching: find.byType(CharacterStickerView),
+      ),
+    );
+    expect(sticker.top, greaterThanOrEqualTo(date.bottom));
+    final words = tester.getRect(
+      find.descendant(
+        of: find.byType(PageRender),
+        matching: find.textContaining('Second line'),
+      ),
+    );
+    // Not over the words either: the sticker sits below the text.
+    expect(sticker.top, greaterThanOrEqualTo(words.bottom));
     await eh.finish(tester);
   });
 }
