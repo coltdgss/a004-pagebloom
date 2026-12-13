@@ -232,3 +232,12 @@
   impact: "FN-12, SCR-13 Purchases group, SCR-15, TBL-08, Data safety draft, goldens docs/screens/T-025"
   size: S
   proposal: accept
+- id: A004-CR-027
+  title: Ad-free holdout build notes (T-026)
+  requester: Build (T-026, 2026-12-13), under the Owner's 13/12 ask to finish every missing part
+  status: proposed
+  date: '2026-12-13'
+  content: "1) The cohort is drawn once per install at first start (secure random) and stored in TBL-07 gss.ad_cohort ('holdout' or 'ads'); it never changes afterwards. 2) Share: Remote Config key ad_holdout_share when available, else the built-in 5% (gss-app.yaml ad_holdout). IF-RC listed 'default: not in holdout'; since the Firebase project does not exist yet that default would give no holdout at all, so the built-in 5% is used instead (Owner to confirm). 3) The flag reaches analytics as the user property gss_ad_cohort, sent only while analytics is allowed; it is a code, never content. gss_ad_cohort is not yet in the GIC user_properties list, so it is proposed to G-001 and listed in gss-app.yaml app_user_properties meanwhile. 4) Code lives in lib/core/gss/experiments (gss_core) instead of lib/core/experiments, so other apps reuse it."
+  impact: "FN-21, IF-RC, TBL-07 key, gss-app.yaml, GIC user_properties (G-001)"
+  size: S
+  proposal: accept
