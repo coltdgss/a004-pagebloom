@@ -274,6 +274,40 @@ void main() {
     );
     final text = tester.widget<Text>(find.textContaining('Two lines'));
     expect(text.style!.fontSize! * text.style!.height!, closeTo(gap, .01));
+    // Emulator recheck 13/12: a long page is ruled under every line.
+    final long = await EntryWriter(h.db, clock: () => testNow).create(
+      EntryDraft(
+        mode: 'personal',
+        mood: 3,
+        localDate: '2026-12-11',
+        body: List.generate(40, (i) => 'Line ${i + 1}').join('\n'),
+        frameId: 'notebook',
+      ),
+    );
+    final longData = (await tester.runAsync(
+      () => PageData.load(h.reader, long),
+    ))!;
+    await tester.pumpWidget(
+      PagebloomApp(
+        home: Scaffold(
+          body: ListView(children: [PageRender(data: longData)]),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final rules = find.descendant(
+      of: find.byType(PageRender),
+      matching: find.byWidgetPredicate(
+        (w) => w is CustomPaint && w.painter is RulesPainter,
+      ),
+    );
+    final last = find.textContaining('Line 40');
+    await tester.ensureVisible(last);
+    await tester.pumpAndSettle();
+    expect(
+      tester.getRect(rules).bottom,
+      greaterThan(tester.getRect(last).bottom),
+    );
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 1));
   });
