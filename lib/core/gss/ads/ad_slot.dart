@@ -47,7 +47,20 @@ class _GssAdSlotState extends State<GssAdSlot> {
   }
 
   @override
+  void initState() {
+    super.initState();
+    widget.service.changes?.addListener(_recheck);
+  }
+
+  void _recheck() {
+    if (widget.service.allowed(widget.unit) != null || _ad == null) return;
+    _ad!.dispose();
+    setState(() => _ad = null);
+  }
+
+  @override
   void dispose() {
+    widget.service.changes?.removeListener(_recheck);
     _ad?.dispose();
     super.dispose();
   }

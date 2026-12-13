@@ -223,3 +223,12 @@
   impact: "FN-13, AD-01..05, SCR-07, SCR-16, TBL-07 keys, AC FN06-02 wording, goldens docs/screens/T-024"
   size: S
   proposal: accept
+- id: A004-CR-026
+  title: Remove ads purchase build notes (T-025)
+  requester: Build (T-025, 2026-12-13), under the Owner's 13/12 ask to finish every missing part
+  status: proposed
+  date: '2026-12-13'
+  content: "1) Play Billing through the in_app_purchase plugin (adds the com.android.vending.BILLING permission; Data safety gains 'Purchase history', handled by Google Play). Every finished purchase is acknowledged. 2) TBL-08 keeps sku, state 'owned' and verified_at; purchase_token_hash stays empty because Play keeps the token and Restore purchases rebuilds the row (no server, ADR-0001). 3) Restore purchases also restores sticker packs (CR-017/018) and answers with a short snackbar: new ARB keys restore.done 'Purchases restored.' and restore.none 'No purchases found for this account.'. 4) After purchase the Remove ads row reads 'Ads removed' (settings.adsRemoved) instead of disappearing, so the user can see the purchase took effect. 5) SCR-15 offline: price unknown, the buy button stays disabled and MSG-E-15 shows. 6) gss_core gains STD-SCR-06 GssPurchaseScreen, AdFreeEntitlement and the EntitlementStore port; AdService.changes lets every ad slot drop its ad at once after the purchase. The price stays with the Owner's Money gate (Q-P4-06); the app only shows the store's price text."
+  impact: "FN-12, SCR-13 Purchases group, SCR-15, TBL-08, Data safety draft, goldens docs/screens/T-025"
+  size: S
+  proposal: accept

@@ -6,10 +6,12 @@ import 'package:path_provider/path_provider.dart';
 import '../core/gss/adapters/google_ad_loader.dart';
 import '../core/gss/adapters/mobile_ads_adapter.dart';
 import '../core/gss/adapters/noop_ports.dart';
+import '../core/gss/adapters/play_store_adapter.dart';
 import '../core/gss/adapters/review_adapters.dart';
 import '../core/gss/adapters/ump_consent_adapter.dart';
 import '../core/gss/ads/ad_service.dart';
 import '../core/gss/age.dart';
+import '../core/gss/billing/ad_free.dart';
 import '../core/gss/analytics.dart';
 import '../core/gss/ports.dart';
 import '../core/gss/privacy_service.dart';
@@ -22,6 +24,7 @@ import '../data/db/data_key.dart';
 import '../data/db/encrypted_executor.dart';
 import '../data/media/media_store.dart';
 import '../data/repos/branch_repository.dart';
+import '../data/repos/entitlement_repository.dart';
 import '../data/repos/entry_repository.dart';
 import '../data/repos/profile_repository.dart';
 import '../data/repos/settings_repository.dart';
@@ -39,6 +42,7 @@ import '../features/trash/trash_service.dart';
 import '../features/voice/voice_ports.dart';
 import '../features/widget/home_widget_sync.dart';
 import '../features/photos/photo_service.dart';
+import '../features/purchase/remove_ads.dart';
 import '../features/scan/scan_port.dart';
 import '../features/voice/voice_service.dart';
 
@@ -96,15 +100,27 @@ class AppServices {
   final ProfileService profile;
   final AdUnits adUnits;
 
-  /// Remove ads (T-025) and the ad-free holdout cohort (T-026) plug in here.
-  bool Function() adFree = () => false;
+  /// IF-BILLING (T-025): Play Billing for Remove ads and sticker packs.
+  final StorePort store = PlayStoreAdapter();
+
+  /// FN-12 Remove ads (T-025); never offered under 13 (RULE-11).
+  late final AdFreeEntitlement removeAds = AdFreeEntitlement(
+    productId: removeAdsSku,
+    store: store,
+    entitlements: EntitlementRepository(db),
+    purchasesVisible: () => privacy.decision.purchasesVisible,
+  );
+
+  /// No ads: Remove ads bought (T-025); the holdout cohort joins in T-026.
+  bool adFree() => removeAds.owned;
 
   /// IF-ADMOB placements (T-024).
   late final AdService ads = AdService(
     settings: () => privacy.adSettings,
     loader: GoogleAdLoader(),
     units: adUnits,
-    adFree: () => adFree(),
+    adFree: adFree,
+    changes: removeAds,
   );
   late final InterstitialPacing pacing = InterstitialPacing(
     SettingsPacingStore(settings),
@@ -112,7 +128,7 @@ class AppServices {
   late final AdPlacements placements = AdPlacements(ads, pacing);
   late final FramePacks framePacks = FramePacks(
     settings: settings,
-    adFree: () => adFree(),
+    adFree: adFree,
     under13: () => privacy.band == AgeBand.u13,
     rewardedOffered: () => privacy.decision.rewardedOffered,
     rewarded: ads.rewarded(AdPlacements.framePackUnit),
@@ -135,15 +151,15 @@ class AppServices {
     ),
   );
 
-  /// CR-017/CR-018 stickers. Rewarded unlocks use AD-05 (T-024); the store
-  /// stays off until T-025 connects billing.
+  /// CR-017/CR-018 stickers. Rewarded unlocks use AD-05 (T-024), packs are
+  /// bought through Play Billing (T-025).
   late final StickerWallet stickerWallet = StickerWallet(
     SettingsPrivacyStore(settings),
     StickerCatalog.standard(),
   );
   late final StickerShop stickers = StickerShop(
     wallet: stickerWallet,
-    store: NoStorePort(),
+    store: store,
     rewardedAds: ads.rewarded(AdPlacements.stickerUnit),
     gates: () {
       final d = privacy.decision;
@@ -211,6 +227,7 @@ class AppServices {
       devAds: devAds,
     );
     await services.stickerWallet.load();
+    await services.removeAds.load();
     await services.framePacks.load();
     return services;
   }

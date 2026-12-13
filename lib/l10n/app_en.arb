@@ -2413,5 +2413,25 @@
       }
     },
     "x-spec-key": "frame.locked"
+  },
+  "msgE06": "Purchase didn't go through. You weren't charged.",
+  "@msgE06": {
+    "description": "MSG-E-06 SCR-15 purchase failed or cancelled; max 60 chars (T-025)",
+    "x-spec-key": "msg.e06"
+  },
+  "msgI09": "Your purchase is pending. It will unlock when payment completes.",
+  "@msgI09": {
+    "description": "MSG-I-09 SCR-15 pending payment; max 70 chars (T-025)",
+    "x-spec-key": "msg.i09"
+  },
+  "restoreDone": "Purchases restored.",
+  "@restoreDone": {
+    "description": "SCR-13 snackbar after Restore purchases found the purchase; max 30 chars (T-025, CR-026)",
+    "x-spec-key": "restore.done"
+  },
+  "restoreNone": "No purchases found for this account.",
+  "@restoreNone": {
+    "description": "SCR-13 snackbar when Restore purchases found nothing; max 40 chars (T-025, CR-026)",
+    "x-spec-key": "restore.none"
   }
 }

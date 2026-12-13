@@ -1,5 +1,6 @@
 // © 2026 G-SS CO.,LTD
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pagebloom/core/gss/billing/ad_free.dart';
 import 'package:pagebloom/theme/appearance.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pagebloom/app/app.dart';
@@ -61,6 +62,9 @@ class SettingsHarness extends LockHarness {
     Future<TimeOfDay?> Function(BuildContext, TimeOfDay)? pickTime,
     VoidCallback? onMoreApps,
     Appearance? appearance,
+    AdFreeEntitlement? removeAds,
+    Future<void> Function()? onRemoveAds,
+    Future<void> Function()? onRestored,
   }) async {
     await privacy.start();
     await tester.pumpWidget(
@@ -89,6 +93,9 @@ class SettingsHarness extends LockHarness {
                 pickTime: pickTime,
                 onMoreApps: onMoreApps,
                 appearance: appearance,
+                removeAds: removeAds,
+                onRemoveAds: onRemoveAds,
+                onRestored: onRestored,
                 onOpenProfile: (p) async {
                   profilesOpened.add(p);
                   return null;
