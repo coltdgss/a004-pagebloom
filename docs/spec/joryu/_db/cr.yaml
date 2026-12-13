@@ -239,5 +239,8 @@
   date: '2026-12-13'
   content: "1) The cohort is drawn once per install at first start (secure random) and stored in TBL-07 gss.ad_cohort ('holdout' or 'ads'); it never changes afterwards. 2) Share: Remote Config key ad_holdout_share when available, else the built-in 5% (gss-app.yaml ad_holdout). IF-RC listed 'default: not in holdout'; since the Firebase project does not exist yet that default would give no holdout at all, so the built-in 5% is used instead (Owner to confirm). 3) The flag reaches analytics as the user property gss_ad_cohort, sent only while analytics is allowed; it is a code, never content. gss_ad_cohort is not yet in the GIC user_properties list, so it is proposed to G-001 and listed in gss-app.yaml app_user_properties meanwhile. 4) Code lives in lib/core/gss/experiments (gss_core) instead of lib/core/experiments, so other apps reuse it."
   impact: "FN-21, IF-RC, TBL-07 key, gss-app.yaml, GIC user_properties (G-001)"
+  finance_impact: {screen: G-001 S-34, cell: LED.HO}
+  g001: {screen: S-34, metrics: [d1_retention_ads_vs_holdout, arpdau_ads, holdout_share], control: holdout share (Remote Config ad_holdout_share)}
+  note: "Owner rule 13/12 (via GSS-11): money or performance features must show in G-001 before merge. gss_ad_cohort is in GIC since gss-core e82efb0 (Owner 14:27). When CR-027 is approved, the registry COHORT element gets the same g001 block." 
   size: S
   proposal: accept

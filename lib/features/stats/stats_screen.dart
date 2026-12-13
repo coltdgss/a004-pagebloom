@@ -195,16 +195,18 @@ class _MoodBars extends StatelessWidget {
     return Column(
       children: [
         for (var level = 5; level >= 1; level--)
-          Semantics(
-            key: StatsScreen.moodBarKey(level),
-            label: moodWord(l10n, mode, level),
-            value: fmt.formatDecimal(counts[level - 1]),
-            excludeSemantics: true,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 4),
-              child: Row(
-                children: [
-                  SizedBox(
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 4),
+            child: Row(
+              children: [
+                // One node per bar, on the word: the screen reader reads
+                // "Great, 4"; the bar and number are drawn only.
+                Semantics(
+                  key: StatsScreen.moodBarKey(level),
+                  label: moodWord(l10n, mode, level),
+                  value: fmt.formatDecimal(counts[level - 1]),
+                  excludeSemantics: true,
+                  child: SizedBox(
                     width: 88,
                     child: Text(
                       moodWord(l10n, mode, level),
@@ -212,26 +214,28 @@ class _MoodBars extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
-                  Expanded(
-                    child: LayoutBuilder(
-                      builder: (context, c) {
-                        final n = counts[level - 1];
-                        final w = max == 0 ? 0.0 : c.maxWidth * n / max;
-                        return Align(
-                          alignment: Alignment.centerLeft,
-                          child: Container(
-                            width: n == 0 ? 2 : w,
-                            height: 14,
-                            decoration: BoxDecoration(
-                              color: Brand.mood(level),
-                              borderRadius: BorderRadius.circular(7),
-                            ),
+                ),
+                Expanded(
+                  child: LayoutBuilder(
+                    builder: (context, c) {
+                      final n = counts[level - 1];
+                      final w = max == 0 ? 0.0 : c.maxWidth * n / max;
+                      return Align(
+                        alignment: Alignment.centerLeft,
+                        child: Container(
+                          width: n == 0 ? 2 : w,
+                          height: 14,
+                          decoration: BoxDecoration(
+                            color: Brand.mood(level),
+                            borderRadius: BorderRadius.circular(7),
                           ),
-                        );
-                      },
-                    ),
+                        ),
+                      );
+                    },
                   ),
-                  SizedBox(
+                ),
+                ExcludeSemantics(
+                  child: SizedBox(
                     width: 32,
                     child: Text(
                       fmt.formatDecimal(counts[level - 1]),
@@ -241,8 +245,8 @@ class _MoodBars extends StatelessWidget {
                       ),
                     ),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
       ],
