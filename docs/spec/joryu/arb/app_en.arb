@@ -1991,5 +1991,142 @@
  "restore.none": "No purchases found for this account.",
  "@restore.none": {
   "description": "SCR-13 snackbar when Restore purchases found nothing; max 40 chars (T-025, CR-026)"
+ },
+ "editor.prompt.morning1": "What are you looking forward to today?",
+ "@editor.prompt.morning1": {
+  "description": "SCR-06 writing prompt (CR-028); max 48 chars; one gentle question; morning"
+ },
+ "editor.prompt.morning2": "How did you sleep, and how do you feel?",
+ "@editor.prompt.morning2": {
+  "description": "SCR-06 writing prompt (CR-028); max 48 chars; one gentle question; morning"
+ },
+ "editor.prompt.morning3": "What is one thing you want to get done?",
+ "@editor.prompt.morning3": {
+  "description": "SCR-06 writing prompt (CR-028); max 48 chars; one gentle question; morning"
+ },
+ "editor.prompt.morning4": "Who would you like to see today?",
+ "@editor.prompt.morning4": {
+  "description": "SCR-06 writing prompt (CR-028); max 48 chars; one gentle question; morning"
+ },
+ "editor.prompt.day1": "What has happened so far today?",
+ "@editor.prompt.day1": {
+  "description": "SCR-06 writing prompt (CR-028); max 48 chars; one gentle question; daytime"
+ },
+ "editor.prompt.day2": "What is on your mind right now?",
+ "@editor.prompt.day2": {
+  "description": "SCR-06 writing prompt (CR-028); max 48 chars; one gentle question; daytime"
+ },
+ "editor.prompt.day3": "What surprised you today?",
+ "@editor.prompt.day3": {
+  "description": "SCR-06 writing prompt (CR-028); max 48 chars; one gentle question; daytime"
+ },
+ "editor.prompt.day4": "What do you need a break from?",
+ "@editor.prompt.day4": {
+  "description": "SCR-06 writing prompt (CR-028); max 48 chars; one gentle question; daytime"
+ },
+ "editor.prompt.evening1": "What made you smile today?",
+ "@editor.prompt.evening1": {
+  "description": "SCR-06 writing prompt (CR-028); max 48 chars; one gentle question; evening"
+ },
+ "editor.prompt.evening2": "What was hard today, and how did you get through?",
+ "@editor.prompt.evening2": {
+  "description": "SCR-06 writing prompt (CR-028); max 48 chars; one gentle question; evening"
+ },
+ "editor.prompt.evening3": "What are you grateful for tonight?",
+ "@editor.prompt.evening3": {
+  "description": "SCR-06 writing prompt (CR-028); max 48 chars; one gentle question; evening"
+ },
+ "editor.prompt.evening4": "What would you tell yourself this morning?",
+ "@editor.prompt.evening4": {
+  "description": "SCR-06 writing prompt (CR-028); max 48 chars; one gentle question; evening"
+ },
+ "editor.anotherPrompt": "Another prompt",
+ "@editor.anotherPrompt": {
+  "description": "SCR-06 ITEM-SCR06-22 text button; max 18 chars"
+ },
+ "editor.reasons": "What shaped it?",
+ "@editor.reasons": {
+  "description": "SCR-06 ITEM-SCR06-23 row label; max 24 chars"
+ },
+ "reason.work": "Work",
+ "@reason.work": {
+  "description": "SCR-06 mood reason chip, also written as #tag; one word, no spaces; max 10 chars"
+ },
+ "reason.study": "Study",
+ "@reason.study": {
+  "description": "SCR-06 mood reason chip, also written as #tag; one word, no spaces; max 10 chars"
+ },
+ "reason.family": "Family",
+ "@reason.family": {
+  "description": "SCR-06 mood reason chip, also written as #tag; one word, no spaces; max 10 chars"
+ },
+ "reason.friends": "Friends",
+ "@reason.friends": {
+  "description": "SCR-06 mood reason chip, also written as #tag; one word, no spaces; max 10 chars"
+ },
+ "reason.health": "Health",
+ "@reason.health": {
+  "description": "SCR-06 mood reason chip, also written as #tag; one word, no spaces; max 10 chars"
+ },
+ "reason.sleep": "Sleep",
+ "@reason.sleep": {
+  "description": "SCR-06 mood reason chip, also written as #tag; one word, no spaces; max 10 chars"
+ },
+ "reason.weather": "Weather",
+ "@reason.weather": {
+  "description": "SCR-06 mood reason chip, also written as #tag; one word, no spaces; max 10 chars"
+ },
+ "tip.pen": "Draw anywhere. Two fingers move and zoom the page.",
+ "@tip.pen": {
+  "description": "SCR-06 first-use tip snackbar (CR-028); max 70 chars"
+ },
+ "tip.photos": "Add up to 6 photos. Tap one to remove it.",
+ "@tip.photos": {
+  "description": "SCR-06 first-use tip snackbar (CR-028); max 70 chars"
+ },
+ "tip.scan": "Scan a paper page; it stays only on this phone.",
+ "@tip.scan": {
+  "description": "SCR-06 first-use tip snackbar (CR-028); max 70 chars"
+ },
+ "tip.voice": "Tap to record, tap again to stop. It stays on this phone.",
+ "@tip.voice": {
+  "description": "SCR-06 first-use tip snackbar (CR-028); max 70 chars"
+ },
+ "tip.frames": "Pick a frame to change the whole page look.",
+ "@tip.frames": {
+  "description": "SCR-06 first-use tip snackbar (CR-028); max 70 chars"
+ },
+ "tip.stickers": "Drag a sticker to move it. Pinch to resize.",
+ "@tip.stickers": {
+  "description": "SCR-06 first-use tip snackbar (CR-028); max 70 chars"
+ },
+ "tip.focus": "Focus hides everything but your words. Tap again to exit.",
+ "@tip.focus": {
+  "description": "SCR-06 first-use tip snackbar (CR-028); max 70 chars"
+ },
+ "notif.prompt2": "A minute for your page?",
+ "@notif.prompt2": {
+  "description": "Daily reminder notification text (CR-028); max 40 chars; never shows diary content (RULE-07)"
+ },
+ "notif.prompt3": "How was today? Jot one line.",
+ "@notif.prompt3": {
+  "description": "Daily reminder notification text (CR-028); max 40 chars; never shows diary content (RULE-07)"
+ },
+ "notif.prompt4": "Your page is waiting for you.",
+ "@notif.prompt4": {
+  "description": "Daily reminder notification text (CR-028); max 40 chars; never shows diary content (RULE-07)"
+ },
+ "notif.prompt5": "One small note before bed?",
+ "@notif.prompt5": {
+  "description": "Daily reminder notification text (CR-028); max 40 chars; never shows diary content (RULE-07)"
+ },
+ "stats.insightsMore": "Show {count} more",
+ "@stats.insightsMore": {
+  "description": "SCR-12 insights Show more button (CR-028); max 20 chars",
+  "placeholders": {
+   "count": {
+    "type": "int"
+   }
+  }
  }
 }

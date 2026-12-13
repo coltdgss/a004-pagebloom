@@ -100,6 +100,11 @@ class _StatsScreenState extends State<StatsScreen> {
                   ),
                 ),
                 const SizedBox(height: 12),
+                // CR-028: what the numbers mean comes first, charts below.
+                if (widget.insights != null) ...[
+                  widget.insights!,
+                  const SizedBox(height: 12),
+                ],
                 // ITEM-SCR12-01.
                 SegmentedButton<int>(
                   key: StatsScreen.rangeKey,
@@ -138,7 +143,6 @@ class _StatsScreenState extends State<StatsScreen> {
                     key: StatsScreen.streakKey,
                     title: l10n.statsBestStreak(s.bestStreak),
                   ),
-                  if (widget.insights != null) widget.insights!,
                   if (widget.adSlot != null) widget.adSlot!(context),
                 ],
               ],
