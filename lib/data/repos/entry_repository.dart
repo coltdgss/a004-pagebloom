@@ -227,7 +227,12 @@ class NewMedia {
     required this.fileName,
     required this.bytes,
     this.durationMs,
+    this.id,
   });
+
+  /// The media_item id, when the page's blocks already point at it (photos
+  /// and scans, T-011); null lets the repository pick one.
+  final String? id;
 
   /// CODE-MEDIA: photo | scan | voice.
   final String kind;
@@ -311,7 +316,7 @@ class EntryWriter {
           .into(_db.mediaItems)
           .insert(
             MediaItemsCompanion.insert(
-              id: _newId(),
+              id: m.id ?? _newId(),
               entryId: entryId,
               kind: m.kind,
               fileName: m.fileName,

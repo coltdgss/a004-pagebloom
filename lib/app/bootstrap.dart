@@ -33,6 +33,7 @@ import '../features/review/review_trigger.dart';
 import '../features/trash/trash_service.dart';
 import '../features/voice/voice_ports.dart';
 import '../features/widget/home_widget_sync.dart';
+import '../features/photos/photo_service.dart';
 import '../features/voice/voice_service.dart';
 
 /// TBL-07-backed store for the shared core's privacy state.
@@ -112,6 +113,10 @@ class AppServices {
     settings: settings,
     entries: entries,
     notifications: SystemNotifications(),
+  );
+  late final PhotoService photos = PhotoService(
+    media: media,
+    source: SystemMultiPhotoPicker(),
   );
   late final VoiceService voice = VoiceService(
     media: media,

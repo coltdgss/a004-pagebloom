@@ -5417,9 +5417,9 @@
 - id: A004-ITEM-SCR06-08
   type: ITEM
   name: Toolbar
-  control: 4 buttons 56 dp + label
+  control: up to 5 slots 56 dp + label; with more tools 4 slots + More (CR-024)
   required: —
-  format: Voice / Photo / Scan / Layout (Work) or Frames (Personal); at 200% font the bar grows to 2 lines, labels never hidden
+  format: Voice / Photo / Pen / Layout (Work) or Frames (Personal) / Stickers / Add block / Scan; at 200% font the bar grows to 2 lines, labels never hidden
   default: —
   source_data: —
   editable: —
@@ -5429,7 +5429,7 @@
     W1: Reach capture tools with one thumb
     W3: All users
     W6: Bottom, above keyboard
-    W8: 4 labelled buttons; no overflow menu
+    W8: 5 labelled slots; More only when more tools exist (CR-024)
     W10: Capture tools hidden
     H5: Use per tool
     W2: Voice / Photo / Scan / Layout (Work) or Frames (Personal); at 200% font the bar grows to 2 lines, labels never hidden
@@ -5444,8 +5444,8 @@
   name: Photo slot
   control: image slot
   required: 'no'
-  format: max 6 per page, ≤300 KB each
-  default: empty frame slot "Add photo"
+  format: max 6 per page, ≤300 KB each; one collage shaped by the count (CR-024)
+  default: no collage; Add photo under it while fewer than 6"
   source_data: TBL-02
   editable: 'yes (long-press: replace/remove)'
   parent_fn: FN-04

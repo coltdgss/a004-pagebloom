@@ -2220,5 +2220,48 @@
       }
     },
     "x-spec-key": "pen.layer"
+  },
+  "photoLabel": "Photo {index} of {count}",
+  "@photoLabel": {
+    "description": "SCR-06/SCR-09 screen reader label of a photo slot; max 24 chars (T-011)",
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    },
+    "x-spec-key": "photo.label"
+  },
+  "photoEditHint": "Replace or remove",
+  "@photoEditHint": {
+    "description": "SCR-06 screen reader hint on a photo slot; max 24 chars (T-011)",
+    "x-spec-key": "photo.editHint"
+  },
+  "photoReplace": "Replace photo",
+  "@photoReplace": {
+    "description": "SCR-06 photo sheet action; max 20 chars (T-011)",
+    "x-spec-key": "photo.replace"
+  },
+  "photoRemove": "Remove photo",
+  "@photoRemove": {
+    "description": "SCR-06 photo sheet action; the photo leaves the page when saved; max 20 chars (T-011)",
+    "x-spec-key": "photo.remove"
+  },
+  "photoRoom": "{count, plural, =0{Page is full} =1{1 more photo fits} other{{count} more photos fit}}",
+  "@photoRoom": {
+    "description": "SCR-06 line under the photos that says how many more fit (max 6); max 28 chars (T-011)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "x-spec-key": "photo.room"
+  },
+  "editorMore": "More",
+  "@editorMore": {
+    "description": "SCR-06 toolbar slot that opens the rest of the tools when more than five fit; max 10 chars (T-011)",
+    "x-spec-key": "editor.more"
   }
 }
