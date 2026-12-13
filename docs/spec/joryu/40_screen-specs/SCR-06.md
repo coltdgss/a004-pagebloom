@@ -2,7 +2,7 @@
 
 | Item | Content |
 |---|---|
-| Version / date | 0.6 / 2026-12-13 (CR-023 B) |
+| Version / date | 0.7 / 2026-12-13 (CR-023, Android check) |
 | Input documents | 21_use-cases, 30_screens-transitions, 31_events, 37_messages, style sample v2 |
 | Purpose | Core action: create or edit one page (FN-01..06, BR-03) |
 | Actors / permissions | User (single actor); Lock applies (SCR-01) |
@@ -173,3 +173,4 @@ None
 | 0.4 | 2026-12-12 | CR-022: sticker layer scrolls with the page (y in page widths); CR-021 (proposed): ITEM-SCR06-17 unsaved dot on Save |
 | 0.5 | 2026-12-13 | CR-023 phase A: no block boxes, mood chip (ITEM-SCR06-19), tools fold on scroll, Focus mode (ITEM-SCR06-18), 680 dp lines |
 | 0.6 | 2026-12-13 | CR-023 phase B: Pen tool, pen bar (ITEM-SCR06-20), page pen layer (ITEM-SCR06-21) stored in blocks_json |
+| 0.7 | 2026-12-13 | Android check fixes: tools also fold on a scroll that starts at the top (every user drag update is read); Notebook frame rules start at the text top with the text line height equal to the rule gap (Editor and Page view) |

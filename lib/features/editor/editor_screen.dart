@@ -2,7 +2,6 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:flutter/rendering.dart' show ScrollDirection;
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -109,6 +108,7 @@ class EditorScreen extends StatefulWidget {
   static const focusKey = ValueKey('editor.focus');
   static const toolbarKey = ValueKey('editor.toolbar');
   static const penBarKey = ValueKey('editor.penBar');
+  static const rulesKey = ValueKey('editor.rules');
 
   /// CR-023: the longest line of text on a wide screen, in dp.
   static const maxLine = 680.0;
@@ -702,16 +702,16 @@ class _EditorScreenState extends State<EditorScreen>
 
   /// CR-023: when the user scrolls the page down the mood row and tools
   /// step aside; scrolling up, or reaching the top, brings them back.
-  /// Scrolls the app makes itself (following the cursor) change nothing.
-  bool _onPageScroll(UserScrollNotification n) {
-    if (n.depth != 0) return false;
-    final hide =
-        n.direction == ScrollDirection.reverse && n.metrics.pixels > 24;
-    final show =
-        n.direction == ScrollDirection.forward || n.metrics.pixels <= 0;
-    if (hide && _chrome) {
+  /// Only moves made by the user's finger count (they carry drag details);
+  /// scrolls the app makes itself (following the cursor) change nothing.
+  /// Android check 13/12: a scroll that starts at the top must hide them
+  /// too, so every drag update is read, not only the start of a drag.
+  bool _onPageScroll(ScrollUpdateNotification n) {
+    if (n.depth != 0 || n.dragDetails == null) return false;
+    final d = n.scrollDelta ?? 0;
+    if (d > 2 && n.metrics.pixels > 24 && _chrome) {
       setState(() => _chrome = false);
-    } else if (show && !_chrome) {
+    } else if ((d < -2 || n.metrics.pixels <= 0) && !_chrome) {
       setState(() => _chrome = true);
     }
     return false;
@@ -978,12 +978,13 @@ class _EditorScreenState extends State<EditorScreen>
               Expanded(
                 child: _Inked(
                   ink: _pageInk,
+                  frame: _frame,
                   // CR-022: background, blocks and stickers scroll as one
                   // page, so a sticker stays where it was put.
                   child: LayoutBuilder(
                     builder: (context, view) {
                       _view = view.biggest;
-                      return NotificationListener<UserScrollNotification>(
+                      return NotificationListener<ScrollUpdateNotification>(
                         onNotification: _onPageScroll,
                         child: SingleChildScrollView(
                           key: EditorScreen.pageScrollKey,
@@ -1024,6 +1025,30 @@ class _EditorScreenState extends State<EditorScreen>
                                     Positioned.fill(
                                       key: EditorScreen.pageBackgroundKey,
                                       child: IgnorePointer(child: bg),
+                                    ),
+                                  // Ruled frames: rules start at the text
+                                  // top, one under each line (Android check
+                                  // 13/12: words sat across the rules).
+                                  if (_ruleGap case final gap?)
+                                    Positioned(
+                                      key: EditorScreen.rulesKey,
+                                      top: _contentPadding(view.maxWidth).top,
+                                      left: 0,
+                                      right: 0,
+                                      bottom: 0,
+                                      child: IgnorePointer(
+                                        child: CustomPaint(
+                                          painter: RulesPainter(
+                                            gap,
+                                            fontSize:
+                                                theme
+                                                    .textTheme
+                                                    .bodyLarge
+                                                    ?.fontSize ??
+                                                16,
+                                          ),
+                                        ),
+                                      ),
                                     ),
                                   Padding(
                                     key: _contentKey,
@@ -1066,8 +1091,10 @@ class _EditorScreenState extends State<EditorScreen>
                                           // CR-023: words sit straight on the page,
                                           // with no box around them.
                                           leadField: Padding(
-                                            padding: const EdgeInsets.symmetric(
-                                              vertical: 4,
+                                            padding: EdgeInsets.symmetric(
+                                              vertical: _ruleGap == null
+                                                  ? 4
+                                                  : 0,
                                             ),
                                             child: TextField(
                                               key: EditorScreen.textKey,
@@ -1089,9 +1116,18 @@ class _EditorScreenState extends State<EditorScreen>
                                                   EditorScreen.maxChars,
                                                 ),
                                               ],
-                                              style: theme.textTheme.bodyLarge,
+                                              style: ruledStyle(
+                                                theme.textTheme.bodyLarge,
+                                                _ruleGap,
+                                              ),
                                               decoration: InputDecoration(
                                                 border: InputBorder.none,
+                                                // On ruled pages the first
+                                                // line starts at the text top.
+                                                isDense: _ruleGap != null,
+                                                contentPadding: _ruleGap == null
+                                                    ? null
+                                                    : EdgeInsets.zero,
                                                 hintText:
                                                     l10n.editorPlaceholder,
                                               ),
@@ -1242,6 +1278,10 @@ class _EditorScreenState extends State<EditorScreen>
     );
   }
 
+  /// Rule gap of a ruled frame at the page's width, or null.
+  double? get _ruleGap =>
+      _view.width <= 0 ? null : _frame?.ruleGap(_view.width);
+
   FrameFamily? get _frame => _mode == 'work' ? null : frameById(_look.frameId);
 
   /// Text colour with ≥ 4.5:1 contrast on the chosen page (null = theme).
@@ -1257,7 +1297,9 @@ class _EditorScreenState extends State<EditorScreen>
     final colour = colourById(_look.colour);
     final frame = _frame;
     if (frame != null) {
-      return CustomPaint(painter: FramePainter(frame, base: colour?.color));
+      return CustomPaint(
+        painter: FramePainter(frame, base: colour?.color, rules: false),
+      );
     }
     if (colour != null) return ColoredBox(color: colour.color);
     return null;
@@ -1468,19 +1510,30 @@ class _Toolbar extends StatelessWidget {
 
 /// Block text on a coloured or framed page uses the page's ink colour.
 class _Inked extends StatelessWidget {
-  const _Inked({required this.ink, required this.child});
+  const _Inked({required this.ink, required this.child, this.frame});
   final Color? ink;
   final Widget child;
 
+  /// Ruled frames: body text lines match the rule gap at this width.
+  final FrameFamily? frame;
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) => _themed(context, frame?.ruleGap(box.maxWidth)),
+  );
+
+  Widget _themed(BuildContext context, double? ruleGap) {
     final c = ink;
-    if (c == null) return child;
     final theme = Theme.of(context);
+    // Always a Theme, so picking a frame never rebuilds the page's state.
+    var text = c == null
+        ? theme.textTheme
+        : theme.textTheme.apply(bodyColor: c, displayColor: c);
+    if (ruleGap != null) {
+      text = text.copyWith(bodyLarge: ruledStyle(text.bodyLarge, ruleGap));
+    }
     return Theme(
-      data: theme.copyWith(
-        textTheme: theme.textTheme.apply(bodyColor: c, displayColor: c),
-      ),
+      data: theme.copyWith(textTheme: text),
       child: child,
     );
   }

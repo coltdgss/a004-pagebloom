@@ -39,12 +39,55 @@ enum FrameFamily {
   };
 
   Color get onColor => dark ? Brand.paper : Brand.navy;
+
+  /// Ruled families: the line gap at page width [w] (a 3:4 page), so text
+  /// lines can sit on the rules (Android check 13/12). Null = no rules.
+  double? ruleGap(double w) => this == notebook ? w * 4 / 3 * .055 : null;
+}
+
+/// Body text whose line height equals the rule gap.
+TextStyle? ruledStyle(TextStyle? s, double? gap) {
+  if (s == null || gap == null) return s;
+  final size = s.fontSize ?? 16;
+  return s.copyWith(
+    height: gap / size,
+    leadingDistribution: TextLeadingDistribution.even,
+  );
+}
+
+/// Rules drawn from the top of the text: one under each line of [ruledStyle]
+/// text, lifted by the space under the letters so they sit on the rule.
+class RulesPainter extends CustomPainter {
+  const RulesPainter(this.gap, {this.fontSize = 16, this.width});
+  final double gap;
+  final double fontSize;
+
+  /// Stroke width; defaults to the frame's own rule weight.
+  final double? width;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final lift = ((gap - fontSize * 1.2) / 2).clamp(0.0, gap / 3);
+    final paint = Paint()
+      ..color = const Color(0xFFBFD3F2)
+      ..strokeWidth = width ?? size.width * .004;
+    for (var y = gap - lift; y < size.height; y += gap) {
+      canvas.drawLine(Offset(0, y), Offset(size.width, y), paint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(RulesPainter old) =>
+      old.gap != gap || old.fontSize != fontSize || old.width != width;
 }
 
 /// Paints a frame family behind the page content at any size.
 class FramePainter extends CustomPainter {
-  const FramePainter(this.family, {this.base});
+  const FramePainter(this.family, {this.base, this.rules = true});
   final FrameFamily family;
+
+  /// False when the page draws its rules from the text top (RulesPainter).
+  final bool rules;
 
   /// Page colour chosen by the user (SCR-07 ITEM-04); null keeps the family's.
   final Color? base;
@@ -373,7 +416,9 @@ class FramePainter extends CustomPainter {
 
   void _notebook(Canvas c, double w, double h) {
     final rule = _stroke(const Color(0xFFBFD3F2), w * .004);
-    for (var y = h * .10; y < h; y += h * .055) {
+    // Gap from the width (a 3:4 page), so a taller page keeps the same gap.
+    final gap = FrameFamily.notebook.ruleGap(w)!;
+    for (var y = w * 4 / 3 * .10; rules && y < h; y += gap) {
       c.drawLine(Offset(0, y), Offset(w, y), rule);
     }
     c.drawLine(
@@ -482,7 +527,7 @@ class FramePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(FramePainter old) =>
-      old.family != family || old.base != base;
+      old.family != family || old.base != base || old.rules != rules;
 }
 
 /// Shared shapes for frames and stickers.

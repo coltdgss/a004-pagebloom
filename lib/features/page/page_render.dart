@@ -197,6 +197,22 @@ class PageRender extends StatelessWidget {
             clipBehavior: Clip.none,
             children: [
               SizedBox(height: low),
+              // Ruled frames: rules from the top of the text, one under
+              // each line, as in the Editor (Android check 13/12).
+              if (frame?.ruleGap(w) case final gap?)
+                Positioned(
+                  top: 0,
+                  left: 0,
+                  right: 0,
+                  // Down to the bottom of the page; the card clips the rest.
+                  height: w * 4 / 3 + low,
+                  child: CustomPaint(
+                    painter: RulesPainter(
+                      gap,
+                      fontSize: text.bodyLarge?.fontSize ?? 16,
+                    ),
+                  ),
+                ),
               Padding(
                 padding: EdgeInsets.fromLTRB(
                   pad.left,
@@ -208,7 +224,21 @@ class PageRender extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     for (final b in data.blocks)
-                      ..._block(context, l10n, text, ink, b),
+                      ..._block(
+                        context,
+                        l10n,
+                        frame?.ruleGap(w) == null
+                            ? text
+                            : text.copyWith(
+                                bodyLarge: ruledStyle(
+                                  text.bodyLarge,
+                                  frame!.ruleGap(w),
+                                ),
+                              ),
+                        ink,
+                        b,
+                        rule: frame?.ruleGap(w),
+                      ),
                   ],
                 ),
               ),
@@ -248,7 +278,13 @@ class PageRender extends StatelessWidget {
         children: [
           Positioned.fill(
             child: frame != null
-                ? CustomPaint(painter: FramePainter(frame, base: colour?.color))
+                ? CustomPaint(
+                    painter: FramePainter(
+                      frame,
+                      base: colour?.color,
+                      rules: false,
+                    ),
+                  )
                 : ColoredBox(color: paper),
           ),
           LayoutBuilder(
@@ -276,9 +312,12 @@ class PageRender extends StatelessWidget {
     AppLocalizations l10n,
     TextTheme text,
     Color ink,
-    PageBlock b,
-  ) sync* {
-    const gap = SizedBox(height: 12);
+    PageBlock b, {
+    double? rule,
+  }) sync* {
+    // On ruled pages a paragraph gap is one whole line, so the next
+    // paragraph still sits on the rules.
+    final gap = SizedBox(height: rule ?? 12);
     switch (b.kind) {
       case BlockKind.text:
         if (b.text.trim().isEmpty) return;
