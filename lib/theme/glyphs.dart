@@ -30,6 +30,11 @@ enum GssGlyph {
   more,
   focus,
   focusExit,
+  marker,
+  eraser,
+  lasso,
+  undo,
+  redo,
 }
 
 class GlyphIcon extends StatelessWidget {
@@ -211,6 +216,60 @@ class _GlyphPainter extends CustomPainter {
         canvas.drawLine(const Offset(10, 4), const Offset(14, 4), stroke);
         canvas.drawLine(const Offset(10, 11), const Offset(10, 17), stroke);
         canvas.drawLine(const Offset(14, 11), const Offset(14, 17), stroke);
+      case GssGlyph.marker: // chisel highlighter over a soft band
+        canvas.drawRect(
+          const Rect.fromLTWH(3, 17, 18, 4),
+          Paint()..color = color.withValues(alpha: .3),
+        );
+        final body = Path()
+          ..moveTo(8, 15)
+          ..lineTo(15, 4)
+          ..lineTo(19, 7)
+          ..lineTo(12, 18)
+          ..close();
+        if (filled) canvas.drawPath(body, fill);
+        canvas.drawPath(body, stroke);
+        canvas.drawLine(const Offset(8, 15), const Offset(7, 19), stroke);
+      case GssGlyph.eraser: // tilted block with a clean edge line
+        final block = Path()
+          ..moveTo(4, 14)
+          ..lineTo(12, 5)
+          ..lineTo(19, 11)
+          ..lineTo(12, 19)
+          ..lineTo(8, 19)
+          ..close();
+        if (filled) canvas.drawPath(block, fill);
+        canvas.drawPath(block, stroke);
+        canvas.drawLine(const Offset(8, 10), const Offset(15, 16), stroke);
+        canvas.drawLine(const Offset(12, 19), const Offset(20, 19), stroke);
+      case GssGlyph.lasso: // dashed loop with a tail
+        for (var a = 0.0; a < 2 * math.pi; a += math.pi / 5) {
+          canvas.drawArc(
+            const Rect.fromLTWH(4, 4, 16, 12),
+            a,
+            math.pi / 9,
+            false,
+            stroke,
+          );
+        }
+        canvas.drawLine(const Offset(9, 15), const Offset(8, 20), stroke);
+      case GssGlyph.undo: // curved arrow back
+      case GssGlyph.redo: // curved arrow forward
+        canvas.save();
+        if (glyph == GssGlyph.redo) {
+          canvas.translate(24, 0);
+          canvas.scale(-1, 1);
+        }
+        final arc = Path()
+          ..moveTo(6, 10)
+          ..lineTo(14, 10)
+          ..quadraticBezierTo(20, 10, 20, 15)
+          ..quadraticBezierTo(20, 20, 14, 20)
+          ..lineTo(10, 20);
+        canvas.drawPath(arc, stroke);
+        canvas.drawLine(const Offset(6, 10), const Offset(10, 6), stroke);
+        canvas.drawLine(const Offset(6, 10), const Offset(10, 14), stroke);
+        canvas.restore();
       case GssGlyph.focus: // four corners pointing out: open the page wide
       case GssGlyph.focusExit: // four corners pointing in: bring tools back
         final out = glyph == GssGlyph.focus;

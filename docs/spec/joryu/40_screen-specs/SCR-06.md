@@ -2,7 +2,7 @@
 
 | Item | Content |
 |---|---|
-| Version / date | 0.5 / 2026-12-13 (CR-023) |
+| Version / date | 0.7 / 2026-12-13 (CR-023, Android check) |
 | Input documents | 21_use-cases, 30_screens-transitions, 31_events, 37_messages, style sample v2 |
 | Purpose | Core action: create or edit one page (FN-01..06, BR-03) |
 | Actors / permissions | User (single actor); Lock applies (SCR-01) |
@@ -48,6 +48,8 @@ Top bar: Close, date/time, Save · Mood row · Canvas (layout/frame with text, s
 | ITEM-SCR06-17 | Unsaved dot | 8 dp badge on Save; screen reader value "Unsaved changes" | no | dot | hidden | editor state | shown while the page has changes not saved (CR-021, proposed) |
 | ITEM-SCR06-18 | Focus mode button | icon button 48 dp in the top bar, tooltip "Focus mode" / "Show tools" | no | four corners out / in | off | editor state | hides mood row, tools and counter; system bars immersive; Close and Save stay (CR-023) |
 | ITEM-SCR06-19 | Mood chip | one chip: colour dot + mood word + chevron, hint "Change mood" | no | picked mood | — | entry.mood | replaces the five mood chips once a mood is picked; tap reopens them (CR-023) |
+| ITEM-SCR06-20 | Pen bar | colours, widths, Delete, zoom chip; tools Pen, Highlighter, Eraser, Select, Done | no | tools | Pen | editor state | replaces the tools in pen mode; Undo/Redo in the top bar (CR-023 B) |
+| ITEM-SCR06-21 | Page pen layer | draw, erase, lasso on the whole page; 2 fingers pan and zoom 1x..3x | no | strokes in page widths | empty | entry.blocks_json key p | drawn in Page view and export too (CR-023 B) |
 
 ## 3a. Element rationale (§0.0)
 | Element | Parent | W1 Purpose | W3 User | W6 Moment | W8 Why this form | W10 Without it | H5 Measure |
@@ -77,6 +79,7 @@ Top bar: Close, date/time, Save · Mood row · Canvas (layout/frame with text, s
 - The mood row never folds while no mood is picked. Save, Close and the Focus button never hide.
 - Lines stop at 680 dp on wide screens, centred; phones keep 20 dp side margins.
 - Folded bars are excluded from screen reader focus.
+- Pen mode (phase B): the Pen tool opens it; one finger or stylus uses the chosen tool, two fingers pan and pinch zoom (1x..3x), never draw; after a stylus fingers stop drawing; Back and Done leave pen mode (the drawing is kept until Save or Close). The layer stays visible, not touchable, outside pen mode.
 
 ## 4. Events
 | EVT | Trigger | Service | Message | Next |
@@ -169,3 +172,5 @@ None
 | 0.3 | 2026-12-12 | CR-019: Handwriting block in the Add block sheet (finger or stylus, vector ink in blocks_json, Undo, Clear with confirm, 4 pens, 3 widths, palm rejection after a stylus); text fields keep system stylus handwriting (T-033) |
 | 0.4 | 2026-12-12 | CR-022: sticker layer scrolls with the page (y in page widths); CR-021 (proposed): ITEM-SCR06-17 unsaved dot on Save |
 | 0.5 | 2026-12-13 | CR-023 phase A: no block boxes, mood chip (ITEM-SCR06-19), tools fold on scroll, Focus mode (ITEM-SCR06-18), 680 dp lines |
+| 0.6 | 2026-12-13 | CR-023 phase B: Pen tool, pen bar (ITEM-SCR06-20), page pen layer (ITEM-SCR06-21) stored in blocks_json |
+| 0.7 | 2026-12-13 | Android check fixes: tools also fold on a scroll that starts at the top (every user drag update is read); Notebook frame rules start at the text top with the text line height equal to the rule gap (Editor and Page view) |

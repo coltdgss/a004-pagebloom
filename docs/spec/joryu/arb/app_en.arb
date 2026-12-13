@@ -1762,5 +1762,59 @@
  "editor.moodChange": "Change mood",
  "@editor.moodChange": {
   "description": "SCR-06 hint on the small mood chip after a mood is picked; tap opens the five moods again; max 20 chars; tone plain (CR-023)"
+ },
+ "pen.tool": "Pen",
+ "@pen.tool": {
+  "description": "SCR-06 toolbar button and pen bar tool: draw anywhere on the page; max 12 chars; tone plain (CR-023)"
+ },
+ "pen.highlighter": "Highlighter",
+ "@pen.highlighter": {
+  "description": "SCR-06 pen bar tool: see-through wide line; max 12 chars (CR-023)"
+ },
+ "pen.eraser": "Eraser",
+ "@pen.eraser": {
+  "description": "SCR-06 pen bar tool; tap again to switch between whole lines and part of a line; max 12 chars (CR-023)"
+ },
+ "pen.eraserStrokes": "Whole lines",
+ "@pen.eraserStrokes": {
+  "description": "SCR-06 eraser mode read out and shown under the tool; max 14 chars (CR-023)"
+ },
+ "pen.eraserArea": "Part of line",
+ "@pen.eraserArea": {
+  "description": "SCR-06 eraser mode read out and shown under the tool; max 14 chars (CR-023)"
+ },
+ "pen.select": "Select",
+ "@pen.select": {
+  "description": "SCR-06 pen bar lasso tool: circle lines to move or resize them; max 12 chars (CR-023)"
+ },
+ "pen.redo": "Redo",
+ "@pen.redo": {
+  "description": "SCR-06 pen bar: bring back the last undone change; max 12 chars (CR-023)"
+ },
+ "pen.done": "Done",
+ "@pen.done": {
+  "description": "SCR-06 pen bar: leave pen mode, the page keeps the drawing until Save; max 12 chars (CR-023)"
+ },
+ "pen.delete": "Delete",
+ "@pen.delete": {
+  "description": "SCR-06 pen bar: remove the selected lines (Undo brings them back); max 12 chars (CR-023)"
+ },
+ "pen.zoom": "{percent}% · Reset",
+ "@pen.zoom": {
+  "description": "SCR-06 pen bar chip while zoomed; tap goes back to 100%; max 16 chars (CR-023)",
+  "placeholders": {
+   "percent": {
+    "type": "int"
+   }
+  }
+ },
+ "pen.layer": "Drawing on the page, {count} lines",
+ "@pen.layer": {
+  "description": "SCR-06 and SCR-09 screen reader label of the page drawing; max 40 chars (CR-023)",
+  "placeholders": {
+   "count": {
+    "type": "int"
+   }
+  }
  }
 }

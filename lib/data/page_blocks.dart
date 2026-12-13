@@ -118,10 +118,33 @@ typedef LegacyMedia = ({String id, String kind});
 abstract final class PageBlocks {
   static const formatVersion = 1;
 
-  static String encode(List<PageBlock> blocks) => jsonEncode({
+  /// [pen] is the CR-023 page pen layer: strokes over the whole page, x in
+  /// page widths (0..1) and y from the page top in page widths, like
+  /// stickers. It sits next to the blocks under its own key, so a reader
+  /// that does not know it still reads the blocks unchanged.
+  static String encode(
+    List<PageBlock> blocks, {
+    List<InkStroke> pen = const [],
+  }) => jsonEncode({
     'v': formatVersion,
     'b': [for (final b in blocks) b.toJson()],
+    if (pen.isNotEmpty) 'p': [for (final s in pen) s.toJson()],
   });
+
+  /// The page pen layer of a stored page (empty for older pages or bad JSON).
+  static List<InkStroke> decodePen(String? json) {
+    if (json == null || json.isEmpty) return const [];
+    try {
+      final j = jsonDecode(json);
+      if (j is! Map) return const [];
+      return [
+        for (final s in (j['p'] as List<Object?>? ?? const []))
+          InkStroke.fromJson((s as Map).cast<String, Object?>()),
+      ];
+    } on FormatException {
+      return const [];
+    }
+  }
 
   static List<PageBlock> decode(String json) {
     final j = jsonDecode(json);
