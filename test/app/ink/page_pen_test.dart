@@ -16,6 +16,7 @@ import 'package:pagebloom/features/page/page_render.dart';
 
 import '../editor/editor_fakes.dart';
 import '../shell/shell_test.dart' show loadBrandFont;
+import '../editor/chrome_helpers.dart';
 
 InkStroke line(double y, {double x0 = .1, double x1 = .9, int n = 9}) =>
     InkStroke([
@@ -154,7 +155,7 @@ void main() {
       await tester.tap(find.byKey(PenBar.doneKey));
       await tester.pumpAndSettle();
       expect(find.byKey(EditorScreen.toolbarKey), findsOneWidget);
-      await tester.tap(find.byKey(EditorScreen.saveKey));
+      await tapSave(tester);
       await tester.pumpAndSettle();
       final row = (await h.reader.byLocalDate('2026-12-12')).single;
       expect(row.body, 'Walked home');

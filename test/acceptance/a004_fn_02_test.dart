@@ -6,6 +6,7 @@ import 'package:pagebloom/features/voice/voice_panel.dart';
 import 'package:pagebloom/features/voice/voice_ports.dart';
 
 import '../app/voice/voice_fakes.dart';
+import '../app/editor/chrome_helpers.dart';
 
 Future<void> _openVoice(WidgetTester tester, VoiceHarness h) async {
   await h.pumpEditor(tester, h.editor(voice: h.voice));
@@ -36,7 +37,7 @@ void main() {
       expect(h.player.played, hasLength(1)); // plays back
       // Attached to the page on save.
       await tester.tap(find.byKey(EditorScreen.moodKey(3)));
-      await tester.tap(find.byKey(EditorScreen.saveKey));
+      await tapSave(tester);
       await tester.pumpAndSettle();
       final id = (await h.db.select(h.db.entries).get()).single.id;
       final media = await h.reader.media(id);

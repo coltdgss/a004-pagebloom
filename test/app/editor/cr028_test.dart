@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:pagebloom/features/editor/editor_screen.dart';
 
 import 'editor_fakes.dart';
+import 'chrome_helpers.dart';
 
 void main() {
   void phone(WidgetTester tester) {
@@ -88,7 +89,7 @@ void main() {
     await tester.tap(find.byKey(EditorScreen.reasonKey(5)));
     await tester.pump();
     expect(text(), 'Long walk #Health');
-    await tester.tap(find.byKey(EditorScreen.saveKey));
+    await tapSave(tester);
     await tester.pumpAndSettle();
     final row = (await h.reader.byLocalDate('2026-12-12')).single;
     expect(await h.reader.tags(row.id), ['health']);

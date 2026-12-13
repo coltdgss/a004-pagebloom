@@ -2603,5 +2603,30 @@
       }
     },
     "x-spec-key": "stats.insightsMore"
+  },
+  "editorTitleHint": "Untitled page",
+  "@editorTitleHint": {
+    "description": "SCR-06 ITEM-SCR06-25 title hint (CR-029); max 24 chars",
+    "x-spec-key": "editor.titleHint"
+  },
+  "editorTitleLabel": "Page title",
+  "@editorTitleLabel": {
+    "description": "SCR-06 ITEM-SCR06-25 screen reader label; max 24 chars",
+    "x-spec-key": "editor.titleLabel"
+  },
+  "editorStamp": "Use this exact time",
+  "@editorStamp": {
+    "description": "SCR-06 ITEM-SCR06-26 tick box label for screen readers (CR-029); max 30 chars",
+    "x-spec-key": "editor.stamp"
+  },
+  "editorShowTools": "Show tools",
+  "@editorShowTools": {
+    "description": "SCR-06 ITEM-SCR06-27 faded top button tooltip (CR-029); max 20 chars",
+    "x-spec-key": "editor.showTools"
+  },
+  "editorShowToolbar": "Show toolbar",
+  "@editorShowToolbar": {
+    "description": "SCR-06 ITEM-SCR06-28 faded bottom button tooltip (CR-029); max 20 chars",
+    "x-spec-key": "editor.showToolbar"
   }
 }

@@ -43,6 +43,7 @@ class EditorHarness extends TodayHarness {
     StickerShop? stickers,
     FramePacks? framePacks,
     bool showTips = false,
+    DateTime Function()? clock,
   }) => EditorScreen(
     mode: mode,
     entryId: entryId,
@@ -50,7 +51,7 @@ class EditorHarness extends TodayHarness {
     writer: writer ?? this.writer,
     drafts: drafts,
     analytics: allowed,
-    clock: () => testNow,
+    clock: clock ?? () => testNow,
     tools: tools,
     voice: voice,
     photos: photos,

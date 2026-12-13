@@ -13,6 +13,7 @@ import '../app/editor/editor_fakes.dart';
 import '../app/page/page_fakes.dart';
 import '../app/shell/shell_test.dart' show loadBrandFont;
 import '../app/stickers/sticker_shop_test.dart' show phone;
+import '../app/editor/chrome_helpers.dart';
 
 /// Any attempt to open a connection fails the test.
 class _NoNetwork extends HttpOverrides {
@@ -54,7 +55,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(EditorScreen.moodKey(4)));
     await tester.enterText(find.byKey(EditorScreen.textKey), 'Quiet evening');
-    await tester.tap(find.byKey(EditorScreen.saveKey));
+    await tapSave(tester);
     await tester.pumpAndSettle();
     expect(find.text('Quiet evening'), findsOneWidget);
     await h.finish(tester);

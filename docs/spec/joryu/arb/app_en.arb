@@ -2128,5 +2128,25 @@
     "type": "int"
    }
   }
+ },
+ "editor.titleHint": "Untitled page",
+ "@editor.titleHint": {
+  "description": "SCR-06 ITEM-SCR06-25 title hint (CR-029); max 24 chars"
+ },
+ "editor.titleLabel": "Page title",
+ "@editor.titleLabel": {
+  "description": "SCR-06 ITEM-SCR06-25 screen reader label; max 24 chars"
+ },
+ "editor.stamp": "Use this exact time",
+ "@editor.stamp": {
+  "description": "SCR-06 ITEM-SCR06-26 tick box label for screen readers (CR-029); max 30 chars"
+ },
+ "editor.showTools": "Show tools",
+ "@editor.showTools": {
+  "description": "SCR-06 ITEM-SCR06-27 faded top button tooltip (CR-029); max 20 chars"
+ },
+ "editor.showToolbar": "Show toolbar",
+ "@editor.showToolbar": {
+  "description": "SCR-06 ITEM-SCR06-28 faded bottom button tooltip (CR-029); max 20 chars"
  }
 }
