@@ -93,7 +93,8 @@ class AppServices {
     this.privacy,
     this.profile, {
     required bool devAds,
-  }) : adUnits = pagebloomAdUnits(dev: devAds);
+  }) : adUnits = pagebloomAdUnits(dev: devAds),
+       capture = true;
 
   /// Builds the services from parts that are already open. Used by the
   /// browser preview (lib/demo), which has no SQLCipher or Android plugins.
@@ -103,7 +104,8 @@ class AppServices {
     required this.analytics,
     required this.privacy,
     required this.profile,
-  });
+  }) : adUnits = const AdUnits({}), // the preview never requests ads
+       capture = false; // no files, mic or camera in the browser
 
   final AppDatabase db;
   final MediaStore media;
@@ -111,6 +113,9 @@ class AppServices {
   final PrivacyService privacy;
   final ProfileService profile;
   final AdUnits adUnits;
+
+  /// Voice, photo and scan tools (off in the browser preview).
+  final bool capture;
 
   /// IF-BILLING (T-025): Play Billing for Remove ads and sticker packs.
   final StorePort store = PlayStoreAdapter();

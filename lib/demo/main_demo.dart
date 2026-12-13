@@ -29,6 +29,7 @@ import '../features/insights/streak.dart';
 import '../features/lock/lock_ports.dart';
 import '../features/profile/photo_source.dart';
 import '../features/profile/profile_service.dart';
+import '../theme/appearance.dart';
 
 /// No consent form on the web preview: treated as answered, no ads anyway.
 class _PreviewConsent implements ConsentPort {
@@ -102,6 +103,9 @@ Future<void> _run() async {
     profile: profiles,
   );
   await s.stickerWallet.load();
+  await s.holdout.load();
+  await s.removeAds.load();
+  await s.framePacks.load();
 
   // Onboarding done: adult, profile named, personal mode.
   if (await privacy.start()) await privacy.setBirthYear(2001);
@@ -112,10 +116,13 @@ Future<void> _run() async {
 
   final photos = _NoPhotos();
   final biometrics = _NoBiometrics();
+  final appearance = await Appearance.load(settings); // CR-010 themes
   runApp(
     PagebloomApp(
+      appearance: appearance,
       home: PagebloomHome(
         services: s,
+        appearance: appearance,
         profile: profile,
         photos: photos,
         version: '1.0.0 (preview)',
