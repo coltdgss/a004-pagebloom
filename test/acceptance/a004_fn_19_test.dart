@@ -237,12 +237,15 @@ class _Harness {
     await tester.pumpAndSettle();
   }
 
-  /// Scrolls the wheel so the year [n] years before the current one is selected
-  /// (row 0 is the empty slot, row 1 the current year).
+  /// Scrolls the wheel so the year [n] years before the current one is selected.
+  /// The wheel opens on the empty slot at row blankAt; rows above it are this
+  /// year down to blankAt - 1 years back, rows below are older years.
   Future<void> pickYearsBack(WidgetTester tester, int n) async {
+    const blank = AgeCheckScreen.blankAt;
+    final row = n < blank ? n : n + 1;
     await tester.drag(
       find.byKey(AgeCheckScreen.wheelKey),
-      Offset(0, -AgeCheckScreen.itemExtent * (n + 1)),
+      Offset(0, -AgeCheckScreen.itemExtent * (row - blank)),
     );
     await tester.pumpAndSettle();
   }

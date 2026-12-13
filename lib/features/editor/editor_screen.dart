@@ -189,7 +189,12 @@ class _EditorScreenState extends State<EditorScreen>
       final n = _stickers.length % 5;
       final w = _view.width;
       final offset = _scroll.hasClients ? _scroll.offset : 0.0;
-      final top = w <= 0 ? 0.3 : (offset + _view.height * .2) / w;
+      // Never above the first line of text: the sticker's top edge stays
+      // inside the text area, so Page view never puts it over the mood chip
+      // and date that sit above the text there.
+      final first = w <= 0 ? 0.0 : (_contentPadding(w).top + 56) / w;
+      final seen = w <= 0 ? 0.3 : (offset + _view.height * .2) / w;
+      final top = seen < first ? first : seen;
       _stickers = [
         ..._stickers,
         StickerPlacement(
@@ -867,7 +872,7 @@ class _EditorScreenState extends State<EditorScreen>
                                     builder: (id) => stickerArt(id),
                                     onChanged: _onStickers,
                                     removeLabel: l10n.stickerRemoveHint,
-                                    label: l10n.stickerItem,
+                                    labelOf: (id) => stickerName(l10n, id),
                                   ),
                                 ),
                             ],

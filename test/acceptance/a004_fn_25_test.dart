@@ -30,8 +30,11 @@ void main() {
       await tester.tap(find.text('Stickers'));
       await tester.pumpAndSettle();
       expect(find.text('6 of 24 collected'), findsOneWidget);
-      expect(find.bySemanticsLabel('Sticker'), findsNWidgets(6));
-      expect(find.bySemanticsLabel('Locked sticker'), findsNWidgets(18));
+      expect(
+        find.bySemanticsLabel('Toast'),
+        findsOneWidget,
+      ); // free starter, named
+      expect(find.bySemanticsLabel(RegExp(r', locked$')), findsNWidgets(18));
       await tester.tap(find.byKey(StickerPicker.tileKey('grump.sheet')));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(EditorScreen.saveKey));
@@ -65,7 +68,7 @@ void main() {
       phone(tester);
       final h = ShopHarness(gates: ShopGates.none);
       await pumpPicker(tester, h.shop);
-      expect(find.bySemanticsLabel('Locked sticker'), findsNothing);
+      expect(find.bySemanticsLabel(RegExp(r', locked$')), findsNothing);
       expect(find.byKey(StickerPicker.progressKey), findsNothing);
       expect(await h.shop.buyPack('goofy_buds'), StorePurchaseResult.failed);
       expect(h.store.bought, isEmpty);

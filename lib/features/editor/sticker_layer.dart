@@ -22,11 +22,11 @@ class StickerLayer extends StatefulWidget {
     required this.onChanged,
     this.baseSize = 96,
     this.removeLabel,
-    this.label,
+    this.labelOf,
   });
 
-  /// Screen reader name of a placed sticker.
-  final String? label;
+  /// Screen reader name of a placed sticker, by sticker id.
+  final String Function(String stickerId)? labelOf;
 
   final List<StickerPlacement> stickers;
   final Widget Function(String stickerId) builder;
@@ -87,7 +87,7 @@ class _StickerLayerState extends State<StickerLayer> {
                 width: widget.baseSize * s.scale,
                 height: widget.baseSize * s.scale,
                 child: Semantics(
-                  label: widget.label,
+                  label: widget.labelOf?.call(s.stickerId),
                   image: true,
                   onLongPressHint: widget.removeLabel,
                   onLongPress: () => _remove(s.id),

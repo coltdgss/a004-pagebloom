@@ -20,7 +20,14 @@ val keyProperties = Properties().apply {
 
 android {
     namespace = "com.gsslabs.pagebloom"
-    compileSdk = flutter.compileSdkVersion
+    // flutter_local_notifications, permission_handler_android and
+    // androidx.core 1.19 need compile SDK 37 (Android check 13/12).
+    compileSdk = maxOf(flutter.compileSdkVersion, 37)
+
+    // AGP 9 turns resValue off by default; the flavors use it for app names.
+    buildFeatures {
+        resValues = true
+    }
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
