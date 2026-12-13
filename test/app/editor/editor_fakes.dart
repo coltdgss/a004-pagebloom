@@ -42,6 +42,7 @@ class EditorHarness extends TodayHarness {
     bool openVoice = false,
     StickerShop? stickers,
     FramePacks? framePacks,
+    bool showTips = false,
   }) => EditorScreen(
     mode: mode,
     entryId: entryId,
@@ -57,6 +58,7 @@ class EditorHarness extends TodayHarness {
     openVoice: openVoice,
     stickers: stickers,
     framePacks: framePacks,
+    showTips: showTips,
   );
 
   /// Pumps Today; + opens the editor on top, as in the app.

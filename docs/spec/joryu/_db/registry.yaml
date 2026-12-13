@@ -1368,7 +1368,7 @@
   type: AC
   given: Reminder set for 20:00 and no entry today
   when: Device clock reaches 20:00
-  then: A local notification shows a fixed prompt ("Time for today's page") with no diary text, mood or tag
+  then: A local notification shows one of the fixed reminder lines (MSG-I-05 or notif.prompt2..5, rotating by day, CR-028) with no diary text, mood or tag
   label: PROVISIONAL
   source: P2 doc §AC
   doc: 25_acceptance-criteria
@@ -2104,6 +2104,9 @@
   - A004-ITEM-SCR06-19
   - A004-ITEM-SCR06-20
   - A004-ITEM-SCR06-21
+  - A004-ITEM-SCR06-22
+  - A004-ITEM-SCR06-23
+  - A004-ITEM-SCR06-24
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -8903,7 +8906,7 @@
   level: ST (system test)
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
   steps: Given Reminder set for 20:00 and no entry today; When Device clock reaches 20:00
-  expected: A local notification shows a fixed prompt ("Time for today's page") with no diary text, mood or tag
+  expected: A local notification shows one of the fixed reminder lines (MSG-I-05 or notif.prompt2..5, rotating by day, CR-028) with no diary text, mood or tag
   automation: test/acceptance/a004_fn_11_test.dart
   doc: 53_test-viewpoints-cases
   parents:
@@ -12353,6 +12356,84 @@
   label: PROVISIONAL
   source: CR-023 phase B 2026-12-13 (A004-DEC-23)
   cr: A004-CR-023
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR06-22
+  type: ITEM
+  name: Writing prompt
+  control: hint text in the empty text field plus a small Another prompt text button
+  required: —
+  format: text, from ARB editor.prompt.*
+  default: by time of day
+  source_data: —
+  editable: empty text field
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: A blank page stops people; one question gets the first line out (Owner 13/12 proposal)
+    W3: Anyone opening a new page
+    W6: Only while the text is empty
+    W8: Fixed lines in ARB, no AI, nothing stored
+    W10: Prompt feels repetitive, so Another prompt cycles the set
+    H5: Share of new pages with text in the first minute
+    W2: hint
+    H1: tap
+  label: CONFIRMED
+  source: CR-028 2026-12-13 (A004-DEC-24)
+  cr: A004-CR-028
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR06-23
+  type: ITEM
+  name: Mood reason chips
+  control: row of 7 filter chips under the mood chip
+  required: —
+  format: adds or removes #Reason in the text
+  default: none selected
+  source_data: entry tags via #words
+  editable: after a mood is picked, while the page has no other tags
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Picked moods were not used again; a reason links mood to life and feeds insights
+    W3: Writers who picked a mood
+    W6: Right after the mood pick
+    W8: Ordinary #tags, so no new data and existing insights read them
+    W10: User wants other words, so they can type any #tag
+    H5: Share of pages with a reason tag
+    W2: chip
+    H1: tap
+  label: CONFIRMED
+  source: CR-028 2026-12-13 (A004-DEC-24)
+  cr: A004-CR-028
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR06-24
+  type: ITEM
+  name: First-use tool tips
+  control: one-line snackbar the first time a tool is opened
+  required: —
+  format: text, from ARB tip.*
+  default: —
+  source_data: TBL-07 hints.seen
+  editable: once per tool per install
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Tools looked present but unexplained; a one-line tip at the moment of use explains them
+    W3: New users
+    W6: First open of Pen, Photos, Scan, Voice, Frames, Stickers, Focus
+    W8: Snackbar 4 s, no blocking dialog
+    W10: Tip annoys, so it shows only once
+    H5: Second use of each tool
+    W2: snackbar
+    H1: read
+  label: CONFIRMED
+  source: CR-028 2026-12-13 (A004-DEC-24)
+  cr: A004-CR-028
   parents:
   - A004-SCR-06
   children: []

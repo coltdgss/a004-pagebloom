@@ -69,7 +69,10 @@ void main() {
     for (final w in ['Drained', 'Stuck', 'Steady', 'Productive', 'Great']) {
       expect(find.text(w), findsOneWidget);
     }
-    expect(find.text('What happened today?'), findsOneWidget);
+    // CR-028: a new page asks a morning question (10:00) instead of the
+    // generic placeholder; Another prompt moves to the next one.
+    expect(find.text('What are you looking forward to today?'), findsOneWidget);
+    expect(find.byKey(EditorScreen.anotherPromptKey), findsOneWidget);
     expect(find.text('Sat, Dec 12 · 10:00 AM'), findsOneWidget);
     await expectLater(
       find.byType(EditorScreen),

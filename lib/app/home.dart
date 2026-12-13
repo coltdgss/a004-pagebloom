@@ -79,6 +79,7 @@ class PagebloomHome extends StatelessWidget {
     final id = await Navigator.of(context).push<String>(
       MaterialPageRoute(
         builder: (_) => EditorScreen(
+          showTips: true,
           mode: mode,
           initialDate: day,
           openVoice: voice,
@@ -148,6 +149,7 @@ class PagebloomHome extends StatelessWidget {
     await Navigator.of(context).push<String>(
       MaterialPageRoute(
         builder: (_) => EditorScreen(
+          showTips: true,
           mode: 'personal', // replaced by the page's own mode on load
           entryId: id,
           reader: services.entries,
@@ -283,6 +285,7 @@ class PagebloomHome extends StatelessWidget {
                 service: services.insights,
                 actions: _insightActions(context),
                 onUsed: _logInsightUse,
+                limit: 3,
               ),
               adSlot: services.placements.stats,
             ),

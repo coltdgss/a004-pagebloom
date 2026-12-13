@@ -164,8 +164,10 @@ void main() {
       await tester.tap(find.byKey(BlockList.addKindKey(k)));
       await tester.pumpAndSettle();
     }
+    // CR-028: a new page starts with the cursor in the text, so that text is
+    // the block in use and only its menu shows; the added blocks show none.
     final menus = find.byTooltip('Block options');
-    expect(menus, findsNothing);
+    expect(menus, findsOneWidget);
     final boxes = find.descendant(
       of: find.byType(BlockList),
       matching: find.byWidgetPredicate(
