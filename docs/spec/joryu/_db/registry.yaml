@@ -2102,6 +2102,8 @@
   - A004-ITEM-SCR06-17
   - A004-ITEM-SCR06-18
   - A004-ITEM-SCR06-19
+  - A004-ITEM-SCR06-20
+  - A004-ITEM-SCR06-21
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -12296,6 +12298,58 @@
     H1: tap
   label: PROVISIONAL
   source: CR-023 2026-12-13 (A004-DEC-23)
+  cr: A004-CR-023
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR06-20
+  type: ITEM
+  name: Pen bar
+  control: 'bottom bar in pen mode: colour dots and widths (48 dp), Delete and zoom chip when needed; 5 labelled tools Pen, Highlighter, Eraser (tap again: Whole lines / Part of line), Select, Done; Undo and Redo move to the top bar'
+  required: —
+  format: tools
+  default: —
+  source_data: editor pen state
+  editable: tap
+  parent_fn: FN-26
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Draw anywhere on the page with the tools a note app user expects (Owner 13/12, Samsung Notes level)
+    W3: People who write or doodle by finger or stylus
+    W6: Bottom of SCR-06 while pen mode is on
+    W8: Done always in view; labels wrap with large text, never cut; Undo/Redo in the top bar to keep the bar to one row of tools
+    W10: User trapped in pen mode or loses a drawing
+    H5: Pen sessions, tool switches
+    W2: bar
+    H1: tap
+  label: PROVISIONAL
+  source: CR-023 phase B 2026-12-13 (A004-DEC-23)
+  cr: A004-CR-023
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR06-21
+  type: ITEM
+  name: Page pen layer
+  control: drawing over the whole page; one finger or stylus draws, erases or circles; two fingers pan and pinch zoom 1x..3x; after a stylus, fingers never draw
+  required: —
+  format: strokes in page widths (x 0..1, y from page top)
+  default: —
+  source_data: entry.blocks_json key p
+  editable: pen mode
+  parent_fn: FN-26
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Handwriting and marks anywhere on the page, kept on their spot when the page scrolls (Owner 13/12)
+    W3: People who write or doodle by finger or stylus
+    W6: Over the page, under no other layer in pen mode
+    W8: Stored next to the blocks in blocks_json, so no table change and older pages read as before
+    W10: A palm or a second finger leaves stray lines
+    H5: Lines per page
+    W2: canvas
+    H1: draw
+  label: PROVISIONAL
+  source: CR-023 phase B 2026-12-13 (A004-DEC-23)
   cr: A004-CR-023
   parents:
   - A004-SCR-06

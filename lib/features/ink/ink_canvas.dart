@@ -39,6 +39,23 @@ void paintStroke(Canvas canvas, Size size, InkStroke s, Color ink) {
     ..strokeJoin = StrokeJoin.round;
   Offset at(InkPoint p) => Offset(p.x * size.width, p.y * size.height);
   double w(InkPoint p) => base * (0.55 + 0.9 * p.p.clamp(0.0, 1.0));
+  if (s.tool == InkTool.highlighter) {
+    // CR-023: one see-through path at a steady width, so crossings inside
+    // a line do not get darker.
+    paint
+      ..color = paint.color.withValues(alpha: .32)
+      ..strokeWidth = base * 4
+      ..strokeCap = StrokeCap.square;
+    final path = Path()..moveTo(at(pts.first).dx, at(pts.first).dy);
+    if (pts.length == 1) path.lineTo(at(pts.first).dx + .1, at(pts.first).dy);
+    for (var i = 1; i < pts.length; i++) {
+      final a = at(pts[i - 1]), b = at(pts[i]);
+      path.quadraticBezierTo(a.dx, a.dy, (a.dx + b.dx) / 2, (a.dy + b.dy) / 2);
+      if (i == pts.length - 1) path.lineTo(b.dx, b.dy);
+    }
+    canvas.drawPath(path, paint);
+    return;
+  }
   if (pts.length == 1) {
     canvas.drawCircle(
       at(pts.first),
