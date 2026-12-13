@@ -1,4 +1,4 @@
-# GSS Labs CI for a004-pagebloom (A004-T-001), from skill gss-joryu-brain v4.11.0 templates/ci-joryu.yml.
+# G-SS Labs CI for a004-pagebloom (A004-T-001), from skill gss-joryu-brain v4.11.0 templates/ci-joryu.yml.
 # Skill scripts are vendored in tools/joryu/ (see tools/joryu/VERSION).
 name: joryu-checks
 on:
