@@ -15,6 +15,7 @@ import '../../theme/glyphs.dart';
 import '../ink/ink_canvas.dart';
 import '../ink/page_pen_layer.dart' show PageInkPainter;
 import '../insights/mood.dart';
+import '../photos/photo_grid.dart';
 import '../stickers/sticker_picker.dart';
 import '../templates/frames.dart';
 import '../templates/template_catalog.dart';
@@ -224,22 +225,20 @@ class PageRender extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    for (final b in data.blocks)
-                      ..._block(
-                        context,
-                        l10n,
-                        frame?.ruleGap(w) == null
-                            ? text
-                            : text.copyWith(
-                                bodyLarge: ruledStyle(
-                                  text.bodyLarge,
-                                  frame!.ruleGap(w),
-                                ),
+                    ..._blocks(
+                      context,
+                      l10n,
+                      frame?.ruleGap(w) == null
+                          ? text
+                          : text.copyWith(
+                              bodyLarge: ruledStyle(
+                                text.bodyLarge,
+                                frame!.ruleGap(w),
                               ),
-                        ink,
-                        b,
-                        rule: frame?.ruleGap(w),
-                      ),
+                            ),
+                      ink,
+                      rule: frame?.ruleGap(w),
+                    ),
                   ],
                 ),
               ),
@@ -306,6 +305,35 @@ class PageRender extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  /// All blocks in order; photos next to each other share one collage
+  /// (T-011), the same as in the editor.
+  Iterable<Widget> _blocks(
+    BuildContext context,
+    AppLocalizations l10n,
+    TextTheme text,
+    Color ink, {
+    double? rule,
+  }) sync* {
+    final blocks = data.blocks;
+    for (var i = 0; i < blocks.length; i++) {
+      if (blocks[i].kind != BlockKind.photo) {
+        yield* _block(context, l10n, text, ink, blocks[i], rule: rule);
+        continue;
+      }
+      final run = <Uint8List>[];
+      while (i < blocks.length && blocks[i].kind == BlockKind.photo) {
+        final bytes = data.photos[blocks[i].mediaId];
+        if (bytes != null) run.add(bytes);
+        i++;
+      }
+      i--;
+      for (var k = 0; k < run.length; k += 6) {
+        yield PhotoGrid(photos: run.sublist(k, math.min(k + 6, run.length)));
+        yield SizedBox(height: rule ?? 12);
+      }
+    }
   }
 
   Iterable<Widget> _block(
@@ -398,13 +426,7 @@ class PageRender extends StatelessWidget {
         );
         yield gap;
       case BlockKind.photo:
-        final bytes = data.photos[b.mediaId];
-        if (bytes == null) return;
-        yield ClipRRect(
-          borderRadius: Brand.signature(12),
-          child: Image.memory(bytes, fit: BoxFit.cover),
-        );
-        yield gap;
+        return; // laid out by [_blocks] as a collage
       case BlockKind.ink:
         if (b.strokes.isEmpty) return;
         yield InkView(strokes: b.strokes, ink: ink);

@@ -75,6 +75,7 @@ class PageHarness extends TodayHarness {
     onEdit: (id) async => edited.add(id),
     onShared: shared.add,
     branches: branches,
+    media: media,
   );
 
   Future<void> pumpPage(WidgetTester tester, String id) async {

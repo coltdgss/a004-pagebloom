@@ -36,8 +36,8 @@ Top bar: Close, date/time, Save · Mood row · Canvas (layout/frame with text, s
 | ITEM-SCR06-05 | Page canvas | rich page | no | layout/frame render with text, photos, scans, voice chips, stickers | template by mode | TBL-01, TBL-02 | yes |
 | ITEM-SCR06-06 | Text field | multiline text | no | max 10,000 chars; #tags parsed | empty, placeholder "What happened today?" | TBL-01.body, TBL-03 | yes |
 | ITEM-SCR06-07 | Tag chips | chips | no | from #words, max 10 per page | — | TBL-03/04 | remove by tap ✕ |
-| ITEM-SCR06-08 | Toolbar | 4 buttons 56 dp + label | — | Voice / Photo / Scan / Layout (Work) or Frames (Personal); at 200% font the bar grows to 2 lines, labels never hidden | — | — | — |
-| ITEM-SCR06-09 | Photo slot | image slot | no | max 6 per page, ≤300 KB each | empty frame slot "Add photo" | TBL-02 | yes (long-press: replace/remove) |
+| ITEM-SCR06-08 | Toolbar | up to 5 slots 56 dp + label; more tools → 4 + More (CR-024) | — | Voice / Photo / Pen / Layout (Work) or Frames (Personal) / Stickers / Add block / Scan; at 200% font the bar grows to 2 lines, labels never hidden | — | — | — |
+| ITEM-SCR06-09 | Photo slot | image slot | no | max 6 per page, ≤300 KB each; one collage shaped by the count (CR-024) | Add photo under the collage while fewer than 6 | TBL-02 | yes (tap or long-press: replace/remove) |
 | ITEM-SCR06-11 | Draft banner | snackbar | — | "Draft restored" + Undo | after process death | autosave | Undo discards draft |
 | ITEM-SCR06-12 | Character counter | text | — | "9,612 / 10,000" from 9,500 chars | hidden | — | no |
 | ITEM-SCR06-10 | Voice chip | chip 48 dp, label "Voice note, 32 seconds, play" | no | play icon + "0:32" | — | TBL-02 voice | remove via long-press |
