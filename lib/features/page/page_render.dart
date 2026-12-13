@@ -204,8 +204,9 @@ class PageRender extends StatelessWidget {
                   top: 0,
                   left: 0,
                   right: 0,
-                  // Down to the bottom of the page; the card clips the rest.
-                  height: w * 4 / 3 + low,
+                  // Under all the text however long, and one page more so a
+                  // short page is ruled to its bottom; the card clips the rest.
+                  bottom: -w * 4 / 3,
                   child: CustomPaint(
                     painter: RulesPainter(
                       gap,
