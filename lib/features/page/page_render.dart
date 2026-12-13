@@ -27,6 +27,7 @@ class PageData {
     required this.blocks,
     this.voiceMs = const {},
     this.photos = const {},
+    this.scans = const {},
     this.stickers = const [],
     this.pen = const [],
   });
@@ -39,6 +40,9 @@ class PageData {
 
   /// media_item id → decrypted photo or scan (memory only, never written out).
   final Map<String, Uint8List> photos;
+
+  /// media ids of scanned paper pages (labelled "Scan · date", FN-03).
+  final Set<String> scans;
   final List<StickerPlacement> stickers;
 
   /// CR-023 page pen layer (page widths, from the Editor's page top).
@@ -75,6 +79,10 @@ class PageData {
           if (m.kind == 'voice') m.id: m.durationMs ?? 0,
       },
       photos: photos,
+      scans: {
+        for (final m in rows)
+          if (m.kind == 'scan') m.id,
+      },
       stickers: StickerPlacement.decode(e.stickerJson),
       pen: PageBlocks.decodePen(e.blocksJson),
     );
@@ -323,14 +331,27 @@ class PageRender extends StatelessWidget {
         continue;
       }
       final run = <Uint8List>[];
+      final captions = <String?>[];
+      final scanTag = l10n.scanTag(
+        MaterialLocalizations.of(context)
+            .formatShortMonthDay(data.entry.createdAt.toLocal()),
+      );
       while (i < blocks.length && blocks[i].kind == BlockKind.photo) {
-        final bytes = data.photos[blocks[i].mediaId];
-        if (bytes != null) run.add(bytes);
+        final id = blocks[i].mediaId;
+        final bytes = data.photos[id];
+        if (bytes != null) {
+          run.add(bytes);
+          captions.add(data.scans.contains(id) ? scanTag : null);
+        }
         i++;
       }
       i--;
       for (var k = 0; k < run.length; k += 6) {
-        yield PhotoGrid(photos: run.sublist(k, math.min(k + 6, run.length)));
+        final end = math.min(k + 6, run.length);
+        yield PhotoGrid(
+          photos: run.sublist(k, end),
+          captions: captions.sublist(k, end),
+        );
         yield SizedBox(height: rule ?? 12);
       }
     }

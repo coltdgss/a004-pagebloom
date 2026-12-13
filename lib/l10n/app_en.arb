@@ -2263,5 +2263,15 @@
   "@editorMore": {
     "description": "SCR-06 toolbar slot that opens the rest of the tools when more than five fit; max 10 chars (T-011)",
     "x-spec-key": "editor.more"
+  },
+  "scanTag": "Scan · {date}",
+  "@scanTag": {
+    "description": "SCR-06/SCR-09 small label on a scanned paper page with the page date (FN-03); max 18 chars (T-013)",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "scan.tag"
   }
 }

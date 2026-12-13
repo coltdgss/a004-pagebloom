@@ -10,7 +10,16 @@ import '../../l10n/gen/app_localizations.dart';
 /// 4 a square grid, 5 two over three, 6 three over three). Used by the editor
 /// and Page view so a page looks the same in both.
 class PhotoGrid extends StatelessWidget {
-  const PhotoGrid({super.key, required this.photos, this.onTap});
+  const PhotoGrid({
+    super.key,
+    required this.photos,
+    this.onTap,
+    this.captions = const [],
+  });
+
+  /// A small label per slot, e.g. "Scan · Dec 12" on a scanned page (FN-03);
+  /// shorter than [photos] or null entries mean no label.
+  final List<String?> captions;
 
   /// Picture bytes in page order; null shows an empty slot (a photo that
   /// could not be read).
@@ -116,13 +125,45 @@ class PhotoGrid extends StatelessWidget {
               excludeFromSemantics: true,
             ),
     );
-    final label = l10n.photoLabel(i + 1, photos.length);
+    final caption = i < captions.length ? captions[i] : null;
+    final label = caption == null
+        ? l10n.photoLabel(i + 1, photos.length)
+        : '${l10n.photoLabel(i + 1, photos.length)}, $caption';
+    final shown = caption == null
+        ? picture
+        : Stack(
+            fit: StackFit.expand,
+            children: [
+              picture,
+              Positioned(
+                left: 6,
+                bottom: 6,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: scheme.surface.withValues(alpha: .9),
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 6,
+                      vertical: 2,
+                    ),
+                    child: Text(
+                      caption,
+                      style: Theme.of(context).textTheme.labelSmall,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          );
     if (onTap == null) {
       return Semantics(
         key: slotKey(i),
         image: true,
         label: label,
-        child: picture,
+        excludeSemantics: true,
+        child: shown,
       );
     }
     return Semantics(
@@ -135,7 +176,7 @@ class PhotoGrid extends StatelessWidget {
         behavior: HitTestBehavior.opaque,
         onTap: () => onTap!(i),
         onLongPress: () => onTap!(i),
-        child: picture,
+        child: shown,
       ),
     );
   }
