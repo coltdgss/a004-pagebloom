@@ -128,14 +128,20 @@ void main() {
       final menus = find.byWidgetPredicate(
         (w) => w is IconButton && w.tooltip == 'Block options',
       );
-      expect(menus, findsNWidgets(3));
-      await tester.tap(menus.at(1));
+      // CR-023: only the block in use (the list, typed last) has a menu.
+      expect(menus, findsOneWidget);
+      await tester.tap(quote);
+      await tester.pump();
+      expect(menus, findsOneWidget);
+      await tester.tap(menus);
       await tester.pumpAndSettle();
       expect(find.byKey(BlockList.removeKey), findsOneWidget);
       await tester.tap(find.byKey(BlockList.moveUpKey));
       await tester.pumpAndSettle();
       // The lead block cannot be removed.
-      await tester.tap(menus.at(1));
+      await tester.tap(find.byKey(EditorScreen.textKey));
+      await tester.pump();
+      await tester.tap(menus);
       await tester.pumpAndSettle();
       expect(find.byKey(BlockList.removeKey), findsNothing);
       await tester.tapAt(const Offset(180, 40));
@@ -194,6 +200,15 @@ void main() {
     final menus = find.byWidgetPredicate(
       (w) => w is IconButton && w.tooltip == 'Block options',
     );
+    // CR-023: a touch on the divider shows its menu.
+    expect(menus, findsNothing);
+    await tester.tap(
+      find.descendant(
+        of: find.byType(BlockList),
+        matching: find.byType(Divider),
+      ),
+    );
+    await tester.pump();
     await tester.tap(menus.last);
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(BlockList.removeKey));

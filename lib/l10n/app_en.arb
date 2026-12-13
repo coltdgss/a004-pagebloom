@@ -2140,5 +2140,20 @@
       }
     },
     "x-spec-key": "sticker.lockedName"
+  },
+  "editorFocusOn": "Focus mode",
+  "@editorFocusOn": {
+    "description": "SCR-06 top bar button that hides the tools so the page fills the screen; max 20 chars; tone plain (CR-023)",
+    "x-spec-key": "editor.focusOn"
+  },
+  "editorFocusOff": "Show tools",
+  "@editorFocusOff": {
+    "description": "SCR-06 top bar button that leaves focus mode; max 20 chars; tone plain (CR-023)",
+    "x-spec-key": "editor.focusOff"
+  },
+  "editorMoodChange": "Change mood",
+  "@editorMoodChange": {
+    "description": "SCR-06 hint on the small mood chip after a mood is picked; tap opens the five moods again; max 20 chars; tone plain (CR-023)",
+    "x-spec-key": "editor.moodChange"
   }
 }

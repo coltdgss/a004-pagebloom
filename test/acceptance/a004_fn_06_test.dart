@@ -168,22 +168,38 @@ void main() {
         tester.element(find.byKey(EditorScreen.moodRowKey)),
       ).colorScheme.surface;
       for (var level = 1; level <= 5; level++) {
-        await tester.tap(find.byKey(EditorScreen.moodKey(level)));
-        await tester.pump();
-        final label = find.descendant(
-          of: find.byKey(EditorScreen.moodKey(level)),
-          matching: find.byType(Text),
-        );
-        final text = tester.widget<Text>(label);
-        expect(text.data, isNotEmpty);
-        final ink = DefaultTextStyle.of(tester.element(label)).style
-            .merge(text.style)
-            .color!;
-        final bg = Color.alphaBlend(
-          Brand.mood(level).withValues(alpha: 0.28),
-          surface,
-        );
-        expect(contrast(ink, bg), greaterThanOrEqualTo(4.5), reason: '$level');
+        // CR-023: a picked mood folds into one chip; a tap opens the row.
+        if (find.byKey(EditorScreen.moodChipKey).evaluate().isNotEmpty) {
+          await tester.tap(find.byKey(EditorScreen.moodChipKey));
+          await tester.pump();
+        }
+        for (final (key, alpha) in [
+          (EditorScreen.moodKey(level), 0.0),
+          (EditorScreen.moodChipKey, 0.22),
+        ]) {
+          if (key == EditorScreen.moodChipKey) {
+            await tester.tap(find.byKey(EditorScreen.moodKey(level)));
+            await tester.pump();
+          }
+          final label = find.descendant(
+            of: find.byKey(key),
+            matching: find.byType(Text),
+          );
+          final text = tester.widget<Text>(label);
+          expect(text.data, isNotEmpty);
+          final ink = DefaultTextStyle.of(tester.element(label)).style
+              .merge(text.style)
+              .color!;
+          final bg = Color.alphaBlend(
+            Brand.mood(level).withValues(alpha: alpha),
+            surface,
+          );
+          expect(
+            contrast(ink, bg),
+            greaterThanOrEqualTo(4.5),
+            reason: '$level',
+          );
+        }
       }
       // Page colours (not mood colours) are named too and keep text readable.
       for (final c in PageColour.values) {
