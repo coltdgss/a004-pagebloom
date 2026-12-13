@@ -222,11 +222,17 @@ void main() {
       final menus = find.byWidgetPredicate(
         (w) => w is m.IconButton && w.tooltip == 'Block options',
       );
-      await tester.tap(menus.at(1));
+      // CR-023: only the block in use shows its menu.
+      expect(menus, findsOneWidget);
+      await tester.tap(hint('A line worth keeping'));
+      await tester.pump();
+      await tester.tap(menus);
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(BlockList.moveUpKey));
       await tester.pumpAndSettle();
-      await tester.tap(menus.at(1)); // now the main text
+      await tester.tap(find.byKey(EditorScreen.textKey));
+      await tester.pump();
+      await tester.tap(menus); // the main text
       await tester.pumpAndSettle();
       expect(find.byKey(BlockList.removeKey), findsNothing);
       await tester.tapAt(const Offset(10, 10));

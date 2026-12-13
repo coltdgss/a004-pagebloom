@@ -182,3 +182,23 @@
   impact: "ITEM-SCR06-15, ITEM-SCR07-03, StickerPlacement JSON (yw), page_render, editor layout, goldens T-009, T-010, T-012, T-031"
   size: S
   proposal: accept
+- id: A004-CR-023
+  title: Full-screen writing page with tools that step aside (focus editor)
+  requester: Owner (2026-12-13 thread message with screenshot; go-ahead 12:06 local)
+  status: approved
+  decided: A004-DEC-23
+  date: '2026-12-13'
+  content: "Phase A (no data change): words sit straight on the page with no grey boxes; a block's menu shows only on the block in use (always with a screen reader or switch access); the five moods fold into one chip once picked (a tap reopens them; the row never hides while no mood is picked); the mood row and tools fold away when the user scrolls down and come back on scroll up, at the top or on a tap on the empty page; tools also step aside while the keyboard is up; Focus mode button in the top bar keeps only Close, Focus and Save and uses immersive system bars (restored on exit and on close); on wide screens lines stop at 680 dp, centred. Phase B (schema v4, built after A): a pen layer over the whole page with pen, highlighter, stroke and area eraser, lasso move and resize, pinch zoom; existing ink blocks stay readable and editable."
+  impact: "SCR-06 (ITEM-SCR06-04, -08, -14, new -18, -19), block_list, editor layout, glyphs focus/focusExit, ARB editor.focusOn, editor.focusOff, editor.moodChange, goldens T-009, T-010, T-012, T-031, T-033; phase B also page_blocks schema v4, page_render, export, Drift migration tests"
+  size: L
+  proposal: accept
+  risks:
+  - {risk: "Tests and screenshots built on the old layout break", control: "Every changed golden is regenerated on purpose and looked at; block menu tests now touch the block first; new tests in test/app/editor/focus_editor_test.dart"}
+  - {risk: "Tools hidden by accident (page moved by the app while typing)", control: "Only user scrolls (UserScrollNotification) hide them; scroll up, top of page or a tap on the empty page brings them back; test 'Following the cursor is not a user scroll'"}
+  - {risk: "Save blocked because the mood row is hidden", control: "The mood row never folds while no mood is picked; Save never hides"}
+  - {risk: "Screen reader or switch users lose block actions", control: "MediaQuery.accessibleNavigation shows every block menu; folded bars are excluded from semantics; tested"}
+  - {risk: "System bars left hidden after focus mode", control: "edgeToEdge restored when leaving focus mode and in dispose"}
+  - {risk: "Conflict with open CR-021 (Save unsaved dot) if the Owner rejects it", control: "CR-023 branch is stacked on PR 38 (which holds CR-021); the dot code is separate from the focus code, so a CR-021 revert does not touch CR-023"}
+  - {risk: "Phase B data loss on the schema change", control: "Additive JSON only (page layer next to blocks), schemaVersion bump with migration tests from N-1 and N-2 (NFR-MIG-01); old ink blocks untouched"}
+  - {risk: "Look-alike of another brand's app", control: "Behaviour only; icons drawn in code (GSS Glyphs), no Samsung names, icons or colours"}
+  - {risk: "Diary text leaking to logs or analytics through new code", control: "No new events or logs; RULE-07 test FN01-03 still passes"}

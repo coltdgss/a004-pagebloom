@@ -2,7 +2,7 @@
 
 | Item | Content |
 |---|---|
-| Version / date | 0.2 / 2026-12-11 (P4 wave W0) |
+| Version / date | 0.5 / 2026-12-13 (CR-023) |
 | Input documents | 21_use-cases, 30_screens-transitions, 31_events, 37_messages, style sample v2 |
 | Purpose | Core action: create or edit one page (FN-01..06, BR-03) |
 | Actors / permissions | User (single actor); Lock applies (SCR-01) |
@@ -46,6 +46,8 @@ Top bar: Close, date/time, Save · Mood row · Canvas (layout/frame with text, s
 | ITEM-SCR06-15 | Sticker layer | free layer; drag, pinch, twist (15° snap), long-press removes | no | x in page widths, y from the page top in page widths; scrolls with the page (CR-022) | empty | entry.sticker_json | placed from the Stickers tool (CR-016, T-032) |
 | ITEM-SCR06-16 | Stickers tool | toolbar button; opens the sticker picker (packs, lock badges, "n of N collected") | no | sheet | free starter stickers usable | settings key stickers.wallet | locked sticker opens the unlock sheet: Watch a short video (13+, ads allowed, 3 a day) or Get the whole pack (store price); after a purchase one gift choice of up to 3, then one upgrade offer (CR-017, CR-018, RULE-15) |
 | ITEM-SCR06-17 | Unsaved dot | 8 dp badge on Save; screen reader value "Unsaved changes" | no | dot | hidden | editor state | shown while the page has changes not saved (CR-021, proposed) |
+| ITEM-SCR06-18 | Focus mode button | icon button 48 dp in the top bar, tooltip "Focus mode" / "Show tools" | no | four corners out / in | off | editor state | hides mood row, tools and counter; system bars immersive; Close and Save stay (CR-023) |
+| ITEM-SCR06-19 | Mood chip | one chip: colour dot + mood word + chevron, hint "Change mood" | no | picked mood | — | entry.mood | replaces the five mood chips once a mood is picked; tap reopens them (CR-023) |
 
 ## 3a. Element rationale (§0.0)
 | Element | Parent | W1 Purpose | W3 User | W6 Moment | W8 Why this form | W10 Without it | H5 Measure |
@@ -67,6 +69,14 @@ Top bar: Close, date/time, Save · Mood row · Canvas (layout/frame with text, s
 | ITEM-SCR06-15 | FN-01 | Stickers anywhere | Personal mode decorators | Over the page, scrolls with it | Stays on its spot; same look on every phone | Sticker covers text | T-032 |
 | ITEM-SCR06-16 | FN-25 | Decorate pages; earn from packs | All modes; under 13 sees owned only | Editor toolbar | Own art drawn in code, shared library | Store or ads offline: message, no dead buttons | T-032 |
 | ITEM-SCR06-17 | FN-01 | Show that changes are not kept until Save | Everyone writing | Corner of Save | Dot, not a dialog | User leaves believing it was saved | Save after edits |
+
+## 3b. Focus editor behaviour (CR-023)
+- No boxes: text, quote and list blocks sit on the page; a quote keeps a 3 dp accent line. A lone text block fills the page (8 lines); with more blocks it keeps only its lines.
+- A block's menu (ITEM-SCR06-14) shows only on the block the user last touched or typed in; with a screen reader or switch access every menu shows.
+- Mood row and tools fold away (180 ms) when the user scrolls the page down past 24 dp; scroll up, the top of the page, or a tap on the empty page brings them back. Scrolls made by the app (following the cursor) never hide them. Tools also step aside while the keyboard is up.
+- The mood row never folds while no mood is picked. Save, Close and the Focus button never hide.
+- Lines stop at 680 dp on wide screens, centred; phones keep 20 dp side margins.
+- Folded bars are excluded from screen reader focus.
 
 ## 4. Events
 | EVT | Trigger | Service | Message | Next |
@@ -158,3 +168,4 @@ None
 | 0.2 | 2026-12-11 | Review fixes (RV-010) |
 | 0.3 | 2026-12-12 | CR-019: Handwriting block in the Add block sheet (finger or stylus, vector ink in blocks_json, Undo, Clear with confirm, 4 pens, 3 widths, palm rejection after a stylus); text fields keep system stylus handwriting (T-033) |
 | 0.4 | 2026-12-12 | CR-022: sticker layer scrolls with the page (y in page widths); CR-021 (proposed): ITEM-SCR06-17 unsaved dot on Save |
+| 0.5 | 2026-12-13 | CR-023 phase A: no block boxes, mood chip (ITEM-SCR06-19), tools fold on scroll, Focus mode (ITEM-SCR06-18), 680 dp lines |

@@ -6,7 +6,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../data/page_blocks.dart';
 import '../../l10n/gen/app_localizations.dart';
-import '../../theme/brand.dart';
 import '../../theme/glyphs.dart';
 import '../ink/ink_canvas.dart';
 
@@ -60,7 +59,9 @@ Future<BlockKind?> pickBlockKind(BuildContext context) {
 /// also works without dragging (screen readers, switch access). The lead text
 /// block is drawn by [leadField] because the editor owns its controller (tags,
 /// counter); it cannot be removed. With one block the list looks like a plain
-/// page: no handles, no menus.
+/// page: no handles, no menus. CR-023: blocks have no boxes; a block's menu
+/// shows only while that block has the cursor, or always when a screen
+/// reader or switch access is on.
 class BlockList extends StatefulWidget {
   const BlockList({
     super.key,
@@ -94,6 +95,13 @@ class BlockList extends StatefulWidget {
 
 class _BlockListState extends State<BlockList> {
   final _controllers = <String, TextEditingController>{};
+
+  /// CR-023: the block the user last touched or typed in (its menu shows).
+  String? _active;
+
+  void _activate(String id) {
+    if (_active != id) setState(() => _active = id);
+  }
 
   TextEditingController _controller(String key, String text) =>
       _controllers.putIfAbsent(key, () => TextEditingController(text: text));
@@ -171,6 +179,7 @@ class _BlockListState extends State<BlockList> {
   Widget build(BuildContext context) {
     final many = widget.blocks.length > 1;
     if (!many) return _body(0);
+    final always = MediaQuery.accessibleNavigationOf(context);
     return ReorderableListView(
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
@@ -182,19 +191,35 @@ class _BlockListState extends State<BlockList> {
             key: BlockList.blockKey(widget.blocks[i].id),
             index: i,
             enabled: widget.enabled,
-            child: Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Expanded(child: _body(i)),
-                  IconButton(
-                    key: BlockList.menuKey(widget.blocks[i].id),
-                    tooltip: AppLocalizations.of(context).blockOptions,
-                    onPressed: widget.enabled ? () => _menu(i) : null,
-                    icon: const GlyphIcon(GssGlyph.chevronDown, size: 20),
+            // CR-023: touching a block, or moving the cursor into it, makes
+            // it the active block; only the active block shows its menu.
+            child: Listener(
+              onPointerDown: (_) => _activate(widget.blocks[i].id),
+              child: Focus(
+                canRequestFocus: false,
+                skipTraversal: true,
+                onFocusChange: (has) {
+                  if (has) _activate(widget.blocks[i].id);
+                },
+                child: Padding(
+                  padding: const EdgeInsets.only(bottom: 4),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(child: _body(i)),
+                      if (always || _active == widget.blocks[i].id)
+                        IconButton(
+                          key: BlockList.menuKey(widget.blocks[i].id),
+                          tooltip: AppLocalizations.of(context).blockOptions,
+                          onPressed: widget.enabled ? () => _menu(i) : null,
+                          icon: const GlyphIcon(GssGlyph.chevronDown, size: 20),
+                        )
+                      else
+                        // Keeps the text width steady when the menu appears.
+                        const SizedBox(width: 48),
+                    ],
                   ),
-                ],
+                ),
               ),
             ),
           ),
@@ -211,26 +236,25 @@ class _BlockListState extends State<BlockList> {
       case BlockKind.text:
       case BlockKind.quote:
         final quote = b.kind == BlockKind.quote;
+        // CR-023: no box; a quote keeps its accent line on the left.
         return Container(
-          decoration: BoxDecoration(
-            color: theme.colorScheme.surfaceContainerLow,
-            borderRadius: Brand.signature(16),
-            border: quote
-                ? Border(
+          decoration: quote
+              ? BoxDecoration(
+                  border: Border(
                     left: BorderSide(
                       color: theme.colorScheme.primary,
-                      width: 4,
+                      width: 3,
                     ),
-                  )
-                : null,
-          ),
-          padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
+                  ),
+                )
+              : null,
+          padding: EdgeInsets.fromLTRB(quote ? 14 : 0, 0, 0, 0),
           child: TextField(
             key: BlockList.fieldKey(b.id),
             controller: _controller(b.id, b.text),
             enabled: widget.enabled,
             maxLines: null,
-            minLines: quote ? 1 : 3,
+            minLines: 1,
             keyboardType: TextInputType.multiline,
             textCapitalization: TextCapitalization.sentences,
             inputFormatters: [LengthLimitingTextInputFormatter(2000)],
@@ -319,12 +343,9 @@ class _Checklist extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final items = block.items.isEmpty ? const [CheckItem('')] : block.items;
-    return Container(
-      decoration: BoxDecoration(
-        color: Theme.of(context).colorScheme.surfaceContainerLow,
-        borderRadius: Brand.signature(16),
-      ),
-      padding: const EdgeInsets.fromLTRB(4, 4, 16, 4),
+    // CR-023: rows sit on the page with no box around them.
+    return Padding(
+      padding: EdgeInsets.zero,
       child: Column(
         children: [
           for (var j = 0; j < items.length; j++)

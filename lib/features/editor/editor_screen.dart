@@ -2,6 +2,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:flutter/rendering.dart' show ScrollDirection;
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -100,6 +101,14 @@ class EditorScreen extends StatefulWidget {
   static const moodRowKey = ValueKey('editor.moods');
   static const counterKey = ValueKey('editor.counter');
   static ValueKey<String> moodKey(int level) => ValueKey('editor.mood.$level');
+
+  /// CR-023: the small chip that stands for the picked mood.
+  static const moodChipKey = ValueKey('editor.moodChip');
+  static const focusKey = ValueKey('editor.focus');
+  static const toolbarKey = ValueKey('editor.toolbar');
+
+  /// CR-023: the longest line of text on a wide screen, in dp.
+  static const maxLine = 680.0;
   static ValueKey<String> tagKey(String tag) => ValueKey('editor.tag.$tag');
 
   @override
@@ -109,6 +118,7 @@ class EditorScreen extends StatefulWidget {
 class _EditorScreenState extends State<EditorScreen>
     with SingleTickerProviderStateMixin {
   final _text = TextEditingController();
+  final _textFocus = FocusNode();
   late final AnimationController _shake = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 360),
@@ -120,6 +130,13 @@ class _EditorScreenState extends State<EditorScreen>
   bool _saving = false;
   bool _dirty = false;
   bool _tagWarned = false;
+
+  // CR-023 focus editor: the five moods fold into one chip once picked; the
+  // mood row and tools step aside while the page scrolls down or the user
+  // types, and focus mode keeps them away until the user asks.
+  bool _moodOpen = false;
+  bool _chrome = true;
+  bool _focus = false;
   ParsedTags _tags = const ParsedTags([]);
   Timer? _autosave;
   final List<VoiceClip> _clips = [];
@@ -321,8 +338,10 @@ class _EditorScreenState extends State<EditorScreen>
     _autosave?.cancel();
     widget.voice?.stopPlaying();
     _text.dispose();
+    _textFocus.dispose();
     _scroll.dispose();
     _shake.dispose();
+    if (_focus) SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
     super.dispose();
   }
 
@@ -551,8 +570,36 @@ class _EditorScreenState extends State<EditorScreen>
 
   void _pickMood(int level) => setState(() {
     _mood = level;
+    _moodOpen = false;
     _dirty = true;
   });
+
+  /// CR-023: when the user scrolls the page down the mood row and tools
+  /// step aside; scrolling up, or reaching the top, brings them back.
+  /// Scrolls the app makes itself (following the cursor) change nothing.
+  bool _onPageScroll(UserScrollNotification n) {
+    if (n.depth != 0) return false;
+    final hide =
+        n.direction == ScrollDirection.reverse && n.metrics.pixels > 24;
+    final show =
+        n.direction == ScrollDirection.forward || n.metrics.pixels <= 0;
+    if (hide && _chrome) {
+      setState(() => _chrome = false);
+    } else if (show && !_chrome) {
+      setState(() => _chrome = true);
+    }
+    return false;
+  }
+
+  void _setFocus(bool on) {
+    setState(() {
+      _focus = on;
+      _chrome = true;
+    });
+    SystemChrome.setEnabledSystemUIMode(
+      on ? SystemUiMode.immersiveSticky : SystemUiMode.edgeToEdge,
+    );
+  }
 
   /// EVT-SCR06-09: past dates only; the time of day is kept.
   Future<void> _pickDate() async {
@@ -679,6 +726,11 @@ class _EditorScreenState extends State<EditorScreen>
       ml.formatTimeOfDay(TimeOfDay.fromDateTime(_createdAt)),
     ].join(' · ');
     final length = _text.text.length;
+    // CR-023: while the keyboard is up the tools stay out of the way, so the
+    // page keeps the room above the keyboard; they come back with it down.
+    final keyboard = MediaQuery.viewInsetsOf(context).bottom > 0;
+    final showChrome = !_focus && _chrome;
+    final showTools = showChrome && !keyboard;
     final tools = [
       EditorTool((l) => l.blockAdd, GssGlyph.add, _addBlock),
       EditorTool(
@@ -712,6 +764,12 @@ class _EditorScreenState extends State<EditorScreen>
             child: FittedBox(fit: BoxFit.scaleDown, child: Text(dateLabel)),
           ),
           actions: [
+            IconButton(
+              key: EditorScreen.focusKey,
+              tooltip: _focus ? l10n.editorFocusOff : l10n.editorFocusOn,
+              onPressed: _loaded ? () => _setFocus(!_focus) : null,
+              icon: GlyphIcon(_focus ? GssGlyph.focusExit : GssGlyph.focus),
+            ),
             Padding(
               padding: const EdgeInsets.only(right: 8),
               child: TextButton(
@@ -747,21 +805,26 @@ class _EditorScreenState extends State<EditorScreen>
           top: false,
           child: Column(
             children: [
-              AnimatedBuilder(
-                animation: _shake,
-                builder: (context, child) {
-                  final t = _shake.value;
-                  final dx = t == 0 ? 0.0 : 6 * (1 - t) * _wave(t);
-                  return Transform.translate(
-                    offset: Offset(dx, 0),
-                    child: child,
-                  );
-                },
-                child: _MoodRow(
-                  key: EditorScreen.moodRowKey,
-                  mode: _mode,
-                  selected: _mood,
-                  onPick: _pickMood,
+              _Fold(
+                show: showChrome || _mood == null && !_focus,
+                child: AnimatedBuilder(
+                  animation: _shake,
+                  builder: (context, child) {
+                    final t = _shake.value;
+                    final dx = t == 0 ? 0.0 : 6 * (1 - t) * _wave(t);
+                    return Transform.translate(
+                      offset: Offset(dx, 0),
+                      child: child,
+                    );
+                  },
+                  child: _MoodRow(
+                    key: EditorScreen.moodRowKey,
+                    mode: _mode,
+                    selected: _mood,
+                    open: _moodOpen || _mood == null,
+                    onPick: _pickMood,
+                    onOpen: () => setState(() => _moodOpen = true),
+                  ),
                 ),
               ),
               Expanded(
@@ -772,138 +835,151 @@ class _EditorScreenState extends State<EditorScreen>
                   child: LayoutBuilder(
                     builder: (context, view) {
                       _view = view.biggest;
-                      return SingleChildScrollView(
-                        key: EditorScreen.pageScrollKey,
-                        controller: _scroll,
-                        child: ConstrainedBox(
-                          constraints: BoxConstraints(
-                            minHeight: math.max(
-                              view.maxHeight,
-                              _stickerRoom(view.maxWidth),
+                      return NotificationListener<UserScrollNotification>(
+                        onNotification: _onPageScroll,
+                        child: SingleChildScrollView(
+                          key: EditorScreen.pageScrollKey,
+                          controller: _scroll,
+                          child: ConstrainedBox(
+                            constraints: BoxConstraints(
+                              minHeight: math.max(
+                                view.maxHeight,
+                                _stickerRoom(view.maxWidth),
+                              ),
                             ),
-                          ),
-                          child: Stack(
-                            children: [
-                              if (_pageBackground() case final bg?)
+                            child: Stack(
+                              children: [
+                                // CR-023: a tap on the empty page brings the
+                                // tools back and puts the cursor in the text.
                                 Positioned.fill(
-                                  key: EditorScreen.pageBackgroundKey,
-                                  child: bg,
+                                  child: GestureDetector(
+                                    behavior: HitTestBehavior.opaque,
+                                    onTap: () {
+                                      if (!_chrome) {
+                                        setState(() => _chrome = true);
+                                      }
+                                      if (_loaded) _textFocus.requestFocus();
+                                    },
+                                  ),
                                 ),
-                              Padding(
-                                key: _contentKey,
-                                padding: _contentPadding(view.maxWidth),
-                                child: Column(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.stretch,
-                                  children: [
-                                    // Voice chips sit above the text so a new clip stays in view
-                                    // while the recorder panel covers the bottom of the page.
-                                    if (_clips.isNotEmpty)
-                                      Padding(
-                                        padding: const EdgeInsets.only(
-                                          bottom: 12,
-                                        ),
-                                        child: Wrap(
-                                          spacing: 8,
-                                          runSpacing: 8,
-                                          children: [
-                                            for (final c in _clips)
-                                              VoiceChip(
-                                                key: ValueKey(
-                                                  'editor.voice.${c.fileName}',
+                                if (_pageBackground() case final bg?)
+                                  Positioned.fill(
+                                    key: EditorScreen.pageBackgroundKey,
+                                    child: IgnorePointer(child: bg),
+                                  ),
+                                Padding(
+                                  key: _contentKey,
+                                  padding: _contentPadding(view.maxWidth),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.stretch,
+                                    children: [
+                                      // Voice chips sit above the text so a new clip stays in view
+                                      // while the recorder panel covers the bottom of the page.
+                                      if (_clips.isNotEmpty)
+                                        Padding(
+                                          padding: const EdgeInsets.only(
+                                            bottom: 12,
+                                          ),
+                                          child: Wrap(
+                                            spacing: 8,
+                                            runSpacing: 8,
+                                            children: [
+                                              for (final c in _clips)
+                                                VoiceChip(
+                                                  key: ValueKey(
+                                                    'editor.voice.${c.fileName}',
+                                                  ),
+                                                  clip: c,
+                                                  playing:
+                                                      _playing == c.fileName,
+                                                  onPlay: () => _playClip(c),
+                                                  onRemove: () =>
+                                                      _removeClip(c),
                                                 ),
-                                                clip: c,
-                                                playing: _playing == c.fileName,
-                                                onPlay: () => _playClip(c),
-                                                onRemove: () => _removeClip(c),
+                                            ],
+                                          ),
+                                        ),
+                                      BlockList(
+                                        blocks: _blocks,
+                                        leadId: _leadId,
+                                        enabled: _loaded,
+                                        onChanged: _onBlocks,
+                                        // CR-023: words sit straight on the page,
+                                        // with no box around them.
+                                        leadField: Padding(
+                                          padding: const EdgeInsets.symmetric(
+                                            vertical: 4,
+                                          ),
+                                          child: TextField(
+                                            key: EditorScreen.textKey,
+                                            controller: _text,
+                                            focusNode: _textFocus,
+                                            enabled: _loaded,
+                                            maxLines: null,
+                                            // CR-023: a lone text fills the page; with more blocks it
+                                            // keeps only its own lines, so blocks follow it closely.
+                                            minLines: _blocks.length > 1
+                                                ? 2
+                                                : 8,
+                                            keyboardType:
+                                                TextInputType.multiline,
+                                            textCapitalization:
+                                                TextCapitalization.sentences,
+                                            inputFormatters: [
+                                              LengthLimitingTextInputFormatter(
+                                                EditorScreen.maxChars,
                                               ),
-                                          ],
-                                        ),
-                                      ),
-                                    BlockList(
-                                      blocks: _blocks,
-                                      leadId: _leadId,
-                                      enabled: _loaded,
-                                      onChanged: _onBlocks,
-                                      leadField: Container(
-                                        decoration: BoxDecoration(
-                                          // A framed page shows its art through.
-                                          color: _frame == null
-                                              ? theme
-                                                    .colorScheme
-                                                    .surfaceContainerLow
-                                              : theme
-                                                    .colorScheme
-                                                    .surfaceContainerLow
-                                                    .withValues(alpha: .72),
-                                          borderRadius: Brand.signature(16),
-                                        ),
-                                        padding: const EdgeInsets.fromLTRB(
-                                          16,
-                                          8,
-                                          16,
-                                          8,
-                                        ),
-                                        child: TextField(
-                                          key: EditorScreen.textKey,
-                                          controller: _text,
-                                          enabled: _loaded,
-                                          maxLines: null,
-                                          minLines: 8,
-                                          keyboardType: TextInputType.multiline,
-                                          textCapitalization:
-                                              TextCapitalization.sentences,
-                                          inputFormatters: [
-                                            LengthLimitingTextInputFormatter(
-                                              EditorScreen.maxChars,
+                                            ],
+                                            style: theme.textTheme.bodyLarge,
+                                            decoration: InputDecoration(
+                                              border: InputBorder.none,
+                                              hintText: l10n.editorPlaceholder,
                                             ),
-                                          ],
-                                          style: theme.textTheme.bodyLarge,
-                                          decoration: InputDecoration(
-                                            border: InputBorder.none,
-                                            hintText: l10n.editorPlaceholder,
                                           ),
                                         ),
                                       ),
-                                    ),
-                                    if (_tags.tags.isNotEmpty)
-                                      Padding(
-                                        padding: const EdgeInsets.only(top: 12),
-                                        child: Wrap(
-                                          spacing: 8,
-                                          runSpacing: 8,
-                                          children: [
-                                            for (final t in _tags.tags)
-                                              InputChip(
-                                                key: EditorScreen.tagKey(t),
-                                                label: Text(
-                                                  l10n.editorTagChip(t),
+                                      if (_tags.tags.isNotEmpty)
+                                        Padding(
+                                          padding: const EdgeInsets.only(
+                                            top: 12,
+                                          ),
+                                          child: Wrap(
+                                            spacing: 8,
+                                            runSpacing: 8,
+                                            children: [
+                                              for (final t in _tags.tags)
+                                                InputChip(
+                                                  key: EditorScreen.tagKey(t),
+                                                  label: Text(
+                                                    l10n.editorTagChip(t),
+                                                  ),
+                                                  deleteIcon: const GlyphIcon(
+                                                    GssGlyph.close,
+                                                    size: 18,
+                                                  ),
+                                                  onDeleted: () => _text.text =
+                                                      removeTag(_text.text, t),
                                                 ),
-                                                deleteIcon: const GlyphIcon(
-                                                  GssGlyph.close,
-                                                  size: 18,
-                                                ),
-                                                onDeleted: () => _text.text =
-                                                    removeTag(_text.text, t),
-                                              ),
-                                          ],
+                                            ],
+                                          ),
                                         ),
-                                      ),
-                                  ],
-                                ),
-                              ),
-                              if (_stickers.isNotEmpty)
-                                Positioned.fill(
-                                  child: StickerLayer(
-                                    key: EditorScreen.stickerLayerKey,
-                                    stickers: _stickers,
-                                    builder: (id) => stickerArt(id),
-                                    onChanged: _onStickers,
-                                    removeLabel: l10n.stickerRemoveHint,
-                                    labelOf: (id) => stickerName(l10n, id),
+                                    ],
                                   ),
                                 ),
-                            ],
+                                if (_stickers.isNotEmpty)
+                                  Positioned.fill(
+                                    child: StickerLayer(
+                                      key: EditorScreen.stickerLayerKey,
+                                      stickers: _stickers,
+                                      builder: (id) => stickerArt(id),
+                                      onChanged: _onStickers,
+                                      removeLabel: l10n.stickerRemoveHint,
+                                      labelOf: (id) => stickerName(l10n, id),
+                                    ),
+                                  ),
+                              ],
+                            ),
                           ),
                         ),
                       );
@@ -911,7 +987,7 @@ class _EditorScreenState extends State<EditorScreen>
                   ),
                 ),
               ),
-              if (length >= EditorScreen.counterFrom)
+              if (length >= EditorScreen.counterFrom && !_focus)
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
                   child: Align(
@@ -930,7 +1006,10 @@ class _EditorScreenState extends State<EditorScreen>
                   onClose: () => setState(() => _voiceOpen = false),
                 )
               else if (tools.isNotEmpty)
-                _Toolbar(tools: tools),
+                _Fold(
+                  show: showTools,
+                  child: _Toolbar(key: EditorScreen.toolbarKey, tools: tools),
+                ),
             ],
           ),
         ),
@@ -943,7 +1022,11 @@ class _EditorScreenState extends State<EditorScreen>
   /// the frame art never covers the words.
   EdgeInsets _contentPadding(double w) {
     final i = _frame?.contentInsets;
-    if (i == null) return const EdgeInsets.fromLTRB(16, 4, 16, 16);
+    if (i == null) {
+      // CR-023: on a wide screen the lines stop at maxLine, centred.
+      final side = math.max(20.0, (w - EditorScreen.maxLine) / 2);
+      return EdgeInsets.fromLTRB(side, 4, side, 24);
+    }
     final h0 = w * 4 / 3;
     return EdgeInsets.fromLTRB(
       w * i.left,
@@ -987,16 +1070,79 @@ class _MoodRow extends StatelessWidget {
     super.key,
     required this.mode,
     required this.selected,
+    required this.open,
     required this.onPick,
+    required this.onOpen,
   });
   final String mode;
   final int? selected;
+
+  /// CR-023: false shows only the picked mood as one small chip.
+  final bool open;
   final ValueChanged<int> onPick;
+  final VoidCallback onOpen;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    final picked = selected;
+    if (!open && picked != null) {
+      return Padding(
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
+        child: Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: Semantics(
+            button: true,
+            hint: l10n.editorMoodChange,
+            child: InkWell(
+              key: EditorScreen.moodChipKey,
+              borderRadius: BorderRadius.circular(999),
+              onTap: onOpen,
+              child: Container(
+                constraints: const BoxConstraints(minHeight: 48),
+                padding: const EdgeInsets.symmetric(horizontal: 4),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 6,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Brand.mood(picked).withValues(alpha: 0.22),
+                        borderRadius: BorderRadius.circular(999),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Container(
+                            width: 10,
+                            height: 10,
+                            decoration: BoxDecoration(
+                              color: Brand.mood(picked),
+                              shape: BoxShape.circle,
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Text(
+                            moodWord(l10n, mode, picked),
+                            style: theme.textTheme.labelLarge,
+                          ),
+                          const SizedBox(width: 4),
+                          const GlyphIcon(GssGlyph.chevronDown, size: 16),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
@@ -1057,8 +1203,29 @@ class _MoodRow extends StatelessWidget {
 }
 
 /// ITEM-SCR06-08: labelled 56 dp buttons; labels wrap at large font, never hidden.
+/// CR-023: folds a bar away (height to zero) and back, without moving the
+/// page under the user's finger more than the bar's own height.
+class _Fold extends StatelessWidget {
+  const _Fold({required this.show, required this.child});
+  final bool show;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return ClipRect(
+      child: AnimatedAlign(
+        duration: const Duration(milliseconds: 180),
+        curve: Curves.easeOut,
+        alignment: Alignment.topCenter,
+        heightFactor: show ? 1 : 0,
+        child: show ? child : ExcludeSemantics(child: child),
+      ),
+    );
+  }
+}
+
 class _Toolbar extends StatelessWidget {
-  const _Toolbar({required this.tools});
+  const _Toolbar({super.key, required this.tools});
   final List<EditorTool> tools;
 
   @override
