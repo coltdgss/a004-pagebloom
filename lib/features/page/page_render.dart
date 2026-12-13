@@ -1,5 +1,6 @@
 // © 2026 G-SS CO.,LTD
 // A004-T-014 SCR-09 ITEM-02/06: the read-only page, shared by Page view and export.
+import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
@@ -12,6 +13,7 @@ import '../../l10n/gen/app_localizations.dart';
 import '../../theme/brand.dart';
 import '../../theme/glyphs.dart';
 import '../ink/ink_canvas.dart';
+import '../ink/page_pen_layer.dart' show PageInkPainter;
 import '../insights/mood.dart';
 import '../stickers/sticker_picker.dart';
 import '../templates/frames.dart';
@@ -25,6 +27,7 @@ class PageData {
     this.voiceMs = const {},
     this.photos = const {},
     this.stickers = const [],
+    this.pen = const [],
   });
 
   final EntryRow entry;
@@ -36,6 +39,9 @@ class PageData {
   /// media_item id → decrypted photo or scan (memory only, never written out).
   final Map<String, Uint8List> photos;
   final List<StickerPlacement> stickers;
+
+  /// CR-023 page pen layer (page widths, from the Editor's page top).
+  final List<InkStroke> pen;
 
   /// Null when the page is gone or in Trash.
   static Future<PageData?> load(
@@ -69,6 +75,7 @@ class PageData {
       },
       photos: photos,
       stickers: StickerPlacement.decode(e.stickerJson),
+      pen: PageBlocks.decodePen(e.blocksJson),
     );
   }
 }
@@ -135,6 +142,12 @@ class PageRender extends StatelessWidget {
         final bottom = top(s) + 96 * s.scale;
         if (bottom > low) low = bottom;
       }
+      for (final s in data.pen) {
+        for (final p in s.points) {
+          final bottom = p.y * w - editorTop + 8;
+          if (bottom > low) low = bottom;
+        }
+      }
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -199,6 +212,19 @@ class PageRender extends StatelessWidget {
                   ],
                 ),
               ),
+              // The pen layer uses the same page top as the stickers.
+              if (data.pen.isNotEmpty)
+                Positioned(
+                  left: 0,
+                  top: -editorTop,
+                  width: w,
+                  height: math.max(low + editorTop, w),
+                  child: Semantics(
+                    container: true,
+                    label: l10n.penLayer(data.pen.length),
+                    child: CustomPaint(painter: PageInkPainter(data.pen, ink)),
+                  ),
+                ),
               for (final s in data.stickers)
                 Positioned(
                   left: s.x * w - 48 * s.scale,

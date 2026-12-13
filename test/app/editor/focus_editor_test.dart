@@ -121,7 +121,9 @@ void main() {
     expect(find.byKey(EditorScreen.saveKey).hitTestable(), findsOneWidget);
     expect(find.byTooltip('Show tools'), findsOneWidget);
     // Hidden tools are not read by screen readers either.
-    expect(find.bySemanticsLabel('Stickers'), findsNothing);
+    final semantics = tester.ensureSemantics();
+    expect(find.bySemanticsLabel('Add block'), findsNothing);
+    semantics.dispose();
     await tester.tap(find.byKey(EditorScreen.focusKey));
     await tester.pumpAndSettle();
     expect(shown(tester, EditorScreen.toolbarKey), isTrue);

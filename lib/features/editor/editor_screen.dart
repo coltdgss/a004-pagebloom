@@ -16,6 +16,7 @@ import '../../theme/glyphs.dart';
 import '../insights/streak.dart';
 import '../insights/feature_use.dart';
 import '../insights/mood.dart';
+import '../ink/page_pen_layer.dart';
 import '../stickers/sticker_picker.dart';
 import '../templates/frames.dart';
 import '../templates/template_catalog.dart';
@@ -23,6 +24,7 @@ import '../templates/template_picker.dart';
 import '../voice/voice_panel.dart';
 import '../voice/voice_service.dart';
 import 'block_list.dart';
+import 'pen_bar.dart';
 import 'draft_store.dart';
 import 'past_date_picker.dart';
 import 'sticker_layer.dart';
@@ -106,6 +108,7 @@ class EditorScreen extends StatefulWidget {
   static const moodChipKey = ValueKey('editor.moodChip');
   static const focusKey = ValueKey('editor.focus');
   static const toolbarKey = ValueKey('editor.toolbar');
+  static const penBarKey = ValueKey('editor.penBar');
 
   /// CR-023: the longest line of text on a wide screen, in dp.
   static const maxLine = 680.0;
@@ -137,6 +140,117 @@ class _EditorScreenState extends State<EditorScreen>
   bool _moodOpen = false;
   bool _chrome = true;
   bool _focus = false;
+
+  // CR-023 phase B: the page pen layer and its tools. Undo and Redo keep the
+  // changes made since the editor opened.
+  List<InkStroke> _pen = const [];
+  bool _penMode = false;
+  PenTool _penTool = PenTool.pen;
+  bool _eraseArea = false;
+  InkPen _penColour = InkPen.ink;
+  InkWidth _penWidth = InkWidth.medium;
+  Set<int> _penSel = const {};
+  final List<List<InkStroke>> _penPast = [];
+  final List<List<InkStroke>> _penFuture = [];
+  static const _penHistory = 50;
+
+  /// Pen-mode zoom (1..3) and the shift of the zoomed page, in dp.
+  double _zoom = 1;
+  Offset _pan = Offset.zero;
+  final _pageKey = GlobalKey();
+
+  void _setPen(List<InkStroke> next) => setState(() {
+    _penPast.add(_pen);
+    if (_penPast.length > _penHistory) _penPast.removeAt(0);
+    _penFuture.clear();
+    // A move or resize keeps the lasso selection (same lines, same order).
+    if (next.length != _pen.length) _penSel = const {};
+    _pen = next;
+    _dirty = true;
+  });
+
+  void _penUndo() => setState(() {
+    if (_penPast.isEmpty) return;
+    _penFuture.add(_pen);
+    _pen = _penPast.removeLast();
+    _penSel = const {};
+    _dirty = true;
+  });
+
+  void _penRedo() => setState(() {
+    if (_penFuture.isEmpty) return;
+    _penPast.add(_pen);
+    _pen = _penFuture.removeLast();
+    _penSel = const {};
+    _dirty = true;
+  });
+
+  void _enterPen() {
+    FocusScope.of(context).unfocus();
+    setState(() {
+      _penMode = true;
+      _chrome = true;
+    });
+  }
+
+  void _leavePen() => setState(() {
+    _penMode = false;
+    _penSel = const {};
+    _zoom = 1;
+    _pan = Offset.zero;
+  });
+
+  void _pickPenTool(PenTool t) => setState(() {
+    if (t == PenTool.eraseStroke || t == PenTool.eraseArea) {
+      final onEraser =
+          _penTool == PenTool.eraseStroke || _penTool == PenTool.eraseArea;
+      // A second tap on Eraser switches whole lines / part of a line.
+      if (onEraser) _eraseArea = !_eraseArea;
+      _penTool = _eraseArea ? PenTool.eraseArea : PenTool.eraseStroke;
+    } else {
+      _penTool = t;
+    }
+    if (_penTool != PenTool.lasso) _penSel = const {};
+  });
+
+  void _deleteSelection() {
+    final sel = _penSel;
+    _setPen([
+      for (var i = 0; i < _pen.length; i++)
+        if (!sel.contains(i)) _pen[i],
+    ]);
+  }
+
+  /// Two fingers in pen mode: pinch zooms around the fingers (1x..3x),
+  /// moving pans the zoomed page and scrolls past its edges.
+  void _onTwoFinger(Offset move, double scale, Offset focal) {
+    final w = _view.width;
+    final h = (_pageKey.currentContext?.size?.height ?? _view.height);
+    final z = _zoom;
+    final z2 = (z * scale).clamp(1.0, 3.0);
+    var px = _pan.dx + focal.dx * (z2 - z) - move.dx * z;
+    var py = _pan.dy + focal.dy * (z2 - z) - move.dy * z;
+    px = px.clamp(0.0, w * (z2 - 1));
+    final maxY = h * (z2 - 1);
+    var extra = 0.0;
+    if (py < 0) {
+      extra = py;
+      py = 0;
+    } else if (py > maxY) {
+      extra = py - maxY;
+      py = maxY;
+    }
+    setState(() {
+      _zoom = z2;
+      _pan = Offset(px, py);
+    });
+    if (extra != 0 && _scroll.hasClients) {
+      _scroll.jumpTo(
+        (_scroll.offset + extra).clamp(0.0, _scroll.position.maxScrollExtent),
+      );
+    }
+  }
+
   ParsedTags _tags = const ParsedTags([]);
   Timer? _autosave;
   final List<VoiceClip> _clips = [];
@@ -201,6 +315,13 @@ class _EditorScreenState extends State<EditorScreen>
     for (final s in _stickers) {
       final bottom = s.y * w + 48 * s.scale + 16;
       if (bottom > low) low = bottom;
+    }
+    // CR-023: the page also reaches past the lowest pen line.
+    for (final s in _pen) {
+      for (final p in s.points) {
+        final bottom = p.y * w + 24;
+        if (bottom > low) low = bottom;
+      }
     }
     return low;
   }
@@ -293,7 +414,7 @@ class _EditorScreenState extends State<EditorScreen>
     return out;
   }
 
-  String _blocksJson() => PageBlocks.encode(_allBlocks());
+  String _blocksJson() => PageBlocks.encode(_allBlocks(), pen: _pen);
 
   Future<void> _addBlock() async {
     final kind = await pickBlockKind(context);
@@ -359,6 +480,7 @@ class _EditorScreenState extends State<EditorScreen>
           colour: e.colour,
         );
         final media = await widget.reader.media(widget.entryId!);
+        _pen = PageBlocks.decodePen(e.blocksJson);
         _applyBlocks(
           PageBlocks.load(
             blocksJson: e.blocksJson,
@@ -385,6 +507,7 @@ class _EditorScreenState extends State<EditorScreen>
       if (draft.blocksJson != null) {
         final media = _mediaBlocks;
         _applyBlocks(PageBlocks.decode(draft.blocksJson!));
+        _pen = PageBlocks.decodePen(draft.blocksJson);
         if (_mediaBlocks.isEmpty) _mediaBlocks = media;
       } else {
         _text.text = draft.body;
@@ -511,6 +634,9 @@ class _EditorScreenState extends State<EditorScreen>
     _createdAt = e?.createdAt.toLocal() ?? _initialTime();
     final media = e == null ? const [] : await widget.reader.media(e.id);
     if (!mounted) return;
+    _pen = PageBlocks.decodePen(e?.blocksJson);
+    _penPast.clear();
+    _penFuture.clear();
     _applyBlocks(
       e == null
           ? [PageBlock(id: _newBlockId(), kind: BlockKind.text)]
@@ -733,6 +859,7 @@ class _EditorScreenState extends State<EditorScreen>
     final showTools = showChrome && !keyboard;
     final tools = [
       EditorTool((l) => l.blockAdd, GssGlyph.add, _addBlock),
+      EditorTool((l) => l.penTool, GssGlyph.edit, _enterPen),
       EditorTool(
         (l) => _mode == 'work' ? l.pickerLayouts : l.pickerFrames,
         GssGlyph.layout,
@@ -745,9 +872,15 @@ class _EditorScreenState extends State<EditorScreen>
       ...widget.tools,
     ];
     return PopScope(
-      canPop: !_dirty,
+      canPop: !_dirty && !_penMode,
       onPopInvokedWithResult: (didPop, _) {
-        if (!didPop) _close();
+        if (didPop) return;
+        // Back in pen mode leaves pen mode first (CR-023).
+        if (_penMode) {
+          _leavePen();
+        } else {
+          _close();
+        }
       },
       child: Scaffold(
         appBar: AppBar(
@@ -764,12 +897,27 @@ class _EditorScreenState extends State<EditorScreen>
             child: FittedBox(fit: BoxFit.scaleDown, child: Text(dateLabel)),
           ),
           actions: [
-            IconButton(
-              key: EditorScreen.focusKey,
-              tooltip: _focus ? l10n.editorFocusOff : l10n.editorFocusOn,
-              onPressed: _loaded ? () => _setFocus(!_focus) : null,
-              icon: GlyphIcon(_focus ? GssGlyph.focusExit : GssGlyph.focus),
-            ),
+            // CR-023: in pen mode the top bar holds Undo and Redo.
+            if (_penMode) ...[
+              IconButton(
+                key: PenBar.undoKey,
+                tooltip: l10n.inkUndo,
+                onPressed: _penPast.isEmpty ? null : _penUndo,
+                icon: const GlyphIcon(GssGlyph.undo),
+              ),
+              IconButton(
+                key: PenBar.redoKey,
+                tooltip: l10n.penRedo,
+                onPressed: _penFuture.isEmpty ? null : _penRedo,
+                icon: const GlyphIcon(GssGlyph.redo),
+              ),
+            ] else
+              IconButton(
+                key: EditorScreen.focusKey,
+                tooltip: _focus ? l10n.editorFocusOff : l10n.editorFocusOn,
+                onPressed: _loaded ? () => _setFocus(!_focus) : null,
+                icon: GlyphIcon(_focus ? GssGlyph.focusExit : GssGlyph.focus),
+              ),
             Padding(
               padding: const EdgeInsets.only(right: 8),
               child: TextButton(
@@ -840,145 +988,180 @@ class _EditorScreenState extends State<EditorScreen>
                         child: SingleChildScrollView(
                           key: EditorScreen.pageScrollKey,
                           controller: _scroll,
+                          physics: _penMode
+                              ? const NeverScrollableScrollPhysics()
+                              : null,
                           child: ConstrainedBox(
+                            key: _pageKey,
                             constraints: BoxConstraints(
                               minHeight: math.max(
                                 view.maxHeight,
                                 _stickerRoom(view.maxWidth),
                               ),
                             ),
-                            child: Stack(
-                              children: [
-                                // CR-023: a tap on the empty page brings the
-                                // tools back and puts the cursor in the text.
-                                Positioned.fill(
-                                  child: GestureDetector(
-                                    behavior: HitTestBehavior.opaque,
-                                    onTap: () {
-                                      if (!_chrome) {
-                                        setState(() => _chrome = true);
-                                      }
-                                      if (_loaded) _textFocus.requestFocus();
-                                    },
-                                  ),
-                                ),
-                                if (_pageBackground() case final bg?)
+                            // CR-023: zoom and pan in pen mode (identity
+                            // otherwise, so the page tree never changes).
+                            child: Transform(
+                              transform: Matrix4.identity()
+                                ..translateByDouble(-_pan.dx, -_pan.dy, 0, 1)
+                                ..scaleByDouble(_zoom, _zoom, 1, 1),
+                              child: Stack(
+                                children: [
+                                  // CR-023: a tap on the empty page brings the
+                                  // tools back and puts the cursor in the text.
                                   Positioned.fill(
-                                    key: EditorScreen.pageBackgroundKey,
-                                    child: IgnorePointer(child: bg),
+                                    child: GestureDetector(
+                                      behavior: HitTestBehavior.opaque,
+                                      onTap: () {
+                                        if (!_chrome) {
+                                          setState(() => _chrome = true);
+                                        }
+                                        if (_loaded) _textFocus.requestFocus();
+                                      },
+                                    ),
                                   ),
-                                Padding(
-                                  key: _contentKey,
-                                  padding: _contentPadding(view.maxWidth),
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.stretch,
-                                    children: [
-                                      // Voice chips sit above the text so a new clip stays in view
-                                      // while the recorder panel covers the bottom of the page.
-                                      if (_clips.isNotEmpty)
-                                        Padding(
-                                          padding: const EdgeInsets.only(
-                                            bottom: 12,
-                                          ),
-                                          child: Wrap(
-                                            spacing: 8,
-                                            runSpacing: 8,
-                                            children: [
-                                              for (final c in _clips)
-                                                VoiceChip(
-                                                  key: ValueKey(
-                                                    'editor.voice.${c.fileName}',
+                                  if (_pageBackground() case final bg?)
+                                    Positioned.fill(
+                                      key: EditorScreen.pageBackgroundKey,
+                                      child: IgnorePointer(child: bg),
+                                    ),
+                                  Padding(
+                                    key: _contentKey,
+                                    padding: _contentPadding(view.maxWidth),
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.stretch,
+                                      children: [
+                                        // Voice chips sit above the text so a new clip stays in view
+                                        // while the recorder panel covers the bottom of the page.
+                                        if (_clips.isNotEmpty)
+                                          Padding(
+                                            padding: const EdgeInsets.only(
+                                              bottom: 12,
+                                            ),
+                                            child: Wrap(
+                                              spacing: 8,
+                                              runSpacing: 8,
+                                              children: [
+                                                for (final c in _clips)
+                                                  VoiceChip(
+                                                    key: ValueKey(
+                                                      'editor.voice.${c.fileName}',
+                                                    ),
+                                                    clip: c,
+                                                    playing:
+                                                        _playing == c.fileName,
+                                                    onPlay: () => _playClip(c),
+                                                    onRemove: () =>
+                                                        _removeClip(c),
                                                   ),
-                                                  clip: c,
-                                                  playing:
-                                                      _playing == c.fileName,
-                                                  onPlay: () => _playClip(c),
-                                                  onRemove: () =>
-                                                      _removeClip(c),
+                                              ],
+                                            ),
+                                          ),
+                                        BlockList(
+                                          blocks: _blocks,
+                                          leadId: _leadId,
+                                          enabled: _loaded,
+                                          onChanged: _onBlocks,
+                                          // CR-023: words sit straight on the page,
+                                          // with no box around them.
+                                          leadField: Padding(
+                                            padding: const EdgeInsets.symmetric(
+                                              vertical: 4,
+                                            ),
+                                            child: TextField(
+                                              key: EditorScreen.textKey,
+                                              controller: _text,
+                                              focusNode: _textFocus,
+                                              enabled: _loaded,
+                                              maxLines: null,
+                                              // CR-023: a lone text fills the page; with more blocks it
+                                              // keeps only its own lines, so blocks follow it closely.
+                                              minLines: _blocks.length > 1
+                                                  ? 2
+                                                  : 8,
+                                              keyboardType:
+                                                  TextInputType.multiline,
+                                              textCapitalization:
+                                                  TextCapitalization.sentences,
+                                              inputFormatters: [
+                                                LengthLimitingTextInputFormatter(
+                                                  EditorScreen.maxChars,
                                                 ),
-                                            ],
-                                          ),
-                                        ),
-                                      BlockList(
-                                        blocks: _blocks,
-                                        leadId: _leadId,
-                                        enabled: _loaded,
-                                        onChanged: _onBlocks,
-                                        // CR-023: words sit straight on the page,
-                                        // with no box around them.
-                                        leadField: Padding(
-                                          padding: const EdgeInsets.symmetric(
-                                            vertical: 4,
-                                          ),
-                                          child: TextField(
-                                            key: EditorScreen.textKey,
-                                            controller: _text,
-                                            focusNode: _textFocus,
-                                            enabled: _loaded,
-                                            maxLines: null,
-                                            // CR-023: a lone text fills the page; with more blocks it
-                                            // keeps only its own lines, so blocks follow it closely.
-                                            minLines: _blocks.length > 1
-                                                ? 2
-                                                : 8,
-                                            keyboardType:
-                                                TextInputType.multiline,
-                                            textCapitalization:
-                                                TextCapitalization.sentences,
-                                            inputFormatters: [
-                                              LengthLimitingTextInputFormatter(
-                                                EditorScreen.maxChars,
+                                              ],
+                                              style: theme.textTheme.bodyLarge,
+                                              decoration: InputDecoration(
+                                                border: InputBorder.none,
+                                                hintText:
+                                                    l10n.editorPlaceholder,
                                               ),
-                                            ],
-                                            style: theme.textTheme.bodyLarge,
-                                            decoration: InputDecoration(
-                                              border: InputBorder.none,
-                                              hintText: l10n.editorPlaceholder,
                                             ),
                                           ),
                                         ),
-                                      ),
-                                      if (_tags.tags.isNotEmpty)
-                                        Padding(
-                                          padding: const EdgeInsets.only(
-                                            top: 12,
-                                          ),
-                                          child: Wrap(
-                                            spacing: 8,
-                                            runSpacing: 8,
-                                            children: [
-                                              for (final t in _tags.tags)
-                                                InputChip(
-                                                  key: EditorScreen.tagKey(t),
-                                                  label: Text(
-                                                    l10n.editorTagChip(t),
+                                        if (_tags.tags.isNotEmpty)
+                                          Padding(
+                                            padding: const EdgeInsets.only(
+                                              top: 12,
+                                            ),
+                                            child: Wrap(
+                                              spacing: 8,
+                                              runSpacing: 8,
+                                              children: [
+                                                for (final t in _tags.tags)
+                                                  InputChip(
+                                                    key: EditorScreen.tagKey(t),
+                                                    label: Text(
+                                                      l10n.editorTagChip(t),
+                                                    ),
+                                                    deleteIcon: const GlyphIcon(
+                                                      GssGlyph.close,
+                                                      size: 18,
+                                                    ),
+                                                    onDeleted: () =>
+                                                        _text.text = removeTag(
+                                                          _text.text,
+                                                          t,
+                                                        ),
                                                   ),
-                                                  deleteIcon: const GlyphIcon(
-                                                    GssGlyph.close,
-                                                    size: 18,
-                                                  ),
-                                                  onDeleted: () => _text.text =
-                                                      removeTag(_text.text, t),
-                                                ),
-                                            ],
+                                              ],
+                                            ),
                                           ),
-                                        ),
-                                    ],
-                                  ),
-                                ),
-                                if (_stickers.isNotEmpty)
-                                  Positioned.fill(
-                                    child: StickerLayer(
-                                      key: EditorScreen.stickerLayerKey,
-                                      stickers: _stickers,
-                                      builder: (id) => stickerArt(id),
-                                      onChanged: _onStickers,
-                                      removeLabel: l10n.stickerRemoveHint,
-                                      labelOf: (id) => stickerName(l10n, id),
+                                      ],
                                     ),
                                   ),
-                              ],
+                                  if (_stickers.isNotEmpty)
+                                    Positioned.fill(
+                                      child: StickerLayer(
+                                        key: EditorScreen.stickerLayerKey,
+                                        stickers: _stickers,
+                                        builder: (id) => stickerArt(id),
+                                        onChanged: _onStickers,
+                                        removeLabel: l10n.stickerRemoveHint,
+                                        labelOf: (id) => stickerName(l10n, id),
+                                      ),
+                                    ),
+                                  if (_pen.isNotEmpty || _penMode)
+                                    Positioned.fill(
+                                      child: PagePenLayer(
+                                        strokes: _pen,
+                                        onChanged: _setPen,
+                                        ink:
+                                            _pageInk ??
+                                            theme.textTheme.bodyLarge?.color ??
+                                            Brand.navy,
+                                        label: l10n.penLayer(_pen.length),
+                                        active: _penMode,
+                                        tool: _penTool,
+                                        pen: _penColour,
+                                        width: _penWidth,
+                                        selection: _penSel,
+                                        onSelection: (s) =>
+                                            setState(() => _penSel = s),
+                                        onTwoFinger: _onTwoFinger,
+                                      ),
+                                    ),
+                                ],
+                              ),
                             ),
                           ),
                         ),
@@ -1004,6 +1187,29 @@ class _EditorScreenState extends State<EditorScreen>
                   service: widget.voice!,
                   onClip: _addClip,
                   onClose: () => setState(() => _voiceOpen = false),
+                )
+              else if (_penMode)
+                PenBar(
+                  key: EditorScreen.penBarKey,
+                  tool: _penTool,
+                  eraseArea: _eraseArea,
+                  colour: _penColour,
+                  width: _penWidth,
+                  ink:
+                      _pageInk ??
+                      theme.textTheme.bodyLarge?.color ??
+                      Brand.navy,
+                  hasSelection: _penSel.isNotEmpty,
+                  zoom: _zoom,
+                  onTool: _pickPenTool,
+                  onColour: (c) => setState(() => _penColour = c),
+                  onWidth: (w) => setState(() => _penWidth = w),
+                  onDelete: _deleteSelection,
+                  onResetZoom: () => setState(() {
+                    _zoom = 1;
+                    _pan = Offset.zero;
+                  }),
+                  onDone: _leavePen,
                 )
               else if (tools.isNotEmpty)
                 _Fold(
