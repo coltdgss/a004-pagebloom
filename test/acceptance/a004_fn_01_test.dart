@@ -18,6 +18,7 @@ import '../app/trash/trash_fakes.dart';
 import '../app/today/today_fakes.dart' show testNow;
 
 import 'package:pagebloom/features/trash/trash_screen.dart';
+import '../app/editor/chrome_helpers.dart';
 
 void main() {
   group('A004-FN-01 Ghi mục: chữ, tâm trạng 5 mức, #tag', () {
@@ -40,7 +41,7 @@ void main() {
         'Walked by the river',
       );
       final started = DateTime.now();
-      await tester.tap(find.byKey(EditorScreen.saveKey));
+      await tapSave(tester);
       await tester.pumpAndSettle();
       expect(DateTime.now().difference(started).inMilliseconds, lessThan(1000));
       expect(find.byType(EditorScreen), findsNothing);
@@ -61,7 +62,7 @@ void main() {
       addTearDown(h.db.close);
       await h.pumpEditor(tester, h.editor());
       await tester.enterText(find.byKey(EditorScreen.textKey), 'No mood yet');
-      await tester.tap(find.byKey(EditorScreen.saveKey));
+      await tapSave(tester);
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 120));
       // The mood row is mid-shake.
@@ -237,7 +238,7 @@ void main() {
       expect(find.byKey(BlockList.removeKey), findsNothing);
       await tester.tapAt(const Offset(10, 10));
       await tester.pumpAndSettle();
-      await tester.tap(find.byKey(EditorScreen.saveKey));
+      await tapSave(tester);
       await tester.pumpAndSettle();
       final row = (await h.reader.byLocalDate('2026-12-12')).single;
       expect(PageBlocks.decode(row.blocksJson!).map((b) => b.kind), [
@@ -277,7 +278,7 @@ void main() {
       );
       expect((await h.reader.byId(id))!.blocksJson, isNull); // as a v1 row
       await h.pumpEditor(tester, h.editor(entryId: id));
-      await tester.tap(find.byKey(EditorScreen.saveKey));
+      await tapSave(tester);
       await tester.pumpAndSettle();
       final row = (await h.reader.byId(id))!;
       expect(row.body, 'Before blocks');

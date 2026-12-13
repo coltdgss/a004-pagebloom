@@ -2107,6 +2107,10 @@
   - A004-ITEM-SCR06-22
   - A004-ITEM-SCR06-23
   - A004-ITEM-SCR06-24
+  - A004-ITEM-SCR06-25
+  - A004-ITEM-SCR06-26
+  - A004-ITEM-SCR06-27
+  - A004-ITEM-SCR06-28
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -2927,7 +2931,7 @@
 - id: A004-TBL-01
   type: TBL
   name: entry
-  columns: id TEXT PK (UUIDv7), created_at, local_date, mode CODE-MODE, mood INT 1-5, body TEXT (plain text of the blocks), layout_id, frame_id, colour, sticker_json (sticker layer), blocks_json NULL (v2, CR-016), branch_id NULL (v3, CR-020), deleted_at NULL, updated_at
+  columns: id TEXT PK (UUIDv7), created_at, local_date, mode CODE-MODE, mood INT 1-5, body TEXT (plain text of the blocks), layout_id, frame_id, colour, sticker_json (sticker layer), blocks_json NULL (v2, CR-016), branch_id NULL (v3, CR-020), title NULL (v4, CR-029), stamped_at_ms NULL (v4, CR-029, exact ms of the tick), deleted_at NULL, updated_at
   indexes: idx(local_date), idx(deleted_at)
   storage: DB (SQLCipher)
   retention: Trash 30 days then purge
@@ -12434,6 +12438,110 @@
   label: CONFIRMED
   source: CR-028 2026-12-13 (A004-DEC-24)
   cr: A004-CR-028
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR06-25
+  type: ITEM
+  name: Page title
+  control: one-line text field at the top left, hint Untitled page
+  required: —
+  format: text, max 80 chars
+  default: empty (cards then use the first line)
+  source_data: entry.title
+  editable: always, also while the tools are folded
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Owner 13/12 - a diary page needs its own name to find it again
+    W3: Every writer
+    W6: Top left of SCR-06, always visible
+    W8: A column of its own (schema v4) so History and search can show it
+    W10: Left empty, so cards keep showing the first line
+    H5: Share of pages with a title
+    W2: text field
+    H1: type
+  label: CONFIRMED
+  source: CR-029 2026-12-13 (A004-DEC-25)
+  cr: A004-CR-029
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR06-26
+  type: ITEM
+  name: Page date line with time tick
+  control: small line under the title - a tick box then the date and time; the tick stamps the exact moment, the date opens the past date picker
+  required: —
+  format: date and time; ticked shows h:mm:ss.cc
+  default: the moment the page was opened (suggested)
+  source_data: entry.created_at, entry.local_date, entry.stamped_at_ms
+  editable: always
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Owner 13/12 - the page date is suggested as today and one tap fixes the exact moment, used for storage
+    W3: Every writer
+    W6: Under the title
+    W8: Tick stores milliseconds (stamped_at_ms) next to created_at seconds
+    W10: Wrong day, so tap the date for the past date picker
+    H5: Share of pages with a stamped time
+    W2: checkbox and text button
+    H1: tap
+  label: CONFIRMED
+  source: CR-029 2026-12-13 (A004-DEC-25)
+  cr: A004-CR-029
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR06-27
+  type: ITEM
+  name: Top tools button
+  control: faded round button at the top right while the top tools are folded
+  required: —
+  format: —
+  default: —
+  source_data: —
+  editable: folded state
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Owner 13/12 - while writing, Close, Focus, Save, moods and prompts fold into one faded button
+    W3: Writers
+    W6: Top right, in place of Focus and Save
+    W8: Opacity 0.55, 48 dp target
+    W10: User looks for Save, so one tap brings everything back
+    H5: Taps per saved page
+    W2: icon button
+    H1: tap
+  label: CONFIRMED
+  source: CR-029 2026-12-13 (A004-DEC-25)
+  cr: A004-CR-029
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR06-28
+  type: ITEM
+  name: Bottom tools button
+  control: faded round button at the bottom centre while the toolbar is folded
+  required: —
+  format: —
+  default: —
+  source_data: —
+  editable: folded state
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Owner 13/12 - the toolbar folds into one faded button so the page gets the room
+    W3: Writers
+    W6: Bottom centre, above the keyboard
+    W8: One tap hides the keyboard and shows the toolbar
+    W10: Tool needed while typing, so one tap
+    H5: Tool opens per page
+    W2: icon button
+    H1: tap
+  label: CONFIRMED
+  source: CR-029 2026-12-13 (A004-DEC-25)
+  cr: A004-CR-029
   parents:
   - A004-SCR-06
   children: []

@@ -13,6 +13,7 @@ import 'package:pagebloom/features/insights/streak.dart';
 import '../page/page_fakes.dart';
 import '../today/today_fakes.dart';
 import 'photo_fakes.dart';
+import '../editor/chrome_helpers.dart';
 
 void phone(WidgetTester tester) {
   tester.view.physicalSize = const Size(360, 640);
@@ -113,7 +114,7 @@ void main() {
       expect(h.source.limits.last, 1);
       expect(h.media.files.keys, isNot(contains(before.first)));
       expect(h.media.files, hasLength(3));
-      await tester.tap(find.byKey(EditorScreen.saveKey));
+      await tapSave(tester);
       await tester.pumpAndSettle();
       final e = (await h.db.select(h.db.entries).get()).single;
       final media = await h.reader.media(e.id);
@@ -182,7 +183,7 @@ void main() {
       await tester.tap(find.byKey(EditorScreen.photoRemoveKey));
       await tester.pumpAndSettle();
       expect(h.media.files, hasLength(2)); // kept until Save
-      await tester.tap(find.byKey(EditorScreen.saveKey));
+      await tapSave(tester);
       await tester.pumpAndSettle();
       expect((await h.reader.media(id)).single.id, 'm2');
       expect(h.media.files.keys, [b]);

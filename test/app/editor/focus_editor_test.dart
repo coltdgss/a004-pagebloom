@@ -16,6 +16,7 @@ import '../today/today_fakes.dart' show testNow;
 
 import '../shell/shell_test.dart' show loadBrandFont;
 import 'editor_fakes.dart';
+import 'chrome_helpers.dart';
 
 void main() {
   setUpAll(loadBrandFont);
@@ -63,7 +64,8 @@ void main() {
     await h.finish(tester);
   });
 
-  testWidgets('scrolling down hides the tools, scrolling up brings them back', (
+  testWidgets('scrolling down hides the tools; CR-029: only the faded '
+      'buttons bring them back', (
     tester,
   ) async {
     screen(tester, const Size(360, 640));
@@ -84,11 +86,18 @@ void main() {
     await tester.pumpAndSettle();
     expect(shown(tester, EditorScreen.toolbarKey), isFalse);
     expect(shown(tester, EditorScreen.moodRowKey), isFalse);
-    // Save never hides.
-    expect(find.byKey(EditorScreen.saveKey).hitTestable(), findsOneWidget);
+    // A004-CR-029: Save folds into the top button with the rest.
+    expect(find.byKey(EditorScreen.saveKey).hitTestable(), findsNothing);
+    expect(find.byKey(EditorScreen.topToggleKey).hitTestable(), findsOneWidget);
+    // Scrolling back up no longer brings the tools back.
     await tester.dragFrom(const Offset(8, 300), const Offset(0, 120));
     await tester.pumpAndSettle();
+    expect(shown(tester, EditorScreen.toolbarKey), isFalse);
+    await tester.tap(find.byKey(EditorScreen.bottomToggleKey));
+    await tester.pumpAndSettle();
     expect(shown(tester, EditorScreen.toolbarKey), isTrue);
+    await showTopTools(tester);
+    expect(find.byKey(EditorScreen.saveKey).hitTestable(), findsOneWidget);
     await h.finish(tester);
   });
 
@@ -201,6 +210,8 @@ void main() {
     // Back to the very top first, then one slow scroll down.
     await tester.dragFrom(const Offset(8, 300), const Offset(0, 3000));
     await tester.pumpAndSettle();
+    // A004-CR-029: touching the page folded the bars; open the toolbar again.
+    await showBottomTools(tester);
     expect(shown(tester, EditorScreen.toolbarKey), isTrue);
     final g = await tester.startGesture(const Offset(8, 400));
     for (var i = 0; i < 10; i++) {

@@ -17,6 +17,7 @@ import '../app/editor/editor_fakes.dart';
 import '../app/shell/shell_test.dart' show loadBrandFont;
 import '../app/stickers/sticker_fakes.dart';
 import '../app/stickers/sticker_shop_test.dart' show phone;
+import '../app/editor/chrome_helpers.dart';
 
 double _lum(Color c) {
   double ch(double v) =>
@@ -93,7 +94,7 @@ void main() {
         find.byType(MaterialApp),
         matchesGoldenFile('../../docs/screens/T-010/scr06_framed.png'),
       );
-      await tester.tap(find.byKey(EditorScreen.saveKey));
+      await tapSave(tester);
       await tester.pumpAndSettle();
       final row = (await eh.reader.byLocalDate('2026-12-12')).single;
       expect(row.frameId, 'botanical');

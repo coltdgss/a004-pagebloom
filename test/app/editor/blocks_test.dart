@@ -13,6 +13,7 @@ import 'package:pagebloom/features/editor/sticker_layer.dart';
 import '../shell/shell_test.dart' show loadBrandFont;
 import '../today/today_fakes.dart' show testNow;
 import 'editor_fakes.dart';
+import 'chrome_helpers.dart';
 
 void phone(WidgetTester tester) {
   tester.view.physicalSize = const Size(360, 640);
@@ -21,6 +22,7 @@ void phone(WidgetTester tester) {
 }
 
 Future<void> addBlock(WidgetTester tester, BlockKind k) async {
+  await showBottomTools(tester);
   await tester.tap(find.text('Add block'));
   await tester.pumpAndSettle();
   await tester.tap(find.byKey(BlockList.addKindKey(k)));
@@ -147,7 +149,7 @@ void main() {
       await tester.tapAt(const Offset(180, 40));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.byKey(EditorScreen.saveKey));
+      await tapSave(tester);
       await tester.pumpAndSettle();
       final row = (await h.reader.byLocalDate('2026-12-12')).single;
       final saved = PageBlocks.decode(row.blocksJson!);
@@ -215,7 +217,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(menus, findsNothing);
     await addBlock(tester, BlockKind.text);
-    await tester.tap(find.byKey(EditorScreen.saveKey));
+    await tapSave(tester);
     await tester.pumpAndSettle();
     final row = (await h.reader.byId(id))!;
     final saved = PageBlocks.decode(row.blocksJson!);

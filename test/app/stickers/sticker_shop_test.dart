@@ -15,6 +15,7 @@ import 'package:pagebloom/features/page/page_render.dart';
 import '../editor/editor_fakes.dart';
 import '../shell/shell_test.dart' show loadBrandFont;
 import 'sticker_fakes.dart';
+import '../editor/chrome_helpers.dart';
 
 void phone(WidgetTester tester) {
   tester.view.physicalSize = const Size(360, 640);
@@ -255,7 +256,7 @@ void main() {
       await tester.tap(find.byKey(StickerPicker.tileKey('goofy.toast')));
       await tester.pumpAndSettle();
       expect(find.byKey(EditorScreen.stickerLayerKey), findsOneWidget);
-      await tester.tap(find.byKey(EditorScreen.saveKey));
+      await tapSave(tester);
       await tester.pumpAndSettle();
       final row = (await eh.reader.byLocalDate('2026-12-12')).single;
       expect(row.stickerJson, contains('goofy.toast'));
@@ -285,6 +286,10 @@ void main() {
       of: find.byKey(EditorScreen.stickerLayerKey),
       matching: find.byType(RawGestureDetector),
     );
+    // A004-CR-029: the first touch on the page folds the bars; let the page
+    // settle into its folded size before measuring.
+    await tester.dragFrom(const Offset(8, 400), const Offset(0, -1));
+    await tester.pumpAndSettle();
     final before = tester.getCenter(sticker.first).dy;
     // Typing left the page scrolled to its end. Scroll back up from the
     // left edge, away from the sticker: the sticker goes down with the page.
@@ -312,7 +317,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(StickerPicker.tileKey('goofy.toast')));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(EditorScreen.saveKey));
+    await tapSave(tester);
     await tester.pumpAndSettle();
     final row = (await eh.reader.byLocalDate('2026-12-12')).single;
     final data = (await tester.runAsync(
