@@ -346,8 +346,13 @@ class _StickerPickerState extends State<StickerPicker> {
                       style: theme.textTheme.bodySmall,
                     ),
                     const SizedBox(height: 4),
-                    LinearProgressIndicator(
-                      value: wallet.collected / shop.catalog.total,
+                    // The text above already says "6 of 24 collected"; the
+                    // bar is drawn only, so a screen reader does not add a
+                    // percentage (Android check 13/12).
+                    ExcludeSemantics(
+                      child: LinearProgressIndicator(
+                        value: wallet.collected / shop.catalog.total,
+                      ),
                     ),
                   ],
                 ),
