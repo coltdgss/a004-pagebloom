@@ -1,6 +1,8 @@
 // © 2026 G-SS CO.,LTD
 import 'package:material_ui/material_ui.dart';
 
+import '../features/templates/themes.dart';
+import 'appearance.dart';
 import 'brand.dart';
 import 'glyphs.dart';
 
@@ -8,6 +10,42 @@ import 'glyphs.dart';
 abstract final class AppTheme {
   static ThemeData light() => _build(Brightness.light);
   static ThemeData dark() => _build(Brightness.dark);
+
+  /// CR-010: Classic follows the system light or dark mode; the other themes
+  /// have one fixed look and draw their backdrop behind every screen.
+  static ThemeData of(PagebloomTheme t, Brightness system) {
+    if (t == PagebloomTheme.classic) return _build(system);
+    final b = t.isDark ? Brightness.dark : Brightness.light;
+    final base = _build(b);
+    final onAccent = t.accent.computeLuminance() > .4
+        ? const Color(0xFF14101C)
+        : Colors.white;
+    final scheme = base.colorScheme.copyWith(
+      primary: t.accent,
+      onPrimary: onAccent,
+      secondary: t.accent2,
+      surface: t.surface,
+      onSurface: t.ink,
+      surfaceContainer: Color.lerp(t.surface, t.ink, .06),
+      surfaceContainerHighest: Color.lerp(t.surface, t.ink, .12),
+      outlineVariant: t.ink.withValues(alpha: .18),
+    );
+    return base.copyWith(
+      colorScheme: scheme,
+      scaffoldBackgroundColor: Colors.transparent,
+      canvasColor: t.surface,
+      pageTransitionsTheme: PageTransitionsTheme(
+        builders: {
+          for (final p in TargetPlatform.values) p: BackdropPageTransitions(t),
+        },
+      ),
+      navigationBarTheme: base.navigationBarTheme.copyWith(
+        backgroundColor: t.surface.withValues(alpha: .94),
+        indicatorColor: t.accent.withValues(alpha: .28),
+      ),
+      cardTheme: base.cardTheme.copyWith(color: t.surface),
+    );
+  }
 
   static ThemeData _build(Brightness b) {
     final dark = b == Brightness.dark;

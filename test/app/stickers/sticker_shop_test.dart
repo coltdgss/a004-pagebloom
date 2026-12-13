@@ -225,6 +225,20 @@ void main() {
         findsOneWidget,
       ); // free starter, named
     });
+
+    testWidgets('CR-010 word stickers: free for every age band, named in '
+        'English, a tap picks one', (tester) async {
+      phone(tester);
+      final h = ShopHarness(gates: ShopGates.none); // under 13 too
+      await pumpPicker(tester, h.shop);
+      await tester.scrollUntilVisible(find.text('Words'), 200);
+      final tile = find.byKey(StickerPicker.tileKey('word.saranghae'));
+      await tester.scrollUntilVisible(tile, 200);
+      expect(find.bySemanticsLabel('Love you, in Korean'), findsOneWidget);
+      await tester.tap(tile);
+      await tester.pumpAndSettle();
+      expect(find.byType(StickerPicker), findsNothing); // picked, sheet closed
+    });
   });
 
   testWidgets(
