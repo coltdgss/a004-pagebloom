@@ -1,4 +1,6 @@
 // © 2026 G-SS CO.,LTD
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/appearance.dart';
@@ -85,6 +87,7 @@ class PagebloomHome extends StatelessWidget {
           scanner: services.scanner,
           onSaveError: services.review.saveFailed,
           stickers: services.stickers,
+          framePacks: services.framePacks,
         ),
       ),
     );
@@ -110,11 +113,15 @@ class PagebloomHome extends StatelessWidget {
             exporter: ExportService(version: version.split(' ').first),
             share: SystemShare(),
             branches: services.branches,
-            // AD-03 interstitial after a share arrives with T-024.
+            onShared: _afterShare,
             onEdit: (id) => _editPage(c, id),
           ),
         ),
       );
+
+  /// AD-03: after a finished share, an interstitial may show (RULE-05 pacing),
+  /// never for a page in a low mood (P-021: mood 1-2).
+  void _afterShare(int mood) => unawaited(services.placements.afterShare(mood));
 
   /// EVT-SCR09-03 → SCR-06 on the saved page.
   Future<void> _editPage(BuildContext context, String id) async {
@@ -132,6 +139,7 @@ class PagebloomHome extends StatelessWidget {
           scanner: services.scanner,
           onSaveError: services.review.saveFailed,
           stickers: services.stickers,
+          framePacks: services.framePacks,
         ),
       ),
     );
@@ -241,6 +249,7 @@ class PagebloomHome extends StatelessWidget {
               },
               onCalendar: () => _openCalendar(context),
               branches: services.branches,
+              adSlot: services.placements.history,
             ),
             AppTab.stats: StatsScreen(
               entries: services.entries,
@@ -252,7 +261,7 @@ class PagebloomHome extends StatelessWidget {
                 actions: _insightActions(context),
                 onUsed: _logInsightUse,
               ),
-              // AD-02 banner slot arrives with T-024.
+              adSlot: services.placements.stats,
             ),
             AppTab.settings: SettingsScreen(
               profiles: services.profile,

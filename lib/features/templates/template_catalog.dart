@@ -19,6 +19,9 @@ String frameName(AppLocalizations l, FrameFamily f) => switch (f) {
   FrameFamily.postcard => l.framePostcard,
   FrameFamily.filmStrip => l.frameFilmStrip,
   FrameFamily.sunshine => l.frameSunshine,
+  FrameFamily.neonGrid => l.frameNeonGrid,
+  FrameFamily.fairyGarden => l.frameFairyGarden,
+  FrameFamily.pinkStage => l.framePinkStage,
 };
 
 String colourName(AppLocalizations l, PageColour c) => switch (c) {

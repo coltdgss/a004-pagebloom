@@ -39,10 +39,11 @@ class PageHarness extends TodayHarness {
     int voiceMs = 32000,
     String body = 'Picnic by the lake with Lan.',
     String? blocksJson,
+    int mood = 4,
   }) => writer.create(
     EntryDraft(
       mode: mode,
-      mood: 4,
+      mood: mood,
       localDate: localDateKey(testNow),
       body: body,
       blocksJson: blocksJson,

@@ -39,6 +39,7 @@ class HistoryHarness extends TodayHarness {
     WidgetTester tester, {
     bool withAds = false,
     int pageSize = 30,
+    Widget Function(BuildContext, int)? adSlot,
   }) async {
     await tester.pumpWidget(
       PagebloomApp(
@@ -50,12 +51,14 @@ class HistoryHarness extends TodayHarness {
           pageSize: pageSize,
           onOpenEntry: opened.add,
           onNewPage: () => firstPageTaps++,
-          adSlot: withAds
-              ? (_, slot) {
-                  ads.add(slot);
-                  return SizedBox(key: ValueKey('ad.$slot'), height: 80);
-                }
-              : null,
+          adSlot:
+              adSlot ??
+              (withAds
+                  ? (_, slot) {
+                      ads.add(slot);
+                      return SizedBox(key: ValueKey('ad.$slot'), height: 80);
+                    }
+                  : null),
         ),
       ),
     );

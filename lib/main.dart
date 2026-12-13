@@ -16,7 +16,9 @@ import 'theme/appearance.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  final s = await AppServices.open();
+  // Dev builds use Google's test ad units; prod has none until the Owner
+  // creates the AdMob units (T-024).
+  final s = await AppServices.open(devAds: currentFlavor() == Flavor.dev);
   final appearance = await Appearance.load(s.settings); // CR-010
   final photos = SystemPhotoPicker();
   final biometrics = LocalAuthBiometrics();

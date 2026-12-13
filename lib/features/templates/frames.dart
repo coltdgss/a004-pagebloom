@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 
 import '../../theme/brand.dart';
+import 'themes.dart';
 
 /// SCR-07 ITEM-03 Personal frame families (CR-008 item 1, proposed). Original art
 /// drawn in code: no third-party images or fonts ship. Stored in TBL-01.frame_id.
@@ -17,12 +18,22 @@ enum FrameFamily {
   notebook('notebook', Color(0xFFFFFFFF), dark: false),
   postcard('postcard', Color(0xFFFFF6E8), dark: false),
   filmStrip('film_strip', Color(0xFFF7F4EE), dark: false),
-  sunshine('sunshine', Color(0xFFFFFAE6), dark: false);
+  sunshine('sunshine', Color(0xFFFFFAE6), dark: false),
+  // T-024 Dreamy pack (AD-04): unlocked by one rewarded ad or Remove ads;
+  // free under 13 (RULE-11). Art from the CR-010 theme backdrops.
+  neonGrid('neon_grid', Color(0xFF070B1E), dark: true, pack: dreamyPack),
+  fairyGarden('fairy_garden', Color(0xFFF3E9FF), dark: false, pack: dreamyPack),
+  pinkStage('pink_stage', Color(0xFF0E0B10), dark: true, pack: dreamyPack);
 
-  const FrameFamily(this.id, this.base, {required this.dark});
+  const FrameFamily(this.id, this.base, {required this.dark, this.pack});
   final String id;
   final Color base;
   final bool dark;
+
+  /// Null = built in, free for everyone.
+  final String? pack;
+
+  static const dreamyPack = 'dreamy';
 
   /// Where the page text may go, as fractions of the page (left, top, right, bottom).
   EdgeInsets get contentInsets => switch (this) {
@@ -36,6 +47,18 @@ enum FrameFamily {
     postcard => const EdgeInsets.fromLTRB(.10, .30, .10, .10),
     filmStrip => const EdgeInsets.fromLTRB(.20, .08, .20, .08),
     sunshine => const EdgeInsets.fromLTRB(.10, .28, .10, .08),
+    // The theme art sits in the top band and the bottom 22%.
+    neonGrid => const EdgeInsets.fromLTRB(.10, .16, .10, .26),
+    fairyGarden => const EdgeInsets.fromLTRB(.10, .16, .10, .24),
+    pinkStage => const EdgeInsets.fromLTRB(.10, .18, .10, .16),
+  };
+
+  /// The CR-010 theme whose backdrop draws this frame, if any.
+  PagebloomTheme? get theme => switch (this) {
+    neonGrid => PagebloomTheme.futuristic,
+    fairyGarden => PagebloomTheme.fairyland,
+    pinkStage => PagebloomTheme.kpop,
+    _ => null,
   };
 
   Color get onColor => dark ? Brand.paper : Brand.navy;
@@ -128,6 +151,10 @@ class FramePainter extends CustomPainter {
         _film(canvas, w, h);
       case FrameFamily.sunshine:
         _sunshine(canvas, w, h);
+      case FrameFamily.neonGrid:
+      case FrameFamily.fairyGarden:
+      case FrameFamily.pinkStage:
+        ThemeBackdropPainter(family.theme!).paint(canvas, size);
     }
     canvas.restore();
     if (family == FrameFamily.scrapbook) {

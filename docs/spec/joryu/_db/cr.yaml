@@ -214,3 +214,12 @@
   impact: "ITEM-SCR06-08, ITEM-SCR06-09, SCR-06 spec, SCR-09 bottom bar, goldens T-009, T-010, T-031, CR-023 notebook"
   size: S
   proposal: accept
+- id: A004-CR-025
+  title: Dreamy frame pack drawn in code, unlock offline notice, ad wiring (T-024)
+  requester: Build (T-024, 2026-12-13), under the Owner's 13/12 ask to finish every missing part
+  status: proposed
+  date: '2026-12-13'
+  content: "1) The first extra frame pack (FN-13, AD-04) is 'Dreamy': three frame families painted in code from the CR-010 themes (Neon grid, Fairy garden, Pink stage). Nothing is downloaded, so AC FN06-02's 'network-needed notice for a pack not downloaded' becomes: offline, Watch an ad shows MSG-I-04 and the pack stays locked; the 10 built-in families never need the network. 2) SCR-07: locked tiles keep their preview, carry a small lock badge and read '{name}, locked' to screen readers (key frame.locked); tapping one opens SCR-16 (STD-SCR-07 GssUnlockSheet) with a 3-frame preview. An unlock is permanent (TBL-07 frames.unlocked). Under 13 or with Remove ads every pack is open and no ad is offered. 3) AD-05 sticker rewarded unlocks now use the real rewarded adapter (unit A004_rewarded_sticker). 4) AD-03 runs only after a share finished (onShared), skips moods 1-2 (P-021), pacing 1 per 5 min and 3 per day on this device (TBL-07 ad_last_interstitial_at, ad_interstitials_today). 5) Ad unit ids: dev builds use Google's public test units; prod builds request no ad until the Owner creates the AdMob app and its units. New ARB keys msg.i04, frame.neonGrid, frame.fairyGarden, frame.pinkStage, pack.dreamy, unlock.forFree, frame.locked."
+  impact: "FN-13, AD-01..05, SCR-07, SCR-16, TBL-07 keys, AC FN06-02 wording, goldens docs/screens/T-024"
+  size: S
+  proposal: accept
