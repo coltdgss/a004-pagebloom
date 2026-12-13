@@ -54,6 +54,7 @@ class PageViewScreen extends StatefulWidget {
   final BranchRepository? branches;
   final DateTime Function() clock;
 
+  static const titleKey = ValueKey('page.title');
   static const shareKey = ValueKey('page.share');
   static const editKey = ValueKey('page.edit');
   static const trashKey = ValueKey('page.trash');
@@ -168,6 +169,14 @@ class _PageViewScreenState extends State<PageViewScreen> {
     return Scaffold(
       appBar: AppBar(
         leading: BackButton(onPressed: () => Navigator.of(context).maybePop()),
+        // CR-029: the page title, when the writer gave one.
+        title: page?.entry.title == null
+            ? null
+            : Text(
+                page!.entry.title!,
+                key: PageViewScreen.titleKey,
+                overflow: TextOverflow.ellipsis,
+              ),
       ),
       body: page == null
           ? const SizedBox.shrink()

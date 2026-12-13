@@ -20,6 +20,8 @@ class EditorDraft {
     this.layoutId,
     this.frameId,
     this.colour,
+    this.title,
+    this.stampedAtMs,
   });
 
   final String mode;
@@ -50,6 +52,10 @@ class EditorDraft {
   final String? frameId;
   final String? colour;
 
+  /// CR-029 page title and date stamp (ms since epoch).
+  final String? title;
+  final int? stampedAtMs;
+
   Map<String, Object?> toJson() => {
     'mode': mode,
     'body': body,
@@ -64,6 +70,8 @@ class EditorDraft {
     if (layoutId != null) 'layout': layoutId,
     if (frameId != null) 'frame': frameId,
     if (colour != null) 'colour': colour,
+    if (title != null) 'title': title,
+    if (stampedAtMs != null) 'stamp': stampedAtMs,
   };
 
   static EditorDraft? fromJson(String raw) {
@@ -92,6 +100,8 @@ class EditorDraft {
         layoutId: m['layout'] as String?,
         frameId: m['frame'] as String?,
         colour: m['colour'] as String?,
+        title: m['title'] as String?,
+        stampedAtMs: m['stamp'] as int?,
       );
     } on Object {
       return null; // a broken draft is dropped, never shown

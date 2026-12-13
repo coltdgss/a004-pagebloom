@@ -10,6 +10,7 @@ import 'package:pagebloom/features/photos/photo_service.dart';
 import 'package:pagebloom/features/scan/scan_port.dart';
 
 import '../app/photos/photo_fakes.dart';
+import '../app/editor/chrome_helpers.dart';
 
 Future<(PhotoHarness, FakeScanner)> _open(
   WidgetTester tester,
@@ -37,7 +38,7 @@ void main() {
       expect(find.byKey(PhotoGrid.slotKey(0)), findsOneWidget);
       expect(find.text('Scan · Dec 12'), findsOneWidget);
       await tester.tap(find.byKey(EditorScreen.moodKey(3)));
-      await tester.tap(find.byKey(EditorScreen.saveKey));
+      await tapSave(tester);
       await tester.pumpAndSettle();
       final id = (await h.db.select(h.db.entries).get()).single.id;
       final m = (await h.reader.media(id)).single;

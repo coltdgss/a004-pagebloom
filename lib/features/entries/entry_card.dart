@@ -44,7 +44,12 @@ class EntryCard extends StatelessWidget {
         children: [
           Semantics(
             button: onTap != null,
-            label: [word, time, if (firstLine.isNotEmpty) firstLine].join(', '),
+            label: [
+              word,
+              time,
+              ?entry.title,
+              if (firstLine.isNotEmpty) firstLine,
+            ].join(', '),
             excludeSemantics: true,
             child: InkWell(
               key: cardKey(entry.id),
@@ -93,6 +98,18 @@ class EntryCard extends StatelessWidget {
                               Text(time, style: theme.textTheme.labelMedium),
                             ],
                           ),
+                          // CR-029: the page title above the first line.
+                          if (entry.title case final title?) ...[
+                            const SizedBox(height: 10),
+                            Text(
+                              title,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: theme.textTheme.titleMedium?.copyWith(
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          ],
                           if (firstLine.isNotEmpty) ...[
                             const SizedBox(height: 10),
                             Text(

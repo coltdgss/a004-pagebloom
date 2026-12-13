@@ -11,6 +11,7 @@ import '../app/editor/editor_fakes.dart';
 import '../app/shell/shell_test.dart' show loadBrandFont;
 import '../app/stickers/sticker_fakes.dart';
 import '../app/stickers/sticker_shop_test.dart' show phone, pumpPicker;
+import '../app/editor/chrome_helpers.dart';
 
 void main() {
   setUpAll(loadBrandFont);
@@ -37,7 +38,7 @@ void main() {
       expect(find.bySemanticsLabel(RegExp(r', locked$')), findsNWidgets(18));
       await tester.tap(find.byKey(StickerPicker.tileKey('grump.sheet')));
       await tester.pumpAndSettle();
-      await tester.tap(find.byKey(EditorScreen.saveKey));
+      await tapSave(tester);
       await tester.pumpAndSettle();
       final row = (await eh.reader.byLocalDate('2026-12-12')).single;
       expect(row.stickerJson, contains('grump.sheet'));

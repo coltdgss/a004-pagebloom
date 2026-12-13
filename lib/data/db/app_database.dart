@@ -25,7 +25,7 @@ class AppDatabase extends _$AppDatabase {
 
   /// Bump with a step in [migration] and a schema dump (drift_schemas/, NFR-MIG-01).
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -43,6 +43,12 @@ class AppDatabase extends _$AppDatabase {
         // existing page keeps its row and shows under its date, No branch.
         await m.createTable(branches);
         await m.addColumn(entries, entries.branchId);
+      }
+      if (from < 4) {
+        // v4 (CR-029): two nullable columns; old pages keep no title and no
+        // stamp and read exactly as before.
+        await m.addColumn(entries, entries.title);
+        await m.addColumn(entries, entries.stampedAtMs);
       }
     },
     beforeOpen: (details) async {

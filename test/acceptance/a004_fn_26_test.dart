@@ -14,6 +14,7 @@ import '../app/editor/editor_fakes.dart';
 import '../app/page/page_fakes.dart';
 import '../app/shell/shell_test.dart' show loadBrandFont;
 import '../app/stickers/sticker_shop_test.dart' show phone;
+import '../app/editor/chrome_helpers.dart';
 
 Future<void> addInkBlock(WidgetTester tester) async {
   await tester.tap(find.text('Add block'));
@@ -81,7 +82,7 @@ void main() {
         find.byType(MaterialApp),
         matchesGoldenFile('../../docs/screens/T-033/scr06_ink.png'),
       );
-      await tester.tap(find.byKey(EditorScreen.saveKey));
+      await tapSave(tester);
       await tester.pumpAndSettle();
       final row = (await eh.reader.byLocalDate('2026-12-12')).single;
       final saved = strokesOf(row.blocksJson);
@@ -140,7 +141,7 @@ void main() {
         cancel: true,
       );
       // The page did not scroll while drawing.
-      await tester.tap(find.byKey(EditorScreen.saveKey));
+      await tapSave(tester);
       await tester.pumpAndSettle();
       final row = (await eh.reader.byLocalDate('2026-12-12')).single;
       expect(strokesOf(row.blocksJson), hasLength(1));

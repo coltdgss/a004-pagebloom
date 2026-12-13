@@ -11,11 +11,12 @@ import 'package:pagebloom/features/photos/photo_grid.dart';
 import 'package:pagebloom/features/photos/photo_service.dart';
 
 import '../app/photos/photo_fakes.dart';
+import '../app/editor/chrome_helpers.dart';
 
 Future<String> _save(WidgetTester tester, PhotoHarness h) async {
   await tester.tap(find.byKey(EditorScreen.moodKey(3)));
   await tester.pump();
-  await tester.tap(find.byKey(EditorScreen.saveKey));
+  await tapSave(tester);
   await tester.pumpAndSettle();
   return (await h.db.select(h.db.entries).get()).single.id;
 }

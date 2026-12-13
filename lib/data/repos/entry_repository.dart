@@ -102,6 +102,8 @@ class EntryReader {
       q.where(
         (e) =>
             e.body.like(like, escapeChar: r'\') |
+            // CR-029: the page title is searched too.
+            e.title.like(like, escapeChar: r'\') |
             existsQuery(
               _tagLink(e)..where(_db.tags.name.like(like, escapeChar: r'\')),
             ),
@@ -188,6 +190,8 @@ class EntryDraft {
     this.blocksJson,
     this.tags = const [],
     this.createdAt,
+    this.title,
+    this.stampedAtMs,
     this.addMedia = const [],
     this.removeMediaIds = const [],
   });
@@ -212,6 +216,17 @@ class EntryDraft {
 
   /// Page date/time when the user back-dates it (SCR-06 date button); null = now.
   final DateTime? createdAt;
+
+  /// CR-029: page title; null or blank = cards use the first line.
+  final String? title;
+
+  /// CR-029: exact moment the user ticked the date (ms since epoch), or null.
+  final int? stampedAtMs;
+
+  String? get storedTitle {
+    final t = title?.trim();
+    return t == null || t.isEmpty ? null : t;
+  }
 
   /// Files already encrypted into the media store, attached on save (TBL-02).
   final List<NewMedia> addMedia;
@@ -270,6 +285,8 @@ class EntryWriter {
             colour: Value(d.colour),
             stickerJson: Value(d.stickerJson),
             blocksJson: Value(d.blocksJson),
+            title: Value(d.storedTitle),
+            stampedAtMs: Value(d.stampedAtMs),
           ),
         );
     await _setTags(id, d.tags);
@@ -294,6 +311,8 @@ class EntryWriter {
             colour: Value(d.colour),
             stickerJson: Value(d.stickerJson),
             blocksJson: Value(d.blocksJson),
+            title: Value(d.storedTitle),
+            stampedAtMs: Value(d.stampedAtMs),
             updatedAt: Value(_clock()),
           ),
         );
