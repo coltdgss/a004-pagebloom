@@ -256,4 +256,42 @@ void main() {
     expect(find.text('Extra A'), findsOneWidget);
     expect(find.text('Extra B'), findsOneWidget);
   });
+
+  testWidgets('Page view labels a scanned page with Scan and the date', (
+    tester,
+  ) async {
+    phone(tester);
+    final h = PageHarness();
+    addTearDown(h.db.close);
+    final name = await h.media.put(compressPhoto(smallPhoto(2))!);
+    final id = await h.writer.create(
+      EntryDraft(
+        mode: 'personal',
+        mood: 4,
+        localDate: localDateKey(testNow),
+        body: 'Notes',
+        blocksJson: jsonEncode({
+          'v': 1,
+          'b': [
+            {'id': 't', 'k': 'text', 't': 'Notes'},
+            {'id': 'p', 'k': 'photo', 'm': 's1'},
+          ],
+        }),
+        createdAt: testNow,
+        addMedia: [NewMedia(id: 's1', kind: 'scan', fileName: name, bytes: 10)],
+      ),
+    );
+    await h.pumpPage(tester, id);
+    expect(find.text('Scan · Dec 12'), findsOneWidget);
+    expect(
+      find.byWidgetPredicate(
+        (w) =>
+            w is Semantics &&
+            w.properties.label == 'Photo 1 of 1, Scan · Dec 12',
+      ),
+      findsOneWidget,
+    );
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 1));
+  });
 }

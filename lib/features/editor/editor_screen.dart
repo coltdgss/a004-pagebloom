@@ -18,6 +18,7 @@ import '../insights/mood.dart';
 import '../ink/page_pen_layer.dart';
 import '../photos/photo_grid.dart';
 import '../photos/photo_service.dart';
+import '../scan/scan_port.dart';
 import '../stickers/sticker_picker.dart';
 import '../templates/frames.dart';
 import '../templates/template_catalog.dart';
@@ -55,6 +56,7 @@ class EditorScreen extends StatefulWidget {
     this.tools = const [],
     this.voice,
     this.photos,
+    this.scanner,
     this.openVoice = false,
     this.onSaveError,
     this.stickers,
@@ -81,6 +83,9 @@ class EditorScreen extends StatefulWidget {
 
   /// Photos in the page (T-011); null hides the Photo tool.
   final PhotoService? photos;
+
+  /// Paper page scan (T-013); shown with [photos] only.
+  final ScanPort? scanner;
 
   static const photosKey = ValueKey('editor.photos');
   static const photoRoomKey = ValueKey('editor.photoRoom');
@@ -270,6 +275,7 @@ class _EditorScreenState extends State<EditorScreen>
   // T-011: pictures by media_item id, and the ones not saved yet.
   final Map<String, Uint8List> _photoBytes = {};
   final Map<String, DraftPhoto> _pendingPhotos = {};
+  final Set<String> _scanIds = {}; // media ids of scanned paper pages
   late bool _voiceOpen = widget.openVoice && widget.voice != null;
   String? _playing;
 
@@ -531,6 +537,7 @@ class _EditorScreenState extends State<EditorScreen>
       _removedMedia.addAll(draft.removedMedia);
       for (final p in draft.photos) {
         _pendingPhotos[p.id] = p;
+        if (p.kind == 'scan') _scanIds.add(p.id);
         final bytes = await widget.photos?.read(p.fileName);
         if (bytes != null) _photoBytes[p.id] = bytes;
       }
@@ -571,6 +578,7 @@ class _EditorScreenState extends State<EditorScreen>
     if (photos == null || widget.entryId == null) return;
     for (final m in await widget.reader.media(widget.entryId!)) {
       if (m.kind == 'voice') continue;
+      if (m.kind == 'scan') _scanIds.add(m.id);
       final bytes = await photos.read(m.fileName);
       if (bytes != null) _photoBytes[m.id] = bytes;
     }
@@ -602,18 +610,7 @@ class _EditorScreenState extends State<EditorScreen>
     if (pick.photos.isNotEmpty) {
       setState(() {
         for (final p in pick.photos) {
-          _keepPhoto(p);
-          _mediaBlocks = [
-            ..._mediaBlocks,
-            (
-              _allBlocks().length,
-              PageBlock(
-                id: _newBlockId(),
-                kind: BlockKind.photo,
-                mediaId: p.id,
-              ),
-            ),
-          ];
+          _appendPhoto(p);
         }
         _dirty = true;
       });
@@ -632,9 +629,72 @@ class _EditorScreenState extends State<EditorScreen>
     }
   }
 
-  void _keepPhoto(NewPagePhoto p) {
+  void _keepPhoto(NewPagePhoto p, {String kind = 'photo'}) {
     _photoBytes[p.id] = p.bytes;
-    _pendingPhotos[p.id] = DraftPhoto(p.id, p.fileName, p.bytes.length);
+    _pendingPhotos[p.id] = DraftPhoto(
+      p.id,
+      p.fileName,
+      p.bytes.length,
+      kind: kind,
+    );
+    if (kind == 'scan') _scanIds.add(p.id);
+  }
+
+  /// A new photo or scan goes after the last block.
+  void _appendPhoto(NewPagePhoto p, {String kind = 'photo'}) {
+    _keepPhoto(p, kind: kind);
+    _mediaBlocks = [
+      ..._mediaBlocks,
+      (
+        _allBlocks().length,
+        PageBlock(id: _newBlockId(), kind: BlockKind.photo, mediaId: p.id),
+      ),
+    ];
+  }
+
+  /// EVT-SCR06-05 Scan: the system scanner crops and flattens a paper page;
+  /// it counts as one of the six photos. No scanner: MSG-E-04, then Photo.
+  Future<void> _scan() async {
+    final scanner = widget.scanner;
+    final photos = widget.photos;
+    if (scanner == null || photos == null) return;
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    FocusScope.of(context).unfocus();
+    if (_photoBlocks.length >= PhotoService.maxPerPage) {
+      messenger.showSnackBar(SnackBar(content: Text(l10n.msgE03)));
+      return;
+    }
+    final outcome = await scanner.scan();
+    if (!mounted) return;
+    switch (outcome) {
+      case ScanCancelled():
+        return;
+      case ScanUnavailable():
+        messenger.showSnackBar(SnackBar(content: Text(l10n.msgE04)));
+        await _addPhotos();
+      case Scanned(:final image):
+        final p = await photos.store(image);
+        if (!mounted) {
+          if (p != null) await photos.discard([p.fileName]);
+          return;
+        }
+        if (p == null) {
+          messenger.showSnackBar(SnackBar(content: Text(l10n.msgE13)));
+          return;
+        }
+        setState(() {
+          _appendPhoto(p, kind: 'scan');
+          _dirty = true;
+        });
+        _saveDraft();
+        logFeatureUseOncePerDay(
+          widget.drafts.settings,
+          widget.analytics,
+          'A004-FN-03',
+          localDateKey(widget.clock()),
+        );
+    }
   }
 
   /// Drops media [id] from the page: a saved photo is removed on Save, a new
@@ -647,6 +707,7 @@ class _EditorScreenState extends State<EditorScreen>
       _removedMedia.add(id);
     }
     _photoBytes.remove(id);
+    _scanIds.remove(id);
   }
 
   /// ITEM-SCR06-09 tap or long press: replace or remove that photo.
@@ -730,6 +791,15 @@ class _EditorScreenState extends State<EditorScreen>
         child: PhotoGrid(
           key: EditorScreen.photosKey,
           photos: [for (final b in blocks) _photoBytes[b.mediaId]],
+          captions: [
+            for (final b in blocks)
+              _scanIds.contains(b.mediaId)
+                  ? l10n.scanTag(
+                      MaterialLocalizations.of(context)
+                          .formatShortMonthDay(_createdAt),
+                    )
+                  : null,
+          ],
           onTap: _loaded ? _editPhoto : null,
         ),
       ),
@@ -1101,6 +1171,8 @@ class _EditorScreenState extends State<EditorScreen>
       if (widget.stickers != null)
         EditorTool((l) => l.stickerTool, GssGlyph.sticker, _addSticker),
       EditorTool((l) => l.blockAdd, GssGlyph.add, _addBlock),
+      if (widget.photos != null && widget.scanner != null)
+        EditorTool((l) => l.editorScan, GssGlyph.scan, _scan),
       ...widget.tools,
     ];
     return PopScope(

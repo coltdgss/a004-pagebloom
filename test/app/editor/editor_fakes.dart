@@ -11,6 +11,7 @@ import 'package:pagebloom/features/editor/draft_store.dart';
 import 'package:pagebloom/features/editor/editor_screen.dart';
 import 'package:pagebloom/features/today/today_screen.dart';
 import 'package:pagebloom/features/photos/photo_service.dart';
+import 'package:pagebloom/features/scan/scan_port.dart';
 import 'package:pagebloom/features/voice/voice_service.dart';
 
 import '../gss/fakes.dart';
@@ -36,6 +37,7 @@ class EditorHarness extends TodayHarness {
     List<EditorTool> tools = const [],
     VoiceService? voice,
     PhotoService? photos,
+    ScanPort? scanner,
     bool openVoice = false,
     StickerShop? stickers,
   }) => EditorScreen(
@@ -49,6 +51,7 @@ class EditorHarness extends TodayHarness {
     tools: tools,
     voice: voice,
     photos: photos,
+    scanner: scanner,
     openVoice: openVoice,
     stickers: stickers,
   );

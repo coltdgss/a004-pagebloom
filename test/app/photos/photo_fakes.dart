@@ -4,6 +4,7 @@ import 'dart:typed_data';
 
 import 'package:image/image.dart' as img;
 import 'package:pagebloom/features/photos/photo_service.dart';
+import 'package:pagebloom/features/scan/scan_port.dart';
 
 import '../editor/editor_fakes.dart';
 
@@ -48,4 +49,15 @@ class PhotoHarness extends EditorHarness {
     compress: (b) async => compressPhoto(b), // inline: tests run in fake async
     newId: () => 'photo-${_n++}',
   );
+}
+
+/// Document scanner stand-in: returns [next] and counts the scans.
+class FakeScanner implements ScanPort {
+  ScanOutcome next = const ScanCancelled();
+  int scans = 0;
+  @override
+  Future<ScanOutcome> scan() async {
+    scans++;
+    return next;
+  }
 }
