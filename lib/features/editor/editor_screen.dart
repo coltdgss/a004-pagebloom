@@ -1337,6 +1337,9 @@ class _EditorScreenState extends State<EditorScreen>
                                   Positioned.fill(
                                     child: GestureDetector(
                                       behavior: HitTestBehavior.opaque,
+                                      // Touch shortcut only: screen readers
+                                      // reach the text field directly.
+                                      excludeFromSemantics: true,
                                       onTap: () {
                                         if (!_chrome) {
                                           setState(() => _chrome = true);
