@@ -20,13 +20,16 @@ import '../features/lock/lock_ports.dart';
 import '../features/profile/photo_source.dart';
 import '../features/purchase/remove_ads.dart';
 import '../features/profile/profile_screen.dart';
+import '../features/settings/legal_texts.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/shortcuts/app_shortcuts.dart';
 import '../features/stats/stats_screen.dart';
 import '../features/today/today_screen.dart';
 import '../features/widget/widget_launch.dart';
 import '../features/trash/trash_screen.dart';
+import '../l10n/gen/app_localizations.dart';
 import 'bootstrap.dart';
+import 'flavor.dart';
 import 'restart.dart';
 import 'shell/app_shell.dart';
 
@@ -318,7 +321,11 @@ class PagebloomHome extends StatelessWidget {
                   ),
                 ),
               ),
-              // Terms and Privacy policy rows appear once LEG-004 texts are bundled.
+              // LEG-004 drafts: dev builds only until reviewed.
+              legalDocuments: legalDocuments(
+                AppLocalizations.of(context),
+                currentFlavor(),
+              ),
             ),
           },
         ),

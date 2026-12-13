@@ -55,6 +55,7 @@ flutter:
   uses-material-design: false
   assets:
     - assets/brand/   # GSS company mark for Legal and about only (CR-012, BRM-07)
+    - assets/legal/   # LEG-004 drafts (shown in dev builds until reviewed)
   fonts:
     - family: PlusJakartaSans   # OFL 1.1, see ASSETS.md
       fonts:
