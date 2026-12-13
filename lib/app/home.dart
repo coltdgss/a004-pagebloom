@@ -1,6 +1,8 @@
 // © 2026 G-SS CO.,LTD
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/appearance.dart';
+
 import '../data/repos/profile_repository.dart';
 import '../features/backup/backup_ports.dart';
 import '../features/backup/backup_screen.dart';
@@ -34,7 +36,11 @@ class PagebloomHome extends StatelessWidget {
     required this.photos,
     required this.version,
     required this.biometrics,
+    this.appearance,
   });
+
+  /// CR-010 theme (Settings > Appearance).
+  final Appearance? appearance;
 
   final AppServices services;
   final Profile profile;
@@ -259,6 +265,7 @@ class PagebloomHome extends StatelessWidget {
               version: version,
               reminder: services.reminder,
               insights: services.insights,
+              appearance: appearance,
               onOpenBackup: () => Navigator.of(context).push(
                 MaterialPageRoute<void>(
                   builder: (_) => BackupScreen(

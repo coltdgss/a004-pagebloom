@@ -2273,5 +2273,105 @@
       }
     },
     "x-spec-key": "scan.tag"
+  },
+  "stickerWordOneul": "Today, in Korean",
+  "@stickerWordOneul": {
+    "description": "SCR-07 screen reader name of the Korean word sticker (CR-010); max 28 chars",
+    "x-spec-key": "sticker.word.oneul"
+  },
+  "stickerWordSaranghae": "Love you, in Korean",
+  "@stickerWordSaranghae": {
+    "description": "SCR-07 screen reader name of the Korean word sticker (CR-010); max 28 chars",
+    "x-spec-key": "sticker.word.saranghae"
+  },
+  "stickerWordHwaiting": "You got this, in Korean",
+  "@stickerWordHwaiting": {
+    "description": "SCR-07 screen reader name of the Korean word sticker (CR-010); max 28 chars",
+    "x-spec-key": "sticker.word.hwaiting"
+  },
+  "stickerWordDaebak": "Awesome, in Korean",
+  "@stickerWordDaebak": {
+    "description": "SCR-07 screen reader name of the Korean word sticker (CR-010); max 28 chars",
+    "x-spec-key": "sticker.word.daebak"
+  },
+  "stickerWordHaengbok": "Happy, in Korean",
+  "@stickerWordHaengbok": {
+    "description": "SCR-07 screen reader name of the Korean word sticker (CR-010); max 28 chars",
+    "x-spec-key": "sticker.word.haengbok"
+  },
+  "stickerWordChoego": "The best, in Korean",
+  "@stickerWordChoego": {
+    "description": "SCR-07 screen reader name of the Korean word sticker (CR-010); max 28 chars",
+    "x-spec-key": "sticker.word.choego"
+  },
+  "stickerWordKawaii": "Cute, in Japanese",
+  "@stickerWordKawaii": {
+    "description": "SCR-07 screen reader name of the Japanese word sticker (CR-010); max 28 chars",
+    "x-spec-key": "sticker.word.kawaii"
+  },
+  "stickerWordSaikou": "The best, in Japanese",
+  "@stickerWordSaikou": {
+    "description": "SCR-07 screen reader name of the Japanese word sticker (CR-010); max 28 chars",
+    "x-spec-key": "sticker.word.saikou"
+  },
+  "stickerWordArigatou": "Thank you, in Japanese",
+  "@stickerWordArigatou": {
+    "description": "SCR-07 screen reader name of the Japanese word sticker (CR-010); max 28 chars",
+    "x-spec-key": "sticker.word.arigatou"
+  },
+  "stickerWordYume": "Dream, in Japanese",
+  "@stickerWordYume": {
+    "description": "SCR-07 screen reader name of the Japanese word sticker (CR-010); max 28 chars",
+    "x-spec-key": "sticker.word.yume"
+  },
+  "stickerWordGanbatte": "Do your best, in Japanese",
+  "@stickerWordGanbatte": {
+    "description": "SCR-07 screen reader name of the Japanese word sticker (CR-010); max 28 chars",
+    "x-spec-key": "sticker.word.ganbatte"
+  },
+  "stickerWordSugoi": "Amazing, in Japanese",
+  "@stickerWordSugoi": {
+    "description": "SCR-07 screen reader name of the Japanese word sticker (CR-010); max 28 chars",
+    "x-spec-key": "sticker.word.sugoi"
+  },
+  "stickerWords": "Words",
+  "@stickerWords": {
+    "description": "SCR-07 sticker sheet section of free Korean and Japanese word stickers (CR-010); max 16 chars",
+    "x-spec-key": "sticker.words"
+  },
+  "settingsGroupAppearance": "Appearance",
+  "@settingsGroupAppearance": {
+    "description": "SCR-13 group title (CR-010); max 24 chars",
+    "x-spec-key": "settings.groupAppearance"
+  },
+  "settingsTheme": "Theme",
+  "@settingsTheme": {
+    "description": "SCR-13 row that opens the theme picker (CR-010); max 20 chars",
+    "x-spec-key": "settings.theme"
+  },
+  "themeClassic": "Classic",
+  "@themeClassic": {
+    "description": "SCR-13 theme name (CR-010); max 16 chars",
+    "x-spec-key": "theme.classic"
+  },
+  "themeFuturistic": "Futuristic",
+  "@themeFuturistic": {
+    "description": "SCR-13 theme name (CR-010); max 16 chars",
+    "x-spec-key": "theme.futuristic"
+  },
+  "themeFairyland": "Fairyland",
+  "@themeFairyland": {
+    "description": "SCR-13 theme name (CR-010); max 16 chars",
+    "x-spec-key": "theme.fairyland"
+  },
+  "themeKpop": "Pink stage",
+  "@themeKpop": {
+    "description": "SCR-13 theme name (CR-010); max 16 chars",
+    "x-spec-key": "theme.kpop"
+  },
+  "themePickerTitle": "Choose a theme",
+  "@themePickerTitle": {
+    "description": "SCR-13 theme sheet title (CR-010); max 28 chars",
+    "x-spec-key": "theme.pickerTitle"
   }
 }
