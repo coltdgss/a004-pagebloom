@@ -4,6 +4,11 @@ import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/gss/billing/ad_free.dart';
+
+import '../../theme/appearance.dart';
+import '../templates/themes.dart';
+
 import '../export/export_service.dart';
 import '../../core/gss/analytics.dart';
 import '../../core/gss/consent.dart';
@@ -52,8 +57,12 @@ class SettingsScreen extends StatefulWidget {
     this.onMoreApps,
     this.reminder,
     this.insights,
+    this.appearance,
     this.onOpenBackup,
     this.pickTime,
+    this.removeAds,
+    this.onRemoveAds,
+    this.onRestored,
     this.clock = DateTime.now,
   });
 
@@ -84,6 +93,23 @@ class SettingsScreen extends StatefulWidget {
 
   /// ITEM-SCR13-13 Personal insights switch (FN-23). Null hides the row.
   final InsightsService? insights;
+
+  /// FN-12 Purchases group (T-025). Null hides the group; it is also hidden
+  /// under 13 (RULE-11, AC FN12-04).
+  final AdFreeEntitlement? removeAds;
+
+  /// Opens SCR-15.
+  final Future<void> Function()? onRemoveAds;
+
+  /// After Restore purchases (sticker packs are restored there too).
+  final Future<void> Function()? onRestored;
+  static const removeAdsKey = ValueKey('settings.removeAds');
+  static const restoreKey = ValueKey('settings.restore');
+
+  /// CR-010 Appearance > Theme. Null hides the group.
+  final Appearance? appearance;
+  static const themeRowKey = ValueKey('settings.theme');
+  static ValueKey<String> themeKey(String id) => ValueKey('settings.theme.$id');
 
   /// The time picker; tests inject one. Default: the Material dial.
   final Future<TimeOfDay?> Function(BuildContext context, TimeOfDay initial)?
@@ -210,6 +236,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   /// EVT-SCR13-03: the UMP Privacy options form; offline → MSG-E-15.
+  /// EVT-SCR13-04: rebuilds what the store account owns (AC FN12-03).
+  Future<void> _restore(AdFreeEntitlement ent) async {
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final found = await ent.restore();
+    await widget.onRestored?.call();
+    messenger.showSnackBar(
+      SnackBar(content: Text(found ? l10n.restoreDone : l10n.restoreNone)),
+    );
+  }
+
   Future<void> _privacyOptions() async {
     if (_busy) return;
     _busy = true;
@@ -340,6 +377,52 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
   }
 
+  /// CR-010: each theme shows a small preview; a tap applies it at once.
+  Future<void> _pickTheme(Appearance a) async {
+    final l10n = AppLocalizations.of(context);
+    await showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (c) => SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                l10n.themePickerTitle,
+                style: Theme.of(c).textTheme.titleMedium,
+              ),
+              const SizedBox(height: 12),
+              GridView.count(
+                crossAxisCount: 2,
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                mainAxisSpacing: 12,
+                crossAxisSpacing: 12,
+                childAspectRatio: .8,
+                children: [
+                  for (final t in PagebloomTheme.values)
+                    _ThemeTile(
+                      key: SettingsScreen.themeKey(t.id),
+                      theme: t,
+                      name: themeName(l10n, t),
+                      selected: a.value == t,
+                      onTap: () async {
+                        await a.choose(widget.settings, t);
+                        if (c.mounted) Navigator.of(c).pop();
+                      },
+                    ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -457,6 +540,21 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
           ],
         ),
+        if (widget.appearance case final a?)
+          GssSettingsGroup(
+            title: l10n.settingsGroupAppearance,
+            children: [
+              ValueListenableBuilder(
+                valueListenable: a,
+                builder: (context, t, _) => GssSettingsRow(
+                  key: SettingsScreen.themeRowKey,
+                  title: l10n.settingsTheme,
+                  value: themeName(l10n, t),
+                  onTap: () => _pickTheme(a),
+                ),
+              ),
+            ],
+          ),
         GssSettingsGroup(
           title: l10n.settingsGroupAccessibility,
           children: [
@@ -515,6 +613,32 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
           ],
         ),
+        if (widget.removeAds case final ent?
+            when widget.privacy.decision.purchasesVisible)
+          ListenableBuilder(
+            listenable: ent,
+            builder: (context, _) => GssSettingsGroup(
+              title: l10n.settingsGroupPurchases,
+              children: [
+                if (ent.owned)
+                  GssSettingsRow(
+                    key: SettingsScreen.removeAdsKey,
+                    title: l10n.settingsAdsRemoved,
+                  )
+                else
+                  GssSettingsRow(
+                    key: SettingsScreen.removeAdsKey,
+                    title: l10n.settingsRemoveAds,
+                    onTap: widget.onRemoveAds,
+                  ),
+                GssSettingsRow(
+                  key: SettingsScreen.restoreKey,
+                  title: l10n.settingsRestore,
+                  onTap: () => _restore(ent),
+                ),
+              ],
+            ),
+          ),
         GssSettingsGroup(
           title: l10n.settingsGroupAbout,
           children: [
@@ -527,6 +651,95 @@ class _SettingsScreenState extends State<SettingsScreen> {
         ),
         GssSettingsCaption(l10n.settingsVersion(widget.version)),
       ],
+    );
+  }
+}
+
+String themeName(AppLocalizations l, PagebloomTheme t) => switch (t) {
+  PagebloomTheme.classic => l.themeClassic,
+  PagebloomTheme.futuristic => l.themeFuturistic,
+  PagebloomTheme.fairyland => l.themeFairyland,
+  PagebloomTheme.kpop => l.themeKpop,
+};
+
+/// A theme preview: its backdrop with a sample card and the name.
+class _ThemeTile extends StatelessWidget {
+  const _ThemeTile({
+    super.key,
+    required this.theme,
+    required this.name,
+    required this.selected,
+    required this.onTap,
+  });
+  final PagebloomTheme theme;
+  final String name;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: name,
+      excludeSemantics: true,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(16),
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(
+              color: selected ? scheme.primary : scheme.outlineVariant,
+              width: selected ? 3 : 1,
+            ),
+          ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(14),
+            child: CustomPaint(
+              painter: ThemeBackdropPainter(theme),
+              child: Center(
+                child: Container(
+                  margin: const EdgeInsets.symmetric(horizontal: 14),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 8,
+                  ),
+                  decoration: BoxDecoration(
+                    color: theme.surface,
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 10,
+                        height: 10,
+                        decoration: BoxDecoration(
+                          color: theme.accent,
+                          shape: BoxShape.circle,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          name,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            color: theme.ink,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

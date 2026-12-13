@@ -10,11 +10,23 @@ import '../../core/gss/stickers/sticker_shop.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../theme/brand.dart';
 import '../../theme/glyphs.dart';
+import '../templates/word_stickers.dart';
 
 final _art = {for (final s in characterStickers) s.id: s};
 
+/// CR-010 word stickers: free for everyone, id `word.<name>`.
+const wordPrefix = 'word.';
+final _words = {for (final w in WordSticker.values) '$wordPrefix${w.id}': w};
+
 /// Art for a placed or listed sticker id; unknown ids draw nothing.
 Widget stickerArt(String id, {double size = 96}) {
+  final w = _words[id];
+  if (w != null) {
+    return SizedBox.square(
+      dimension: size,
+      child: Center(child: WordStickerView(w, width: size)),
+    );
+  }
   final s = _art[id];
   return s == null
       ? SizedBox.square(dimension: size)
@@ -54,6 +66,18 @@ String stickerName(AppLocalizations l, String id) => switch (id) {
   'grump.bunny' => l.stickerCharGrumpBunny,
   'grump.slime' => l.stickerCharGrumpSlime,
   'grump.mummy' => l.stickerCharGrumpMummy,
+  'word.oneul' => l.stickerWordOneul,
+  'word.saranghae' => l.stickerWordSaranghae,
+  'word.hwaiting' => l.stickerWordHwaiting,
+  'word.daebak' => l.stickerWordDaebak,
+  'word.haengbok' => l.stickerWordHaengbok,
+  'word.choego' => l.stickerWordChoego,
+  'word.kawaii' => l.stickerWordKawaii,
+  'word.saikou' => l.stickerWordSaikou,
+  'word.arigatou' => l.stickerWordArigatou,
+  'word.yume' => l.stickerWordYume,
+  'word.ganbatte' => l.stickerWordGanbatte,
+  'word.sugoi' => l.stickerWordSugoi,
   _ => l.stickerItem,
 };
 
@@ -104,7 +128,7 @@ class _StickerPickerState extends State<StickerPicker> {
   }
 
   Future<void> _tap(String id) async {
-    if (shop.wallet.owns(id)) {
+    if (id.startsWith(wordPrefix) || shop.wallet.owns(id)) {
       Navigator.of(context).pop(id);
       return;
     }
@@ -393,6 +417,33 @@ class _StickerPickerState extends State<StickerPicker> {
                 },
               ),
             ],
+            // CR-010: free Korean and Japanese words, for every age band.
+            Padding(
+              padding: const EdgeInsets.only(top: 12, bottom: 6),
+              child: Text(l.stickerWords, style: theme.textTheme.labelLarge),
+            ),
+            LayoutBuilder(
+              builder: (context, c) {
+                const gap = 8.0;
+                final cols = ((c.maxWidth + gap) / 104).floor().clamp(3, 6);
+                final side = (c.maxWidth - gap * (cols - 1)) / cols;
+                return Wrap(
+                  spacing: gap,
+                  runSpacing: gap,
+                  children: [
+                    for (final id in _words.keys)
+                      _Tile(
+                        key: StickerPicker.tileKey(id),
+                        id: id,
+                        side: side,
+                        locked: false,
+                        label: stickerName(l, id),
+                        onTap: () => _tap(id),
+                      ),
+                  ],
+                );
+              },
+            ),
           ],
         ),
       ),

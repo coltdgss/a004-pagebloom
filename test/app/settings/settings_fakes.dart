@@ -1,5 +1,7 @@
 // © 2026 G-SS CO.,LTD
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pagebloom/core/gss/billing/ad_free.dart';
+import 'package:pagebloom/theme/appearance.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pagebloom/app/app.dart';
 import 'package:pagebloom/core/gss/analytics.dart';
@@ -59,10 +61,15 @@ class SettingsHarness extends LockHarness {
     ReminderService? reminder,
     Future<TimeOfDay?> Function(BuildContext, TimeOfDay)? pickTime,
     VoidCallback? onMoreApps,
+    Appearance? appearance,
+    AdFreeEntitlement? removeAds,
+    Future<void> Function()? onRemoveAds,
+    Future<void> Function()? onRestored,
   }) async {
     await privacy.start();
     await tester.pumpWidget(
       PagebloomApp(
+        appearance: appearance,
         home: LockGate(
           key: gateKey,
           lock: lock,
@@ -85,6 +92,10 @@ class SettingsHarness extends LockHarness {
                 reminder: reminder,
                 pickTime: pickTime,
                 onMoreApps: onMoreApps,
+                appearance: appearance,
+                removeAds: removeAds,
+                onRemoveAds: onRemoveAds,
+                onRestored: onRestored,
                 onOpenProfile: (p) async {
                   profilesOpened.add(p);
                   return null;

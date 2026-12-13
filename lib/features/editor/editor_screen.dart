@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/gss/analytics.dart';
 import '../../core/gss/stickers/sticker_shop.dart';
 import '../../data/page_blocks.dart';
+import '../ads/frame_packs.dart';
 import '../../data/repos/entry_repository.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../theme/brand.dart';
@@ -16,6 +17,9 @@ import '../insights/streak.dart';
 import '../insights/feature_use.dart';
 import '../insights/mood.dart';
 import '../ink/page_pen_layer.dart';
+import '../photos/photo_grid.dart';
+import '../photos/photo_service.dart';
+import '../scan/scan_port.dart';
 import '../stickers/sticker_picker.dart';
 import '../templates/frames.dart';
 import '../templates/template_catalog.dart';
@@ -52,9 +56,13 @@ class EditorScreen extends StatefulWidget {
     this.initialDate,
     this.tools = const [],
     this.voice,
+    this.photos,
+    this.scanner,
     this.openVoice = false,
     this.onSaveError,
     this.stickers,
+    this.framePacks,
+    this.onRemoveAds,
     this.clock = DateTime.now,
     this.autosaveEvery = const Duration(seconds: 2),
   });
@@ -76,6 +84,17 @@ class EditorScreen extends StatefulWidget {
   /// Voice notes (T-012); null hides the Voice tool.
   final VoiceService? voice;
 
+  /// Photos in the page (T-011); null hides the Photo tool.
+  final PhotoService? photos;
+
+  /// Paper page scan (T-013); shown with [photos] only.
+  final ScanPort? scanner;
+
+  static const photosKey = ValueKey('editor.photos');
+  static const photoRoomKey = ValueKey('editor.photoRoom');
+  static const photoReplaceKey = ValueKey('editor.photo.replace');
+  static const photoRemoveKey = ValueKey('editor.photo.remove');
+
   /// FN-24 Voice note shortcut: open the recorder panel at start.
   final bool openVoice;
 
@@ -84,6 +103,13 @@ class EditorScreen extends StatefulWidget {
 
   /// Sticker picker and unlocks (T-032); null hides the Stickers tool.
   final StickerShop? stickers;
+
+  /// Extra frame packs and their rewarded unlock (T-024, AD-04); null hides
+  /// the pack frames.
+  final FramePacks? framePacks;
+
+  /// Opens Remove ads (T-025) from an unlock offer.
+  final VoidCallback? onRemoveAds;
 
   static const stickerLayerKey = ValueKey('editor.stickers');
   static const pageScrollKey = ValueKey('editor.page');
@@ -255,6 +281,11 @@ class _EditorScreenState extends State<EditorScreen>
   Timer? _autosave;
   final List<VoiceClip> _clips = [];
   final Set<String> _removedMedia = {};
+
+  // T-011: pictures by media_item id, and the ones not saved yet.
+  final Map<String, Uint8List> _photoBytes = {};
+  final Map<String, DraftPhoto> _pendingPhotos = {};
+  final Set<String> _scanIds = {}; // media ids of scanned paper pages
   late bool _voiceOpen = widget.openVoice && widget.voice != null;
   String? _playing;
 
@@ -273,6 +304,16 @@ class _EditorScreenState extends State<EditorScreen>
     mode: _mode,
     current: _look,
     onApply: _applyLook,
+    packs: widget.framePacks,
+    onRemoveAds: widget.onRemoveAds,
+    onUnlocked: (_) => unawaited(
+      logFeatureUseOncePerDay(
+        widget.drafts.settings,
+        widget.analytics,
+        'A004-FN-13',
+        localDateKey(widget.clock()),
+      ),
+    ),
   );
 
   /// EVT-SCR07-01: applies at once. A new Work layout rebuilds the sections and
@@ -490,6 +531,7 @@ class _EditorScreenState extends State<EditorScreen>
         );
       }
       _clips.addAll(await _savedClips());
+      await _readSavedPhotos();
     }
     final draft = await widget.drafts.read();
     if (draft != null && draft.entryId == widget.entryId) {
@@ -513,6 +555,12 @@ class _EditorScreenState extends State<EditorScreen>
         _text.text = draft.body;
       }
       _removedMedia.addAll(draft.removedMedia);
+      for (final p in draft.photos) {
+        _pendingPhotos[p.id] = p;
+        if (p.kind == 'scan') _scanIds.add(p.id);
+        final bytes = await widget.photos?.read(p.fileName);
+        if (bytes != null) _photoBytes[p.id] = bytes;
+      }
       _clips
         ..removeWhere((c) => _removedMedia.contains(c.mediaId))
         ..addAll([
@@ -545,6 +593,259 @@ class _EditorScreenState extends State<EditorScreen>
     ];
   }
 
+  Future<void> _readSavedPhotos() async {
+    final photos = widget.photos;
+    if (photos == null || widget.entryId == null) return;
+    for (final m in await widget.reader.media(widget.entryId!)) {
+      if (m.kind == 'voice') continue;
+      if (m.kind == 'scan') _scanIds.add(m.id);
+      final bytes = await photos.read(m.fileName);
+      if (bytes != null) _photoBytes[m.id] = bytes;
+    }
+  }
+
+  /// Photo blocks on the page now, in page order.
+  List<PageBlock> get _photoBlocks => [
+    for (final b in _allBlocks())
+      if (b.kind == BlockKind.photo) b,
+  ];
+
+  /// EVT-SCR06-04 Photo: fills the free slots, at most six (MSG-E-03).
+  Future<void> _addPhotos() async {
+    final photos = widget.photos;
+    if (photos == null) return;
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    FocusScope.of(context).unfocus();
+    final room = PhotoService.maxPerPage - _photoBlocks.length;
+    if (room <= 0) {
+      messenger.showSnackBar(SnackBar(content: Text(l10n.msgE03)));
+      return;
+    }
+    final pick = await photos.pick(room);
+    if (!mounted) {
+      await photos.discard([for (final p in pick.photos) p.fileName]);
+      return;
+    }
+    if (pick.photos.isNotEmpty) {
+      setState(() {
+        for (final p in pick.photos) {
+          _appendPhoto(p);
+        }
+        _dirty = true;
+      });
+      _saveDraft();
+      logFeatureUseOncePerDay(
+        widget.drafts.settings,
+        widget.analytics,
+        'A004-FN-04',
+        localDateKey(widget.clock()),
+      );
+    }
+    if (pick.failed > 0) {
+      messenger.showSnackBar(SnackBar(content: Text(l10n.msgE13)));
+    } else if (pick.overLimit) {
+      messenger.showSnackBar(SnackBar(content: Text(l10n.msgE03)));
+    }
+  }
+
+  void _keepPhoto(NewPagePhoto p, {String kind = 'photo'}) {
+    _photoBytes[p.id] = p.bytes;
+    _pendingPhotos[p.id] = DraftPhoto(
+      p.id,
+      p.fileName,
+      p.bytes.length,
+      kind: kind,
+    );
+    if (kind == 'scan') _scanIds.add(p.id);
+  }
+
+  /// A new photo or scan goes after the last block.
+  void _appendPhoto(NewPagePhoto p, {String kind = 'photo'}) {
+    _keepPhoto(p, kind: kind);
+    _mediaBlocks = [
+      ..._mediaBlocks,
+      (
+        _allBlocks().length,
+        PageBlock(id: _newBlockId(), kind: BlockKind.photo, mediaId: p.id),
+      ),
+    ];
+  }
+
+  /// EVT-SCR06-05 Scan: the system scanner crops and flattens a paper page;
+  /// it counts as one of the six photos. No scanner: MSG-E-04, then Photo.
+  Future<void> _scan() async {
+    final scanner = widget.scanner;
+    final photos = widget.photos;
+    if (scanner == null || photos == null) return;
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    FocusScope.of(context).unfocus();
+    if (_photoBlocks.length >= PhotoService.maxPerPage) {
+      messenger.showSnackBar(SnackBar(content: Text(l10n.msgE03)));
+      return;
+    }
+    final outcome = await scanner.scan();
+    if (!mounted) return;
+    switch (outcome) {
+      case ScanCancelled():
+        return;
+      case ScanUnavailable():
+        messenger.showSnackBar(SnackBar(content: Text(l10n.msgE04)));
+        await _addPhotos();
+      case Scanned(:final image):
+        final p = await photos.store(image);
+        if (!mounted) {
+          if (p != null) await photos.discard([p.fileName]);
+          return;
+        }
+        if (p == null) {
+          messenger.showSnackBar(SnackBar(content: Text(l10n.msgE13)));
+          return;
+        }
+        setState(() {
+          _appendPhoto(p, kind: 'scan');
+          _dirty = true;
+        });
+        _saveDraft();
+        logFeatureUseOncePerDay(
+          widget.drafts.settings,
+          widget.analytics,
+          'A004-FN-03',
+          localDateKey(widget.clock()),
+        );
+    }
+  }
+
+  /// Drops media [id] from the page: a saved photo is removed on Save, a new
+  /// one has its file deleted now.
+  void _dropPhoto(String id) {
+    final pending = _pendingPhotos.remove(id);
+    if (pending != null) {
+      widget.photos?.discard([pending.fileName]);
+    } else {
+      _removedMedia.add(id);
+    }
+    _photoBytes.remove(id);
+    _scanIds.remove(id);
+  }
+
+  /// ITEM-SCR06-09 tap or long press: replace or remove that photo.
+  Future<void> _editPhoto(int index) async {
+    final blocks = _photoBlocks;
+    if (index >= blocks.length) return;
+    final block = blocks[index];
+    final l10n = AppLocalizations.of(context);
+    final choice = await showModalBottomSheet<String>(
+      context: context,
+      showDragHandle: true,
+      builder: (c) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              key: EditorScreen.photoReplaceKey,
+              leading: const GlyphIcon(GssGlyph.photo),
+              title: Text(l10n.photoReplace),
+              onTap: () => Navigator.pop(c, 'replace'),
+            ),
+            ListTile(
+              key: EditorScreen.photoRemoveKey,
+              leading: const GlyphIcon(GssGlyph.trash),
+              title: Text(l10n.photoRemove),
+              onTap: () => Navigator.pop(c, 'remove'),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (!mounted || choice == null) return;
+    if (choice == 'remove') {
+      setState(() {
+        _dropPhoto(block.mediaId!);
+        _mediaBlocks = [
+          for (final m in _mediaBlocks)
+            if (m.$2.id != block.id) m,
+        ];
+        _dirty = true;
+      });
+      _saveDraft();
+      return;
+    }
+    final photos = widget.photos;
+    if (photos == null) return;
+    final messenger = ScaffoldMessenger.of(context);
+    final pick = await photos.pick(1);
+    if (!mounted) {
+      await photos.discard([for (final p in pick.photos) p.fileName]);
+      return;
+    }
+    if (pick.photos.isEmpty) {
+      if (pick.failed > 0) {
+        messenger.showSnackBar(SnackBar(content: Text(l10n.msgE13)));
+      }
+      return;
+    }
+    final p = pick.photos.first;
+    setState(() {
+      _dropPhoto(block.mediaId!);
+      _keepPhoto(p);
+      _mediaBlocks = [
+        for (final (i, m) in _mediaBlocks)
+          m.id == block.id ? (i, m.copyWith(mediaId: p.id)) : (i, m),
+      ];
+      _dirty = true;
+    });
+    _saveDraft();
+  }
+
+  /// ITEM-SCR06-09: the photo collage, then how many more fit and Add photo.
+  List<Widget> _photoSection(AppLocalizations l10n, ThemeData theme) {
+    if (widget.photos == null) return const [];
+    final blocks = _photoBlocks;
+    if (blocks.isEmpty) return const [];
+    final room = PhotoService.maxPerPage - blocks.length;
+    return [
+      Padding(
+        padding: const EdgeInsets.only(top: 12),
+        child: PhotoGrid(
+          key: EditorScreen.photosKey,
+          photos: [for (final b in blocks) _photoBytes[b.mediaId]],
+          captions: [
+            for (final b in blocks)
+              _scanIds.contains(b.mediaId)
+                  ? l10n.scanTag(
+                      MaterialLocalizations.of(context)
+                          .formatShortMonthDay(_createdAt),
+                    )
+                  : null,
+          ],
+          onTap: _loaded ? _editPhoto : null,
+        ),
+      ),
+      Padding(
+        padding: const EdgeInsets.only(top: 4),
+        child: Row(
+          children: [
+            Expanded(
+              child: Text(
+                l10n.photoRoom(room),
+                key: EditorScreen.photoRoomKey,
+                style: theme.textTheme.bodySmall,
+              ),
+            ),
+            if (room > 0)
+              TextButton.icon(
+                onPressed: _loaded ? _addPhotos : null,
+                icon: const GlyphIcon(GssGlyph.add, size: 18),
+                label: Text(l10n.editorAddPhoto),
+              ),
+          ],
+        ),
+      ),
+    ];
+  }
+
   Iterable<VoiceClip> get _pendingClips =>
       _clips.where((c) => c.mediaId == null);
 
@@ -553,6 +854,13 @@ class _EditorScreenState extends State<EditorScreen>
     await widget.voice?.stopPlaying();
     await widget.voice?.discard(_pendingClips.toList());
     _clips.removeWhere((c) => c.mediaId == null);
+    await widget.photos?.discard([
+      for (final p in _pendingPhotos.values) p.fileName,
+    ]);
+    for (final id in _pendingPhotos.keys) {
+      _photoBytes.remove(id);
+    }
+    _pendingPhotos.clear();
   }
 
   void _openVoice() {
@@ -646,6 +954,8 @@ class _EditorScreenState extends State<EditorScreen>
               media: [for (final m in media) (id: m.id, kind: m.kind)],
             ),
     );
+    await _readSavedPhotos();
+    if (!mounted) return;
     setState(() {
       _clips
         ..clear()
@@ -673,6 +983,7 @@ class _EditorScreenState extends State<EditorScreen>
           for (final c in _pendingClips)
             DraftClip(c.fileName, c.durationMs, c.bytes),
         ],
+        photos: _pendingPhotos.values.toList(),
         removedMedia: _removedMedia.toList(),
       ),
     );
@@ -779,6 +1090,13 @@ class _EditorScreenState extends State<EditorScreen>
             bytes: c.bytes,
             durationMs: c.durationMs,
           ),
+        for (final p in _pendingPhotos.values)
+          NewMedia(
+            id: p.id,
+            kind: p.kind,
+            fileName: p.fileName,
+            bytes: p.bytes,
+          ),
       ],
       removeMediaIds: _removedMedia.toList(),
     );
@@ -789,7 +1107,7 @@ class _EditorScreenState extends State<EditorScreen>
         savedId = await widget.writer.create(draft);
       } else {
         final gone = await widget.writer.update(id, draft);
-        await widget.voice?.media.delete(gone);
+        await (widget.voice?.media ?? widget.photos?.media)?.delete(gone);
         savedId = id;
       }
       _dirty = false;
@@ -858,7 +1176,12 @@ class _EditorScreenState extends State<EditorScreen>
     final showChrome = !_focus && _chrome;
     final showTools = showChrome && !keyboard;
     final tools = [
-      EditorTool((l) => l.blockAdd, GssGlyph.add, _addBlock),
+      // T-011: capture tools first; with more than five, the rest sit
+      // behind More so each slot keeps a readable label at 360 dp.
+      if (widget.voice != null)
+        EditorTool((l) => l.editorVoice, GssGlyph.mic, _openVoice),
+      if (widget.photos != null)
+        EditorTool((l) => l.editorPhoto, GssGlyph.photo, _addPhotos),
       EditorTool((l) => l.penTool, GssGlyph.edit, _enterPen),
       EditorTool(
         (l) => _mode == 'work' ? l.pickerLayouts : l.pickerFrames,
@@ -867,8 +1190,9 @@ class _EditorScreenState extends State<EditorScreen>
       ),
       if (widget.stickers != null)
         EditorTool((l) => l.stickerTool, GssGlyph.sticker, _addSticker),
-      if (widget.voice != null)
-        EditorTool((l) => l.editorVoice, GssGlyph.mic, _openVoice),
+      EditorTool((l) => l.blockAdd, GssGlyph.add, _addBlock),
+      if (widget.photos != null && widget.scanner != null)
+        EditorTool((l) => l.editorScan, GssGlyph.scan, _scan),
       ...widget.tools,
     ];
     return PopScope(
@@ -1013,6 +1337,9 @@ class _EditorScreenState extends State<EditorScreen>
                                   Positioned.fill(
                                     child: GestureDetector(
                                       behavior: HitTestBehavior.opaque,
+                                      // Touch shortcut only: screen readers
+                                      // reach the text field directly.
+                                      excludeFromSemantics: true,
                                       onTap: () {
                                         if (!_chrome) {
                                           setState(() => _chrome = true);
@@ -1134,6 +1461,7 @@ class _EditorScreenState extends State<EditorScreen>
                                             ),
                                           ),
                                         ),
+                                        ..._photoSection(l10n, theme),
                                         if (_tags.tags.isNotEmpty)
                                           Padding(
                                             padding: const EdgeInsets.only(
@@ -1476,30 +1804,68 @@ class _Toolbar extends StatelessWidget {
   const _Toolbar({super.key, required this.tools});
   final List<EditorTool> tools;
 
+  static const slots = 5;
+  static const moreKey = ValueKey('editor.tools.more');
+
+  Future<void> _more(BuildContext context, List<EditorTool> rest) async {
+    final l10n = AppLocalizations.of(context);
+    final picked = await showModalBottomSheet<EditorTool>(
+      context: context,
+      showDragHandle: true,
+      builder: (c) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (final t in rest)
+              ListTile(
+                leading: GlyphIcon(t.glyph),
+                title: Text(t.label(l10n)),
+                onTap: () => Navigator.pop(c, t),
+              ),
+          ],
+        ),
+      ),
+    );
+    picked?.onTap();
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final shown = tools.length <= slots ? tools : tools.take(slots - 1);
+    final rest = tools.length <= slots
+        ? const <EditorTool>[]
+        : tools.skip(slots - 1).toList();
+    Widget slot(String label, GssGlyph glyph, VoidCallback onTap, {Key? key}) =>
+        Expanded(
+          child: InkWell(
+            key: key,
+            onTap: onTap,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 56),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  GlyphIcon(glyph),
+                  Text(label, textAlign: TextAlign.center),
+                ],
+              ),
+            ),
+          ),
+        );
     return Material(
       color: Theme.of(context).colorScheme.surfaceContainer,
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 4),
         child: Row(
           children: [
-            for (final t in tools)
-              Expanded(
-                child: InkWell(
-                  onTap: t.onTap,
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(minHeight: 56),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        GlyphIcon(t.glyph),
-                        Text(t.label(l10n), textAlign: TextAlign.center),
-                      ],
-                    ),
-                  ),
-                ),
+            for (final t in shown) slot(t.label(l10n), t.glyph, t.onTap),
+            if (rest.isNotEmpty)
+              slot(
+                l10n.editorMore,
+                GssGlyph.more,
+                () => _more(context, rest),
+                key: moreKey,
               ),
           ],
         ),

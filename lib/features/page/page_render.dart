@@ -15,6 +15,7 @@ import '../../theme/glyphs.dart';
 import '../ink/ink_canvas.dart';
 import '../ink/page_pen_layer.dart' show PageInkPainter;
 import '../insights/mood.dart';
+import '../photos/photo_grid.dart';
 import '../stickers/sticker_picker.dart';
 import '../templates/frames.dart';
 import '../templates/template_catalog.dart';
@@ -26,6 +27,7 @@ class PageData {
     required this.blocks,
     this.voiceMs = const {},
     this.photos = const {},
+    this.scans = const {},
     this.stickers = const [],
     this.pen = const [],
   });
@@ -38,6 +40,9 @@ class PageData {
 
   /// media_item id → decrypted photo or scan (memory only, never written out).
   final Map<String, Uint8List> photos;
+
+  /// media ids of scanned paper pages (labelled "Scan · date", FN-03).
+  final Set<String> scans;
   final List<StickerPlacement> stickers;
 
   /// CR-023 page pen layer (page widths, from the Editor's page top).
@@ -74,6 +79,10 @@ class PageData {
           if (m.kind == 'voice') m.id: m.durationMs ?? 0,
       },
       photos: photos,
+      scans: {
+        for (final m in rows)
+          if (m.kind == 'scan') m.id,
+      },
       stickers: StickerPlacement.decode(e.stickerJson),
       pen: PageBlocks.decodePen(e.blocksJson),
     );
@@ -224,22 +233,20 @@ class PageRender extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    for (final b in data.blocks)
-                      ..._block(
-                        context,
-                        l10n,
-                        frame?.ruleGap(w) == null
-                            ? text
-                            : text.copyWith(
-                                bodyLarge: ruledStyle(
-                                  text.bodyLarge,
-                                  frame!.ruleGap(w),
-                                ),
+                    ..._blocks(
+                      context,
+                      l10n,
+                      frame?.ruleGap(w) == null
+                          ? text
+                          : text.copyWith(
+                              bodyLarge: ruledStyle(
+                                text.bodyLarge,
+                                frame!.ruleGap(w),
                               ),
-                        ink,
-                        b,
-                        rule: frame?.ruleGap(w),
-                      ),
+                            ),
+                      ink,
+                      rule: frame?.ruleGap(w),
+                    ),
                   ],
                 ),
               ),
@@ -306,6 +313,48 @@ class PageRender extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  /// All blocks in order; photos next to each other share one collage
+  /// (T-011), the same as in the editor.
+  Iterable<Widget> _blocks(
+    BuildContext context,
+    AppLocalizations l10n,
+    TextTheme text,
+    Color ink, {
+    double? rule,
+  }) sync* {
+    final blocks = data.blocks;
+    for (var i = 0; i < blocks.length; i++) {
+      if (blocks[i].kind != BlockKind.photo) {
+        yield* _block(context, l10n, text, ink, blocks[i], rule: rule);
+        continue;
+      }
+      final run = <Uint8List>[];
+      final captions = <String?>[];
+      final scanTag = l10n.scanTag(
+        MaterialLocalizations.of(context)
+            .formatShortMonthDay(data.entry.createdAt.toLocal()),
+      );
+      while (i < blocks.length && blocks[i].kind == BlockKind.photo) {
+        final id = blocks[i].mediaId;
+        final bytes = data.photos[id];
+        if (bytes != null) {
+          run.add(bytes);
+          captions.add(data.scans.contains(id) ? scanTag : null);
+        }
+        i++;
+      }
+      i--;
+      for (var k = 0; k < run.length; k += 6) {
+        final end = math.min(k + 6, run.length);
+        yield PhotoGrid(
+          photos: run.sublist(k, end),
+          captions: captions.sublist(k, end),
+        );
+        yield SizedBox(height: rule ?? 12);
+      }
+    }
   }
 
   Iterable<Widget> _block(
@@ -398,13 +447,7 @@ class PageRender extends StatelessWidget {
         );
         yield gap;
       case BlockKind.photo:
-        final bytes = data.photos[b.mediaId];
-        if (bytes == null) return;
-        yield ClipRRect(
-          borderRadius: Brand.signature(12),
-          child: Image.memory(bytes, fit: BoxFit.cover),
-        );
-        yield gap;
+        return; // laid out by [_blocks] as a collage
       case BlockKind.ink:
         if (b.strokes.isEmpty) return;
         yield InkView(strokes: b.strokes, ink: ink);

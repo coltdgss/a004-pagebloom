@@ -2220,5 +2220,218 @@
       }
     },
     "x-spec-key": "pen.layer"
+  },
+  "photoLabel": "Photo {index} of {count}",
+  "@photoLabel": {
+    "description": "SCR-06/SCR-09 screen reader label of a photo slot; max 24 chars (T-011)",
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    },
+    "x-spec-key": "photo.label"
+  },
+  "photoEditHint": "Replace or remove",
+  "@photoEditHint": {
+    "description": "SCR-06 screen reader hint on a photo slot; max 24 chars (T-011)",
+    "x-spec-key": "photo.editHint"
+  },
+  "photoReplace": "Replace photo",
+  "@photoReplace": {
+    "description": "SCR-06 photo sheet action; max 20 chars (T-011)",
+    "x-spec-key": "photo.replace"
+  },
+  "photoRemove": "Remove photo",
+  "@photoRemove": {
+    "description": "SCR-06 photo sheet action; the photo leaves the page when saved; max 20 chars (T-011)",
+    "x-spec-key": "photo.remove"
+  },
+  "photoRoom": "{count, plural, =0{Page is full} =1{1 more photo fits} other{{count} more photos fit}}",
+  "@photoRoom": {
+    "description": "SCR-06 line under the photos that says how many more fit (max 6); max 28 chars (T-011)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "x-spec-key": "photo.room"
+  },
+  "editorMore": "More",
+  "@editorMore": {
+    "description": "SCR-06 toolbar slot that opens the rest of the tools when more than five fit; max 10 chars (T-011)",
+    "x-spec-key": "editor.more"
+  },
+  "scanTag": "Scan · {date}",
+  "@scanTag": {
+    "description": "SCR-06/SCR-09 small label on a scanned paper page with the page date (FN-03); max 18 chars (T-013)",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "scan.tag"
+  },
+  "stickerWordOneul": "Today, in Korean",
+  "@stickerWordOneul": {
+    "description": "SCR-07 screen reader name of the Korean word sticker (CR-010); max 28 chars",
+    "x-spec-key": "sticker.word.oneul"
+  },
+  "stickerWordSaranghae": "Love you, in Korean",
+  "@stickerWordSaranghae": {
+    "description": "SCR-07 screen reader name of the Korean word sticker (CR-010); max 28 chars",
+    "x-spec-key": "sticker.word.saranghae"
+  },
+  "stickerWordHwaiting": "You got this, in Korean",
+  "@stickerWordHwaiting": {
+    "description": "SCR-07 screen reader name of the Korean word sticker (CR-010); max 28 chars",
+    "x-spec-key": "sticker.word.hwaiting"
+  },
+  "stickerWordDaebak": "Awesome, in Korean",
+  "@stickerWordDaebak": {
+    "description": "SCR-07 screen reader name of the Korean word sticker (CR-010); max 28 chars",
+    "x-spec-key": "sticker.word.daebak"
+  },
+  "stickerWordHaengbok": "Happy, in Korean",
+  "@stickerWordHaengbok": {
+    "description": "SCR-07 screen reader name of the Korean word sticker (CR-010); max 28 chars",
+    "x-spec-key": "sticker.word.haengbok"
+  },
+  "stickerWordChoego": "The best, in Korean",
+  "@stickerWordChoego": {
+    "description": "SCR-07 screen reader name of the Korean word sticker (CR-010); max 28 chars",
+    "x-spec-key": "sticker.word.choego"
+  },
+  "stickerWordKawaii": "Cute, in Japanese",
+  "@stickerWordKawaii": {
+    "description": "SCR-07 screen reader name of the Japanese word sticker (CR-010); max 28 chars",
+    "x-spec-key": "sticker.word.kawaii"
+  },
+  "stickerWordSaikou": "The best, in Japanese",
+  "@stickerWordSaikou": {
+    "description": "SCR-07 screen reader name of the Japanese word sticker (CR-010); max 28 chars",
+    "x-spec-key": "sticker.word.saikou"
+  },
+  "stickerWordArigatou": "Thank you, in Japanese",
+  "@stickerWordArigatou": {
+    "description": "SCR-07 screen reader name of the Japanese word sticker (CR-010); max 28 chars",
+    "x-spec-key": "sticker.word.arigatou"
+  },
+  "stickerWordYume": "Dream, in Japanese",
+  "@stickerWordYume": {
+    "description": "SCR-07 screen reader name of the Japanese word sticker (CR-010); max 28 chars",
+    "x-spec-key": "sticker.word.yume"
+  },
+  "stickerWordGanbatte": "Do your best, in Japanese",
+  "@stickerWordGanbatte": {
+    "description": "SCR-07 screen reader name of the Japanese word sticker (CR-010); max 28 chars",
+    "x-spec-key": "sticker.word.ganbatte"
+  },
+  "stickerWordSugoi": "Amazing, in Japanese",
+  "@stickerWordSugoi": {
+    "description": "SCR-07 screen reader name of the Japanese word sticker (CR-010); max 28 chars",
+    "x-spec-key": "sticker.word.sugoi"
+  },
+  "stickerWords": "Words",
+  "@stickerWords": {
+    "description": "SCR-07 sticker sheet section of free Korean and Japanese word stickers (CR-010); max 16 chars",
+    "x-spec-key": "sticker.words"
+  },
+  "settingsGroupAppearance": "Appearance",
+  "@settingsGroupAppearance": {
+    "description": "SCR-13 group title (CR-010); max 24 chars",
+    "x-spec-key": "settings.groupAppearance"
+  },
+  "settingsTheme": "Theme",
+  "@settingsTheme": {
+    "description": "SCR-13 row that opens the theme picker (CR-010); max 20 chars",
+    "x-spec-key": "settings.theme"
+  },
+  "themeClassic": "Classic",
+  "@themeClassic": {
+    "description": "SCR-13 theme name (CR-010); max 16 chars",
+    "x-spec-key": "theme.classic"
+  },
+  "themeFuturistic": "Futuristic",
+  "@themeFuturistic": {
+    "description": "SCR-13 theme name (CR-010); max 16 chars",
+    "x-spec-key": "theme.futuristic"
+  },
+  "themeFairyland": "Fairyland",
+  "@themeFairyland": {
+    "description": "SCR-13 theme name (CR-010); max 16 chars",
+    "x-spec-key": "theme.fairyland"
+  },
+  "themeKpop": "Pink stage",
+  "@themeKpop": {
+    "description": "SCR-13 theme name (CR-010); max 16 chars",
+    "x-spec-key": "theme.kpop"
+  },
+  "themePickerTitle": "Choose a theme",
+  "@themePickerTitle": {
+    "description": "SCR-13 theme sheet title (CR-010); max 28 chars",
+    "x-spec-key": "theme.pickerTitle"
+  },
+  "msgI04": "No ad available right now. Try again later.",
+  "@msgI04": {
+    "description": "MSG-I-04 (T-024)",
+    "x-spec-key": "msg.i04"
+  },
+  "frameNeonGrid": "Neon grid",
+  "@frameNeonGrid": {
+    "description": "SCR-07 frame family name in the Dreamy pack; max 14 chars (T-024)",
+    "x-spec-key": "frame.neonGrid"
+  },
+  "frameFairyGarden": "Fairy garden",
+  "@frameFairyGarden": {
+    "description": "SCR-07 frame family name in the Dreamy pack; max 14 chars (T-024)",
+    "x-spec-key": "frame.fairyGarden"
+  },
+  "framePinkStage": "Pink stage",
+  "@framePinkStage": {
+    "description": "SCR-07 frame family name in the Dreamy pack; max 14 chars (T-024)",
+    "x-spec-key": "frame.pinkStage"
+  },
+  "packDreamy": "Dreamy frames",
+  "@packDreamy": {
+    "description": "SCR-07/SCR-16 name of the extra frame pack; max 20 chars (T-024)",
+    "x-spec-key": "pack.dreamy"
+  },
+  "unlockForFree": "Watch one short ad and keep these frames for good.",
+  "@unlockForFree": {
+    "description": "SCR-16 line under the pack preview; max 60 chars (T-024)",
+    "x-spec-key": "unlock.forFree"
+  },
+  "frameLocked": "{name}, locked",
+  "@frameLocked": {
+    "description": "SCR-07 screen reader label of a locked frame tile; max 30 chars (T-024)",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "frame.locked"
+  },
+  "msgE06": "Purchase didn't go through. You weren't charged.",
+  "@msgE06": {
+    "description": "MSG-E-06 SCR-15 purchase failed or cancelled; max 60 chars (T-025)",
+    "x-spec-key": "msg.e06"
+  },
+  "msgI09": "Your purchase is pending. It will unlock when payment completes.",
+  "@msgI09": {
+    "description": "MSG-I-09 SCR-15 pending payment; max 70 chars (T-025)",
+    "x-spec-key": "msg.i09"
+  },
+  "restoreDone": "Purchases restored.",
+  "@restoreDone": {
+    "description": "SCR-13 snackbar after Restore purchases found the purchase; max 30 chars (T-025, CR-026)",
+    "x-spec-key": "restore.done"
+  },
+  "restoreNone": "No purchases found for this account.",
+  "@restoreNone": {
+    "description": "SCR-13 snackbar when Restore purchases found nothing; max 40 chars (T-025, CR-026)",
+    "x-spec-key": "restore.none"
   }
 }

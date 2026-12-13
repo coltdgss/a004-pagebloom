@@ -2134,6 +2134,7 @@
   - A004-ITEM-SCR07-04
   - A004-ITEM-SCR07-05
   - A004-ITEM-SCR07-06
+  - A004-ITEM-SCR07-07
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -2355,6 +2356,7 @@
   - A004-ITEM-SCR13-11
   - A004-ITEM-SCR13-12
   - A004-ITEM-SCR13-13
+  - A004-ITEM-SCR13-14
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -5417,9 +5419,9 @@
 - id: A004-ITEM-SCR06-08
   type: ITEM
   name: Toolbar
-  control: 4 buttons 56 dp + label
+  control: up to 5 slots 56 dp + label; with more tools 4 slots + More (CR-024)
   required: —
-  format: Voice / Photo / Scan / Layout (Work) or Frames (Personal); at 200% font the bar grows to 2 lines, labels never hidden
+  format: Voice / Photo / Pen / Layout (Work) or Frames (Personal) / Stickers / Add block / Scan; at 200% font the bar grows to 2 lines, labels never hidden
   default: —
   source_data: —
   editable: —
@@ -5429,7 +5431,7 @@
     W1: Reach capture tools with one thumb
     W3: All users
     W6: Bottom, above keyboard
-    W8: 4 labelled buttons; no overflow menu
+    W8: 5 labelled slots; More only when more tools exist (CR-024)
     W10: Capture tools hidden
     H5: Use per tool
     W2: Voice / Photo / Scan / Layout (Work) or Frames (Personal); at 200% font the bar grows to 2 lines, labels never hidden
@@ -5444,8 +5446,8 @@
   name: Photo slot
   control: image slot
   required: 'no'
-  format: max 6 per page, ≤300 KB each
-  default: empty frame slot "Add photo"
+  format: max 6 per page, ≤300 KB each; one collage shaped by the count (CR-024)
+  default: no collage; Add photo under it while fewer than 6"
   source_data: TBL-02
   editable: 'yes (long-press: replace/remove)'
   parent_fn: FN-04
@@ -12353,4 +12355,56 @@
   cr: A004-CR-023
   parents:
   - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR13-14
+  type: ITEM
+  name: Theme row
+  control: settings row with the current theme name; opens a sheet of 4 preview tiles (Classic, Futuristic, Fairyland, Pink stage)
+  required: —
+  format: one of 4
+  default: —
+  source_data: TBL-07 theme
+  editable: tap
+  parent_fn: FN-06
+  doc: 40_screen-specs/SCR-13
+  rationale:
+    W1: 'Make the app feel like the user''s own space (Owner 12/12: livelier look)'
+    W3: All users
+    W6: SCR-13 Appearance group
+    W8: Preview tiles show the real backdrop; a tap applies at once with no restart; Classic follows system dark mode
+    W10: User cannot read text on a busy backdrop
+    H5: Theme picks per theme
+    W2: row + sheet
+    H1: tap
+  label: PROVISIONAL
+  source: CR-010 2026-12-13 (A004-DEC-11)
+  cr: A004-CR-010
+  parents:
+  - A004-SCR-13
+  children: []
+- id: A004-ITEM-SCR07-07
+  type: ITEM
+  name: Word stickers
+  control: 'free section Words in the sticker sheet: 12 Korean and Japanese word badges drawn with subset fonts'
+  required: —
+  format: sticker id word.<name>
+  default: —
+  source_data: entry.sticker_json
+  editable: tap
+  parent_fn: FN-06
+  doc: 40_screen-specs/SCR-07
+  rationale:
+    W1: Cheerful words that suit the 16-25 audience (Owner 12/12)
+    W3: All users, every age band (free, no ads or purchase)
+    W6: Last section of the sticker sheet
+    W8: Each badge reads its English meaning to a screen reader; generic style only, no band names or logos
+    W10: Words look like translated UI text
+    H5: Word stickers placed
+    W2: tiles
+    H1: tap
+  label: PROVISIONAL
+  source: CR-010 2026-12-13 (A004-DEC-11)
+  cr: A004-CR-010
+  parents:
+  - A004-SCR-07
   children: []

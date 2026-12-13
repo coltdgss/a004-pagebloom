@@ -1816,5 +1816,180 @@
     "type": "int"
    }
   }
+ },
+ "photo.label": "Photo {index} of {count}",
+ "@photo.label": {
+  "description": "SCR-06/SCR-09 screen reader label of a photo slot; max 24 chars (T-011)",
+  "placeholders": {
+   "index": {
+    "type": "int"
+   },
+   "count": {
+    "type": "int"
+   }
+  }
+ },
+ "photo.editHint": "Replace or remove",
+ "@photo.editHint": {
+  "description": "SCR-06 screen reader hint on a photo slot; max 24 chars (T-011)"
+ },
+ "photo.replace": "Replace photo",
+ "@photo.replace": {
+  "description": "SCR-06 photo sheet action; max 20 chars (T-011)"
+ },
+ "photo.remove": "Remove photo",
+ "@photo.remove": {
+  "description": "SCR-06 photo sheet action; the photo leaves the page when saved; max 20 chars (T-011)"
+ },
+ "photo.room": "{count, plural, =0{Page is full} =1{1 more photo fits} other{{count} more photos fit}}",
+ "@photo.room": {
+  "description": "SCR-06 line under the photos that says how many more fit (max 6); max 28 chars (T-011)",
+  "placeholders": {
+   "count": {
+    "type": "int"
+   }
+  }
+ },
+ "editor.more": "More",
+ "@editor.more": {
+  "description": "SCR-06 toolbar slot that opens the rest of the tools when more than five fit; max 10 chars (T-011)"
+ },
+ "scan.tag": "Scan · {date}",
+ "@scan.tag": {
+  "description": "SCR-06/SCR-09 small label on a scanned paper page with the page date (FN-03); max 18 chars (T-013)",
+  "placeholders": {
+   "date": {
+    "type": "String"
+   }
+  }
+ },
+ "sticker.word.oneul": "Today, in Korean",
+ "@sticker.word.oneul": {
+  "description": "SCR-07 screen reader name of the Korean word sticker (CR-010); max 28 chars"
+ },
+ "sticker.word.saranghae": "Love you, in Korean",
+ "@sticker.word.saranghae": {
+  "description": "SCR-07 screen reader name of the Korean word sticker (CR-010); max 28 chars"
+ },
+ "sticker.word.hwaiting": "You got this, in Korean",
+ "@sticker.word.hwaiting": {
+  "description": "SCR-07 screen reader name of the Korean word sticker (CR-010); max 28 chars"
+ },
+ "sticker.word.daebak": "Awesome, in Korean",
+ "@sticker.word.daebak": {
+  "description": "SCR-07 screen reader name of the Korean word sticker (CR-010); max 28 chars"
+ },
+ "sticker.word.haengbok": "Happy, in Korean",
+ "@sticker.word.haengbok": {
+  "description": "SCR-07 screen reader name of the Korean word sticker (CR-010); max 28 chars"
+ },
+ "sticker.word.choego": "The best, in Korean",
+ "@sticker.word.choego": {
+  "description": "SCR-07 screen reader name of the Korean word sticker (CR-010); max 28 chars"
+ },
+ "sticker.word.kawaii": "Cute, in Japanese",
+ "@sticker.word.kawaii": {
+  "description": "SCR-07 screen reader name of the Japanese word sticker (CR-010); max 28 chars"
+ },
+ "sticker.word.saikou": "The best, in Japanese",
+ "@sticker.word.saikou": {
+  "description": "SCR-07 screen reader name of the Japanese word sticker (CR-010); max 28 chars"
+ },
+ "sticker.word.arigatou": "Thank you, in Japanese",
+ "@sticker.word.arigatou": {
+  "description": "SCR-07 screen reader name of the Japanese word sticker (CR-010); max 28 chars"
+ },
+ "sticker.word.yume": "Dream, in Japanese",
+ "@sticker.word.yume": {
+  "description": "SCR-07 screen reader name of the Japanese word sticker (CR-010); max 28 chars"
+ },
+ "sticker.word.ganbatte": "Do your best, in Japanese",
+ "@sticker.word.ganbatte": {
+  "description": "SCR-07 screen reader name of the Japanese word sticker (CR-010); max 28 chars"
+ },
+ "sticker.word.sugoi": "Amazing, in Japanese",
+ "@sticker.word.sugoi": {
+  "description": "SCR-07 screen reader name of the Japanese word sticker (CR-010); max 28 chars"
+ },
+ "sticker.words": "Words",
+ "@sticker.words": {
+  "description": "SCR-07 sticker sheet section of free Korean and Japanese word stickers (CR-010); max 16 chars"
+ },
+ "settings.groupAppearance": "Appearance",
+ "@settings.groupAppearance": {
+  "description": "SCR-13 group title (CR-010); max 24 chars"
+ },
+ "settings.theme": "Theme",
+ "@settings.theme": {
+  "description": "SCR-13 row that opens the theme picker (CR-010); max 20 chars"
+ },
+ "theme.classic": "Classic",
+ "@theme.classic": {
+  "description": "SCR-13 theme name (CR-010); max 16 chars"
+ },
+ "theme.futuristic": "Futuristic",
+ "@theme.futuristic": {
+  "description": "SCR-13 theme name (CR-010); max 16 chars"
+ },
+ "theme.fairyland": "Fairyland",
+ "@theme.fairyland": {
+  "description": "SCR-13 theme name (CR-010); max 16 chars"
+ },
+ "theme.kpop": "Pink stage",
+ "@theme.kpop": {
+  "description": "SCR-13 theme name (CR-010); max 16 chars"
+ },
+ "theme.pickerTitle": "Choose a theme",
+ "@theme.pickerTitle": {
+  "description": "SCR-13 theme sheet title (CR-010); max 28 chars"
+ },
+ "msg.i04": "No ad available right now. Try again later.",
+ "@msg.i04": {
+  "description": "MSG-I-04 (T-024)"
+ },
+ "frame.neonGrid": "Neon grid",
+ "@frame.neonGrid": {
+  "description": "SCR-07 frame family name in the Dreamy pack; max 14 chars (T-024)"
+ },
+ "frame.fairyGarden": "Fairy garden",
+ "@frame.fairyGarden": {
+  "description": "SCR-07 frame family name in the Dreamy pack; max 14 chars (T-024)"
+ },
+ "frame.pinkStage": "Pink stage",
+ "@frame.pinkStage": {
+  "description": "SCR-07 frame family name in the Dreamy pack; max 14 chars (T-024)"
+ },
+ "pack.dreamy": "Dreamy frames",
+ "@pack.dreamy": {
+  "description": "SCR-07/SCR-16 name of the extra frame pack; max 20 chars (T-024)"
+ },
+ "unlock.forFree": "Watch one short ad and keep these frames for good.",
+ "@unlock.forFree": {
+  "description": "SCR-16 line under the pack preview; max 60 chars (T-024)"
+ },
+ "frame.locked": "{name}, locked",
+ "@frame.locked": {
+  "description": "SCR-07 screen reader label of a locked frame tile; max 30 chars (T-024)",
+  "placeholders": {
+   "name": {
+    "type": "String"
+   }
+  }
+ },
+ "msg.e06": "Purchase didn't go through. You weren't charged.",
+ "@msg.e06": {
+  "description": "MSG-E-06 SCR-15 purchase failed or cancelled; max 60 chars (T-025)"
+ },
+ "msg.i09": "Your purchase is pending. It will unlock when payment completes.",
+ "@msg.i09": {
+  "description": "MSG-I-09 SCR-15 pending payment; max 70 chars (T-025)"
+ },
+ "restore.done": "Purchases restored.",
+ "@restore.done": {
+  "description": "SCR-13 snackbar after Restore purchases found the purchase; max 30 chars (T-025, CR-026)"
+ },
+ "restore.none": "No purchases found for this account.",
+ "@restore.none": {
+  "description": "SCR-13 snackbar when Restore purchases found nothing; max 40 chars (T-025, CR-026)"
  }
 }

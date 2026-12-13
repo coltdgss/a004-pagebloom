@@ -205,3 +205,42 @@
   - {risk: "Drawing over text moves when fonts differ between Editor and Page view", control: "Known limit noted: the layer keeps page positions (like stickers); text reflow between screens can shift words under a drawing"}
   - {risk: "Look-alike of another brand's app", control: "Behaviour only; icons drawn in code (GSS Glyphs), no Samsung names, icons or colours"}
   - {risk: "Diary text leaking to logs or analytics through new code", control: "No new events or logs; RULE-07 test FN01-03 still passes"}
+- id: A004-CR-024
+  title: Build follow-ups while finishing the missing tasks (toolbar More, photo collage)
+  requester: Build (T-011, 2026-12-13), under the Owner's 13/12 ask to finish every missing part
+  status: proposed
+  date: '2026-12-13'
+  content: "1) Toolbar (ITEM-SCR06-08): with Photo, Scan, Voice, Pen, Frames, Stickers and Add block the bar would hold 7 slots of about 51 dp at 360 dp, too tight for labels. The bar now shows up to 5 labelled slots; with more tools the first 4 stay and a More slot opens the rest in a sheet. Order: Voice, Photo, Pen, Frames or Layouts, Stickers, Add block, then Scan. 2) Photo slots (ITEM-SCR06-09): frames have no photo slots of their own, so photos placed next to each other form one collage whose shape follows the count (1 wide, 2 side by side, 3 one big and two small, 4 square grid, 5 two over three, 6 three over three); the same collage shows in Page view and export. Tap or long press a photo for Replace or Remove; a line under the collage says how many more fit and offers Add photo. 3) Page view bottom bar: Share and Edit shrink with an ellipsis at 360 dp instead of overflowing. New ARB keys photo.label, photo.editHint, photo.replace, photo.remove, photo.room, editor.more. 4) Scan (T-013): a scan is one of the six photo slots; its label reads Scan with the page date (media_item has no time column, so no schema change); key scan.tag. The scanner is ML Kit in full mode (edge finding, manual corners, flattening), one page per scan, gallery import off."
+  impact: "ITEM-SCR06-08, ITEM-SCR06-09, SCR-06 spec, SCR-09 bottom bar, goldens T-009, T-010, T-031, CR-023 notebook"
+  size: S
+  proposal: accept
+- id: A004-CR-025
+  title: Dreamy frame pack drawn in code, unlock offline notice, ad wiring (T-024)
+  requester: Build (T-024, 2026-12-13), under the Owner's 13/12 ask to finish every missing part
+  status: proposed
+  date: '2026-12-13'
+  content: "1) The first extra frame pack (FN-13, AD-04) is 'Dreamy': three frame families painted in code from the CR-010 themes (Neon grid, Fairy garden, Pink stage). Nothing is downloaded, so AC FN06-02's 'network-needed notice for a pack not downloaded' becomes: offline, Watch an ad shows MSG-I-04 and the pack stays locked; the 10 built-in families never need the network. 2) SCR-07: locked tiles keep their preview, carry a small lock badge and read '{name}, locked' to screen readers (key frame.locked); tapping one opens SCR-16 (STD-SCR-07 GssUnlockSheet) with a 3-frame preview. An unlock is permanent (TBL-07 frames.unlocked). Under 13 or with Remove ads every pack is open and no ad is offered. 3) AD-05 sticker rewarded unlocks now use the real rewarded adapter (unit A004_rewarded_sticker). 4) AD-03 runs only after a share finished (onShared), skips moods 1-2 (P-021), pacing 1 per 5 min and 3 per day on this device (TBL-07 ad_last_interstitial_at, ad_interstitials_today). 5) Ad unit ids: dev builds use Google's public test units; prod builds request no ad until the Owner creates the AdMob app and its units. New ARB keys msg.i04, frame.neonGrid, frame.fairyGarden, frame.pinkStage, pack.dreamy, unlock.forFree, frame.locked."
+  impact: "FN-13, AD-01..05, SCR-07, SCR-16, TBL-07 keys, AC FN06-02 wording, goldens docs/screens/T-024"
+  size: S
+  proposal: accept
+- id: A004-CR-026
+  title: Remove ads purchase build notes (T-025)
+  requester: Build (T-025, 2026-12-13), under the Owner's 13/12 ask to finish every missing part
+  status: proposed
+  date: '2026-12-13'
+  content: "1) Play Billing through the in_app_purchase plugin (adds the com.android.vending.BILLING permission; Data safety gains 'Purchase history', handled by Google Play). Every finished purchase is acknowledged. 2) TBL-08 keeps sku, state 'owned' and verified_at; purchase_token_hash stays empty because Play keeps the token and Restore purchases rebuilds the row (no server, ADR-0001). 3) Restore purchases also restores sticker packs (CR-017/018) and answers with a short snackbar: new ARB keys restore.done 'Purchases restored.' and restore.none 'No purchases found for this account.'. 4) After purchase the Remove ads row reads 'Ads removed' (settings.adsRemoved) instead of disappearing, so the user can see the purchase took effect. 5) SCR-15 offline: price unknown, the buy button stays disabled and MSG-E-15 shows. 6) gss_core gains STD-SCR-06 GssPurchaseScreen, AdFreeEntitlement and the EntitlementStore port; AdService.changes lets every ad slot drop its ad at once after the purchase. The price stays with the Owner's Money gate (Q-P4-06); the app only shows the store's price text."
+  impact: "FN-12, SCR-13 Purchases group, SCR-15, TBL-08, Data safety draft, goldens docs/screens/T-025"
+  size: S
+  proposal: accept
+- id: A004-CR-027
+  title: Ad-free holdout build notes (T-026)
+  requester: Build (T-026, 2026-12-13), under the Owner's 13/12 ask to finish every missing part
+  status: proposed
+  date: '2026-12-13'
+  content: "1) The cohort is drawn once per install at first start (secure random) and stored in TBL-07 gss.ad_cohort ('holdout' or 'ads'); it never changes afterwards. 2) Share: Remote Config key ad_holdout_share when available, else the built-in 5% (gss-app.yaml ad_holdout). IF-RC listed 'default: not in holdout'; since the Firebase project does not exist yet that default would give no holdout at all, so the built-in 5% is used instead (Owner to confirm). 3) The flag reaches analytics as the user property gss_ad_cohort, sent only while analytics is allowed; it is a code, never content. gss_ad_cohort is not yet in the GIC user_properties list, so it is proposed to G-001 and listed in gss-app.yaml app_user_properties meanwhile. 4) Code lives in lib/core/gss/experiments (gss_core) instead of lib/core/experiments, so other apps reuse it."
+  impact: "FN-21, IF-RC, TBL-07 key, gss-app.yaml, GIC user_properties (G-001)"
+  finance_impact: {screen: G-001 S-34, cell: LED.HO}
+  g001: {screen: S-34, metrics: [d1_retention_ads_vs_holdout, arpdau_ads, holdout_share], control: holdout share (Remote Config ad_holdout_share)}
+  note: "Owner rule 13/12 (via GSS-11): money or performance features must show in G-001 before merge. gss_ad_cohort is in GIC since gss-core e82efb0 (Owner 14:27). When CR-027 is approved, the registry COHORT element gets the same g001 block." 
+  size: S
+  proposal: accept

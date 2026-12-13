@@ -47,6 +47,14 @@ abstract interface class AdsSdkPort {
 abstract interface class AnalyticsPort {
   Future<void> setCollectionEnabled(bool enabled);
   Future<void> logEvent(String name, Map<String, Object> params);
+
+  /// A GA4 user property: attached to every later event of this install.
+  Future<void> setUserProperty(String name, String? value);
+}
+
+/// Remote Config values a GSS app reads (IF-RC). Null = not fetched.
+abstract interface class RemoteConfigPort {
+  Future<double?> number(String key);
 }
 
 /// Small key-value store for privacy state (backed by TBL-07 settings in the app).
@@ -73,4 +81,11 @@ abstract interface class StorePort {
 
   /// Product ids the store says this user owns (restore on a new phone).
   Future<Set<String>> owned();
+}
+
+/// Where an app keeps what the user owns (TBL-08 in the app). One row per
+/// product id; never holds a raw purchase token.
+abstract interface class EntitlementStore {
+  Future<bool> owns(String sku);
+  Future<void> grant(String sku);
 }
