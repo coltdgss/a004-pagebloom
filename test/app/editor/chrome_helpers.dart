@@ -9,7 +9,7 @@ Future<void> showTopTools(WidgetTester tester) async {
   final toggle = find.byKey(EditorScreen.topToggleKey);
   if (toggle.evaluate().isNotEmpty) {
     await tester.tap(toggle);
-    await tester.pump();
+    await tester.pumpAndSettle();
   }
 }
 
