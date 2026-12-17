@@ -1,0 +1,103 @@
+// © 2026 G-SS CO.,LTD
+// A004-T-007: app shell, theme and glyphs (4 tabs P-017, 64 dp tab bar, dark mode, 200%).
+import 'dart:io';
+
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:pagebloom/app/app.dart';
+import 'package:pagebloom/app/shell/app_shell.dart';
+import 'package:pagebloom/theme/brand.dart';
+
+Future<void> loadBrandFont() async {
+  final bytes = File('assets/fonts/PlusJakartaSans.ttf').readAsBytesSync();
+  await (FontLoader(
+    Brand.fontFamily,
+  )..addFont(Future.value(ByteData.view(bytes.buffer)))).load();
+}
+
+Future<void> pumpShell(
+  WidgetTester tester, {
+  double scale = 1,
+  Brightness brightness = Brightness.light,
+}) async {
+  tester.view.physicalSize = const Size(360, 640);
+  tester.view.devicePixelRatio = 1;
+  tester.platformDispatcher.textScaleFactorTestValue = scale;
+  tester.platformDispatcher.platformBrightnessTestValue = brightness;
+  addTearDown(tester.view.reset);
+  addTearDown(tester.platformDispatcher.clearAllTestValues);
+  await tester.pumpWidget(const PagebloomApp());
+  await tester.pumpAndSettle();
+}
+
+void main() {
+  setUpAll(loadBrandFont);
+
+  testWidgets('four tabs with labels from the ARB, Today first', (
+    tester,
+  ) async {
+    await pumpShell(tester);
+    for (final label in ['Today', 'History', 'Stats', 'Settings']) {
+      expect(find.text(label), findsOneWidget);
+    }
+    final bar = tester.widget<NavigationBar>(find.byType(NavigationBar));
+    expect(bar.selectedIndex, AppTab.today.index);
+  });
+
+  testWidgets('tab bar is 64 dp and every tab target is at least 48 dp', (
+    tester,
+  ) async {
+    await pumpShell(tester);
+    expect(
+      tester.getSize(find.byType(NavigationBar)).height,
+      Brand.tabBarHeight,
+    );
+    for (final d in tester.widgetList(find.byType(NavigationDestination))) {
+      final size = tester.getSize(find.byWidget(d));
+      expect(size.height >= 48 && size.width >= 48, isTrue);
+    }
+  });
+
+  testWidgets('tapping a tab selects it', (tester) async {
+    await pumpShell(tester);
+    await tester.tap(find.text('Stats'));
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
+      AppTab.stats.index,
+    );
+  });
+
+  for (final b in Brightness.values) {
+    testWidgets('200% font scale at 360x640, ${b.name}: no overflow', (
+      tester,
+    ) async {
+      await pumpShell(tester, scale: 2, brightness: b);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets('dark mode follows the system', (tester) async {
+    await pumpShell(tester, brightness: Brightness.dark);
+    final ctx = tester.element(find.byType(AppShell));
+    expect(Theme.of(ctx).brightness, Brightness.dark);
+    expect(Theme.of(ctx).colorScheme.surface, Brand.navy);
+  });
+
+  group('screenshots', () {
+    for (final (name, b, scale) in [
+      ('light', Brightness.light, 1.0),
+      ('dark', Brightness.dark, 1.0),
+      ('light_200', Brightness.light, 2.0),
+    ]) {
+      testWidgets('shell $name', (tester) async {
+        await pumpShell(tester, brightness: b, scale: scale);
+        await expectLater(
+          find.byType(AppShell),
+          matchesGoldenFile('../../../docs/screens/T-007/shell_$name.png'),
+        );
+      });
+    }
+  });
+}

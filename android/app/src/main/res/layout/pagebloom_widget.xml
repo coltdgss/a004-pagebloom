@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SCR-22 (2x1): streak label left, + right. Text comes from the app (ARB);
+     nothing else is shown, never entry text (RULE-07). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/pagebloom_widget_bg"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="16dp"
+    android:paddingEnd="8dp">
+
+    <TextView
+        android:id="@+id/widget_streak"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:ellipsize="end"
+        android:maxLines="2"
+        android:textColor="@color/pagebloom_widget_text"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+
+    <ImageButton
+        android:id="@+id/widget_new_page"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:background="@drawable/pagebloom_widget_plus_bg"
+        android:src="@drawable/pagebloom_widget_plus" />
+</LinearLayout>

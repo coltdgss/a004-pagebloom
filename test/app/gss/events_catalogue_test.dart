@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 // Keeps lib/core/gss/events.dart in step with the vendored GIC catalogue (events.yaml).
 import 'dart:io';
 

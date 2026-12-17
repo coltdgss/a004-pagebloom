@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 import 'age.dart';
 import 'analytics.dart';
 import 'consent.dart';
@@ -66,7 +67,8 @@ class PrivacyService {
     return band;
   }
 
-  /// Privacy options (AC FN19-03).
+  /// Privacy options (AC FN19-03). Throws [PrivacyOptionsUnavailable] when the form
+  /// cannot be shown (offline); the stored decision stays as it was.
   Future<void> openPrivacyOptions() async {
     _consent = await consent.showPrivacyOptions();
     await _apply();
@@ -93,14 +95,26 @@ class PrivacyService {
     }
     await _apply();
     final band = _band!.analyticsBand;
-    if (band != null) await analytics.log('gss_age_band', {'band': band});
+    if (band != null) await analytics.logEvent('gss_age_band', {'band': band});
     if (_band != AgeBand.u13) {
-      await analytics.log('gss_consent_result', {
+      await analytics.logEvent('gss_consent_result', {
         'ump_status': _consent.canRequestAds ? 'can_request' : 'blocked',
         'personalized': decision.personalisedAds,
         'region_group': _consent.privacyOptionsRequired ? 'regulated' : 'other',
       });
     }
+  }
+
+  /// Settings for an ad request now, or null when none may be made (age
+  /// unknown, under 13, no consent, or the SDK has not started).
+  AdRequestSettings? get adSettings {
+    final d = decision;
+    if (!d.adsSdkAllowed || !ads.initialised) return null;
+    return AdRequestSettings(
+      nonPersonalised: !d.personalisedAds,
+      maxAdContentRating: d.maxAdContentRating.code,
+      teenTreatment: d.teenTreatment,
+    );
   }
 
   Future<void> _apply() async {

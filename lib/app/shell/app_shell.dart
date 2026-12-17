@@ -1,0 +1,72 @@
+// © 2026 G-SS CO.,LTD
+import 'package:material_ui/material_ui.dart';
+
+import '../../l10n/gen/app_localizations.dart';
+import '../../theme/glyphs.dart';
+
+/// Tabs (P-017): Today / History / Stats / Settings. Tab screens arrive in later tasks
+/// (T-008 Today, History, Stats, Settings); until then each tab is an empty page.
+enum AppTab { today, history, stats, settings }
+
+class AppShell extends StatefulWidget {
+  const AppShell({
+    super.key,
+    this.pages = const {},
+    this.initial = AppTab.today,
+  });
+
+  /// Tab bodies; a missing tab shows an empty page.
+  final Map<AppTab, Widget> pages;
+  final AppTab initial;
+
+  @override
+  State<AppShell> createState() => _AppShellState();
+}
+
+class _AppShellState extends State<AppShell> {
+  late AppTab _tab = widget.initial;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final labels = {
+      AppTab.today: l10n.tabToday,
+      AppTab.history: l10n.tabHistory,
+      AppTab.stats: l10n.tabStats,
+      AppTab.settings: l10n.tabSettings,
+    };
+    const glyphs = {
+      AppTab.today: GssGlyph.today,
+      AppTab.history: GssGlyph.history,
+      AppTab.stats: GssGlyph.stats,
+      AppTab.settings: GssGlyph.settings,
+    };
+    return Scaffold(
+      body: SafeArea(
+        bottom: false,
+        child: IndexedStack(
+          index: _tab.index,
+          children: [
+            for (final t in AppTab.values)
+              KeyedSubtree(
+                key: ValueKey(t),
+                child: widget.pages[t] ?? const SizedBox.expand(),
+              ),
+          ],
+        ),
+      ),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _tab.index,
+        onDestinationSelected: (i) => setState(() => _tab = AppTab.values[i]),
+        destinations: [
+          for (final t in AppTab.values)
+            NavigationDestination(
+              icon: GlyphIcon(glyphs[t]!),
+              selectedIcon: GlyphIcon(glyphs[t]!, filled: true),
+              label: labels[t]!,
+            ),
+        ],
+      ),
+    );
+  }
+}

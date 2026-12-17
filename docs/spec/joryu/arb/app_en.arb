@@ -98,12 +98,17 @@
  "@editor.close": {
   "description": "SCR-06 Editor; max 10 chars; tone plain"
  },
- "editor.charCount": "{count} / 10,000",
+ "editor.charCount": "{count} / {max}",
  "@editor.charCount": {
-  "description": "SCR-06 Editor; max 16 chars; tone neutral",
+  "description": "SCR-06 Editor character counter, e.g. 9,612 / 10,000 (CR-008 item 8); max 16 chars; tone neutral",
   "placeholders": {
    "count": {
-    "type": "int"
+    "type": "int",
+    "format": "decimalPattern"
+   },
+   "max": {
+    "type": "int",
+    "format": "decimalPattern"
    }
   }
  },
@@ -761,5 +766,1387 @@
  "mood.personal.5": "Great",
  "@mood.personal.5": {
   "description": "Mood label, RULE-01; max 12 chars"
+ },
+ "msg.e01": "Wrong PIN. Try again.",
+ "@msg.e01": {
+  "description": "MSG-E-01"
+ },
+ "msg.e10": "Too many tries. Try again in {seconds} seconds.",
+ "@msg.e10": {
+  "description": "MSG-E-10",
+  "placeholders": {
+   "seconds": {
+    "type": "int"
+   }
+  }
+ },
+ "lock.biometric": "Use fingerprint or face",
+ "@lock.biometric": {
+  "description": "SCR-01 Lock ITEM-04 screen-reader label (new copy, CR-009); max 28 chars; tone plain"
+ },
+ "lock.newPin": "Choose a 4-digit PIN",
+ "@lock.newPin": {
+  "description": "SCR-13 Lock setup step 1 (new copy, CR-009); max 28 chars; tone plain"
+ },
+ "lock.confirmPin": "Enter the same PIN again",
+ "@lock.confirmPin": {
+  "description": "SCR-13 Lock setup step 2 (new copy, CR-009); max 28 chars; tone plain"
+ },
+ "lock.pinMismatch": "PINs don't match. Try again.",
+ "@lock.pinMismatch": {
+  "description": "SCR-13 Lock setup mismatch (new copy, CR-009); max 32 chars; tone plain"
+ },
+ "voice.chip": "Voice note, {seconds} seconds, play",
+ "@voice.chip": {
+  "description": "SCR-06 ITEM-10 voice chip screen-reader label (text in the spec, new key, CR-009); max 40 chars; tone plain",
+  "placeholders": {
+   "seconds": {
+    "type": "int"
+   }
+  }
+ },
+ "notif.prompt": "Time for today's page",
+ "@notif.prompt": {
+  "description": "BAT-03 reminder notification text, fixed (RULE-07, AC FN11-01 text; new key, CR-009); max 40 chars; tone warm"
+ },
+ "msg.i07": "Turn on notifications in Settings to get reminders.",
+ "@msg.i07": {
+  "description": "MSG-I-07 (text in the registry; new key, CR-009)"
+ },
+ "calendar.dayPages": "{count, plural, =1{1 page} other{{count} pages}}",
+ "@calendar.dayPages": {
+  "description": "SCR-11 day cell screen-reader label part, e.g. 'December 11, Good, 2 pages' (9 UI non-functional; new key, CR-009); max 12 chars",
+  "placeholders": {
+   "count": {
+    "type": "int"
+   }
+  }
+ },
+ "msg.e07": "Couldn't create the backup file. Try again.",
+ "@msg.e07": {
+  "description": "MSG-E-07 (text in the registry 37_messages; new key, CR-009)"
+ },
+ "msg.e08": "Wrong password or damaged file. Nothing was changed.",
+ "@msg.e08": {
+  "description": "MSG-E-08 (text in the registry 37_messages; new key, CR-009)"
+ },
+ "msg.w04": "Importing replaces everything in Pagebloom on this phone. Continue?",
+ "@msg.w04": {
+  "description": "MSG-W-04 (text in the registry 37_messages; new key, CR-009)"
+ },
+ "msg.v02": "Use at least 8 characters.",
+ "@msg.v02": {
+  "description": "MSG-V-02 (text in the registry 37_messages; new key, CR-009)"
+ },
+ "dialog.continue": "Continue",
+ "@dialog.continue": {
+  "description": "Confirm button of a warning dialog (MSG-W-04); new key, CR-009; max 12 chars; tone plain"
+ },
+ "backup.exportAction": "Export",
+ "@backup.exportAction": {
+  "description": "Password dialog and MSG-W-06 confirm button (EVT-SCR17-01/04); new key, CR-009; max 12 chars; tone plain"
+ },
+ "backup.importAction": "Import",
+ "@backup.importAction": {
+  "description": "Import password dialog button (EVT-SCR17-02); new key, CR-009; max 12 chars; tone plain"
+ },
+ "backup.deleteAction": "Delete",
+ "@backup.deleteAction": {
+  "description": "Delete all confirm button, enabled only after typing DELETE (EVT-SCR17-05); new key, CR-009; max 12 chars; tone plain"
+ },
+ "backup.deleteWord": "DELETE",
+ "@backup.deleteWord": {
+  "description": "The word the user types to confirm Delete all (SCR-17 §6); new key, CR-009; must match the word in backup.typeDelete"
+ },
+ "legal.fromCompany": "from G-SS CO.,LTD",
+ "@legal.fromCompany": {
+  "description": "SCR-18 ITEM-SCR18-03 company block, first line (new key, CR-012)"
+ },
+ "legal.copyright": "© 2026 G-SS CO.,LTD | Labs",
+ "@legal.copyright": {
+  "description": "SCR-18 ITEM-SCR18-03 copyright line; the only © in the app (new key, CR-012)"
+ },
+ "legal.moreApps": "More apps from G-SS",
+ "@legal.moreApps": {
+  "description": "SCR-18 ITEM-SCR18-04 row; hidden until the developer page URL exists (new key, CR-012)"
+ },
+ "page.appMark": "Add small app mark",
+ "@page.appMark": {
+  "description": "SCR-09 ITEM-SCR09-07 switch, default off (new key, CR-012; built in T-014)"
+ },
+ "settings.imageDetails": "Add app name to image details",
+ "@settings.imageDetails": {
+  "description": "SCR-13 ITEM-SCR13-12 switch, default on (new key, CR-012; built in T-014)"
+ },
+ "settings.imageDetailsSub": "Only the app name and version. Never your words or location.",
+ "@settings.imageDetailsSub": {
+  "description": "SCR-13 ITEM-SCR13-12 subtitle (new key, CR-012)"
+ },
+ "insight.whyLink": "Why am I seeing this?",
+ "@insight.whyLink": {
+  "description": "SCR-05/12 insight card link to the Why sheet (CR-013) (new key, CR-013)"
+ },
+ "insight.close": "Close",
+ "@insight.close": {
+  "description": "Insight card close button label for TalkBack (CR-013) (new key, CR-013)"
+ },
+ "insight.turnOff": "Turn off insights",
+ "@insight.turnOff": {
+  "description": "Why sheet button (ITEM-SCR05-11, CR-013) (new key, CR-013)"
+ },
+ "insight.whyPrivacy": "Your words are never read. Everything stays on this phone.",
+ "@insight.whyPrivacy": {
+  "description": "Why sheet last line, shown for every insight (RULE-13, CR-013) (new key, CR-013)"
+ },
+ "insight.reminderTime": "You usually write around {time}. Move your reminder?",
+ "@insight.reminderTime": {
+  "description": "Insight: reminder fit (AC FN23-01). {time} is a formatted time (new key, CR-013)",
+  "placeholders": {
+   "time": {
+    "type": "String"
+   }
+  }
+ },
+ "insight.reminderTimeAction": "Move to {time}",
+ "@insight.reminderTimeAction": {
+  "description": "Insight action button (new key, CR-013)",
+  "placeholders": {
+   "time": {
+    "type": "String"
+   }
+  }
+ },
+ "insight.reminderTimeWhy": "Based on the times of your last 14 pages.",
+ "@insight.reminderTimeWhy": {
+  "description": "Why sheet text for reminder fit (new key, CR-013)"
+ },
+ "insight.weekdayQuiet": "{weekday}s are often quiet. A quick mood check counts too.",
+ "@insight.weekdayQuiet": {
+  "description": "Insight: weekly rhythm gap. {weekday} is a weekday name (new key, CR-013)",
+  "placeholders": {
+   "weekday": {
+    "type": "String"
+   }
+  }
+ },
+ "insight.weekdayQuietWhy": "Based on which days you wrote in the last 4 weeks.",
+ "@insight.weekdayQuietWhy": {
+  "description": "Why sheet text for weekly rhythm (new key, CR-013)"
+ },
+ "insight.weekRecap": "{count, plural, =1{This week: 1 page.} other{This week: {count} pages.}} Most often {mood}.",
+ "@insight.weekRecap": {
+  "description": "Insight: week recap, Sunday and Monday (AC FN23-03) (new key, CR-013)",
+  "placeholders": {
+   "count": {
+    "type": "int"
+   },
+   "mood": {
+    "type": "String"
+   }
+  }
+ },
+ "insight.monthRecap": "{month}: {count, plural, =1{1 page} other{{count} pages}}. Your best days were {days}.",
+ "@insight.monthRecap": {
+  "description": "Insight: month recap, 1st to 3rd of the month. {days} is \"weekdays\" or \"weekends\" or a weekday name (new key, CR-013)",
+  "placeholders": {
+   "month": {
+    "type": "String"
+   },
+   "count": {
+    "type": "int"
+   },
+   "days": {
+    "type": "String"
+   }
+  }
+ },
+ "insight.recapWhy": "Based on the dates and moods of your pages.",
+ "@insight.recapWhy": {
+  "description": "Why sheet text for recaps (new key, CR-013)"
+ },
+ "insight.daysWeekends": "weekends",
+ "@insight.daysWeekends": {
+  "description": "Value of {days} in month recap (new key, CR-013)"
+ },
+ "insight.daysWeekdays": "weekdays",
+ "@insight.daysWeekdays": {
+  "description": "Value of {days} in month recap (new key, CR-013)"
+ },
+ "insight.moodWeekday": "{weekday}s feel brighter.",
+ "@insight.moodWeekday": {
+  "description": "Insight: positive weekday mood pattern (AC FN23-02) (new key, CR-013)",
+  "placeholders": {
+   "weekday": {
+    "type": "String"
+   }
+  }
+ },
+ "insight.moodWeekdayWhy": "Based on your moods by weekday over the last 4 weeks or more.",
+ "@insight.moodWeekdayWhy": {
+  "description": "Why sheet text (new key, CR-013)"
+ },
+ "insight.moodTag": "Pages tagged #{tag} are mostly Good or Great.",
+ "@insight.moodTag": {
+  "description": "Insight: positive tag pattern. {tag} is the user tag name, shown only to the user (new key, CR-013)",
+  "placeholders": {
+   "tag": {
+    "type": "String"
+   }
+  }
+ },
+ "insight.moodTagWhy": "Based on the tags you added and the moods of those pages.",
+ "@insight.moodTagWhy": {
+  "description": "Why sheet text (new key, CR-013)"
+ },
+ "insight.moodPersonal": "Your Personal pages feel brighter than your Work pages.",
+ "@insight.moodPersonal": {
+  "description": "Insight: mode pattern (neutral) (new key, CR-013)"
+ },
+ "insight.moodWork": "Your Work pages feel brighter than your Personal pages.",
+ "@insight.moodWork": {
+  "description": "Insight: mode pattern (neutral) (new key, CR-013)"
+ },
+ "insight.moodModeWhy": "Based on the moods of your Work and Personal pages.",
+ "@insight.moodModeWhy": {
+  "description": "Why sheet text (new key, CR-013)"
+ },
+ "insight.moodPhotos": "Days with photos feel brighter.",
+ "@insight.moodPhotos": {
+  "description": "Insight: photo pattern (new key, CR-013)"
+ },
+ "insight.moodPhotosWhy": "Based on which pages have photos and their moods.",
+ "@insight.moodPhotosWhy": {
+  "description": "Why sheet text (new key, CR-013)"
+ },
+ "insight.onThisDay": "On this day last year, you wrote a page.",
+ "@insight.onThisDay": {
+  "description": "Insight: on this day (AC FN23-04) (new key, CR-013)"
+ },
+ "insight.onThisDayAction": "Open it",
+ "@insight.onThisDayAction": {
+  "description": "Insight action button (new key, CR-013)"
+ },
+ "insight.onThisDayWhy": "Based on the date of a page from one year ago.",
+ "@insight.onThisDayWhy": {
+  "description": "Why sheet text (new key, CR-013)"
+ },
+ "insight.milestonePages": "{count} pages written. Nice going!",
+ "@insight.milestonePages": {
+  "description": "Insight: milestone at 7, 30, 100, 365 pages (new key, CR-013)",
+  "placeholders": {
+   "count": {
+    "type": "int"
+   }
+  }
+ },
+ "insight.milestoneStreak": "New best streak: {count} days!",
+ "@insight.milestoneStreak": {
+  "description": "Insight: new best streak (new key, CR-013)",
+  "placeholders": {
+   "count": {
+    "type": "int"
+   }
+  }
+ },
+ "insight.milestoneWhy": "Based on how many pages and days you have written.",
+ "@insight.milestoneWhy": {
+  "description": "Why sheet text (new key, CR-013)"
+ },
+ "insight.backoff": "Reminders are now every other day. Pick a better time?",
+ "@insight.backoff": {
+  "description": "Insight: reminder back-off (AC FN23-06, RULE-14) (new key, CR-013)"
+ },
+ "insight.backoffAction": "Pick a time",
+ "@insight.backoffAction": {
+  "description": "Insight action button (new key, CR-013)"
+ },
+ "insight.backoffWhy": "Your last 3 reminders passed without a page, so we eased off.",
+ "@insight.backoffWhy": {
+  "description": "Why sheet text (new key, CR-013)"
+ },
+ "insight.writeAction": "Write now",
+ "@insight.writeAction": {
+  "description": "Insight action button that opens a new page (new key, CR-013)"
+ },
+ "stats.insightsTitle": "Patterns",
+ "@stats.insightsTitle": {
+  "description": "SCR-12 insights section title (ITEM-SCR12-07) (new key, CR-013)"
+ },
+ "stats.insightsEmpty": "Write a few more pages to see patterns.",
+ "@stats.insightsEmpty": {
+  "description": "SCR-12 insights empty state (new key, CR-013)"
+ },
+ "settings.insights": "Personal insights",
+ "@settings.insights": {
+  "description": "SCR-13 switch (ITEM-SCR13-13) (new key, CR-013)"
+ },
+ "settings.insightsSub": "Patterns from dates and moods, on this phone only.",
+ "@settings.insightsSub": {
+  "description": "SCR-13 switch subtitle (new key, CR-013)"
+ },
+ "shortcut.write": "Write today",
+ "@shortcut.write": {
+  "description": "Launcher shortcut label (FN-24); also in android strings.xml (new key, CR-013)"
+ },
+ "shortcut.voice": "Voice note",
+ "@shortcut.voice": {
+  "description": "Launcher shortcut label (FN-24); also in android strings.xml (new key, CR-013)"
+ },
+ "block.add": "Add block",
+ "@block.add": {
+  "description": "Editor toolbar tool that opens the block list (ITEM-SCR06-13, CR-016) (new key)"
+ },
+ "block.text": "Text",
+ "@block.text": {
+  "description": "Block kind name (CR-016) (new key)"
+ },
+ "block.quote": "Quote",
+ "@block.quote": {
+  "description": "Block kind name (CR-016) (new key)"
+ },
+ "block.checklist": "Checklist",
+ "@block.checklist": {
+  "description": "Block kind name (CR-016) (new key)"
+ },
+ "block.divider": "Divider",
+ "@block.divider": {
+  "description": "Block kind name; also the screen reader label of a divider (CR-016) (new key)"
+ },
+ "block.photo": "Photo",
+ "@block.photo": {
+  "description": "Block kind name (CR-016) (new key)"
+ },
+ "block.voice": "Voice note",
+ "@block.voice": {
+  "description": "Block kind name (CR-016) (new key)"
+ },
+ "block.mood": "Mood",
+ "@block.mood": {
+  "description": "Block kind name (CR-016) (new key)"
+ },
+ "block.options": "Block options",
+ "@block.options": {
+  "description": "Tooltip of the per-block menu button (ITEM-SCR06-14, CR-016) (new key)"
+ },
+ "block.moveUp": "Move up",
+ "@block.moveUp": {
+  "description": "Block menu action (ITEM-SCR06-14, CR-016) (new key)"
+ },
+ "block.moveDown": "Move down",
+ "@block.moveDown": {
+  "description": "Block menu action (ITEM-SCR06-14, CR-016) (new key)"
+ },
+ "block.remove": "Remove block",
+ "@block.remove": {
+  "description": "Block menu action (ITEM-SCR06-14, CR-016) (new key)"
+ },
+ "block.textHint": "Keep writing…",
+ "@block.textHint": {
+  "description": "Hint in an extra text block (CR-016) (new key)"
+ },
+ "block.quoteHint": "A line worth keeping",
+ "@block.quoteHint": {
+  "description": "Hint in a quote block (CR-016) (new key)"
+ },
+ "block.itemHint": "List item",
+ "@block.itemHint": {
+  "description": "Hint in a checklist row (CR-016) (new key)"
+ },
+ "sticker.tool": "Stickers",
+ "@sticker.tool": {
+  "description": "Editor toolbar tool that opens the sticker picker (ITEM-SCR06-16) (new key, CR-017/CR-018)"
+ },
+ "sticker.title": "Stickers",
+ "@sticker.title": {
+  "description": "Sticker picker sheet title (new key, CR-017/CR-018)"
+ },
+ "sticker.collected": "{count} of {total} collected",
+ "@sticker.collected": {
+  "description": "Collection progress in the picker; max 28 chars (new key, CR-017/CR-018)",
+  "placeholders": {
+   "count": {
+    "type": "int"
+   },
+   "total": {
+    "type": "int"
+   }
+  }
+ },
+ "sticker.pack.goofyBuds": "Goofy Buds",
+ "@sticker.pack.goofyBuds": {
+  "description": "Pack name: cute-silly characters (new key, CR-017/CR-018)"
+ },
+ "sticker.pack.grumplings": "Grumplings",
+ "@sticker.pack.grumplings": {
+  "description": "Pack name: creepy-cute characters (new key, CR-017/CR-018)"
+ },
+ "sticker.item": "Sticker",
+ "@sticker.item": {
+  "description": "Screen reader label for an unlocked sticker tile (new key, CR-017/CR-018)"
+ },
+ "sticker.locked": "Locked sticker",
+ "@sticker.locked": {
+  "description": "Screen reader label for a locked sticker tile (new key, CR-017/CR-018)"
+ },
+ "sticker.removeHint": "Remove sticker",
+ "@sticker.removeHint": {
+  "description": "Screen reader hint for long-press on a placed sticker (new key, CR-017/CR-018)"
+ },
+ "sticker.unlock.title": "Unlock this sticker",
+ "@sticker.unlock.title": {
+  "description": "Unlock sheet title (new key, CR-017/CR-018)"
+ },
+ "sticker.unlock.watch": "Watch a short video to unlock",
+ "@sticker.unlock.watch": {
+  "description": "Rewarded ad option; video is optional (new key, CR-017/CR-018)"
+ },
+ "sticker.unlock.left": "{count, plural, =1{1 video unlock left today} other{{count} video unlocks left today}}",
+ "@sticker.unlock.left": {
+  "description": "Daily rewarded cap note (new key, CR-017/CR-018)",
+  "placeholders": {
+   "count": {
+    "type": "int"
+   }
+  }
+ },
+ "sticker.unlock.buy": "Get the whole pack · {price}",
+ "@sticker.unlock.buy": {
+  "description": "Buy pack option; price is the store's localised price (new key, CR-017/CR-018)",
+  "placeholders": {
+   "price": {
+    "type": "String"
+   }
+  }
+ },
+ "sticker.unlock.unavailable": "Unlocks aren't available right now. Try again later.",
+ "@sticker.unlock.unavailable": {
+  "description": "Unlock sheet when no ad is ready and the store is offline (new key, CR-017/CR-018)"
+ },
+ "sticker.unlocked": "Sticker unlocked",
+ "@sticker.unlocked": {
+  "description": "Snackbar after a rewarded unlock (new key, CR-017/CR-018)"
+ },
+ "sticker.gift.title": "Pick a free gift",
+ "@sticker.gift.title": {
+  "description": "Gift sheet title after a pack purchase (CR-018) (new key, CR-017/CR-018)"
+ },
+ "sticker.gift.body": "Thanks for your purchase. Choose one gift set to keep.",
+ "@sticker.gift.body": {
+  "description": "Gift sheet body (new key, CR-017/CR-018)"
+ },
+ "sticker.gift.count": "{count, plural, =1{1 sticker} other{{count} stickers}}",
+ "@sticker.gift.count": {
+  "description": "Gift option size (new key, CR-017/CR-018)",
+  "placeholders": {
+   "count": {
+    "type": "int"
+   }
+  }
+ },
+ "sticker.upgrade.title": "Get every pack",
+ "@sticker.upgrade.title": {
+  "description": "The single upgrade offer after a gift (CR-018) (new key, CR-017/CR-018)"
+ },
+ "sticker.upgrade.body": "All current sticker packs in one purchase.",
+ "@sticker.upgrade.body": {
+  "description": "Upgrade offer body (new key, CR-017/CR-018)"
+ },
+ "sticker.upgrade.buy": "Get all · {price}",
+ "@sticker.upgrade.buy": {
+  "description": "Upgrade offer button; store price (new key, CR-017/CR-018)",
+  "placeholders": {
+   "price": {
+    "type": "String"
+   }
+  }
+ },
+ "sticker.upgrade.notNow": "Not now",
+ "@sticker.upgrade.notNow": {
+  "description": "Dismiss the upgrade offer (new key, CR-017/CR-018)"
+ },
+ "sticker.purchase.pending": "Your purchase is pending. Stickers unlock when it completes.",
+ "@sticker.purchase.pending": {
+  "description": "Snackbar for a pending purchase (new key, CR-017/CR-018)"
+ },
+ "sticker.purchase.failed": "The purchase didn't go through. You weren't charged.",
+ "@sticker.purchase.failed": {
+  "description": "Snackbar for a failed purchase (new key, CR-017/CR-018)"
+ },
+ "frame.scrapbook": "Scrapbook",
+ "@frame.scrapbook": {
+  "description": "SCR-07 frame family name; max 14 chars (CR-008 approved, A004-DEC-19)"
+ },
+ "frame.nightJournal": "Night journal",
+ "@frame.nightJournal": {
+  "description": "SCR-07 frame family name; max 14 chars (CR-008 approved, A004-DEC-19)"
+ },
+ "frame.moodboard": "Moodboard",
+ "@frame.moodboard": {
+  "description": "SCR-07 frame family name; max 14 chars (CR-008 approved, A004-DEC-19)"
+ },
+ "frame.botanical": "Botanical",
+ "@frame.botanical": {
+  "description": "SCR-07 frame family name; max 14 chars (CR-008 approved, A004-DEC-19)"
+ },
+ "frame.polaroid": "Polaroid",
+ "@frame.polaroid": {
+  "description": "SCR-07 frame family name; max 14 chars (CR-008 approved, A004-DEC-19)"
+ },
+ "frame.washiTape": "Washi tape",
+ "@frame.washiTape": {
+  "description": "SCR-07 frame family name; max 14 chars (CR-008 approved, A004-DEC-19)"
+ },
+ "frame.notebook": "Notebook",
+ "@frame.notebook": {
+  "description": "SCR-07 frame family name; max 14 chars (CR-008 approved, A004-DEC-19)"
+ },
+ "frame.postcard": "Postcard",
+ "@frame.postcard": {
+  "description": "SCR-07 frame family name; max 14 chars (CR-008 approved, A004-DEC-19)"
+ },
+ "frame.filmStrip": "Film strip",
+ "@frame.filmStrip": {
+  "description": "SCR-07 frame family name; max 14 chars (CR-008 approved, A004-DEC-19)"
+ },
+ "frame.sunshine": "Sunshine",
+ "@frame.sunshine": {
+  "description": "SCR-07 frame family name; max 14 chars (CR-008 approved, A004-DEC-19)"
+ },
+ "frame.none": "Plain",
+ "@frame.none": {
+  "description": "SCR-07 option for no frame; max 14 chars (CR-008 approved, A004-DEC-19)"
+ },
+ "colour.paper": "Paper",
+ "@colour.paper": {
+  "description": "SCR-07 page colour name (not a mood colour); max 10 chars (CR-008 approved, A004-DEC-19)"
+ },
+ "colour.blush": "Blush",
+ "@colour.blush": {
+  "description": "SCR-07 page colour name (not a mood colour); max 10 chars (CR-008 approved, A004-DEC-19)"
+ },
+ "colour.sky": "Sky",
+ "@colour.sky": {
+  "description": "SCR-07 page colour name (not a mood colour); max 10 chars (CR-008 approved, A004-DEC-19)"
+ },
+ "colour.sage": "Sage",
+ "@colour.sage": {
+  "description": "SCR-07 page colour name (not a mood colour); max 10 chars (CR-008 approved, A004-DEC-19)"
+ },
+ "colour.sand": "Sand",
+ "@colour.sand": {
+  "description": "SCR-07 page colour name (not a mood colour); max 10 chars (CR-008 approved, A004-DEC-19)"
+ },
+ "colour.lilac": "Lilac",
+ "@colour.lilac": {
+  "description": "SCR-07 page colour name (not a mood colour); max 10 chars (CR-008 approved, A004-DEC-19)"
+ },
+ "colour.night": "Night",
+ "@colour.night": {
+  "description": "SCR-07 page colour name (not a mood colour); max 10 chars (CR-008 approved, A004-DEC-19)"
+ },
+ "picker.colours": "Page colour",
+ "@picker.colours": {
+  "description": "SCR-07 colour row title (CR-008 approved, A004-DEC-19)"
+ },
+ "layout.daily.highlights": "Highlights",
+ "@layout.daily.highlights": {
+  "description": "Daily log section heading (CR-008 approved, A004-DEC-19)"
+ },
+ "layout.daily.tasks": "Tasks",
+ "@layout.daily.tasks": {
+  "description": "Daily log section heading (CR-008 approved, A004-DEC-19)"
+ },
+ "layout.daily.endOfDay": "End of day",
+ "@layout.daily.endOfDay": {
+  "description": "Daily log section heading (CR-008 approved, A004-DEC-19)"
+ },
+ "layout.checklist.top3": "Top 3",
+ "@layout.checklist.top3": {
+  "description": "Checklist layout section (CR-008 approved, A004-DEC-19)"
+ },
+ "layout.checklist.also": "Also",
+ "@layout.checklist.also": {
+  "description": "Checklist layout section (CR-008 approved, A004-DEC-19)"
+ },
+ "layout.checklist.progress": "{done} of {total} done",
+ "@layout.checklist.progress": {
+  "description": "Checklist layout footer (CR-008 approved, A004-DEC-19)",
+  "placeholders": {
+   "done": {
+    "type": "int"
+   },
+   "total": {
+    "type": "int"
+   }
+  }
+ },
+ "layout.weekly.focus": "Focus",
+ "@layout.weekly.focus": {
+  "description": "Weekly plan first heading; weekday names come from the system (CR-008 approved, A004-DEC-19)"
+ },
+ "layout.project.status": "Status",
+ "@layout.project.status": {
+  "description": "Project log section heading (CR-008 approved, A004-DEC-19)"
+ },
+ "layout.project.done": "Done",
+ "@layout.project.done": {
+  "description": "Project log section heading (CR-008 approved, A004-DEC-19)"
+ },
+ "layout.project.next": "Next",
+ "@layout.project.next": {
+  "description": "Project log section heading (CR-008 approved, A004-DEC-19)"
+ },
+ "layout.project.blockers": "Blockers",
+ "@layout.project.blockers": {
+  "description": "Project log section heading (CR-008 approved, A004-DEC-19)"
+ },
+ "block.headingHint": "Heading",
+ "@block.headingHint": {
+  "description": "Hint in an empty section heading block (CR-008 approved, A004-DEC-19)"
+ },
+ "history.writeFirst": "Write your first page",
+ "@history.writeFirst": {
+  "description": "SCR-10 History ITEM-07 empty-state button (CR-008 item 6); max 24 chars; tone warm"
+ },
+ "editor.tagChip": "#{tag}",
+ "@editor.tagChip": {
+  "description": "SCR-06 Editor tag chip (CR-008 item 7); tone neutral",
+  "placeholders": {
+   "tag": {
+    "type": "String"
+   }
+  }
+ },
+ "page.voiceNote": "voice {duration}",
+ "@page.voiceNote": {
+  "description": "SCR-09 page render and export: stands in for a voice note, e.g. \"voice 0:32\" (AC FN07-02); max 14 chars; tone plain",
+  "placeholders": {
+   "duration": {
+    "type": "String"
+   }
+  }
+ },
+ "share.title": "Share page",
+ "@share.title": {
+  "description": "SCR-09 share preview title (CR-014); max 20 chars; tone plain"
+ },
+ "share.whole": "Whole page",
+ "@share.whole": {
+  "description": "SCR-09 share preview crop shape chip (CR-014); max 12 chars; tone plain"
+ },
+ "share.square": "Square",
+ "@share.square": {
+  "description": "SCR-09 share preview crop shape chip (CR-014); max 12 chars; tone plain"
+ },
+ "share.story": "Story",
+ "@share.story": {
+  "description": "SCR-09 share preview crop shape chip, 9:16 (CR-014); max 12 chars; tone plain"
+ },
+ "share.free": "Free",
+ "@share.free": {
+  "description": "SCR-09 share preview crop shape chip, any size (CR-014); max 12 chars; tone plain"
+ },
+ "share.hint": "Drag the frame to choose what to share.",
+ "@share.hint": {
+  "description": "SCR-09 share preview helper line (CR-014); max 48 chars; tone friendly"
+ },
+ "share.confirm": "Confirm",
+ "@share.confirm": {
+  "description": "SCR-09 share preview: builds the image and opens the share sheet (CR-014); max 12 chars; tone plain"
+ },
+ "share.resize": "Resize the frame",
+ "@share.resize": {
+  "description": "SCR-09 share preview: screen-reader label of the crop corner handle (CR-014); max 24 chars; tone plain"
+ },
+ "block.ink": "Handwriting",
+ "@block.ink": {
+  "description": "SCR-06 Add block sheet item and screen-reader name of the handwriting block; max 16 chars; tone plain (CR-019)"
+ },
+ "ink.undo": "Undo stroke",
+ "@ink.undo": {
+  "description": "SCR-06 handwriting block button tooltip; max 20 chars; tone plain (CR-019)"
+ },
+ "ink.clear": "Clear drawing",
+ "@ink.clear": {
+  "description": "SCR-06 handwriting block button tooltip and confirm action; max 20 chars; tone plain (CR-019)"
+ },
+ "ink.clearConfirm": "Clear this drawing? You can't undo this.",
+ "@ink.clearConfirm": {
+  "description": "SCR-06 handwriting block confirm dialog; max 48 chars; tone plain (CR-019)"
+ },
+ "ink.pen.ink": "Ink",
+ "@ink.pen.ink": {
+  "description": "SCR-06 handwriting pen colour name (page ink colour); max 10 chars (CR-019)"
+ },
+ "ink.pen.violet": "Violet",
+ "@ink.pen.violet": {
+  "description": "SCR-06 handwriting pen colour name; max 10 chars (CR-019)"
+ },
+ "ink.pen.blue": "Blue",
+ "@ink.pen.blue": {
+  "description": "SCR-06 handwriting pen colour name; max 10 chars (CR-019)"
+ },
+ "ink.pen.pink": "Pink",
+ "@ink.pen.pink": {
+  "description": "SCR-06 handwriting pen colour name; max 10 chars (CR-019)"
+ },
+ "ink.thin": "Thin pen",
+ "@ink.thin": {
+  "description": "SCR-06 handwriting pen width name; max 12 chars (CR-019)"
+ },
+ "ink.medium": "Medium pen",
+ "@ink.medium": {
+  "description": "SCR-06 handwriting pen width name; max 12 chars (CR-019)"
+ },
+ "ink.thick": "Thick pen",
+ "@ink.thick": {
+  "description": "SCR-06 handwriting pen width name; max 12 chars (CR-019)"
+ },
+ "history.tree": "Tree",
+ "@history.tree": {
+  "description": "SCR-10 History view switch; max 10 chars; tone plain (CR-020)"
+ },
+ "tree.newBranch": "New branch",
+ "@tree.newBranch": {
+  "description": "SCR-10 Tree button and dialog title; max 18 chars; tone plain (CR-020)"
+ },
+ "tree.editBranch": "Edit branch",
+ "@tree.editBranch": {
+  "description": "SCR-10 Tree branch menu item and dialog title; max 18 chars; tone plain (CR-020)"
+ },
+ "tree.noBranch": "No branch",
+ "@tree.noBranch": {
+  "description": "SCR-10 Tree node for pages outside any branch; max 16 chars; tone plain (CR-020)"
+ },
+ "tree.branchName": "Branch name",
+ "@tree.branchName": {
+  "description": "SCR-10 Tree dialog field label; max 20 chars; tone plain (CR-020)"
+ },
+ "tree.nameEmpty": "Give the branch a name",
+ "@tree.nameEmpty": {
+  "description": "SCR-10 Tree dialog field error; max 32 chars; tone friendly (CR-020)"
+ },
+ "tree.colour": "Colour",
+ "@tree.colour": {
+  "description": "SCR-10 Tree dialog colour group label; max 12 chars; tone plain (CR-020)"
+ },
+ "tree.inside": "Inside",
+ "@tree.inside": {
+  "description": "SCR-10 Tree dialog parent picker label; max 12 chars; tone plain (CR-020)"
+ },
+ "tree.topLevel": "Top level",
+ "@tree.topLevel": {
+  "description": "SCR-10 Tree dialog parent option for no parent; max 16 chars; tone plain (CR-020)"
+ },
+ "tree.save": "Save",
+ "@tree.save": {
+  "description": "SCR-10 Tree dialog confirm; max 10 chars; tone plain (CR-020)"
+ },
+ "tree.branchOptions": "Branch options",
+ "@tree.branchOptions": {
+  "description": "SCR-10 Tree branch menu tooltip; max 20 chars; tone plain (CR-020)"
+ },
+ "tree.pageOptions": "Page options",
+ "@tree.pageOptions": {
+  "description": "SCR-10 Tree page menu tooltip; max 20 chars; tone plain (CR-020)"
+ },
+ "tree.moveUp": "Move up",
+ "@tree.moveUp": {
+  "description": "SCR-10 Tree branch menu item; max 14 chars; tone plain (CR-020)"
+ },
+ "tree.moveDown": "Move down",
+ "@tree.moveDown": {
+  "description": "SCR-10 Tree branch menu item; max 14 chars; tone plain (CR-020)"
+ },
+ "tree.delete": "Delete branch",
+ "@tree.delete": {
+  "description": "SCR-10 Tree branch menu item; max 18 chars; tone plain (CR-020)"
+ },
+ "tree.deleteTitle": "Delete {name}?",
+ "@tree.deleteTitle": {
+  "description": "SCR-10 Tree delete confirm title; name is the user branch name; max 40 chars; tone plain (CR-020)",
+  "placeholders": {
+   "name": {
+    "type": "String"
+   }
+  }
+ },
+ "tree.deleteBody": "Its pages stay. They move to No branch.",
+ "@tree.deleteBody": {
+  "description": "SCR-10 Tree delete confirm body (AC FN27-03); max 60 chars; tone reassuring (CR-020)"
+ },
+ "tree.deleteAction": "Delete",
+ "@tree.deleteAction": {
+  "description": "SCR-10 Tree delete confirm button; max 10 chars; tone plain (CR-020)"
+ },
+ "tree.moveTo": "Move to branch",
+ "@tree.moveTo": {
+  "description": "SCR-09 Page view button and SCR-10 page menu; sheet title; max 18 chars; tone plain (CR-020)"
+ },
+ "tree.pages": "{count, plural, =1{1 page} other{{count} pages}}",
+ "@tree.pages": {
+  "description": "SCR-10 Tree node page count; max 12 chars; tone plain (CR-020)",
+  "placeholders": {
+   "count": {
+    "type": "int"
+   }
+  }
+ },
+ "tree.dragHint": "Hold a page and drag it onto a branch",
+ "@tree.dragHint": {
+  "description": "SCR-10 Tree hint under the branch bar; max 48 chars; tone friendly (CR-020)"
+ },
+ "tree.expand": "Expand",
+ "@tree.expand": {
+  "description": "SCR-10 Tree node semantics hint; max 12 chars; tone plain (CR-020)"
+ },
+ "tree.collapse": "Collapse",
+ "@tree.collapse": {
+  "description": "SCR-10 Tree node semantics hint; max 12 chars; tone plain (CR-020)"
+ },
+ "tree.untitled": "Untitled page",
+ "@tree.untitled": {
+  "description": "SCR-10 Tree page row when the page has no text; max 20 chars; tone plain (CR-020)"
+ },
+ "picker.done": "Done",
+ "@picker.done": {
+  "description": "SCR-07 picker button that closes the sheet; max 10 chars; tone plain (CR-021)"
+ },
+ "picker.hint": "Kept when you save the page",
+ "@picker.hint": {
+  "description": "SCR-07 picker note next to Done; max 32 chars; tone plain (CR-021)"
+ },
+ "editor.unsaved": "Unsaved changes",
+ "@editor.unsaved": {
+  "description": "SCR-06 Save button state read by TalkBack; max 20 chars; tone plain (CR-021)"
+ },
+ "tree.movedTo": "Moved to {name}",
+ "@tree.movedTo": {
+  "description": "SCR-09/10 snackbar after moving a page; name is the user branch name; max 40 chars; tone plain (CR-021)",
+  "placeholders": {
+   "name": {
+    "type": "String"
+   }
+  }
+ },
+ "tree.movedOut": "Moved to No branch",
+ "@tree.movedOut": {
+  "description": "SCR-09/10 snackbar after moving a page out of branches; max 24 chars; tone plain (CR-021)"
+ },
+ "tree.deleted": "Branch deleted. Pages kept.",
+ "@tree.deleted": {
+  "description": "SCR-10 snackbar after deleting a branch; max 32 chars; tone plain (CR-021)"
+ },
+ "tree.reordered": "Order changed",
+ "@tree.reordered": {
+  "description": "SCR-10 snackbar after Move up / Move down; max 20 chars; tone plain (CR-021)"
+ },
+ "tree.undo": "Undo",
+ "@tree.undo": {
+  "description": "SCR-09/10 snackbar action; max 8 chars; tone plain (CR-021)"
+ },
+ "sticker.char.goofyToast": "Toast",
+ "@sticker.char.goofyToast": {
+  "description": "Screen reader name of character sticker goofy.toast; max 16 chars (Android check 13/12)"
+ },
+ "sticker.char.goofyMochi": "Mochi",
+ "@sticker.char.goofyMochi": {
+  "description": "Screen reader name of character sticker goofy.mochi; max 16 chars (Android check 13/12)"
+ },
+ "sticker.char.goofyBean": "Bean",
+ "@sticker.char.goofyBean": {
+  "description": "Screen reader name of character sticker goofy.bean; max 16 chars (Android check 13/12)"
+ },
+ "sticker.char.goofyCloud": "Cloud",
+ "@sticker.char.goofyCloud": {
+  "description": "Screen reader name of character sticker goofy.cloud; max 16 chars (Android check 13/12)"
+ },
+ "sticker.char.goofyEgg": "Egg",
+ "@sticker.char.goofyEgg": {
+  "description": "Screen reader name of character sticker goofy.egg; max 16 chars (Android check 13/12)"
+ },
+ "sticker.char.goofyPotato": "Potato",
+ "@sticker.char.goofyPotato": {
+  "description": "Screen reader name of character sticker goofy.potato; max 16 chars (Android check 13/12)"
+ },
+ "sticker.char.goofyDumpling": "Dumpling",
+ "@sticker.char.goofyDumpling": {
+  "description": "Screen reader name of character sticker goofy.dumpling; max 16 chars (Android check 13/12)"
+ },
+ "sticker.char.goofyFrog": "Frog",
+ "@sticker.char.goofyFrog": {
+  "description": "Screen reader name of character sticker goofy.frog; max 16 chars (Android check 13/12)"
+ },
+ "sticker.char.goofyMilk": "Milk carton",
+ "@sticker.char.goofyMilk": {
+  "description": "Screen reader name of character sticker goofy.milk; max 16 chars (Android check 13/12)"
+ },
+ "sticker.char.goofyDrop": "Water drop",
+ "@sticker.char.goofyDrop": {
+  "description": "Screen reader name of character sticker goofy.drop; max 16 chars (Android check 13/12)"
+ },
+ "sticker.char.goofySock": "Sock",
+ "@sticker.char.goofySock": {
+  "description": "Screen reader name of character sticker goofy.sock; max 16 chars (Android check 13/12)"
+ },
+ "sticker.char.goofySprout": "Sprout",
+ "@sticker.char.goofySprout": {
+  "description": "Screen reader name of character sticker goofy.sprout; max 16 chars (Android check 13/12)"
+ },
+ "sticker.char.grumpSheet": "Sheet ghost",
+ "@sticker.char.grumpSheet": {
+  "description": "Screen reader name of character sticker grump.sheet; max 16 chars (Android check 13/12)"
+ },
+ "sticker.char.grumpCyclops": "Cyclops",
+ "@sticker.char.grumpCyclops": {
+  "description": "Screen reader name of character sticker grump.cyclops; max 16 chars (Android check 13/12)"
+ },
+ "sticker.char.grumpBat": "Bat",
+ "@sticker.char.grumpBat": {
+  "description": "Screen reader name of character sticker grump.bat; max 16 chars (Android check 13/12)"
+ },
+ "sticker.char.grumpShroom": "Mushroom",
+ "@sticker.char.grumpShroom": {
+  "description": "Screen reader name of character sticker grump.shroom; max 16 chars (Android check 13/12)"
+ },
+ "sticker.char.grumpZombiecat": "Zombie cat",
+ "@sticker.char.grumpZombiecat": {
+  "description": "Screen reader name of character sticker grump.zombiecat; max 16 chars (Android check 13/12)"
+ },
+ "sticker.char.grumpPumpkin": "Pumpkin",
+ "@sticker.char.grumpPumpkin": {
+  "description": "Screen reader name of character sticker grump.pumpkin; max 16 chars (Android check 13/12)"
+ },
+ "sticker.char.grumpEyeball": "Eyeball",
+ "@sticker.char.grumpEyeball": {
+  "description": "Screen reader name of character sticker grump.eyeball; max 16 chars (Android check 13/12)"
+ },
+ "sticker.char.grumpTooth": "Tooth",
+ "@sticker.char.grumpTooth": {
+  "description": "Screen reader name of character sticker grump.tooth; max 16 chars (Android check 13/12)"
+ },
+ "sticker.char.grumpDevil": "Little devil",
+ "@sticker.char.grumpDevil": {
+  "description": "Screen reader name of character sticker grump.devil; max 16 chars (Android check 13/12)"
+ },
+ "sticker.char.grumpBunny": "Grumpy bunny",
+ "@sticker.char.grumpBunny": {
+  "description": "Screen reader name of character sticker grump.bunny; max 16 chars (Android check 13/12)"
+ },
+ "sticker.char.grumpSlime": "Slime",
+ "@sticker.char.grumpSlime": {
+  "description": "Screen reader name of character sticker grump.slime; max 16 chars (Android check 13/12)"
+ },
+ "sticker.char.grumpMummy": "Mummy",
+ "@sticker.char.grumpMummy": {
+  "description": "Screen reader name of character sticker grump.mummy; max 16 chars (Android check 13/12)"
+ },
+ "sticker.lockedName": "{name}, locked",
+ "@sticker.lockedName": {
+  "description": "Screen reader label for a locked sticker tile: name, then locked (Android check 13/12)",
+  "placeholders": {
+   "name": {
+    "type": "String",
+    "example": "Toast"
+   }
+  }
+ },
+ "editor.focusOn": "Focus mode",
+ "@editor.focusOn": {
+  "description": "SCR-06 top bar button that hides the tools so the page fills the screen; max 20 chars; tone plain (CR-023)"
+ },
+ "editor.focusOff": "Show tools",
+ "@editor.focusOff": {
+  "description": "SCR-06 top bar button that leaves focus mode; max 20 chars; tone plain (CR-023)"
+ },
+ "editor.moodChange": "Change mood",
+ "@editor.moodChange": {
+  "description": "SCR-06 hint on the small mood chip after a mood is picked; tap opens the five moods again; max 20 chars; tone plain (CR-023)"
+ },
+ "pen.tool": "Pen",
+ "@pen.tool": {
+  "description": "SCR-06 toolbar button and pen bar tool: draw anywhere on the page; max 12 chars; tone plain (CR-023)"
+ },
+ "pen.highlighter": "Highlighter",
+ "@pen.highlighter": {
+  "description": "SCR-06 pen bar tool: see-through wide line; max 12 chars (CR-023)"
+ },
+ "pen.eraser": "Eraser",
+ "@pen.eraser": {
+  "description": "SCR-06 pen bar tool; tap again to switch between whole lines and part of a line; max 12 chars (CR-023)"
+ },
+ "pen.eraserStrokes": "Whole lines",
+ "@pen.eraserStrokes": {
+  "description": "SCR-06 eraser mode read out and shown under the tool; max 14 chars (CR-023)"
+ },
+ "pen.eraserArea": "Part of line",
+ "@pen.eraserArea": {
+  "description": "SCR-06 eraser mode read out and shown under the tool; max 14 chars (CR-023)"
+ },
+ "pen.select": "Select",
+ "@pen.select": {
+  "description": "SCR-06 pen bar lasso tool: circle lines to move or resize them; max 12 chars (CR-023)"
+ },
+ "pen.redo": "Redo",
+ "@pen.redo": {
+  "description": "SCR-06 pen bar: bring back the last undone change; max 12 chars (CR-023)"
+ },
+ "pen.done": "Done",
+ "@pen.done": {
+  "description": "SCR-06 pen bar: leave pen mode, the page keeps the drawing until Save; max 12 chars (CR-023)"
+ },
+ "pen.delete": "Delete",
+ "@pen.delete": {
+  "description": "SCR-06 pen bar: remove the selected lines (Undo brings them back); max 12 chars (CR-023)"
+ },
+ "pen.zoom": "{percent}% · Reset",
+ "@pen.zoom": {
+  "description": "SCR-06 pen bar chip while zoomed; tap goes back to 100%; max 16 chars (CR-023)",
+  "placeholders": {
+   "percent": {
+    "type": "int"
+   }
+  }
+ },
+ "pen.layer": "Drawing on the page, {count} lines",
+ "@pen.layer": {
+  "description": "SCR-06 and SCR-09 screen reader label of the page drawing; max 40 chars (CR-023)",
+  "placeholders": {
+   "count": {
+    "type": "int"
+   }
+  }
+ },
+ "photo.label": "Photo {index} of {count}",
+ "@photo.label": {
+  "description": "SCR-06/SCR-09 screen reader label of a photo slot; max 24 chars (T-011)",
+  "placeholders": {
+   "index": {
+    "type": "int"
+   },
+   "count": {
+    "type": "int"
+   }
+  }
+ },
+ "photo.editHint": "Replace or remove",
+ "@photo.editHint": {
+  "description": "SCR-06 screen reader hint on a photo slot; max 24 chars (T-011)"
+ },
+ "photo.replace": "Replace photo",
+ "@photo.replace": {
+  "description": "SCR-06 photo sheet action; max 20 chars (T-011)"
+ },
+ "photo.remove": "Remove photo",
+ "@photo.remove": {
+  "description": "SCR-06 photo sheet action; the photo leaves the page when saved; max 20 chars (T-011)"
+ },
+ "photo.room": "{count, plural, =0{Page is full} =1{1 more photo fits} other{{count} more photos fit}}",
+ "@photo.room": {
+  "description": "SCR-06 line under the photos that says how many more fit (max 6); max 28 chars (T-011)",
+  "placeholders": {
+   "count": {
+    "type": "int"
+   }
+  }
+ },
+ "editor.more": "More",
+ "@editor.more": {
+  "description": "SCR-06 toolbar slot that opens the rest of the tools when more than five fit; max 10 chars (T-011)"
+ },
+ "scan.tag": "Scan · {date}",
+ "@scan.tag": {
+  "description": "SCR-06/SCR-09 small label on a scanned paper page with the page date (FN-03); max 18 chars (T-013)",
+  "placeholders": {
+   "date": {
+    "type": "String"
+   }
+  }
+ },
+ "sticker.word.oneul": "Today, in Korean",
+ "@sticker.word.oneul": {
+  "description": "SCR-07 screen reader name of the Korean word sticker (CR-010); max 28 chars"
+ },
+ "sticker.word.saranghae": "Love you, in Korean",
+ "@sticker.word.saranghae": {
+  "description": "SCR-07 screen reader name of the Korean word sticker (CR-010); max 28 chars"
+ },
+ "sticker.word.hwaiting": "You got this, in Korean",
+ "@sticker.word.hwaiting": {
+  "description": "SCR-07 screen reader name of the Korean word sticker (CR-010); max 28 chars"
+ },
+ "sticker.word.daebak": "Awesome, in Korean",
+ "@sticker.word.daebak": {
+  "description": "SCR-07 screen reader name of the Korean word sticker (CR-010); max 28 chars"
+ },
+ "sticker.word.haengbok": "Happy, in Korean",
+ "@sticker.word.haengbok": {
+  "description": "SCR-07 screen reader name of the Korean word sticker (CR-010); max 28 chars"
+ },
+ "sticker.word.choego": "The best, in Korean",
+ "@sticker.word.choego": {
+  "description": "SCR-07 screen reader name of the Korean word sticker (CR-010); max 28 chars"
+ },
+ "sticker.word.kawaii": "Cute, in Japanese",
+ "@sticker.word.kawaii": {
+  "description": "SCR-07 screen reader name of the Japanese word sticker (CR-010); max 28 chars"
+ },
+ "sticker.word.saikou": "The best, in Japanese",
+ "@sticker.word.saikou": {
+  "description": "SCR-07 screen reader name of the Japanese word sticker (CR-010); max 28 chars"
+ },
+ "sticker.word.arigatou": "Thank you, in Japanese",
+ "@sticker.word.arigatou": {
+  "description": "SCR-07 screen reader name of the Japanese word sticker (CR-010); max 28 chars"
+ },
+ "sticker.word.yume": "Dream, in Japanese",
+ "@sticker.word.yume": {
+  "description": "SCR-07 screen reader name of the Japanese word sticker (CR-010); max 28 chars"
+ },
+ "sticker.word.ganbatte": "Do your best, in Japanese",
+ "@sticker.word.ganbatte": {
+  "description": "SCR-07 screen reader name of the Japanese word sticker (CR-010); max 28 chars"
+ },
+ "sticker.word.sugoi": "Amazing, in Japanese",
+ "@sticker.word.sugoi": {
+  "description": "SCR-07 screen reader name of the Japanese word sticker (CR-010); max 28 chars"
+ },
+ "sticker.words": "Words",
+ "@sticker.words": {
+  "description": "SCR-07 sticker sheet section of free Korean and Japanese word stickers (CR-010); max 16 chars"
+ },
+ "settings.groupAppearance": "Appearance",
+ "@settings.groupAppearance": {
+  "description": "SCR-13 group title (CR-010); max 24 chars"
+ },
+ "settings.theme": "Theme",
+ "@settings.theme": {
+  "description": "SCR-13 row that opens the theme picker (CR-010); max 20 chars"
+ },
+ "theme.classic": "Classic",
+ "@theme.classic": {
+  "description": "SCR-13 theme name (CR-010); max 16 chars"
+ },
+ "theme.futuristic": "Futuristic",
+ "@theme.futuristic": {
+  "description": "SCR-13 theme name (CR-010); max 16 chars"
+ },
+ "theme.fairyland": "Fairyland",
+ "@theme.fairyland": {
+  "description": "SCR-13 theme name (CR-010); max 16 chars"
+ },
+ "theme.kpop": "Pink stage",
+ "@theme.kpop": {
+  "description": "SCR-13 theme name (CR-010); max 16 chars"
+ },
+ "theme.pickerTitle": "Choose a theme",
+ "@theme.pickerTitle": {
+  "description": "SCR-13 theme sheet title (CR-010); max 28 chars"
+ },
+ "msg.i04": "No ad available right now. Try again later.",
+ "@msg.i04": {
+  "description": "MSG-I-04 (T-024)"
+ },
+ "frame.neonGrid": "Neon grid",
+ "@frame.neonGrid": {
+  "description": "SCR-07 frame family name in the Dreamy pack; max 14 chars (T-024)"
+ },
+ "frame.fairyGarden": "Fairy garden",
+ "@frame.fairyGarden": {
+  "description": "SCR-07 frame family name in the Dreamy pack; max 14 chars (T-024)"
+ },
+ "frame.pinkStage": "Pink stage",
+ "@frame.pinkStage": {
+  "description": "SCR-07 frame family name in the Dreamy pack; max 14 chars (T-024)"
+ },
+ "pack.dreamy": "Dreamy frames",
+ "@pack.dreamy": {
+  "description": "SCR-07/SCR-16 name of the extra frame pack; max 20 chars (T-024)"
+ },
+ "unlock.forFree": "Watch one short ad and keep these frames for good.",
+ "@unlock.forFree": {
+  "description": "SCR-16 line under the pack preview; max 60 chars (T-024)"
+ },
+ "frame.locked": "{name}, locked",
+ "@frame.locked": {
+  "description": "SCR-07 screen reader label of a locked frame tile; max 30 chars (T-024)",
+  "placeholders": {
+   "name": {
+    "type": "String"
+   }
+  }
+ },
+ "msg.e06": "Purchase didn't go through. You weren't charged.",
+ "@msg.e06": {
+  "description": "MSG-E-06 SCR-15 purchase failed or cancelled; max 60 chars (T-025)"
+ },
+ "msg.i09": "Your purchase is pending. It will unlock when payment completes.",
+ "@msg.i09": {
+  "description": "MSG-I-09 SCR-15 pending payment; max 70 chars (T-025)"
+ },
+ "restore.done": "Purchases restored.",
+ "@restore.done": {
+  "description": "SCR-13 snackbar after Restore purchases found the purchase; max 30 chars (T-025, CR-026)"
+ },
+ "restore.none": "No purchases found for this account.",
+ "@restore.none": {
+  "description": "SCR-13 snackbar when Restore purchases found nothing; max 40 chars (T-025, CR-026)"
+ },
+ "editor.prompt.morning1": "What are you looking forward to today?",
+ "@editor.prompt.morning1": {
+  "description": "SCR-06 writing prompt (CR-028); max 48 chars; one gentle question; morning"
+ },
+ "editor.prompt.morning2": "How did you sleep, and how do you feel?",
+ "@editor.prompt.morning2": {
+  "description": "SCR-06 writing prompt (CR-028); max 48 chars; one gentle question; morning"
+ },
+ "editor.prompt.morning3": "What is one thing you want to get done?",
+ "@editor.prompt.morning3": {
+  "description": "SCR-06 writing prompt (CR-028); max 48 chars; one gentle question; morning"
+ },
+ "editor.prompt.morning4": "Who would you like to see today?",
+ "@editor.prompt.morning4": {
+  "description": "SCR-06 writing prompt (CR-028); max 48 chars; one gentle question; morning"
+ },
+ "editor.prompt.day1": "What has happened so far today?",
+ "@editor.prompt.day1": {
+  "description": "SCR-06 writing prompt (CR-028); max 48 chars; one gentle question; daytime"
+ },
+ "editor.prompt.day2": "What is on your mind right now?",
+ "@editor.prompt.day2": {
+  "description": "SCR-06 writing prompt (CR-028); max 48 chars; one gentle question; daytime"
+ },
+ "editor.prompt.day3": "What surprised you today?",
+ "@editor.prompt.day3": {
+  "description": "SCR-06 writing prompt (CR-028); max 48 chars; one gentle question; daytime"
+ },
+ "editor.prompt.day4": "What do you need a break from?",
+ "@editor.prompt.day4": {
+  "description": "SCR-06 writing prompt (CR-028); max 48 chars; one gentle question; daytime"
+ },
+ "editor.prompt.evening1": "What made you smile today?",
+ "@editor.prompt.evening1": {
+  "description": "SCR-06 writing prompt (CR-028); max 48 chars; one gentle question; evening"
+ },
+ "editor.prompt.evening2": "What was hard today, and how did you get through?",
+ "@editor.prompt.evening2": {
+  "description": "SCR-06 writing prompt (CR-028); max 48 chars; one gentle question; evening"
+ },
+ "editor.prompt.evening3": "What are you grateful for tonight?",
+ "@editor.prompt.evening3": {
+  "description": "SCR-06 writing prompt (CR-028); max 48 chars; one gentle question; evening"
+ },
+ "editor.prompt.evening4": "What would you tell yourself this morning?",
+ "@editor.prompt.evening4": {
+  "description": "SCR-06 writing prompt (CR-028); max 48 chars; one gentle question; evening"
+ },
+ "editor.anotherPrompt": "Another prompt",
+ "@editor.anotherPrompt": {
+  "description": "SCR-06 ITEM-SCR06-22 text button; max 18 chars"
+ },
+ "editor.reasons": "What shaped it?",
+ "@editor.reasons": {
+  "description": "SCR-06 ITEM-SCR06-23 row label; max 24 chars"
+ },
+ "reason.work": "Work",
+ "@reason.work": {
+  "description": "SCR-06 mood reason chip, also written as #tag; one word, no spaces; max 10 chars"
+ },
+ "reason.study": "Study",
+ "@reason.study": {
+  "description": "SCR-06 mood reason chip, also written as #tag; one word, no spaces; max 10 chars"
+ },
+ "reason.family": "Family",
+ "@reason.family": {
+  "description": "SCR-06 mood reason chip, also written as #tag; one word, no spaces; max 10 chars"
+ },
+ "reason.friends": "Friends",
+ "@reason.friends": {
+  "description": "SCR-06 mood reason chip, also written as #tag; one word, no spaces; max 10 chars"
+ },
+ "reason.health": "Health",
+ "@reason.health": {
+  "description": "SCR-06 mood reason chip, also written as #tag; one word, no spaces; max 10 chars"
+ },
+ "reason.sleep": "Sleep",
+ "@reason.sleep": {
+  "description": "SCR-06 mood reason chip, also written as #tag; one word, no spaces; max 10 chars"
+ },
+ "reason.weather": "Weather",
+ "@reason.weather": {
+  "description": "SCR-06 mood reason chip, also written as #tag; one word, no spaces; max 10 chars"
+ },
+ "tip.pen": "Draw anywhere. Two fingers move and zoom the page.",
+ "@tip.pen": {
+  "description": "SCR-06 first-use tip snackbar (CR-028); max 70 chars"
+ },
+ "tip.photos": "Add up to 6 photos. Tap one to remove it.",
+ "@tip.photos": {
+  "description": "SCR-06 first-use tip snackbar (CR-028); max 70 chars"
+ },
+ "tip.scan": "Scan a paper page; it stays only on this phone.",
+ "@tip.scan": {
+  "description": "SCR-06 first-use tip snackbar (CR-028); max 70 chars"
+ },
+ "tip.voice": "Tap to record, tap again to stop. It stays on this phone.",
+ "@tip.voice": {
+  "description": "SCR-06 first-use tip snackbar (CR-028); max 70 chars"
+ },
+ "tip.frames": "Pick a frame to change the whole page look.",
+ "@tip.frames": {
+  "description": "SCR-06 first-use tip snackbar (CR-028); max 70 chars"
+ },
+ "tip.stickers": "Drag a sticker to move it. Pinch to resize.",
+ "@tip.stickers": {
+  "description": "SCR-06 first-use tip snackbar (CR-028); max 70 chars"
+ },
+ "tip.focus": "Focus hides everything but your words. Tap again to exit.",
+ "@tip.focus": {
+  "description": "SCR-06 first-use tip snackbar (CR-028); max 70 chars"
+ },
+ "notif.prompt2": "A minute for your page?",
+ "@notif.prompt2": {
+  "description": "Daily reminder notification text (CR-028); max 40 chars; never shows diary content (RULE-07)"
+ },
+ "notif.prompt3": "How was today? Jot one line.",
+ "@notif.prompt3": {
+  "description": "Daily reminder notification text (CR-028); max 40 chars; never shows diary content (RULE-07)"
+ },
+ "notif.prompt4": "Your page is waiting for you.",
+ "@notif.prompt4": {
+  "description": "Daily reminder notification text (CR-028); max 40 chars; never shows diary content (RULE-07)"
+ },
+ "notif.prompt5": "One small note before bed?",
+ "@notif.prompt5": {
+  "description": "Daily reminder notification text (CR-028); max 40 chars; never shows diary content (RULE-07)"
+ },
+ "stats.insightsMore": "Show {count} more",
+ "@stats.insightsMore": {
+  "description": "SCR-12 insights Show more button (CR-028); max 20 chars",
+  "placeholders": {
+   "count": {
+    "type": "int"
+   }
+  }
+ },
+ "editor.titleHint": "Untitled page",
+ "@editor.titleHint": {
+  "description": "SCR-06 ITEM-SCR06-25 title hint (CR-029); max 24 chars"
+ },
+ "editor.titleLabel": "Page title",
+ "@editor.titleLabel": {
+  "description": "SCR-06 ITEM-SCR06-25 screen reader label; max 24 chars"
+ },
+ "editor.stamp": "Use this exact time",
+ "@editor.stamp": {
+  "description": "SCR-06 ITEM-SCR06-26 tick box label for screen readers (CR-029); max 30 chars"
+ },
+ "editor.showTools": "Show tools",
+ "@editor.showTools": {
+  "description": "SCR-06 ITEM-SCR06-27 faded top button tooltip (CR-029); max 20 chars"
+ },
+ "editor.showToolbar": "Show toolbar",
+ "@editor.showToolbar": {
+  "description": "SCR-06 ITEM-SCR06-28 faded bottom button tooltip (CR-029); max 20 chars"
  }
 }

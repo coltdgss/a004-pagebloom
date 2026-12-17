@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 /// GIC event catalogue (events.yaml, master in coltdgss/gss-core): names and parameter types.
 /// test/app/gss_events_catalogue_test.dart keeps this in step with events.yaml.
 /// Types: 'str' (a short code, never user text), 'int', 'bool'.
@@ -20,4 +21,14 @@ const Map<String, Map<String, String>> gssEventCatalogue = {
   'gss_core_action': {'action': 'str'},
   'gss_feature_use': {'fn_id': 'str'},
   'gss_paywall_view': {'placement': 'str'},
+};
+
+/// GIC user properties (events.yaml user_properties). Values are short codes.
+const Set<String> gssUserProperties = {
+  'gss_app_code',
+  'gss_archetype',
+  'gss_age_band',
+  'gss_consent_state',
+  'gss_channel',
+  'gss_ad_cohort', // holdout | ads (FN-21; in GIC since gss-core e82efb0)
 };

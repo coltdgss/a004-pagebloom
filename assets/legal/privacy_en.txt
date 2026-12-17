@@ -1,0 +1,60 @@
+Pagebloom Privacy Policy
+
+Last updated: 13 December 2026
+
+Pagebloom is a diary app made by G-SS CO.,LTD (GLOBAL SOLUTION SERVICE COMPANY LIMITED), 18th floor, CEO Tower, Lot HH2-1 Me Tri Ha, Pham Hung, Nam Tu Liem, Hanoi, Vietnam ("we", "us"). This policy explains what happens to information when you use Pagebloom.
+
+1. The short version
+- Your diary stays on your phone. We have no server for diary pages, and we cannot read them.
+- Pagebloom has no account and no sign-in.
+- The app shows ads to users aged 13 and over. Ads and analytics use small technical data, never your diary.
+- Users under 13 see no ads, and no analytics are sent for them.
+
+2. What stays only on your phone
+Your pages, moods, tags, photos, voice notes, handwriting, stickers, profile name and picture, PIN, reminders and settings are stored only on your phone, in an encrypted database. They are not sent to us or to anyone else. If you remove the app or use "Delete all data", they are gone. Android system backup is turned off for this data.
+
+You decide when something leaves your phone: when you share a page as an image, export a backup file or export your text, the file goes only to the place you choose in the share sheet.
+
+3. Information processed by other companies
+To show ads, measure how the app is used and handle purchases, Pagebloom uses services from Google:
+- Google AdMob (ads) may collect your device's advertising ID, IP address and information about ads shown and tapped, to show and measure ads and prevent fraud.
+- Google User Messaging Platform asks for your consent where the law requires it (for example in the UK and the EU) and stores your choice.
+- Google Analytics for Firebase may receive app events such as "a page was saved" or "a feature was used", with an app-generated ID. These events never contain your words, photos, voice or moods.
+- Firebase Crashlytics may receive crash reports (device model, system version, the part of the code that failed). Crash reports never contain diary content.
+- Google Play Billing handles purchases. We receive only whether a product was bought; Google handles your payment details.
+Google's privacy policy: https://policies.google.com/privacy
+
+4. Ads and your choices
+- Users aged 18 and over may see personalised ads only if they agree where consent is required. You can change this at any time in Settings > Privacy options.
+- Users aged 13 to 17 only see non-personalised ads with content suitable for their age.
+- Users under 13 see no ads at all, and no ad request is made.
+- In US states that give you the right to opt out of the sale or sharing of personal information, you can do so in Settings > Privacy options. Global Privacy Control signals are respected where supported.
+- You can also reset or delete your advertising ID in your phone's settings.
+- "Remove ads" switches ads off for good.
+
+5. Children
+Pagebloom is meant for people aged 13 and over. The app asks for your year of birth when you start. If you are under 13, the app works without ads, analytics or purchases. We do not knowingly collect personal information from children under 13.
+
+6. Why we process information (legal bases)
+Where the UK or EU GDPR applies: ads and analytics rely on your consent (you can withdraw it in Privacy options); non-personalised ads, fraud prevention and crash reports rely on our legitimate interest in keeping a free app working and secure; purchases are needed to perform our agreement with you.
+
+7. How long information is kept
+Diary data stays on your phone until you delete it. Data held by Google is kept according to Google's retention settings, which for analytics we keep at the shortest standard period available.
+
+8. Your rights
+Depending on where you live, you may have the right to access, correct, delete or move your personal information, to object to or limit its use, and to withdraw consent. Because your diary never leaves your phone, you control it directly: edit it, export it, or use Settings > Data > Delete all data. For data held by Google, use Privacy options in the app, your phone's ad settings, or contact us. You may also complain to your local data protection authority (for example the ICO in the UK or the Data Protection Commission in Ireland).
+
+9. International transfers
+Google may process data in countries other than yours, including the United States, under safeguards such as Standard Contractual Clauses.
+
+10. Security
+Your diary is encrypted on your phone with a key protected by Android Keystore. You can add an app lock with a PIN or biometrics.
+
+11. Changes
+If this policy changes, we will update it in the app and change the date above.
+
+12. Contact
+G-SS CO.,LTD
+Email: info@wtemple.app
+
+© 2026 G-SS CO.,LTD

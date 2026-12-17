@@ -1,3 +1,4 @@
+// © 2026 G-SS CO.,LTD
 /// Age bands (CODE-AGE: u13, 13_15, 16_17, 18p). A null band means "not known yet".
 enum AgeBand {
   u13('u13'),

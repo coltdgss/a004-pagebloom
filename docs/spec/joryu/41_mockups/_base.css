@@ -28,3 +28,7 @@ body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#E9EDF2;pad
 .moods{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:8px 10px}
 .moods b{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:600;padding:8px 0;border-radius:12px;background:#F1F4F8;min-height:52px;justify-content:center}
 .moods b.on{background:var(--navy);color:#fff}
+
+/* CR-012 / BRM-06: review copies carry a diagonal DRAFT overlay (3%, Owner 2026-12-12: barely visible) and the design line. */
+.gss-watermark{position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.03;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27360%27%20height%3D%27220%27%3E%3Ctext%20x%3D%2720%27%20y%3D%27130%27%20transform%3D%27rotate%28-30%20180%20110%29%27%20font-family%3D%27sans-serif%27%20font-size%3D%2722%27%20font-weight%3D%27700%27%20fill%3D%27%230A1C2A%27%3EDRAFT%20%C2%B7%20G-SS%20CO.%2CLTD%20%7C%20Labs%3C/text%3E%3C/svg%3E");background-repeat:repeat}
+.gss-design{position:fixed;right:12px;bottom:8px;font-size:11px;color:#6B7885;z-index:10000}

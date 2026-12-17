@@ -42,6 +42,8 @@ Uses STD-SCR-04@1 (theme, language, notifications, privacy options, legal, resto
 | ITEM-SCR13-09 | Restore purchases row | row 48 dp | — | "Restore purchases" | — | IF-BILLING | EVT-SCR13-04 |
 | ITEM-SCR13-10 | Legal and about row | row 48 dp | — | "Legal and about" | — | — | → SCR-18 |
 | ITEM-SCR13-11 | Version | text | — | "Version 1.0.0 (100)" | — | package info | no |
+| ITEM-SCR13-12 | Image details switch | switch row 48 dp | — | "Add app name to image details"; subtitle "Only the app name and version. Never your words or location." | on | TBL-07 export.metadata | yes |
+| ITEM-SCR13-13 | Personal insights switch | switch row 48 dp | — | "Personal insights"; subtitle "Patterns from dates and moods, on this phone only." | on | TBL-07 insights.enabled | yes |
 
 ## 3a. Element rationale (§0.0)
 | Element | Parent | W1 Purpose | W3 User | W6 Moment | W8 Why this form | W10 Without it | H5 Measure |
@@ -57,6 +59,8 @@ Uses STD-SCR-04@1 (theme, language, notifications, privacy options, legal, resto
 | ITEM-SCR13-09 | FN-12 | Get the purchase back after reinstall | Users 13+ | Purchases group | Required by Play for one-time products | Paid users see ads again | AC FN12-03 |
 | ITEM-SCR13-10 | FN-19 | Reach terms, privacy policy, licences | All users | About group | One row; details in SCR-18 | Legal texts unreachable (store policy) | — |
 | ITEM-SCR13-11 | FN-19 | Support: know the build | All users | About group, last line | Plain caption | Support cannot identify builds | — |
+| ITEM-SCR13-12 | FN-07 | Control tool-provenance metadata (BRM-04) | Privacy-minded users | Privacy group | Switch + plain subtitle | Hidden file details users cannot turn off | AC FN07-05 |
+| ITEM-SCR13-13 | FN-23 | Turn insights off (RULE-13) | All users | Privacy group | Switch + plain subtitle | No control over inferences | AC FN23-05 |
 
 ## 4. Events
 | EVT | Trigger | Service | Message | Next |
@@ -99,6 +103,10 @@ None.
 | settings.groupPurchases | Purchases | 16 | plain |
 | settings.groupAbout | About | 16 | plain |
 | settings.legal | Legal and about | 20 | plain |
+| settings.imageDetails | Add app name to image details | 36 | plain |
+| settings.imageDetailsSub | Only the app name and version. Never your words or location. | 70 | plain |
+| settings.insights | Personal insights | 30 | plain |
+| settings.insightsSub | Patterns from dates and moods, on this phone only. | 60 | plain |
 
 ## 8. What-ifs
 Restore purchases or Privacy options offline → MSG-E-15 · Lock turned off → asks PIN/biometric first
@@ -136,3 +144,5 @@ None
 |---|---|---|
 | 0.1 | 2026-12-11 | First draft, wave W2 |
 | 0.2 | 2026-12-11 | Review fixes (RV-010) |
+| 0.3 | 2026-12-12 | CR-012: Image details switch in Privacy group (built with T-014) |
+| 0.4 | 2026-12-12 | CR-013: Personal insights switch |

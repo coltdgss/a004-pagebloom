@@ -43,11 +43,17 @@ All events are local (no BFF: no server, ADR-0001).
 | EVT-SCR09-02 | Delete page | Tap Delete + confirm | SVC-02 | MSG-W-03 | prev | TR-01 |
 | EVT-SCR09-03 | Edit | Tap Edit | — | — | 06 | FN01-01 |
 | EVT-SCR09-04 | Share result | Share target chosen | SVC-10 | — | AD-03 check | AD03-01 |
+| EVT-SCR09-05 | Move page from Page view | Tap Move to branch | SVC-15 | — | branch sheet | FN27-02 |
 | EVT-SCR10-01 | Search | Type in search | SVC-06 | — | — | FN09-03 |
 | EVT-SCR10-02 | Filter by tag | Tap tag chip | SVC-06 | — | — | FN09-03 |
 | EVT-SCR10-03 | Switch to calendar | Tap Calendar segment | — | — | 11 | FN17-01 |
 | EVT-SCR10-04 | Clear search | Tap Clear search | — | — | — | FN09-03 |
 | EVT-SCR10-05 | Write first page | Tap Write your first page | — | — | 06 | FN09-03 |
+| EVT-SCR10-06 | Switch to Tree | Tap Tree segment | SVC-15 | — | tree view | FN27-01 |
+| EVT-SCR10-07 | Save branch | Tap Save in the branch dialog | SVC-15 | — | tree refresh | FN27-02 |
+| EVT-SCR10-08 | Branch option | Pick Edit, Move up, Move down or Delete | SVC-15 | — | dialog or tree refresh | FN27-03 |
+| EVT-SCR10-09 | Drop page on branch | Long press a page row and release on a branch node | SVC-15 | — | tree refresh | FN27-02 |
+| EVT-SCR10-10 | Move page from tree | Tap a page row move button | SVC-15 | — | branch sheet | FN27-02 |
 | EVT-SCR11-01 | Open day | Tap day | SVC-06 | — | 09/06 | FN17-02 |
 | EVT-SCR11-02 | Change month | Tap arrow or swipe | SVC-06 | — | — | FN17-01 |
 | EVT-SCR12-01 | Change range | Tap 7 / 30 days | SVC-06 | — | — | FN09-02 |
@@ -70,6 +76,7 @@ All events are local (no BFF: no server, ADR-0001).
 | EVT-SCR17-04 | Export as text | Tap Export as text, confirm MSG-W-06 | SVC-11 | MSG-W-06 | share sheet | FN20-05 |
 | EVT-SCR17-05 | Delete all data | Tap Delete all data, confirm MSG-W-07 + type DELETE | SVC-11 | MSG-W-07 | SCR-02 (fresh start) | FN20-04 |
 | EVT-SCR18-01 | Open legal text | Tap a legal row | — | — | text view | — |
+| EVT-SCR18-02 | Open the store developer page | Tap More apps from G-SS | — | — | store app (or browser) at the developer page | FN19-06 |
 | EVT-SCR19-01 | Restore page | Tap Restore | SVC-02 | — | — | TR-02 |
 | EVT-SCR19-02 | Delete now | Tap Delete now + confirm | SVC-02 | MSG-W-05 | — | TR-03 |
 | EVT-SCR20-01 | Allow notifications | Tap Allow | SVC-08 | — | system prompt | FN11-01 |

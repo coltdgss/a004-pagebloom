@@ -20,12 +20,21 @@ val keyProperties = Properties().apply {
 
 android {
     namespace = "com.gsslabs.pagebloom"
-    compileSdk = flutter.compileSdkVersion
+    // flutter_local_notifications, permission_handler_android and
+    // androidx.core 1.19 need compile SDK 37 (Android check 13/12).
+    compileSdk = maxOf(flutter.compileSdkVersion, 37)
+
+    // AGP 9 turns resValue off by default; the flavors use it for app names.
+    buildFeatures {
+        resValues = true
+    }
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
+        // flutter_local_notifications (daily reminder, BAT-03) needs java.time on API 26+.
+        isCoreLibraryDesugaringEnabled = true
     }
 
     defaultConfig {
@@ -89,4 +98,10 @@ kotlin {
 
 flutter {
     source = "../.."
+}
+
+dependencies {
+    // Theme.AppCompat for the BiometricPrompt dialog (local_auth: crashes on Android 8 otherwise).
+    implementation("androidx.appcompat:appcompat:1.7.0")
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }

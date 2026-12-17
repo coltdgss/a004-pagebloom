@@ -1,0 +1,21 @@
+# Vendored from gss-joryu-brain 4.29 draft templates/copyright-template.yaml (A004-CR-012). Org master: coltdgss/gss-core brand/copyright.yaml.
+# Copyright mark – single source (references/07 §7). One file per organisation; every app, image export,
+# mockup and source header reads the holder text from here. Never type the holder name anywhere else.
+# Org copy: coltdgss/gss-core brand/copyright.yaml (public-safe: holder name only, no money, no keys).
+holder: "G-SS CO.,LTD"            # company short name, exact spelling incl. "CO.,LTD" (Owner 2026-12-12)
+brand_suffix: "Labs"              # shown after a separator on design outputs only
+separator: " | "
+first_year: 2026                  # default; each work uses the year it was created/published (Owner 2026-12-12)
+status: OWNER_STATED              # Owner stated the short name 2026-12-12; full registered name not recorded here
+lines:
+  short: "© {year} {holder}"                         # store images, app About/Legal, EXIF/XMP, source headers
+  design: "© {year} {holder}{separator}{brand_suffix}"  # mockups, samples, review boards (Owner wording 2026-12-12)
+  draft_overlay: "DRAFT · {holder}{separator}{brand_suffix}"
+draft_overlay:
+  opacity: [0.03, 0.05]           # BRM-06 v2 (GSS-17, 2026-12-12): 3-5%, default 3%
+  use: 0.03                       # A004: Owner 2026-12-12 15:37 "barely visible, must look closely" (skill 4.29 default)
+  angle_deg: -30
+  marker: "gss-watermark"         # class or data attribute that check_copyright.py looks for in HTML mockups
+exempt:                           # globs (relative to each scanned path) skipped by CPR-01: owner-supplied originals
+  - "**/source/**"                # keep originals untouched; add the line to exported copies (piexif.insert, no re-encode)
+  - "**/*_SRC_*"

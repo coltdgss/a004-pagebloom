@@ -2,7 +2,7 @@
 
 | Item | Content |
 |---|---|
-| Version / date | 0.2 / 2026-12-11 (P4 wave W0) |
+| Version / date | 0.5 / 2026-12-12 (CR-020, T-034) |
 | Input documents | 21_use-cases, 30_screens-transitions, 31_events, 37_messages, style sample v2 |
 | Purpose | FN-07 read a saved page and export it as an image (Owner scope) |
 | Actors / permissions | User (single actor); Lock applies (SCR-01) |
@@ -16,7 +16,7 @@
 
 | Action | Destination |
 |---|---|
-| Share | system share sheet |
+| Share | share preview (CR-014) → Confirm → system share sheet |
 | Edit | SCR-06 |
 | Delete | Trash + back |
 | Back | origin |
@@ -33,6 +33,11 @@ Top: back · Content: page render · Bottom bar: Share, Edit, Delete. Interstiti
 | ITEM-SCR09-03 | Share button | button | — | "Share" with share glyph | — | — | → EVT-SCR09-01 |
 | ITEM-SCR09-04 | Edit button | button | — | "Edit" | — | — | → SCR-06 |
 | ITEM-SCR09-05 | Delete button | icon button | — | trash glyph, label "Move to Trash" for TalkBack | — | — | → EVT-SCR09-02 |
+| ITEM-SCR09-07 | Small app mark switch | switch row 48 dp, in the share preview (CR-014) | — | "Add small app mark" | off; remembers last choice (TBL-07 export.app_mark) | TBL-07 | yes |
+| ITEM-SCR09-08 | Share preview crop frame | draggable frame, 48 dp corner handle in Free | — | dims what is left out | whole page | — | yes |
+| ITEM-SCR09-09 | Crop shape chips | 4 chips 48 dp | — | "Whole page", "Square", "Story" (9:16), "Free" | Whole page | — | yes |
+| ITEM-SCR09-10 | Confirm button | filled button 52 dp | — | "Confirm"; progress while building | — | — | → share sheet |
+| ITEM-SCR09-11 | Move to branch button | icon button 48 dp (CR-020) | — | branch glyph, tooltip "Move to branch" | — | TBL-01 branch_id, TBL-09 | → EVT-SCR09-05 |
 
 ## 3a. Element rationale (§0.0)
 | Element | Parent | W1 Purpose | W3 User | W6 Moment | W8 Why this form | W10 Without it | H5 Measure |
@@ -43,6 +48,8 @@ Top: back · Content: page render · Bottom bar: Share, Edit, Delete. Interstiti
 | ITEM-SCR09-03 | FN-07 | Export page as image (Owner scope) | All users | Bottom bar left | Primary action of this screen | Export unreachable | Exports per WAU |
 | ITEM-SCR09-04 | FN-01 | Fix the page | All users | Bottom bar centre | Secondary action | Read-only pages | — |
 | ITEM-SCR09-05 | FN-01 | Remove a page (to Trash 30 days) | All users | Bottom bar right | Icon only + confirm: rare action | Can't remove pages | AC TR-01 |
+| ITEM-SCR09-07 | FN-07 | Opt-in credit on a shared image (BRM-03) | Users who share | Above bottom bar | Opt-in, default off: content is the user's | Forced mark or no option | AC FN07-04 |
+| ITEM-SCR09-11 | FN-27 | Sort the page while reading it | Users who sort pages | Bottom bar, before Trash | Same glyph and sheet as the tree rows | Must go back to History to sort | AC FN27-02 |
 
 ## 4. Events
 | EVT | Trigger | Service | Message | Next |
@@ -51,6 +58,7 @@ Top: back · Content: page render · Bottom bar: Share, Edit, Delete. Interstiti
 | EVT-SCR09-02 | Tap Delete + confirm | SVC-02 | MSG-W-03 | prev |
 | EVT-SCR09-03 | Tap Edit | — | — | 06 |
 | EVT-SCR09-04 | Share target chosen | SVC-10 | — | AD-03 check |
+| EVT-SCR09-05 | Tap Move to branch | SVC-15 | — | branch sheet (branches, No branch, New branch) |
 
 ## 5. States
 | State | Display |
@@ -70,12 +78,15 @@ None.
 | page.edit | Edit | 10 | plain |
 | page.moveToTrash | Move to Trash | 20 | plain |
 | dialog.cancel | Cancel | 10 | plain |
+| page.appMark | Add small app mark | 24 | plain |
+| page.voiceNote | voice {duration} | 14 | plain |
+| share.title / share.whole / share.square / share.story / share.free / share.hint / share.confirm / share.resize | Share page / Whole page / Square / Story / Free / Drag the frame to choose what to share. / Confirm / Resize the frame | 12–48 | plain |
 
 ## 8. What-ifs
 Double tap Share → one export · Share sheet dismissed without a target → no interstitial · Very long page → one tall image up to 1080×4000 px, longer pages split (Q-P4-03)
 
 ## 9. UI non-functional
-PNG 1080 px wide; export ≤ 2 s on low-end (NFR-PER) · Work pages export without avatar (AC FN08-03)
+PNG 1080 px wide; export ≤ 2 s on low-end (NFR-PER). RULE-12: mark only when the switch is on (app glyph + "Pagebloom", bottom right, 3% of the short side, 16–48 px, 70% opacity, white or black by corner brightness 150/255); metadata = Software and CreatorTool only when Image details is on (SCR-13); GPS stripped; never diary text · Work pages export without avatar (AC FN08-03)
 
 ## 10. Acceptance criteria
 Applies: AC-FN07-01, AC-FN07-02, AC-FN07-03, AC-FN01-01, AC-FN01-02, AC-FN01-03, AC-TR-01, AC-TR-02, AC-TR-03, AD-03 (texts in 25_acceptance-criteria / registry). Test viewpoints per AC: display, input, events, permissions, exceptions, non-functional.
@@ -108,3 +119,6 @@ None
 |---|---|---|
 | 0.1 | 2026-12-11 | First draft, wave W0 |
 | 0.2 | 2026-12-11 | Review fixes (RV-010) |
+| 0.3 | 2026-12-12 | CR-012: small app mark switch, RULE-12 metadata, AC FN07-04/05 |
+| 0.4 | 2026-12-12 | CR-014: share preview with crop frame, shape chips, Confirm; image built in memory (T-014) |
+| 0.5 | 2026-12-12 | CR-020: Move to branch button, EVT-SCR09-05 (T-034) |

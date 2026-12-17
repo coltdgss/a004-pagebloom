@@ -1,0 +1,440 @@
+// © 2026 G-SS CO.,LTD
+import 'dart:math' as math;
+
+import 'package:material_ui/material_ui.dart';
+
+import '../../theme/brand.dart';
+
+/// App themes (CR-010, A004-DEC-11). Picked in SCR-13 Appearance and stored in
+/// TBL-07 key `theme` as [id]. Classic is the default. Every theme keeps text at
+/// 4.5:1 or more on [surface] and on [background].
+enum PagebloomTheme {
+  classic(
+    id: 'classic',
+    background: Brand.paper,
+    gradient: [Brand.paper, Brand.paper],
+    surface: Colors.white,
+    ink: Brand.navy,
+    inkOnBackground: Brand.navy,
+    accent: Brand.violet,
+    accent2: Brand.mint,
+  ),
+  futuristic(
+    id: 'futuristic',
+    background: Color(0xFF070B1E),
+    gradient: [Color(0xFF070B1E), Color(0xFF1A0F45), Color(0xFF2B0B4A)],
+    surface: Color(0xFF121A3A),
+    ink: Color(0xFFE8F7FF),
+    inkOnBackground: Color(0xFFE8F7FF),
+    accent: Color(0xFF29E7FF),
+    accent2: Color(0xFFFF3DCB),
+  ),
+  fairyland(
+    id: 'fairyland',
+    background: Color(0xFFF3E9FF),
+    gradient: [Color(0xFFD9C8FF), Color(0xFFF6DDF4), Color(0xFFFFE9D2)],
+    surface: Color(0xFFFFFBF4),
+    ink: Color(0xFF3B2459),
+    inkOnBackground: Color(0xFF3B2459),
+    accent: Color(0xFFB065E8),
+    accent2: Color(0xFF5BC79A),
+  ),
+  kpop(
+    id: 'kpop',
+    background: Color(0xFF0E0B10),
+    gradient: [Color(0xFF0E0B10), Color(0xFF1C0D17)],
+    surface: Color(0xFF1E1620),
+    ink: Color(0xFFFFF1F7),
+    inkOnBackground: Color(0xFFFFF1F7),
+    accent: Color(0xFFFF5FA8),
+    accent2: Color(0xFFFFC2DA),
+  );
+
+  const PagebloomTheme({
+    required this.id,
+    required this.background,
+    required this.gradient,
+    required this.surface,
+    required this.ink,
+    required this.inkOnBackground,
+    required this.accent,
+    required this.accent2,
+  });
+
+  final String id;
+  final Color background;
+  final List<Color> gradient;
+  final Color surface;
+  final Color ink;
+  final Color inkOnBackground;
+  final Color accent;
+  final Color accent2;
+
+  bool get isDark => background.computeLuminance() < .2;
+
+  static PagebloomTheme fromId(String? id) =>
+      values.firstWhere((t) => t.id == id, orElse: () => classic);
+}
+
+/// Paints a theme's decorative backdrop behind the screen content. Purely
+/// decorative: it is excluded from semantics and never covers controls (the
+/// busy art sits in the top band and the bottom 22%).
+class ThemeBackdropPainter extends CustomPainter {
+  const ThemeBackdropPainter(this.theme);
+  final PagebloomTheme theme;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rect = Offset.zero & size;
+    canvas.drawRect(
+      rect,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: theme.gradient,
+        ).createShader(rect),
+    );
+    switch (theme) {
+      case PagebloomTheme.classic:
+        return;
+      case PagebloomTheme.futuristic:
+        _futuristic(canvas, size);
+      case PagebloomTheme.fairyland:
+        _fairyland(canvas, size);
+      case PagebloomTheme.kpop:
+        _kpop(canvas, size);
+    }
+  }
+
+  // Seeded positions so goldens and the app draw the same scene.
+  static Iterable<Offset> _scatter(Size s, int n, int seed, double maxY) sync* {
+    final r = math.Random(seed);
+    for (var i = 0; i < n; i++) {
+      yield Offset(r.nextDouble() * s.width, r.nextDouble() * s.height * maxY);
+    }
+  }
+
+  static Path _star(Offset c, double r, [int points = 4, double inner = .38]) {
+    final p = Path();
+    for (var i = 0; i < points * 2; i++) {
+      final rad = i.isEven ? r : r * inner;
+      final a = -math.pi / 2 + i * math.pi / points;
+      final pt = c + Offset(math.cos(a), math.sin(a)) * rad;
+      i == 0 ? p.moveTo(pt.dx, pt.dy) : p.lineTo(pt.dx, pt.dy);
+    }
+    return p..close();
+  }
+
+  static Path _heart(Offset c, double w) {
+    final h = w * .9;
+    return Path()
+      ..moveTo(c.dx, c.dy + h * .45)
+      ..cubicTo(
+        c.dx - w * .95,
+        c.dy - h * .05,
+        c.dx - w * .4,
+        c.dy - h * .75,
+        c.dx,
+        c.dy - h * .25,
+      )
+      ..cubicTo(
+        c.dx + w * .4,
+        c.dy - h * .75,
+        c.dx + w * .95,
+        c.dy - h * .05,
+        c.dx,
+        c.dy + h * .45,
+      )
+      ..close();
+  }
+
+  void _futuristic(Canvas canvas, Size s) {
+    final w = s.width, h = s.height;
+    // Stars.
+    for (final o in _scatter(s, 40, 7, .7)) {
+      canvas.drawCircle(
+        o,
+        .9,
+        Paint()..color = Colors.white.withValues(alpha: .7),
+      );
+    }
+    // Glowing planet with a ring.
+    final pc = Offset(w * .82, h * .11);
+    canvas.drawCircle(
+      pc,
+      w * .2,
+      Paint()
+        ..color = theme.accent2.withValues(alpha: .35)
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 18),
+    );
+    final planet = Rect.fromCircle(center: pc, radius: w * .1);
+    canvas.drawCircle(
+      pc,
+      w * .1,
+      Paint()
+        ..shader = const LinearGradient(
+          colors: [Color(0xFFFF3DCB), Color(0xFF6A3DFF)],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ).createShader(planet),
+    );
+    canvas.save();
+    canvas.translate(pc.dx, pc.dy);
+    canvas.rotate(-.35);
+    canvas.drawOval(
+      Rect.fromCenter(center: Offset.zero, width: w * .34, height: w * .07),
+      Paint()
+        ..color = theme.accent
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2,
+    );
+    canvas.restore();
+    // Perspective neon grid in the bottom band.
+    final top = h * .8;
+    final horizon = Offset(w / 2, top);
+    final grid = Paint()
+      ..color = theme.accent.withValues(alpha: .55)
+      ..strokeWidth = 1.2;
+    final glow = Paint()
+      ..color = theme.accent.withValues(alpha: .35)
+      ..strokeWidth = 4
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4);
+    canvas.drawLine(Offset(0, top), Offset(w, top), glow);
+    canvas.drawLine(Offset(0, top), Offset(w, top), grid);
+    for (var i = -6; i <= 6; i++) {
+      canvas.drawLine(horizon, Offset(w / 2 + i * w * .22, h), grid);
+    }
+    for (var i = 1; i <= 6; i++) {
+      final y = top + (h - top) * math.pow(i / 6, 1.8);
+      canvas.drawLine(Offset(0, y), Offset(w, y), grid);
+    }
+    // HUD corner brackets.
+    final hud = Paint()
+      ..color = theme.accent.withValues(alpha: .8)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.6;
+    const m = 8.0, l = 14.0;
+    canvas.drawPath(
+      Path()
+        ..moveTo(m, m + l)
+        ..lineTo(m, m)
+        ..lineTo(m + l, m)
+        ..moveTo(w - m - l, h - m)
+        ..lineTo(w - m, h - m)
+        ..lineTo(w - m, h - m - l),
+      hud,
+    );
+  }
+
+  void _fairyland(Canvas canvas, Size s) {
+    final w = s.width, h = s.height;
+    // Crescent moon.
+    final mc = Offset(w * .16, h * .09);
+    final moon = Path.combine(
+      PathOperation.difference,
+      Path()..addOval(Rect.fromCircle(center: mc, radius: w * .075)),
+      Path()..addOval(
+        Rect.fromCircle(
+          center: mc + Offset(w * .035, -w * .02),
+          radius: w * .065,
+        ),
+      ),
+    );
+    canvas.drawCircle(
+      mc,
+      w * .13,
+      Paint()
+        ..color = const Color(0xFFFFF2B3).withValues(alpha: .6)
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 14),
+    );
+    canvas.drawPath(moon, Paint()..color = const Color(0xFFFFE08A));
+    // Sparkles.
+    final r = math.Random(11);
+    for (final o in _scatter(s, 22, 3, .75)) {
+      final size = 2.5 + r.nextDouble() * 4.5;
+      canvas.drawPath(
+        _star(o, size),
+        Paint()
+          ..color = (r.nextBool() ? Colors.white : const Color(0xFFFFE08A)),
+      );
+    }
+    // Rolling hills.
+    final hill = Path()
+      ..moveTo(0, h * .86)
+      ..quadraticBezierTo(w * .3, h * .78, w * .6, h * .85)
+      ..quadraticBezierTo(w * .85, h * .9, w, h * .82)
+      ..lineTo(w, h)
+      ..lineTo(0, h)
+      ..close();
+    canvas.drawPath(hill, Paint()..color = const Color(0xFFB9E4C9));
+    canvas.drawPath(
+      Path()
+        ..moveTo(0, h * .93)
+        ..quadraticBezierTo(w * .5, h * .86, w, h * .94)
+        ..lineTo(w, h)
+        ..lineTo(0, h)
+        ..close(),
+      Paint()..color = const Color(0xFF8FD3AE),
+    );
+    // Toadstools.
+    void mushroom(Offset base, double sz, Color cap) {
+      final stem = RRect.fromRectAndRadius(
+        Rect.fromCenter(
+          center: base - Offset(0, sz * .35),
+          width: sz * .4,
+          height: sz * .7,
+        ),
+        Radius.circular(sz * .15),
+      );
+      canvas.drawRRect(stem, Paint()..color = const Color(0xFFFFF6E6));
+      final capRect = Rect.fromCenter(
+        center: base - Offset(0, sz * .72),
+        width: sz * 1.3,
+        height: sz * .9,
+      );
+      final capPath = Path()
+        ..addArc(capRect, math.pi, math.pi)
+        ..close();
+      canvas.drawPath(capPath, Paint()..color = cap);
+      for (final d in [
+        const Offset(-.3, -.85),
+        const Offset(.18, -.98),
+        const Offset(.38, -.78),
+      ]) {
+        canvas.drawCircle(
+          base + d * sz,
+          sz * .08,
+          Paint()..color = Colors.white,
+        );
+      }
+    }
+
+    mushroom(Offset(w * .12, h * .965), w * .11, const Color(0xFFF0517E));
+    mushroom(Offset(w * .22, h * .975), w * .07, const Color(0xFFB065E8));
+    mushroom(Offset(w * .88, h * .955), w * .09, const Color(0xFFF08C29));
+    // Fairy-light vine across the top.
+    final vine = Path()
+      ..moveTo(w * .3, 0)
+      ..quadraticBezierTo(w * .55, h * .06, w * .95, h * .015);
+    canvas.drawPath(
+      vine,
+      Paint()
+        ..color = const Color(0xFF5BC79A)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.6,
+    );
+    for (final metric in vine.computeMetrics()) {
+      for (var d = 12.0; d < metric.length; d += 22) {
+        final t = metric.getTangentForOffset(d)!;
+        canvas.drawCircle(
+          t.position + const Offset(0, 4),
+          3,
+          Paint()
+            ..color = const Color(0xFFFFE08A)
+            ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 1.5),
+        );
+      }
+    }
+  }
+
+  void _kpop(Canvas canvas, Size s) {
+    final w = s.width, h = s.height;
+    // Pink and black checker band at the bottom.
+    final cell = w / 12;
+    final top = h - cell * 2;
+    for (var row = 0; row < 2; row++) {
+      for (var col = 0; col < 12; col++) {
+        if ((row + col).isEven) {
+          canvas.drawRect(
+            Rect.fromLTWH(col * cell, top + row * cell, cell, cell),
+            Paint()..color = theme.accent,
+          );
+        }
+      }
+    }
+    // Diagonal pink stripe with hearts across the top-right.
+    canvas.save();
+    canvas.translate(w * .78, h * .06);
+    canvas.rotate(.5);
+    canvas.drawRect(
+      Rect.fromCenter(center: Offset.zero, width: w * .9, height: 18),
+      Paint()..color = theme.accent,
+    );
+    for (var i = -4; i <= 4; i++) {
+      canvas.drawPath(
+        _heart(Offset(i * w * .1, 1), 9),
+        Paint()..color = const Color(0xFF0E0B10),
+      );
+    }
+    canvas.restore();
+    // Floating hearts and sparkles.
+    final r = math.Random(5);
+    for (final o in _scatter(s, 12, 9, .72)) {
+      final big = r.nextDouble() < .35;
+      final c = r.nextBool() ? theme.accent : theme.accent2;
+      if (r.nextBool()) {
+        canvas.drawPath(
+          _heart(o, big ? 16 : 9),
+          Paint()..color = c.withValues(alpha: .85),
+        );
+      } else {
+        canvas.drawPath(
+          _star(o, big ? 9 : 5),
+          Paint()..color = Colors.white.withValues(alpha: .9),
+        );
+      }
+    }
+    // Ribbon bow in the top-left.
+    final bc = Offset(w * .13, h * .07);
+    final bow = Paint()..color = theme.accent;
+    final edge = Paint()
+      ..color = Colors.white
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.4;
+    for (final dir in [-1.0, 1.0]) {
+      final wing = Path()
+        ..moveTo(bc.dx, bc.dy)
+        ..quadraticBezierTo(
+          bc.dx + dir * 26,
+          bc.dy - 22,
+          bc.dx + dir * 24,
+          bc.dy,
+        )
+        ..quadraticBezierTo(bc.dx + dir * 26, bc.dy + 20, bc.dx, bc.dy)
+        ..close();
+      canvas.drawPath(wing, bow);
+      canvas.drawPath(wing, edge);
+      final tail = Path()
+        ..moveTo(bc.dx, bc.dy)
+        ..lineTo(bc.dx + dir * 14, bc.dy + 26)
+        ..lineTo(bc.dx + dir * 6, bc.dy + 24)
+        ..close();
+      canvas.drawPath(tail, bow);
+      canvas.drawPath(tail, edge);
+    }
+    canvas.drawCircle(bc, 5, bow);
+    canvas.drawCircle(bc, 5, edge);
+  }
+
+  @override
+  bool shouldRepaint(ThemeBackdropPainter old) => old.theme != theme;
+}
+
+/// Full-screen backdrop for a theme; decorative, so excluded from semantics.
+class ThemeBackdrop extends StatelessWidget {
+  const ThemeBackdrop({super.key, required this.theme, required this.child});
+  final PagebloomTheme theme;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Stack(
+    fit: StackFit.expand,
+    children: [
+      ExcludeSemantics(
+        child: CustomPaint(painter: ThemeBackdropPainter(theme)),
+      ),
+      child,
+    ],
+  );
+}
