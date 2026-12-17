@@ -1,0 +1,765 @@
+{
+ "@@locale": "en",
+ "today.greeting": "Hi, {name}",
+ "@today.greeting": {
+  "description": "SCR-05 Today; max 24 chars; tone warm",
+  "placeholders": {
+   "name": {
+    "type": "String"
+   }
+  }
+ },
+ "today.greetingNoName": "Hi there",
+ "@today.greetingNoName": {
+  "description": "SCR-05 Today; max 24 chars; tone warm"
+ },
+ "today.streak": "{count}-day streak",
+ "@today.streak": {
+  "description": "SCR-05 Today; max 20 chars; tone encouraging",
+  "placeholders": {
+   "count": {
+    "type": "int"
+   }
+  }
+ },
+ "today.skipUsed": "1 skip day used",
+ "@today.skipUsed": {
+  "description": "SCR-05 Today; max 20 chars; tone neutral"
+ },
+ "today.empty": "Your page for today is waiting.",
+ "@today.empty": {
+  "description": "SCR-05 Today; max 48 chars; tone inviting"
+ },
+ "today.newPage": "New page",
+ "@today.newPage": {
+  "description": "SCR-05 Today; max 16 chars; tone plain"
+ },
+ "common.modeWork": "Work",
+ "@common.modeWork": {
+  "description": "SCR-05 Today; max 10 chars; tone plain"
+ },
+ "common.modePersonal": "Personal",
+ "@common.modePersonal": {
+  "description": "SCR-05 Today; max 10 chars; tone plain"
+ },
+ "common.retry": "Retry",
+ "@common.retry": {
+  "description": "SCR-05 Today; max 10 chars; tone plain"
+ },
+ "tab.today": "Today",
+ "@tab.today": {
+  "description": "SCR-05 Today; max 10 chars; tone plain"
+ },
+ "tab.history": "History",
+ "@tab.history": {
+  "description": "SCR-05 Today; max 10 chars; tone plain"
+ },
+ "tab.stats": "Stats",
+ "@tab.stats": {
+  "description": "SCR-05 Today; max 10 chars; tone plain"
+ },
+ "tab.settings": "Settings",
+ "@tab.settings": {
+  "description": "SCR-05 Today; max 10 chars; tone plain"
+ },
+ "today.profile": "Profile",
+ "@today.profile": {
+  "description": "SCR-05 Today; max 12 chars; tone plain"
+ },
+ "editor.save": "Save",
+ "@editor.save": {
+  "description": "SCR-06 Editor; max 10 chars; tone plain"
+ },
+ "editor.placeholder": "What happened today?",
+ "@editor.placeholder": {
+  "description": "SCR-06 Editor; max 40 chars; tone inviting"
+ },
+ "editor.voice": "Voice",
+ "@editor.voice": {
+  "description": "SCR-06 Editor; max 8 chars; tone plain"
+ },
+ "editor.photo": "Photo",
+ "@editor.photo": {
+  "description": "SCR-06 Editor; max 8 chars; tone plain"
+ },
+ "editor.scan": "Scan",
+ "@editor.scan": {
+  "description": "SCR-06 Editor; max 8 chars; tone plain"
+ },
+ "editor.layout": "Layout",
+ "@editor.layout": {
+  "description": "SCR-06 Editor; max 8 chars; tone plain"
+ },
+ "editor.frames": "Frames",
+ "@editor.frames": {
+  "description": "SCR-06 Editor; max 8 chars; tone plain"
+ },
+ "editor.close": "Close",
+ "@editor.close": {
+  "description": "SCR-06 Editor; max 10 chars; tone plain"
+ },
+ "editor.charCount": "{count} / 10,000",
+ "@editor.charCount": {
+  "description": "SCR-06 Editor; max 16 chars; tone neutral",
+  "placeholders": {
+   "count": {
+    "type": "int"
+   }
+  }
+ },
+ "editor.undo": "Undo",
+ "@editor.undo": {
+  "description": "SCR-06 Editor; max 8 chars; tone plain"
+ },
+ "dialog.discardNew": "Discard",
+ "@dialog.discardNew": {
+  "description": "SCR-06 Editor; max 10 chars; tone plain"
+ },
+ "dialog.discardEdit": "Discard changes?",
+ "@dialog.discardEdit": {
+  "description": "SCR-06 Editor; max 24 chars; tone neutral"
+ },
+ "dialog.keepEditing": "Keep editing",
+ "@dialog.keepEditing": {
+  "description": "SCR-06 Editor; max 14 chars; tone plain"
+ },
+ "msg.tagLimit": "Up to 10 tags per page.",
+ "@msg.tagLimit": {
+  "description": "SCR-06 Editor; max 32 chars; tone plain"
+ },
+ "layout.meeting.attendees": "Attendees",
+ "@layout.meeting.attendees": {
+  "description": "SCR-06 Editor; max 16 chars; tone plain"
+ },
+ "layout.meeting.notes": "Notes",
+ "@layout.meeting.notes": {
+  "description": "SCR-06 Editor; max 16 chars; tone plain"
+ },
+ "layout.meeting.actions": "Actions",
+ "@layout.meeting.actions": {
+  "description": "SCR-06 Editor; max 16 chars; tone plain"
+ },
+ "editor.addPhoto": "Add photo",
+ "@editor.addPhoto": {
+  "description": "SCR-06 Editor; max 14 chars; tone plain"
+ },
+ "editor.draftRestored": "Draft restored",
+ "@editor.draftRestored": {
+  "description": "SCR-06 Editor; max 24 chars; tone neutral"
+ },
+ "picker.layouts": "Layouts",
+ "@picker.layouts": {
+  "description": "SCR-07 Layout and frame picker; max 14 chars; tone plain"
+ },
+ "picker.frames": "Frames",
+ "@picker.frames": {
+  "description": "SCR-07 Layout and frame picker; max 14 chars; tone plain"
+ },
+ "picker.stickers": "Stickers",
+ "@picker.stickers": {
+  "description": "SCR-07 Layout and frame picker; max 14 chars; tone plain"
+ },
+ "picker.needsInternet": "Needs internet",
+ "@picker.needsInternet": {
+  "description": "SCR-07 Layout and frame picker; max 18 chars; tone plain"
+ },
+ "picker.adBadge": "Ad",
+ "@picker.adBadge": {
+  "description": "SCR-07 Layout and frame picker; max 4 chars; tone plain"
+ },
+ "layout.daily": "Daily log",
+ "@layout.daily": {
+  "description": "SCR-07 Layout and frame picker; max 14 chars; tone plain"
+ },
+ "layout.meeting": "Meeting note",
+ "@layout.meeting": {
+  "description": "SCR-07 Layout and frame picker; max 14 chars; tone plain"
+ },
+ "layout.checklist": "Checklist",
+ "@layout.checklist": {
+  "description": "SCR-07 Layout and frame picker; max 14 chars; tone plain"
+ },
+ "layout.weekly": "Weekly plan",
+ "@layout.weekly": {
+  "description": "SCR-07 Layout and frame picker; max 14 chars; tone plain"
+ },
+ "layout.project": "Project log",
+ "@layout.project": {
+  "description": "SCR-07 Layout and frame picker; max 14 chars; tone plain"
+ },
+ "layout.blank": "Blank grid",
+ "@layout.blank": {
+  "description": "SCR-07 Layout and frame picker; max 14 chars; tone plain"
+ },
+ "voice.hold": "Hold to record",
+ "@voice.hold": {
+  "description": "SCR-08 Voice recorder; max 20 chars; tone plain"
+ },
+ "voice.openSettings": "Open settings",
+ "@voice.openSettings": {
+  "description": "SCR-08 Voice recorder; max 16 chars; tone plain"
+ },
+ "voice.tap": "Tap to record",
+ "@voice.tap": {
+  "description": "SCR-08 Voice recorder; max 20 chars; tone plain"
+ },
+ "voice.recording": "Recording",
+ "@voice.recording": {
+  "description": "SCR-08 Voice recorder; max 14 chars; tone plain"
+ },
+ "voice.stopped": "Stopped",
+ "@voice.stopped": {
+  "description": "SCR-08 Voice recorder; max 14 chars; tone plain"
+ },
+ "voice.close": "Close recorder",
+ "@voice.close": {
+  "description": "SCR-08 Voice recorder; max 20 chars; tone plain"
+ },
+ "page.share": "Share",
+ "@page.share": {
+  "description": "SCR-09 Page view and export; max 10 chars; tone plain"
+ },
+ "page.edit": "Edit",
+ "@page.edit": {
+  "description": "SCR-09 Page view and export; max 10 chars; tone plain"
+ },
+ "page.moveToTrash": "Move to Trash",
+ "@page.moveToTrash": {
+  "description": "SCR-09 Page view and export; max 20 chars; tone plain"
+ },
+ "dialog.cancel": "Cancel",
+ "@dialog.cancel": {
+  "description": "SCR-09 Page view and export; max 10 chars; tone plain"
+ },
+ "history.list": "List",
+ "@history.list": {
+  "description": "SCR-10 History; max 10 chars; tone plain"
+ },
+ "history.calendar": "Calendar",
+ "@history.calendar": {
+  "description": "SCR-10 History; max 10 chars; tone plain"
+ },
+ "history.search": "Search your pages",
+ "@history.search": {
+  "description": "SCR-10 History; max 24 chars; tone plain"
+ },
+ "history.all": "All",
+ "@history.all": {
+  "description": "SCR-10 History; max 6 chars; tone plain"
+ },
+ "history.empty": "No pages yet",
+ "@history.empty": {
+  "description": "SCR-10 History; max 20 chars; tone plain"
+ },
+ "history.noMatch": "No pages match",
+ "@history.noMatch": {
+  "description": "SCR-10 History; max 20 chars; tone plain"
+ },
+ "history.clearSearch": "Clear search",
+ "@history.clearSearch": {
+  "description": "SCR-10 History; max 16 chars; tone plain"
+ },
+ "ad.label": "Ad",
+ "@ad.label": {
+  "description": "SCR-10 History; max 4 chars; tone plain"
+ },
+ "calendar.writeForDay": "Write for this day",
+ "@calendar.writeForDay": {
+  "description": "SCR-11 Calendar month; max 24 chars; tone inviting"
+ },
+ "calendar.prevMonth": "Previous month",
+ "@calendar.prevMonth": {
+  "description": "SCR-11 Calendar month; max 20 chars; tone plain"
+ },
+ "calendar.nextMonth": "Next month",
+ "@calendar.nextMonth": {
+  "description": "SCR-11 Calendar month; max 20 chars; tone plain"
+ },
+ "stats.7days": "7 days",
+ "@stats.7days": {
+  "description": "SCR-12 Stats; max 10 chars; tone plain"
+ },
+ "stats.30days": "30 days",
+ "@stats.30days": {
+  "description": "SCR-12 Stats; max 10 chars; tone plain"
+ },
+ "stats.moods": "Your moods",
+ "@stats.moods": {
+  "description": "SCR-12 Stats; max 20 chars; tone plain"
+ },
+ "stats.pagesPerWeek": "Pages per week",
+ "@stats.pagesPerWeek": {
+  "description": "SCR-12 Stats; max 20 chars; tone plain"
+ },
+ "stats.bestStreak": "{count, plural, =1{Best streak: 1 day} other{Best streak: {count} days}}",
+ "@stats.bestStreak": {
+  "description": "SCR-12 Stats; max 28 chars; tone encouraging",
+  "placeholders": {
+   "count": {
+    "type": "int"
+   }
+  }
+ },
+ "stats.notEnough": "Write 3 pages to see your trends.",
+ "@stats.notEnough": {
+  "description": "SCR-12 Stats; max 40 chars; tone encouraging"
+ },
+ "trash.title": "Trash",
+ "@trash.title": {
+  "description": "SCR-19 Trash; max 12 chars; tone plain"
+ },
+ "trash.daysLeft": "{days, plural, =1{1 day left} other{{days} days left}}",
+ "@trash.daysLeft": {
+  "description": "SCR-19 Trash; max 16 chars; tone neutral",
+  "placeholders": {
+   "days": {
+    "type": "int"
+   }
+  }
+ },
+ "trash.restore": "Restore",
+ "@trash.restore": {
+  "description": "SCR-19 Trash; max 10 chars; tone plain"
+ },
+ "trash.deleteNow": "Delete now",
+ "@trash.deleteNow": {
+  "description": "SCR-19 Trash; max 12 chars; tone plain"
+ },
+ "trash.empty": "Trash is empty",
+ "@trash.empty": {
+  "description": "SCR-19 Trash; max 20 chars; tone plain"
+ },
+ "trash.footer": "Pages are deleted for good after 30 days.",
+ "@trash.footer": {
+  "description": "SCR-19 Trash; max 48 chars; tone neutral"
+ },
+ "widget.streak": "{count, plural, =1{1-day streak} other{{count}-day streak}}",
+ "@widget.streak": {
+  "description": "SCR-22 Home-screen widget; max 20 chars; tone encouraging",
+  "placeholders": {
+   "count": {
+    "type": "int"
+   }
+  }
+ },
+ "widget.start": "Start today",
+ "@widget.start": {
+  "description": "SCR-22 Home-screen widget; max 14 chars; tone inviting"
+ },
+ "widget.newPage": "New page",
+ "@widget.newPage": {
+  "description": "SCR-22 Home-screen widget; max 12 chars; tone plain"
+ },
+ "settings.appLock": "App lock",
+ "@settings.appLock": {
+  "description": "SCR-13 Settings; max 16 chars; tone plain"
+ },
+ "settings.reminder": "Daily reminder",
+ "@settings.reminder": {
+  "description": "SCR-13 Settings; max 20 chars; tone plain"
+ },
+ "settings.backup": "Backup and restore",
+ "@settings.backup": {
+  "description": "SCR-13 Settings; max 24 chars; tone plain"
+ },
+ "settings.trash": "Trash",
+ "@settings.trash": {
+  "description": "SCR-13 Settings; max 10 chars; tone plain"
+ },
+ "settings.removeAds": "Remove ads",
+ "@settings.removeAds": {
+  "description": "SCR-13 Settings; max 16 chars; tone plain"
+ },
+ "settings.adsRemoved": "Ads removed",
+ "@settings.adsRemoved": {
+  "description": "SCR-13 Settings; max 16 chars; tone plain"
+ },
+ "settings.restore": "Restore purchases",
+ "@settings.restore": {
+  "description": "SCR-13 Settings; max 24 chars; tone plain"
+ },
+ "settings.privacyOptions": "Privacy options",
+ "@settings.privacyOptions": {
+  "description": "SCR-13 Settings; max 20 chars; tone plain"
+ },
+ "settings.moodSymbols": "Mood symbols",
+ "@settings.moodSymbols": {
+  "description": "SCR-13 Settings; max 20 chars; tone plain"
+ },
+ "settings.version": "Version {version}",
+ "@settings.version": {
+  "description": "SCR-13 Settings; max 24 chars; tone plain",
+  "placeholders": {
+   "version": {
+    "type": "String"
+   }
+  }
+ },
+ "settings.groupPrivacy": "Privacy",
+ "@settings.groupPrivacy": {
+  "description": "SCR-13 Settings; max 16 chars; tone plain"
+ },
+ "settings.groupAccessibility": "Accessibility",
+ "@settings.groupAccessibility": {
+  "description": "SCR-13 Settings; max 20 chars; tone plain"
+ },
+ "settings.groupHabits": "Habits",
+ "@settings.groupHabits": {
+  "description": "SCR-13 Settings; max 16 chars; tone plain"
+ },
+ "settings.groupData": "Data",
+ "@settings.groupData": {
+  "description": "SCR-13 Settings; max 16 chars; tone plain"
+ },
+ "settings.groupPurchases": "Purchases",
+ "@settings.groupPurchases": {
+  "description": "SCR-13 Settings; max 16 chars; tone plain"
+ },
+ "settings.groupAbout": "About",
+ "@settings.groupAbout": {
+  "description": "SCR-13 Settings; max 16 chars; tone plain"
+ },
+ "settings.legal": "Legal and about",
+ "@settings.legal": {
+  "description": "SCR-13 Settings; max 20 chars; tone plain"
+ },
+ "profile.title": "Profile",
+ "@profile.title": {
+  "description": "SCR-14 Profile and avatar; max 12 chars; tone plain"
+ },
+ "profile.usePhoto": "Use my photo",
+ "@profile.usePhoto": {
+  "description": "SCR-14 Profile and avatar; max 16 chars; tone plain"
+ },
+ "profile.removePhoto": "Remove photo",
+ "@profile.removePhoto": {
+  "description": "SCR-14 Profile and avatar; max 16 chars; tone plain"
+ },
+ "profile.name": "Your name",
+ "@profile.name": {
+  "description": "SCR-14 Profile and avatar; max 16 chars; tone plain"
+ },
+ "profile.mainMode": "Start new pages in",
+ "@profile.mainMode": {
+  "description": "SCR-14 Profile and avatar; max 24 chars; tone plain"
+ },
+ "profile.save": "Save",
+ "@profile.save": {
+  "description": "SCR-14 Profile and avatar; max 8 chars; tone plain"
+ },
+ "removeAds.title": "Remove ads",
+ "@removeAds.title": {
+  "description": "SCR-15 Remove ads; max 16 chars; tone plain"
+ },
+ "removeAds.benefit1": "No ads, ever",
+ "@removeAds.benefit1": {
+  "description": "SCR-15 Remove ads; max 24 chars; tone plain"
+ },
+ "removeAds.benefit2": "Supports Pagebloom",
+ "@removeAds.benefit2": {
+  "description": "SCR-15 Remove ads; max 24 chars; tone warm"
+ },
+ "removeAds.buy": "Remove ads for {price}",
+ "@removeAds.buy": {
+  "description": "SCR-15 Remove ads; max 28 chars; tone plain",
+  "placeholders": {
+   "price": {
+    "type": "String"
+   }
+  }
+ },
+ "unlock.title": "Unlock {pack}",
+ "@unlock.title": {
+  "description": "SCR-16 Unlock frame pack; max 28 chars; tone inviting",
+  "placeholders": {
+   "pack": {
+    "type": "String"
+   }
+  }
+ },
+ "unlock.watch": "Watch an ad",
+ "@unlock.watch": {
+  "description": "SCR-16 Unlock frame pack; max 16 chars; tone plain"
+ },
+ "unlock.removeAds": "Remove ads instead",
+ "@unlock.removeAds": {
+  "description": "SCR-16 Unlock frame pack; max 24 chars; tone plain"
+ },
+ "backup.google": "Google backup: text and moods",
+ "@backup.google": {
+  "description": "SCR-17 Backup and restore; max 36 chars; tone plain"
+ },
+ "backup.googleOff": "Google backup is off on this phone",
+ "@backup.googleOff": {
+  "description": "SCR-17 Backup and restore; max 40 chars; tone plain"
+ },
+ "backup.photosNote": "Photos and voice notes are only in the backup file.",
+ "@backup.photosNote": {
+  "description": "SCR-17 Backup and restore; max 56 chars; tone plain"
+ },
+ "backup.export": "Export backup file",
+ "@backup.export": {
+  "description": "SCR-17 Backup and restore; max 24 chars; tone plain"
+ },
+ "backup.import": "Import backup file",
+ "@backup.import": {
+  "description": "SCR-17 Backup and restore; max 24 chars; tone plain"
+ },
+ "backup.password": "Backup password",
+ "@backup.password": {
+  "description": "SCR-17 Backup and restore; max 20 chars; tone plain"
+ },
+ "backup.confirm": "Confirm password",
+ "@backup.confirm": {
+  "description": "SCR-17 Backup and restore; max 20 chars; tone plain"
+ },
+ "backup.lostWarning": "If you forget this password, nobody can open the file.",
+ "@backup.lostWarning": {
+  "description": "SCR-17 Backup and restore; max 60 chars; tone plain"
+ },
+ "backup.exportText": "Export as text",
+ "@backup.exportText": {
+  "description": "SCR-17 Backup and restore; max 20 chars; tone plain"
+ },
+ "backup.exportTextSub": "Plain text, no password.",
+ "@backup.exportTextSub": {
+  "description": "SCR-17 Backup and restore; max 28 chars; tone plain"
+ },
+ "backup.deleteAll": "Delete all data",
+ "@backup.deleteAll": {
+  "description": "SCR-17 Backup and restore; max 20 chars; tone plain"
+ },
+ "backup.typeDelete": "Type DELETE to confirm",
+ "@backup.typeDelete": {
+  "description": "SCR-17 Backup and restore; max 28 chars; tone plain"
+ },
+ "legal.title": "Legal and about",
+ "@legal.title": {
+  "description": "SCR-18 Legal and about; max 20 chars; tone plain"
+ },
+ "legal.terms": "Terms of use",
+ "@legal.terms": {
+  "description": "SCR-18 Legal and about; max 20 chars; tone plain"
+ },
+ "legal.privacy": "Privacy policy",
+ "@legal.privacy": {
+  "description": "SCR-18 Legal and about; max 20 chars; tone plain"
+ },
+ "legal.licences": "Licences",
+ "@legal.licences": {
+  "description": "SCR-18 Legal and about; max 16 chars; tone plain"
+ },
+ "legal.contact": "Contact",
+ "@legal.contact": {
+  "description": "SCR-18 Legal and about; max 12 chars; tone plain"
+ },
+ "notif.title": "Get a gentle nudge at {time}",
+ "@notif.title": {
+  "description": "SCR-20 Reminder permission pre-prompt; max 40 chars; tone warm",
+  "placeholders": {
+   "time": {
+    "type": "String"
+   }
+  }
+ },
+ "notif.allow": "Allow",
+ "@notif.allow": {
+  "description": "SCR-20 Reminder permission pre-prompt; max 10 chars; tone plain"
+ },
+ "notif.notNow": "Not now",
+ "@notif.notNow": {
+  "description": "SCR-20 Reminder permission pre-prompt; max 10 chars; tone plain"
+ },
+ "notif.body": "Only the time is shown, never your pages.",
+ "@notif.body": {
+  "description": "SCR-20 Reminder permission pre-prompt; max 44 chars; tone plain"
+ },
+ "lock.enterPin": "Enter your PIN",
+ "@lock.enterPin": {
+  "description": "SCR-01 Lock; max 20 chars; tone plain"
+ },
+ "lock.forgot": "Forgot PIN?",
+ "@lock.forgot": {
+  "description": "SCR-01 Lock; max 16 chars; tone plain"
+ },
+ "lock.forgotBody": "Your PIN can't be recovered because your pages never leave this phone.",
+ "@lock.forgotBody": {
+  "description": "SCR-01 Lock; max 120 chars; tone plain"
+ },
+ "lock.forgotBiometric": "If you can use your fingerprint or face, unlock with it and set a new PIN.",
+ "@lock.forgotBiometric": {
+  "description": "SCR-01 Lock; max 120 chars; tone plain"
+ },
+ "lock.forgotReset": "Otherwise, clear the app's data in system settings, then import your backup file.",
+ "@lock.forgotReset": {
+  "description": "SCR-01 Lock; max 120 chars; tone plain"
+ },
+ "age.title": "What year were you born?",
+ "@age.title": {
+  "description": "SCR-02 Age check; max 32 chars; tone plain"
+ },
+ "age.continue": "Continue",
+ "@age.continue": {
+  "description": "SCR-02 Age check; max 12 chars; tone plain"
+ },
+ "welcome.modeTitle": "How will you use Pagebloom?",
+ "@welcome.modeTitle": {
+  "description": "SCR-04 Welcome: mode and profile; max 36 chars; tone warm"
+ },
+ "welcome.work": "Work",
+ "@welcome.work": {
+  "description": "SCR-04 Welcome: mode and profile; max 10 chars; tone plain"
+ },
+ "welcome.workSub": "Quick, tidy notes",
+ "@welcome.workSub": {
+  "description": "SCR-04 Welcome: mode and profile; max 24 chars; tone plain"
+ },
+ "welcome.personal": "Personal",
+ "@welcome.personal": {
+  "description": "SCR-04 Welcome: mode and profile; max 10 chars; tone plain"
+ },
+ "welcome.personalSub": "Colour, frames and photos",
+ "@welcome.personalSub": {
+  "description": "SCR-04 Welcome: mode and profile; max 28 chars; tone plain"
+ },
+ "welcome.profileTitle": "Make it yours",
+ "@welcome.profileTitle": {
+  "description": "SCR-04 Welcome: mode and profile; max 24 chars; tone warm"
+ },
+ "welcome.namePlaceholder": "Your name (optional)",
+ "@welcome.namePlaceholder": {
+  "description": "SCR-04 Welcome: mode and profile; max 24 chars; tone plain"
+ },
+ "welcome.next": "Next",
+ "@welcome.next": {
+  "description": "SCR-04 Welcome: mode and profile; max 10 chars; tone plain"
+ },
+ "welcome.start": "Start writing",
+ "@welcome.start": {
+  "description": "SCR-04 Welcome: mode and profile; max 16 chars; tone plain"
+ },
+ "welcome.skip": "Skip",
+ "@welcome.skip": {
+  "description": "SCR-04 Welcome: mode and profile; max 8 chars; tone plain"
+ },
+ "msg.v01": "Pick a mood to save.",
+ "@msg.v01": {
+  "description": "MSG-V-01"
+ },
+ "msg.w02": "Discard this page? Your changes will be lost.",
+ "@msg.w02": {
+  "description": "MSG-W-02"
+ },
+ "msg.e03": "Up to 6 photos per page.",
+ "@msg.e03": {
+  "description": "MSG-E-03"
+ },
+ "msg.i01": "3-minute limit reached.",
+ "@msg.i01": {
+  "description": "MSG-I-01"
+ },
+ "msg.i02": "Microphone access lets you add voice notes. You can still type.",
+ "@msg.i02": {
+  "description": "MSG-I-02"
+ },
+ "msg.e04": "Scanner isn't available on this device. Add a photo instead.",
+ "@msg.e04": {
+  "description": "MSG-E-04"
+ },
+ "msg.e05": "Couldn't create the image. Try again.",
+ "@msg.e05": {
+  "description": "MSG-E-05"
+ },
+ "msg.w03": "Move this page to Trash? You can restore it for 30 days.",
+ "@msg.w03": {
+  "description": "MSG-W-03"
+ },
+ "msg.w05": "Delete this page for good? This can't be undone.",
+ "@msg.w05": {
+  "description": "MSG-W-05"
+ },
+ "msg.e15": "You're offline. Try again when you're connected.",
+ "@msg.e15": {
+  "description": "MSG-E-15"
+ },
+ "msg.e16": "This backup is from a newer Pagebloom. Update the app to open it.",
+ "@msg.e16": {
+  "description": "MSG-E-16"
+ },
+ "msg.w06": "This file isn't protected. Anyone who opens it can read your pages.",
+ "@msg.w06": {
+  "description": "MSG-W-06"
+ },
+ "msg.w07": "Delete all pages, photos and settings? This can't be undone.",
+ "@msg.w07": {
+  "description": "MSG-W-07"
+ },
+ "msg.w08": "Discard changes to your profile?",
+ "@msg.w08": {
+  "description": "MSG-W-08"
+ },
+ "msg.v03": "Passwords don't match.",
+ "@msg.v03": {
+  "description": "MSG-V-03"
+ },
+ "msg.e11": "Couldn't load your pages. Try again.",
+ "@msg.e11": {
+  "description": "MSG-E-11"
+ },
+ "msg.e12": "Couldn't save. Free up some space and try again. Your draft is kept.",
+ "@msg.e12": {
+  "description": "MSG-E-12"
+ },
+ "msg.e13": "Couldn't add that photo. Try another one.",
+ "@msg.e13": {
+  "description": "MSG-E-13"
+ },
+ "msg.e14": "This page was deleted.",
+ "@msg.e14": {
+  "description": "MSG-E-14"
+ },
+ "msg.i10": "Recording too short. Hold a little longer.",
+ "@msg.i10": {
+  "description": "MSG-I-10"
+ },
+ "mood.work.1": "Drained",
+ "@mood.work.1": {
+  "description": "Mood label, RULE-01; max 12 chars"
+ },
+ "mood.work.2": "Stuck",
+ "@mood.work.2": {
+  "description": "Mood label, RULE-01; max 12 chars"
+ },
+ "mood.work.3": "Steady",
+ "@mood.work.3": {
+  "description": "Mood label, RULE-01; max 12 chars"
+ },
+ "mood.work.4": "Productive",
+ "@mood.work.4": {
+  "description": "Mood label, RULE-01; max 12 chars"
+ },
+ "mood.work.5": "Great",
+ "@mood.work.5": {
+  "description": "Mood label, RULE-01; max 12 chars"
+ },
+ "mood.personal.1": "Rough",
+ "@mood.personal.1": {
+  "description": "Mood label, RULE-01; max 12 chars"
+ },
+ "mood.personal.2": "Low",
+ "@mood.personal.2": {
+  "description": "Mood label, RULE-01; max 12 chars"
+ },
+ "mood.personal.3": "Okay",
+ "@mood.personal.3": {
+  "description": "Mood label, RULE-01; max 12 chars"
+ },
+ "mood.personal.4": "Good",
+ "@mood.personal.4": {
+  "description": "Mood label, RULE-01; max 12 chars"
+ },
+ "mood.personal.5": "Great",
+ "@mood.personal.5": {
+  "description": "Mood label, RULE-01; max 12 chars"
+ }
+}

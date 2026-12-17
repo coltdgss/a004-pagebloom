@@ -1,0 +1,22 @@
+- {id: SK-001, layer: L1, tags: [W1], text: "Mood diary: log one entry in under 30 seconds", label: PROVISIONAL, source: "wireframe 03-nhat-ky-v2.png (not yet approved)", weight: 3}
+- {id: SK-002, layer: L3, tags: [W8], text: "UI archetype A5 (tracking); one of the first 3 apps", label: CONFIRMED, source: "UI-DEC-06, 2026-12-09", weight: 2}
+- {id: SK-003, layer: L2, tags: [W3], text: "Main audience Gen Z", label: CONFIRMED, source: "ui-framework UI-1.3 Owner statement 2026-12-09", weight: 3}
+- {id: SK-004, layer: L5, tags: [W5, W7], text: "Diary data stays on device only, no server", label: CONFIRMED, source: "project goal + wireframe A5-5", weight: 3}
+- {id: SK-005, layer: L3, tags: [W7], text: "Release outside Vietnam only; VN = Won't", label: CONFIRMED, source: "governance, vn_release_locked", weight: 3}
+- {id: SK-006, layer: L1, tags: [H2], text: "Monetized by AdMob mediation + bidding; rewarded backbone", label: CONFIRMED, source: "GSS-10 approved 2026-12-10", weight: 3}
+- {id: SK-007, layer: L4, tags: [H1], text: "Tabs: Today, History, Stats, Settings; app lock (biometric/PIN); widget + reminder notification", label: PROVISIONAL, source: "wireframe A5-1..A5-6", weight: 3}
+- {id: SK-008, layer: L4, tags: [H1], text: "No ads on Today, New entry, Lock screens; native ad in History (max 1 per 8 items); 50 dp banner inside Stats scroll", label: PROVISIONAL, source: "wireframe notes", weight: 3}
+- {id: SK-009, layer: L5, tags: [W2], text: "Diary content never used for ad targeting; notifications never show diary content on lock screen", label: PROVISIONAL, source: "wireframe notes", weight: 3}
+- {id: SK-010, layer: L1, tags: [W1], text: "Retention hook: streak with 1 skip day allowed", label: PROVISIONAL, source: "wireframe A5-1", weight: 2}
+- {id: SK-011, layer: L4, tags: [H1, W2], text: "Capture entry by typing, voice recording, or scanning a handwritten paper page (photo)", label: CONFIRMED, source: "Owner 2026-12-11 (Q-001)", weight: 3}
+- {id: SK-012, layer: L4, tags: [W2], text: "Attach small photos; choose among varied page frames (mockup frames) and paste photos into them", label: CONFIRMED, source: "Owner 2026-12-11", weight: 3}
+- {id: SK-013, layer: L4, tags: [W2], text: "Export a diary page as an image", label: CONFIRMED, source: "Owner 2026-12-11", weight: 3}
+- {id: SK-014, layer: L3, tags: [W8, W3], text: "Two modes: Work (professional, logical, space-efficient, fast) and Personal (free colors and styles over shared frame types)", label: CONFIRMED, source: "Owner 2026-12-11", weight: 3}
+- {id: SK-015, layer: L3, tags: [W8], text: "Number of frame types per mode to be proposed by brain", label: NEEDS-CONFIRMATION, source: "Owner 2026-12-11 asked brain to propose", weight: 2}
+- {id: SK-016, layer: L5, tags: [W2], text: "User profile: personal info + own avatar photo or system-suggested avatar", label: CONFIRMED, source: "Owner 2026-12-11", weight: 3}
+- {id: SK-017, layer: L9, tags: [W10], text: "System avatars: many families expressing diverse personalities, made with Canva, copyright-safe", label: CONFIRMED, source: "Owner 2026-12-11", weight: 2}
+- {id: SK-018, layer: L1, tags: [W1], text: "KPI: D1 35%, D7 15%, D30 7%, rating >= 4.5 within 90 days of soft launch", label: CONFIRMED, source: "Owner ok default Q-002", weight: 3}
+- {id: SK-019, layer: L2, tags: [W3], text: "Target 16-25; 13-17 accepted (NPA ads); not directed at under 13", label: CONFIRMED, source: "Owner ok Q-003", weight: 3}
+- {id: SK-020, layer: L3, tags: [W7], text: "Android first; wave 1 US, CA, GB, AU, NZ, IE (English); wave 2 JP, DE; iOS later", label: CONFIRMED, source: "Owner ok Q-004", weight: 3}
+- {id: SK-021, layer: L3, tags: [W8, H2], text: "IAP: one-time Remove ads, price at Money gate", label: CONFIRMED, source: "Owner ok Q-005", weight: 3}
+- {id: SK-022, layer: P0, tags: [], text: "Owner requests 10 logo options before continuing", label: CONFIRMED, source: "Owner 2026-12-11", weight: 1}

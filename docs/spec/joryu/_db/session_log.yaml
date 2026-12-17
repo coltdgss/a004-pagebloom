@@ -1,0 +1,49 @@
+- date: 2026-12-11
+  work: "P0 started: read skill v3.0, memory, wireframe 03-nhat-ky-v2; created _db; 10 statements; Q-000..Q-006"
+  open: [Q-000, Q-001, Q-002, Q-003, Q-004, Q-005, Q-006]
+  next: "G0 code confirmation, then P1 L1-L3"
+- {date: 2026-12-11, work: "Owner answered Q-001..005 (scope expanded); 10 logo concepts generated in Canva", next: "Owner picks logo + slug; then P1 L4-L9"}
+- {date: 2026-12-11, work: "Owner absolute rule: every UI element needs logic+meaning via 10W5H. Style sample v1 + rationale (E-01..E-29, F-01..F-06). Skill changes handed to thread GSS-11", next: "Owner picks name; style approval; P1 L4-L9"}
+- {date: 2026-12-11, work: "Name Pagebloom chosen; J1 skeleton doc https://claude.ai/artifact/NnCMGSt6Afvdq1XfGytov7 ; calendar proposal", next: "Owner answers Q-007..011, approves style v2, LEG status, mode"}
+- {date: 2026-12-11, work: "Skill v3.4 applied: gss-app.yaml draft (GIC-1), repo a004-pagebloom; MKT-01..03 in joryu/19_market-store.md and J1 doc", next: "Owner: Q-007..011, style v2, positioning/title, LEG status, mode"}
+- {date: 2026-12-11, work: "J1 approved (DEC-03), mode C (DEC-04). P2 doc written; P2 score ~84% (threshold 85); LEG-001..007 blocks J2", next: "Owner: LEG status, approve P2, analytics mood decision, create repo"}
+- {date: 2026-12-11, work: "LEG mapped into P2; P2 ~87%; repo creation refused by session (bound to configured repos)", next: "Owner approves J2; Owner creates repo a004-pagebloom on GitHub"}
+- date: 2026-12-11
+  work: "Skill v4.0 pilot: registry.yaml built from P2 doc (117 elements); validate_db/gic_check/scan_copy run; FN-21 + 7 AC added to doc and store; P-015 tier T2"
+  metrics: {minutes_total_thread: ~90 (14:15-15:45 UTC), minutes_this_step: ~15, tokens: n/a (not exposed in session), tool_errors_total: 4 (propose_skills too_large, docs find_none, repo create 403, gic scr_id placeholder), rework_rounds_total: 4 (style v0->v1->v2, P2 84->87, P2 patch after machine check), machine_found_real_gaps: 2}
+  open: [J2 card, repo a004-pagebloom (Owner), P-015, P-016]
+  next: "J2 approval then P3 using references/16 standard screens"
+- date: 2026-12-11
+  work: "Re-ran checks with skill v4.1: validate_db --phase P2 critical 0 / major 0 / minor 4; gic_check critical 0 / minor 4; scan_copy --mode mockup 1 critical = sheet subtitle (not app copy) on style sample"
+  metrics: {tool_errors: 0, machine_found_gaps: 0, gate_cards_before_validation: 1 (J2 card sent before first validate run)}
+  next: "J2 approval, then P3"
+- date: 2026-12-11
+  work: "J2 approved (DEC-06). P3 draft: 22 SCR (9 via STD-SCR library), 37 EVT, 13 SVC, 10 REPO, 9 TBL, 4 BAT, 16 MSG, 6 CODE, 4 AD with scr_id; docs 30-39, 52; CR-001..003 from P3 findings (rating FN-22, backup quota/keys, ML Kit scanner permission)"
+  metrics: {tool_errors: 0, machine_found_gaps: 2 (orphans SVC-13, REPO-PROFILE-R; fixed), gate_cards_before_validation: 0, rework_rounds: 1, web_checks: 2 (ML Kit doc scanner, Auto Backup)}
+  next: "independent review, P3 doc, J3 card"
+- date: 2026-12-11
+  work: "Independent review (RV-006, 11 findings, all fixed); P3 v1.1: 264 elements; validate_db --phase P3 critical 0 major 0 minor 8 (Could/Won't FN); gic_check 0; CR-001..004 proposed for J3"
+  metrics: {tool_errors: 2 (generator replace collisions), reviewer_findings: 11, rework_rounds: 2}
+- date: 2026-12-11
+  work: "J3 approved (DEC-07); autonomous window (DEC-08). P4 W0: 5 screen specs, 5 mockups, ad map + 12 AD AC, ARB en (W0 keys); review RV-009 fixed; CR-005 + P-021/022 for Owner"
+  metrics: {elements: 326, validate_p4: "0/0/8", scan_copy_mockup: "0", reviewer_findings: 12, rework_rounds: 2, tool_errors: 1}
+- date: 2026-12-11
+  work: "Autonomous window: P4 W1 (5 screens), W2 (8), W3 (4) specs + 11 mockups; independent review RV-010 (1 critical, 9 major, 4 minor) -> 13 fixed, 1 open pending Owner (under-13, CR-005); CR-006 proposed (corrections to J3 elements); views 25_acceptance-criteria and 31_events regenerated from the registry"
+  metrics: {elements: 417, validate_p4: "0/0/8", gic: "0/0/0", scan_copy_mockup: "0 (16 files)", scan_copy_arb_minor: 10 (placeholder metadata ignored by scanner), reviewer_findings: 14, rework_rounds: 1, tool_errors: 3 (quote escaping in generator patches)}
+  skill_feedback: "scan_copy ignores ARB @key.placeholders metadata (false minor); validate_db does not check spec-vs-registry message IDs (reviewer found EVT-SCR19-02 MSG mismatch); no check that view docs (31_events) are in sync with the registry"
+  next: "J4 approval per group W0-W3 + CR-005/006 + Q-P4 list; then P5 (traceability to TC, task breakdown, release checklist)"
+- date: 2026-12-11
+  work: "Re-checked with skill v4.10 (GSS-11 applied A004 proposals 1-4): scan_copy ARB 0 findings (was 10 false minor); validate_db flagged 18 major = missing CRUD matrix on 9 tables (rule since v4.7) -> crud C/R/U/D + personal added; now 0/0/8"
+  metrics: {elements: 417, validate_p4: "0/0/8", scan_copy_arb: "0", skill_version: 4.10.0}
+- date: 2026-12-12
+  work: "J4 approved with all defaults (A004-DEC-09, card 2026-12-11T23:48Z). Applied CR-005 (RULE-11 no ads under 13, AC FN13-03/FN02-01/FN01-02, RULE-05 shared page mood, AC-AD04-01) and closed CR-006; ADR-0003 under-13 policy; fixed AC ID collision (export as text = AC FN20-05); views 25/31/52 regenerated; phase P5"
+  metrics: {elements: 418, validate_p4: "0/0/8", scan_copy_arb: "0", tool_errors: 1 (regex left a stray quote)}
+- date: 2026-12-12
+  work: "P5 draft: 87 TC (72 AC, 10 NFR, 5 BR), 28 tasks A004-T-001..028 with docs/tasks, CHECKLIST.md, SPEC-CHANGELOG.md, 50/53/54/55/56/57/58, CLAUDE.md handover section, 19 acceptance test stub files; fixed broken YAML in decisions.yaml (DEC-03) and qa.yaml (Q-002..005); review RV-011 (2 critical, 5 major, 3 minor) fixed except CR-007"
+  metrics: {elements: 533, validate_p5: "0/0/8", gic: "0", scan_copy_arb: "0", reviewer_findings: 10, rework_rounds: 1, tool_errors: 2}
+  skill_feedback: "validate_db does not parse decisions.yaml/qa.yaml (both were invalid YAML for a day unnoticed); ac_to_tests skips AC whose parent is AD (no ads stub); task generator has no dependency-vs-AC check (AC needing a later task)"
+  next: "J5 approval (handover) + CR-007; then Owner: G1 gate, repo default branch, Money gate, LEG, trademark; build starts with T-001"
+- date: 2026-12-12
+  work: "J5 + CR-007 approved (A004-DEC-10, card 2026-12-12T01:00Z). CR-007 applied by generator cr007.py (41 AC to English, text_vi kept); TASK entries carry depends_on for the v4.11 task-order check; tests regenerated with v4.11 ac_to_tests (4 AD files); build T-001 started"
+  metrics: {elements: 533, validate_p5: "0/0/8", skill_version: 4.11.0}
+  next: "T-001 draft PR; Owner: G1 gate, default branch main, Money gate (Q-P4-06), LEG-004..007, trademark, AdMob/Firebase accounts"

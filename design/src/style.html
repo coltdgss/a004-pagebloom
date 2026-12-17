@@ -1,0 +1,152 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Caveat:wght@500;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0A1C2A;--paper:#F7FBF6;--violet:#8944F8;--blue:#2D7AF9;--mint:#5AF2D2;--yellow:#F8C126;--orange:#F08C29;--pink:#F0517E;--mag:#CF217A}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:#E9EDF2;padding:32px;width:2060px}
+h1{font-size:26px;color:var(--navy);margin-bottom:4px}
+.sub{color:#556;font-size:15px;margin-bottom:22px}
+.row{display:flex;gap:28px}
+.col{width:370px}
+.lab{font-weight:800;font-size:15px;color:var(--navy);margin-bottom:8px}
+.lab span{display:inline-block;font-size:11px;padding:2px 8px;border-radius:10px;color:#fff;margin-right:6px;vertical-align:2px}
+.phone{width:360px;height:720px;border-radius:30px;overflow:hidden;position:relative;box-shadow:0 10px 30px rgba(10,28,42,.18);border:5px solid #111}
+.status{height:26px;font-size:11px;display:flex;justify-content:space-between;padding:6px 16px;opacity:.7}
+.note{margin-top:10px;font-size:12.5px;color:#445;background:#fff;border-radius:10px;padding:8px 10px;line-height:1.4}
+.note b{color:var(--violet)}
+/* WORK */
+.work{background:#fff;color:var(--navy)}
+.wbar{display:flex;align-items:center;justify-content:space-between;padding:8px 16px 10px;border-bottom:1px solid #E3E8EE}
+.wbar .t{font-weight:800;font-size:17px}
+.pill{font-size:11px;padding:3px 9px;border-radius:12px;background:#EEF3FF;color:var(--blue);font-weight:600}
+.meta{display:grid;grid-template-columns:70px 1fr;gap:4px 8px;padding:12px 16px;font-size:12px;border-bottom:1px solid #E3E8EE}
+.meta div:nth-child(odd){color:#7A8794}
+.sec{padding:10px 16px 4px;font-size:11px;font-weight:800;letter-spacing:.08em;color:#7A8794;text-transform:uppercase}
+.li{padding:5px 16px;font-size:13px;display:flex;gap:8px;line-height:1.35}
+.li i{width:6px;height:6px;border-radius:50%;background:var(--blue);margin-top:6px;flex:none}
+.act{display:flex;gap:8px;align-items:flex-start;padding:6px 16px;font-size:13px}
+.box{width:16px;height:16px;border:2px solid var(--navy);border-radius:4px;flex:none;margin-top:1px}
+.box.on{background:var(--blue);border-color:var(--blue)}
+.who{margin-left:auto;font-size:11px;color:#7A8794}
+.voice{margin:8px 16px;background:#F2F5F9;border-radius:12px;display:flex;align-items:center;gap:10px;padding:8px 12px;font-size:12px}
+.play{width:26px;height:26px;border-radius:50%;background:var(--navy);flex:none}
+.wave{flex:1;height:18px;background:repeating-linear-gradient(90deg,var(--blue) 0 2px,transparent 2px 5px);mask:linear-gradient(90deg,#000 60%,rgba(0,0,0,.3) 60%);-webkit-mask:linear-gradient(90deg,#000 60%,rgba(0,0,0,.3) 60%)}
+.mood{display:flex;gap:6px;padding:4px 16px 8px}
+.mood b{font-size:10.5px;padding:3px 6px;border-radius:10px;border:1px solid #D5DCE4;font-weight:600}
+.mood b.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tool{position:absolute;bottom:0;left:0;right:0;height:56px;border-top:1px solid #E3E8EE;display:flex;justify-content:space-around;align-items:center;background:#fff}
+.tool .ic{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:600}.tool .ic i{width:22px;height:22px;border-radius:7px;border:2px solid currentColor;display:block}.tool .ic.cam i{border-radius:6px;box-shadow:inset 0 0 0 5px transparent}.tool .ic.mic i{width:12px;border-radius:7px}.tool .ic.frm i{border-style:dashed}
+.tool .ex{width:auto;height:auto;border:0;background:var(--navy);color:#fff;font-size:12px;font-weight:700;padding:7px 12px;border-radius:10px}
+.prog{margin:4px 16px 6px;height:6px;background:#E3E8EE;border-radius:3px}
+.prog i{display:block;height:100%;width:57%;background:var(--blue);border-radius:3px}
+/* PERSONAL A - Scrapbook */
+.scrap{background:#FFF8EC;color:#2A2230}
+.hand{font-family:'Caveat',cursive}
+.date{font-family:'Caveat';font-size:30px;padding:2px 18px;color:var(--mag)}
+.pol{position:absolute;background:#fff;padding:8px 8px 26px;box-shadow:0 3px 10px rgba(0,0,0,.15)}
+.ph{width:100%;height:100%}
+.tape{position:absolute;width:64px;height:18px;background:rgba(248,193,38,.6);transform:rotate(-8deg)}
+.sticker{position:absolute;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:12px}
+.lines{position:absolute;left:18px;right:18px;font-family:'Caveat';font-size:22px;line-height:30px;background:repeating-linear-gradient(transparent 0 29px,#F0D9C0 29px 30px)}
+.av{width:34px;height:34px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 2px var(--pink)}
+/* PERSONAL B - Night neon */
+.neon{background:radial-gradient(120% 70% at 20% 0%,#2A1C55 0%,var(--navy) 60%);color:#fff}
+.card{margin:10px 16px;border-radius:18px;padding:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.big{font-family:'DM Serif Display';font-size:34px;line-height:1}
+.fan{display:flex;gap:4px;margin-top:10px}
+.fan i{flex:1;height:8px;border-radius:4px}
+.chip{display:inline-block;font-size:11px;padding:4px 10px;border-radius:12px;margin:3px 4px 0 0;font-weight:600}
+/* PERSONAL C - Grid moodboard */
+.board{background:#F3F0FF;color:#221a3a}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 14px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;vertical-align:0}.tags{padding:2px 16px}.tags .chip{background:#EEF1F5;color:#445}.tile{border-radius:16px;padding:10px;min-height:92px;position:relative;font-size:12px}
+.scan{background:#fff;border-radius:12px;padding:8px;position:relative}
+.scan .pg{height:84px;border-radius:6px;background:repeating-linear-gradient(-2deg,#fff 0 11px,#CFC7E8 11px 12px);border:1px solid #E5E0F5}
+.scan .tag{position:absolute;top:12px;right:12px;font-size:10px;background:var(--navy);color:#fff;padding:2px 6px;border-radius:6px}
+</style></head><body>
+<h1>A004 · Style sample v2 — palette from logo 10</h1>
+<div class="sub caption">2 Work layouts + 3 Personal frame families · 360×640 dp phone · app text in English (target markets) · ⟦notes⟧ are for review only</div>
+<div class="sub" style="margin-top:-12px">Mood scale (one 5-level scale for both modes, colour always paired with a word): <span class="chip" style="background:#fff;color:#222"><i class="dot" style="background:#8944F8"></i>1 · Rough / Drained</span><span class="chip" style="background:#fff;color:#222"><i class="dot" style="background:#2D7AF9"></i>2 · Low / Stuck</span><span class="chip" style="background:#fff;color:#222"><i class="dot" style="background:#5AF2D2"></i>3 · Okay / Steady</span><span class="chip" style="background:#fff;color:#222"><i class="dot" style="background:#F8C126"></i>4 · Good / Productive</span><span class="chip" style="background:#fff;color:#222"><i class="dot" style="background:#F08C29"></i>5 · Great / Great</span></div><div class="row">
+
+<!-- W1 meeting note -->
+<div class="col"><div class="lab"><span style="background:var(--navy)">WORK</span>W1 · Meeting note</div>
+<div class="phone work"><div class="status"><span>9:41</span><span>●●●</span></div>
+<div class="wbar"><div class="t">Sprint review</div><div class="pill">Work</div></div>
+<div class="meta"><div>Date</div><div>Thu, Dec 11 · 14:00–14:45</div><div>With</div><div>Minh, Sara, Leo</div><div>Project</div><div>Website relaunch</div></div>
+<div class="sec">Notes</div>
+<div class="li"><i></i>Homepage hero approved, copy needs one more pass</div>
+<div class="li"><i></i>Launch moved to Jan 8 because of payment testing</div>
+<div class="voice"><div class="play"></div><div class="wave"></div><span>2:14</span></div>
+<div class="sec">Action items</div>
+<div class="act"><div class="box on"></div>Send final copy<span class="who">Sara · Fri</span></div>
+<div class="act"><div class="box"></div>Book QA slot<span class="who">Me · Mon</span></div>
+<div class="act"><div class="box"></div>Update timeline<span class="who">Leo · Tue</span></div>
+<div class="sec">How did it go?</div>
+<div class="mood"><b><i class="dot" style="background:#8944F8"></i>Drained</b><b><i class="dot" style="background:#2D7AF9"></i>Stuck</b><b><i class="dot" style="background:#5AF2D2"></i>Steady</b><b class="on"><i class="dot" style="background:#F8C126"></i>Productive</b><b><i class="dot" style="background:#F08C29"></i>Great</b></div><div class="tags"><span class="chip">#website</span><span class="chip">#sprint</span><span class="chip">+ tag</span></div>
+<div class="tool"><div class="ic cam"><i></i>Photo/Scan</div><div class="ic mic"><i></i>Voice</div><div class="ic frm"><i></i>Frame</div><div class="ex">Export page</div></div>
+</div><div class="note">Dense, logical, one accent (blue). Voice note sits inline. <b>⟦No ads on editing screens⟧</b></div></div>
+
+<!-- W2 checklist / daily log -->
+<div class="col"><div class="lab"><span style="background:var(--navy)">WORK</span>W2 · Daily checklist</div>
+<div class="phone work"><div class="status"><span>9:41</span><span>●●●</span></div>
+<div class="wbar"><div class="t">Thursday focus</div><div class="pill">4 / 7 done</div></div>
+<div class="prog"><i></i></div>
+<div class="sec">Top 3</div>
+<div class="act"><div class="box on"></div>Finish Q4 report draft</div>
+<div class="act"><div class="box on"></div>Review Leo's pull request</div>
+<div class="act"><div class="box"></div>Call supplier about invoice</div>
+<div class="sec">Also</div>
+<div class="act"><div class="box on"></div>Reply to 5 emails</div>
+<div class="act"><div class="box on"></div>Expense receipts</div>
+<div class="act"><div class="box"></div>Plan next week</div>
+<div class="act"><div class="box"></div>Gym 18:30</div>
+<div class="sec">Scanned from paper</div>
+<div style="padding:4px 16px"><div class="scan" style="background:#F2F5F9"><div class="pg"></div><div class="tag">Scan</div></div></div>
+<div class="sec">End of day</div>
+<div class="li" style="color:#7A8794">One line about today…</div><div class="tags"><span class="chip">#q4</span><span class="chip">+ tag</span></div>
+<div class="tool"><div class="ic cam"><i></i>Photo/Scan</div><div class="ic mic"><i></i>Voice</div><div class="ic frm"><i></i>Frame</div><div class="ex">Export page</div></div>
+</div><div class="note">Progress bar + "Top 3" keep it fast. Photo of a handwritten page attaches as an image (OCR in release 2).</div></div>
+
+<!-- P1 scrapbook -->
+<div class="col"><div class="lab"><span style="background:var(--pink)">PERSONAL</span>P1 · Scrapbook</div>
+<div class="phone scrap"><div class="status"><span>9:41</span><span>●●●</span></div>
+<div style="display:flex;align-items:center;justify-content:space-between;padding:0 16px 0 0"><div class="date">thu · dec 11</div><div class="av" style="background:linear-gradient(135deg,var(--yellow),var(--pink))"></div></div>
+<div class="pol" style="left:22px;top:84px;width:170px;height:190px;transform:rotate(-4deg)"><div class="ph" style="background:linear-gradient(160deg,#FFC9A8,#F0517E 70%,#8944F8)"></div><div class="hand" style="position:absolute;bottom:2px;left:10px;font-size:18px">sunset walk ♡</div></div>
+<div class="tape" style="left:70px;top:76px"></div>
+<div class="pol" style="left:186px;top:120px;width:140px;height:150px;transform:rotate(5deg)"><div class="ph" style="background:linear-gradient(200deg,#5AF2D2,#2D7AF9)"></div></div>
+<div class="sticker" style="left:270px;top:92px;width:56px;height:56px;background:var(--violet);transform:rotate(12deg)">yay!</div>
+<div class="sticker" style="left:150px;top:262px;width:40px;height:40px;background:var(--yellow);color:#2A2230">★</div>
+<div class="lines hand" style="top:316px;height:240px">finally saw the sea after<br>3 weeks of deadlines.<br>mood: soft & full 🌊<br>note to self: do this more</div>
+<div style="position:absolute;left:18px;right:18px;bottom:78px;display:flex;gap:6px">
+<span class="chip" style="background:#F8C126;color:#2A2230"><i class="dot" style="background:#2A2230;opacity:.35"></i>Good</span><span class="chip" style="background:#fff;color:#2A2230">#sea</span><span class="chip" style="background:#fff;border:1px dashed var(--mag);color:var(--mag)">+ voice 0:32</span></div>
+<div class="tool" style="background:#FFF8EC;border-color:#F0D9C0"><div class="ic cam"><i></i>Photo/Scan</div><div class="ic mic"><i></i>Voice</div><div class="ic frm"><i></i>Frame</div><div class="ex" style="background:var(--mag)">Share page</div></div>
+</div><div class="note">Taped photos, stickers, handwriting font, free colours. Frame family 1 of 10.</div></div>
+
+<!-- P2 night neon -->
+<div class="col"><div class="lab"><span style="background:var(--violet)">PERSONAL</span>P2 · Night journal</div>
+<div class="phone neon"><div class="status"><span>9:41</span><span>●●●</span></div>
+<div style="padding:6px 16px;display:flex;justify-content:space-between;align-items:center"><div style="font-size:13px;opacity:.7">Thursday night</div><div class="av" style="background:linear-gradient(135deg,var(--mint),var(--blue));box-shadow:0 0 0 2px var(--mint)"></div></div>
+<div class="card"><div style="font-size:12px;opacity:.7">Today felt</div><div class="big">Restless,<br>then calm.</div>
+<div class="fan"><i style="background:var(--violet);opacity:.25"></i><i style="background:var(--blue)"></i><i style="background:var(--mint)"></i><i style="background:var(--yellow);opacity:.25"></i><i style="background:var(--orange);opacity:.25"></i></div><div style="font-size:11px;opacity:.75;margin-top:6px">Low → Okay</div></div>
+<div class="card" style="font-size:14px;line-height:1.55">Couldn't focus this morning. Walked without my phone for 20 minutes and the noise went quiet. Cooked noodles, called mom.</div>
+<div class="card" style="display:flex;align-items:center;gap:10px"><div class="play" style="background:var(--mint)"></div><div class="wave" style="background:repeating-linear-gradient(90deg,var(--mint) 0 2px,transparent 2px 5px)"></div><span style="font-size:12px">0:48</span></div>
+<div style="padding:0 16px"><span class="chip" style="background:rgba(137,68,248,.25);color:#D9C4FF">#walk</span><span class="chip" style="background:rgba(90,242,210,.18);color:var(--mint)">#family</span><span class="chip" style="background:rgba(255,255,255,.08);color:#fff">+ tag</span></div>
+<div class="tool" style="background:rgba(10,28,42,.9);border-color:rgba(255,255,255,.1)"><div class="ic cam" style="color:#fff"><i></i>Photo/Scan</div><div class="ic mic" style="color:#fff"><i></i>Voice</div><div class="ic frm" style="color:#fff"><i></i>Frame</div><div class="ex" style="background:var(--mint);color:var(--navy)">Share page</div></div>
+</div><div class="note">Dark, calm, big serif headline; mood shown as a slice of the logo's colour fan.</div></div>
+
+<!-- P3 moodboard -->
+<div class="col"><div class="lab"><span style="background:var(--orange)">PERSONAL</span>P3 · Moodboard grid</div>
+<div class="phone board"><div class="status"><span>9:41</span><span>●●●</span></div>
+<div style="padding:4px 16px 2px;display:flex;justify-content:space-between;align-items:center"><div style="font-weight:800;font-size:20px">my week ✦</div><div class="av" style="background:linear-gradient(135deg,var(--orange),var(--yellow));box-shadow:0 0 0 2px var(--orange)"></div></div>
+<div class="grid">
+<div class="tile" style="background:var(--yellow)"><b>Mon</b><br>new plant 🌱</div>
+<div class="tile" style="background:linear-gradient(160deg,#8944F8,#F0517E);color:#fff"><b>Tue</b><br>⟦photo⟧</div>
+<div class="tile" style="background:#fff;grid-column:span 2;min-height:70px"><b>Wed</b> · first class at the climbing gym. arms = noodles.</div>
+<div class="tile" style="background:var(--mint)"><b>Thu</b><br><span style="font-size:22px">😌</span> Okay</div>
+<div class="tile" style="background:var(--navy);color:#fff"><b>Fri</b><br>▶ voice 1:05</div>
+<div class="scan" style="grid-column:span 2"><div class="pg"></div><div class="tag">Sat · Paper page</div></div>
+</div>
+<div class="tags" style="padding:4px 14px"><span class="chip" style="background:#fff">#climbing</span><span class="chip" style="background:#fff">#plants</span><span class="chip" style="background:#fff">+ tag</span></div><div class="tool" style="background:#F3F0FF;border-color:#DDD5FA"><div class="ic cam"><i></i>Photo/Scan</div><div class="ic mic"><i></i>Voice</div><div class="ic frm"><i></i>Frame</div><div class="ex" style="background:var(--orange)">Share page</div></div>
+</div><div class="note">Bento grid for a week; tiles take text, photo, voice or a scanned paper page.</div></div>
+
+</div></body></html>
