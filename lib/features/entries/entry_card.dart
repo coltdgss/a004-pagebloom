@@ -35,104 +35,111 @@ class EntryCard extends StatelessWidget {
         .formatTimeOfDay(TimeOfDay.fromDateTime(entry.createdAt.toLocal()));
     final firstLine = entry.body.split('\n').first.trim();
     final colour = Brand.mood(entry.mood);
-    return Material(
-      color: theme.colorScheme.surfaceContainerLow,
-      shape: RoundedRectangleBorder(borderRadius: Brand.signature(16)),
-      clipBehavior: Clip.antiAlias,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Semantics(
-            button: onTap != null,
-            label: [
-              word,
-              time,
-              ?entry.title,
-              if (firstLine.isNotEmpty) firstLine,
-            ].join(', '),
-            excludeSemantics: true,
-            child: InkWell(
-              key: cardKey(entry.id),
-              onTap: onTap,
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            children: [
-                              Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 10,
-                                  vertical: 4,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: colour.withValues(alpha: 0.18),
-                                  borderRadius: BorderRadius.circular(999),
-                                  border: Border.all(color: colour),
-                                ),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Container(
-                                      width: 10,
-                                      height: 10,
-                                      decoration: BoxDecoration(
-                                        color: colour,
-                                        shape: BoxShape.circle,
+    // CR-030: a near and a far shadow lift the card like a sheet of paper.
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: Brand.signature(16),
+        boxShadow: Brand.pageShadow(theme.brightness == Brightness.dark),
+      ),
+      child: Material(
+        color: theme.colorScheme.surfaceContainerLow,
+        shape: RoundedRectangleBorder(borderRadius: Brand.signature(16)),
+        clipBehavior: Clip.antiAlias,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Semantics(
+              button: onTap != null,
+              label: [
+                word,
+                time,
+                ?entry.title,
+                if (firstLine.isNotEmpty) firstLine,
+              ].join(', '),
+              excludeSemantics: true,
+              child: InkWell(
+                key: cardKey(entry.id),
+                onTap: onTap,
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 10,
+                                    vertical: 4,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: colour.withValues(alpha: 0.18),
+                                    borderRadius: BorderRadius.circular(999),
+                                    border: Border.all(color: colour),
+                                  ),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Container(
+                                        width: 10,
+                                        height: 10,
+                                        decoration: BoxDecoration(
+                                          color: colour,
+                                          shape: BoxShape.circle,
+                                        ),
                                       ),
-                                    ),
-                                    const SizedBox(width: 6),
-                                    Text(
-                                      word,
-                                      style: theme.textTheme.labelLarge,
-                                    ),
-                                  ],
+                                      const SizedBox(width: 6),
+                                      Text(
+                                        word,
+                                        style: theme.textTheme.labelLarge,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                const Spacer(),
+                                Text(time, style: theme.textTheme.labelMedium),
+                              ],
+                            ),
+                            // CR-029: the page title above the first line.
+                            if (entry.title case final title?) ...[
+                              const SizedBox(height: 10),
+                              Text(
+                                title,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: theme.textTheme.titleMedium?.copyWith(
+                                  fontWeight: FontWeight.w700,
                                 ),
                               ),
-                              const Spacer(),
-                              Text(time, style: theme.textTheme.labelMedium),
                             ],
-                          ),
-                          // CR-029: the page title above the first line.
-                          if (entry.title case final title?) ...[
-                            const SizedBox(height: 10),
-                            Text(
-                              title,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: theme.textTheme.titleMedium?.copyWith(
-                                fontWeight: FontWeight.w700,
+                            if (firstLine.isNotEmpty) ...[
+                              const SizedBox(height: 10),
+                              Text(
+                                firstLine,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: theme.textTheme.bodyLarge,
                               ),
-                            ),
+                            ],
                           ],
-                          if (firstLine.isNotEmpty) ...[
-                            const SizedBox(height: 10),
-                            Text(
-                              firstLine,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                              style: theme.textTheme.bodyLarge,
-                            ),
-                          ],
-                        ],
+                        ),
                       ),
-                    ),
-                    if (_PageThumb.of(entry) case final thumb?) ...[
-                      const SizedBox(width: 12),
-                      thumb,
+                      if (_PageThumb.of(entry) case final thumb?) ...[
+                        const SizedBox(width: 12),
+                        thumb,
+                      ],
                     ],
-                  ],
+                  ),
                 ),
               ),
             ),
-          ),
-          ?footer,
-        ],
+            ?footer,
+          ],
+        ),
       ),
     );
   }

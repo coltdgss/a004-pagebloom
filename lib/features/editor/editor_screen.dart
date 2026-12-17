@@ -12,6 +12,7 @@ import '../ads/frame_packs.dart';
 import '../../data/repos/entry_repository.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../theme/brand.dart';
+import '../../theme/motion.dart';
 import '../../theme/glyphs.dart';
 import '../insights/streak.dart';
 import '../insights/feature_use.dart';
@@ -140,6 +141,7 @@ class EditorScreen extends StatefulWidget {
   static const tipKey = ValueKey('editor.tip');
 
   /// CR-029 keys.
+  static const savedKey = ValueKey('editor.saved');
   static const titleKey = ValueKey('editor.title');
   static const stampKey = ValueKey('editor.stamp');
   static const topToggleKey = ValueKey('editor.topToggle');
@@ -180,7 +182,7 @@ class _EditorScreenState extends State<EditorScreen>
   final _textFocus = FocusNode();
   late final AnimationController _shake = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 360),
+    duration: Motion.shake,
   );
   late String _mode = widget.mode;
   late DateTime _createdAt = _initialTime();
@@ -194,6 +196,9 @@ class _EditorScreenState extends State<EditorScreen>
   int? _mood;
   bool _loaded = false;
   bool _saving = false;
+
+  /// CR-030: the save worked; a tick is drawn before the editor closes.
+  bool _saved = false;
   bool _dirty = false;
   bool _tagWarned = false;
 
@@ -444,11 +449,15 @@ class _EditorScreenState extends State<EditorScreen>
         _scroll.position.maxScrollExtent,
       );
       if (target > _scroll.offset) {
-        _scroll.animateTo(
-          target,
-          duration: const Duration(milliseconds: 250),
-          curve: Curves.easeOut,
-        );
+        if (Motion.reduced(context)) {
+          _scroll.jumpTo(target);
+        } else {
+          _scroll.animateTo(
+            target,
+            duration: Motion.follow,
+            curve: Curves.easeOut,
+          );
+        }
       }
     });
   }
@@ -1251,6 +1260,7 @@ class _EditorScreenState extends State<EditorScreen>
     final messenger = ScaffoldMessenger.of(context);
     if (_mood == null) {
       setState(() => _top = true); // CR-029: show the moods again
+      _shake.duration = Motion.of(context, Motion.shake);
       _shake.forward(from: 0);
       messenger.showSnackBar(SnackBar(content: Text(l10n.msgV01)));
       return;
@@ -1303,6 +1313,10 @@ class _EditorScreenState extends State<EditorScreen>
       await widget.analytics.logEvent('gss_core_action', {
         'action': 'entry_saved',
       });
+      if (!mounted) return;
+      setState(() => _saved = true);
+      final wait = Motion.of(context, Motion.check);
+      if (wait > Duration.zero) await Future<void>.delayed(wait);
       if (mounted) Navigator.of(context).pop(savedId);
     } on Object {
       // MSG-E-12: the draft stays (autosave keeps running).
@@ -1495,7 +1509,9 @@ class _EditorScreenState extends State<EditorScreen>
                             : null,
                       ),
                       onPressed: _loaded ? _save : null,
-                      child: _saving
+                      child: _saved
+                          ? const SavedCheck(key: EditorScreen.savedKey)
+                          : _saving
                           ? const SizedBox.square(
                               dimension: 20,
                               child: CircularProgressIndicator(strokeWidth: 2),
@@ -1520,7 +1536,9 @@ class _EditorScreenState extends State<EditorScreen>
           child: Column(
             children: [
               _Fold(
-                show: showChrome || _mood == null && !_focus,
+                // CR-029 (Android check 17/12): the moods fold with the top bar
+                // even before one is picked; Save without a mood opens it again.
+                show: showChrome,
                 child: AnimatedBuilder(
                   animation: _shake,
                   builder: (context, child) {
@@ -2071,7 +2089,7 @@ class _Fold extends StatelessWidget {
   Widget build(BuildContext context) {
     return ClipRect(
       child: AnimatedAlign(
-        duration: const Duration(milliseconds: 180),
+        duration: Motion.of(context, Motion.fold),
         curve: Curves.easeOut,
         alignment: Alignment.topCenter,
         heightFactor: show ? 1 : 0,
@@ -2376,4 +2394,55 @@ class _FadedToggle extends StatelessWidget {
       ),
     );
   }
+}
+
+/// CR-030: a tick that draws itself in 0.45 s when a page is saved, so the
+/// person sees the save worked before the editor closes. With animations off
+/// it is drawn at once.
+class SavedCheck extends StatelessWidget {
+  const SavedCheck({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final colour = Theme.of(context).colorScheme.primary;
+    return Semantics(
+      label: AppLocalizations.of(context).editorSaved,
+      liveRegion: true,
+      child: TweenAnimationBuilder<double>(
+        tween: Tween(begin: Motion.reduced(context) ? 1 : 0, end: 1),
+        duration: Motion.of(context, Motion.check),
+        curve: Motion.enter,
+        builder: (context, t, _) => CustomPaint(
+          size: const Size.square(24),
+          painter: _CheckPainter(t, colour),
+        ),
+      ),
+    );
+  }
+}
+
+class _CheckPainter extends CustomPainter {
+  _CheckPainter(this.t, this.colour);
+  final double t;
+  final Color colour;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final path = Path()
+      ..moveTo(size.width * .18, size.height * .54)
+      ..lineTo(size.width * .42, size.height * .76)
+      ..lineTo(size.width * .84, size.height * .28);
+    final paint = Paint()
+      ..color = colour
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.5
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+    for (final m in path.computeMetrics()) {
+      canvas.drawPath(m.extractPath(0, m.length * t), paint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_CheckPainter old) => old.t != t || old.colour != colour;
 }

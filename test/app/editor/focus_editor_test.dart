@@ -101,13 +101,13 @@ void main() {
     await h.finish(tester);
   });
 
-  testWidgets('the mood row never hides while no mood is picked', (
-    tester,
-  ) async {
+  testWidgets('CR-029: the mood row folds with the top bar even before a '
+      'mood is picked; the top button brings it back', (tester) async {
     screen(tester, const Size(360, 640));
     final h = EditorHarness();
     addTearDown(h.db.close);
     await h.pumpEditor(tester, h.editor());
+    expect(shown(tester, EditorScreen.moodRowKey), isTrue);
     await tester.enterText(
       find.byKey(EditorScreen.textKey),
       List.filled(60, 'A long line').join('\n'),
@@ -115,7 +115,8 @@ void main() {
     await tester.pumpAndSettle();
     await tester.dragFrom(const Offset(8, 300), const Offset(0, 250));
     await tester.pumpAndSettle();
-    await tester.dragFrom(const Offset(8, 400), const Offset(0, -200));
+    expect(shown(tester, EditorScreen.moodRowKey), isFalse);
+    await showTopTools(tester);
     await tester.pumpAndSettle();
     expect(shown(tester, EditorScreen.moodRowKey), isTrue);
     await h.finish(tester);
