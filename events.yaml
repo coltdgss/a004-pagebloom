@@ -1,4 +1,4 @@
-# Vendored copy of the GIC event catalogue (master: coltdgss/gss-core gic/events.yaml, refreshed 2026-12-12). Refresh from the master; do not edit here.
+# Vendored copy of the GIC event catalogue (master: coltdgss/gss-core gic/events.yaml, refreshed 2026-12-13). Refresh from the master; do not edit here.
 # GIC-3 · Analytics event catalogue v1 (G-001 v2.0, 2026-12-11)
 # Rules: snake_case, name <= 40 chars, custom events prefixed gss_, <= 25 params,
 # no personal data in any param, never set user_id. Each event must feed >= 1 G-001 KPI;
@@ -27,9 +27,10 @@ app:  # logged by app code through gss_core.analytics typed helpers
   - {name: gss_paywall_view, params: {placement: str}, kpi: [iap_conversion]}
   - {name: level_start, params: {level_name: str}, kpi: [difficulty], scope: games}
   - {name: level_end, params: {level_name: str, success: bool}, kpi: [difficulty, churn_point], scope: games}
-user_properties:  # GA4 allows 25 per property; GIC uses 5
+user_properties:  # GA4 allows 25 per property; GIC uses 6
   - gss_app_code
   - gss_archetype
   - gss_age_band
   - gss_consent_state
   - gss_channel
+  - gss_ad_cohort  # holdout | ads; drawn once per install (ad-free holdout group)

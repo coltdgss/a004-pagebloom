@@ -1368,7 +1368,7 @@
   type: AC
   given: Reminder set for 20:00 and no entry today
   when: Device clock reaches 20:00
-  then: A local notification shows a fixed prompt ("Time for today's page") with no diary text, mood or tag
+  then: A local notification shows one of the fixed reminder lines (MSG-I-05 or notif.prompt2..5, rotating by day, CR-028) with no diary text, mood or tag
   label: PROVISIONAL
   source: P2 doc §AC
   doc: 25_acceptance-criteria
@@ -2099,6 +2099,18 @@
   - A004-ITEM-SCR06-14
   - A004-ITEM-SCR06-15
   - A004-ITEM-SCR06-16
+  - A004-ITEM-SCR06-17
+  - A004-ITEM-SCR06-18
+  - A004-ITEM-SCR06-19
+  - A004-ITEM-SCR06-20
+  - A004-ITEM-SCR06-21
+  - A004-ITEM-SCR06-22
+  - A004-ITEM-SCR06-23
+  - A004-ITEM-SCR06-24
+  - A004-ITEM-SCR06-25
+  - A004-ITEM-SCR06-26
+  - A004-ITEM-SCR06-27
+  - A004-ITEM-SCR06-28
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -2128,6 +2140,8 @@
   - A004-ITEM-SCR07-03
   - A004-ITEM-SCR07-04
   - A004-ITEM-SCR07-05
+  - A004-ITEM-SCR07-06
+  - A004-ITEM-SCR07-07
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -2246,6 +2260,7 @@
   - A004-ITEM-SCR10-16
   - A004-ITEM-SCR10-17
   - A004-ITEM-SCR10-18
+  - A004-ITEM-SCR10-19
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -2348,6 +2363,7 @@
   - A004-ITEM-SCR13-11
   - A004-ITEM-SCR13-12
   - A004-ITEM-SCR13-13
+  - A004-ITEM-SCR13-14
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -2915,7 +2931,7 @@
 - id: A004-TBL-01
   type: TBL
   name: entry
-  columns: id TEXT PK (UUIDv7), created_at, local_date, mode CODE-MODE, mood INT 1-5, body TEXT (plain text of the blocks), layout_id, frame_id, colour, sticker_json (sticker layer), blocks_json NULL (v2, CR-016), branch_id NULL (v3, CR-020), deleted_at NULL, updated_at
+  columns: id TEXT PK (UUIDv7), created_at, local_date, mode CODE-MODE, mood INT 1-5, body TEXT (plain text of the blocks), layout_id, frame_id, colour, sticker_json (sticker layer), blocks_json NULL (v2, CR-016), branch_id NULL (v3, CR-020), title NULL (v4, CR-029), stamped_at_ms NULL (v4, CR-029, exact ms of the tick), deleted_at NULL, updated_at
   indexes: idx(local_date), idx(deleted_at)
   storage: DB (SQLCipher)
   retention: Trash 30 days then purge
@@ -5410,9 +5426,9 @@
 - id: A004-ITEM-SCR06-08
   type: ITEM
   name: Toolbar
-  control: 4 buttons 56 dp + label
+  control: up to 5 slots 56 dp + label; with more tools 4 slots + More (CR-024)
   required: —
-  format: Voice / Photo / Scan / Layout (Work) or Frames (Personal); at 200% font the bar grows to 2 lines, labels never hidden
+  format: Voice / Photo / Pen / Layout (Work) or Frames (Personal) / Stickers / Add block / Scan; at 200% font the bar grows to 2 lines, labels never hidden
   default: —
   source_data: —
   editable: —
@@ -5422,7 +5438,7 @@
     W1: Reach capture tools with one thumb
     W3: All users
     W6: Bottom, above keyboard
-    W8: 4 labelled buttons; no overflow menu
+    W8: 5 labelled slots; More only when more tools exist (CR-024)
     W10: Capture tools hidden
     H5: Use per tool
     W2: Voice / Photo / Scan / Layout (Work) or Frames (Personal); at 200% font the bar grows to 2 lines, labels never hidden
@@ -5437,8 +5453,8 @@
   name: Photo slot
   control: image slot
   required: 'no'
-  format: max 6 per page, ≤300 KB each
-  default: empty frame slot "Add photo"
+  format: max 6 per page, ≤300 KB each; one collage shaped by the count (CR-024)
+  default: no collage; Add photo under it while fewer than 6"
   source_data: TBL-02
   editable: 'yes (long-press: replace/remove)'
   parent_fn: FN-04
@@ -5589,7 +5605,7 @@
   name: Sticker layer
   control: free layer above blocks; drag, pinch, twist (15 degree snap), long-press to remove
   required: 'no'
-  format: stickers placed by fraction of page size
+  format: x as a fraction of page width, y as distance from the page top in page widths; the layer scrolls with the page (CR-022)
   default: empty; shown once a sticker is placed from the Stickers tool (ITEM-SCR06-16)
   source_data: entry.sticker_json
   editable: move, scale 0.5-3x, rotate, remove
@@ -5599,7 +5615,7 @@
     W1: Stickers go anywhere on the page, not only between blocks (Owner 16:07)
     W3: Personal mode users decorating pages
     W6: Over the page content, under the toolbar
-    W8: 'Fractions of page size, so a page looks the same on every phone'
+    W8: 'Glued to the page, not the screen: scrolls with the content and keeps its spot when the page grows; page-width units look the same on every phone (CR-022, Owner 16:19Z)'
     W10: Sticker covers text (user moves it; long-press removes)
     H5: stickers per page, pack attach rate (CR-017)
     W2: sticker art from packs
@@ -5663,7 +5679,7 @@
 - id: A004-ITEM-SCR07-03
   type: ITEM
   name: Frame family grid (Personal)
-  control: grid 2 cols
+  control: grid 3 cols (CR-022, 9 of 11 tiles in view at 360x800)
   required: —
   format: 10 families with thumbnail; locked packs show 'Ad' badge
   default: current
@@ -8894,7 +8910,7 @@
   level: ST (system test)
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
   steps: Given Reminder set for 20:00 and no entry today; When Device clock reaches 20:00
-  expected: A local notification shows a fixed prompt ("Time for today's page") with no diary text, mood or tag
+  expected: A local notification shows one of the fixed reminder lines (MSG-I-05 or notif.prompt2..5, rotating by day, CR-028) with no diary text, mood or tag
   automation: test/acceptance/a004_fn_11_test.dart
   doc: 53_test-viewpoints-cases
   parents:
@@ -12165,3 +12181,419 @@
     - A004-FN-20
   personal: true
   crud_source: T-034 2026-12-12; R/D by FN-20 backup, restore and delete all
+- id: A004-ITEM-SCR07-06
+  type: ITEM
+  name: Done bar
+  control: hint text + filled button 88x48 dp
+  required: —
+  format: '"Kept when you save the page" / "Done"'
+  default: —
+  source_data: —
+  editable: tap
+  parent_fn: FN-05, FN-06
+  doc: 40_screen-specs/SCR-07
+  rationale:
+    W1: Give every choice an explicit end; the look only sticks when the page is saved (Owner 12/12)
+    W3: Anyone picking a frame, colour or layout
+    W6: Bottom of the Frames / Layouts sheet
+    W8: Done closes; the hint says the page Save keeps it, so no second save step
+    W10: User thinks the look is already saved, or does not know how to close
+    H5: Sheet closes by Done vs by swipe
+    W2: button + hint
+    H1: tap Done
+  label: PROVISIONAL
+  source: CR-021 2026-12-12 (Owner message 16:11Z, proposed)
+  cr: A004-CR-021
+  parents:
+  - A004-SCR-07
+  children: []
+- id: A004-ITEM-SCR06-17
+  type: ITEM
+  name: Unsaved dot
+  control: 8 dp badge on Save, screen reader value "Unsaved changes"
+  required: —
+  format: dot
+  default: —
+  source_data: editor dirty state
+  editable: —
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Show that changes are not kept yet until Save (Owner 12/12)
+    W3: Everyone writing a page
+    W6: Top right corner of Save
+    W8: 'Small dot, not a dialog: informs without blocking writing; autosave draft still protects work'
+    W10: User closes believing the page was saved
+    H5: Save taps after edits
+    W2: badge
+    H1: read
+  label: PROVISIONAL
+  source: CR-021 2026-12-12 (Owner message 16:11Z, proposed)
+  cr: A004-CR-021
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR10-19
+  type: ITEM
+  name: Undo bar
+  control: snack bar 5 s with Undo action
+  required: —
+  format: '"Moved to {name}" / "Moved to No branch" / "Branch deleted. Pages kept." / "Order changed"'
+  default: —
+  source_data: TBL-01 branch_id, TBL-09
+  editable: tap Undo
+  parent_fn: FN-27
+  doc: 40_screen-specs/SCR-10
+  rationale:
+    W1: Every move, reorder or delete in the tree says what happened and can be taken back (Owner 12/12)
+    W3: People who sort pages on SCR-10 and SCR-09
+    W6: Bottom of the screen, 5 s
+    W8: 'Undo instead of a confirm before each drag: keeps sorting fast; delete still asks first'
+    W10: A wrong drop moves a page silently
+    H5: Undo taps per tree change
+    W2: snack bar
+    H1: tap Undo
+  label: PROVISIONAL
+  source: CR-021 2026-12-12 (Owner message 16:11Z, proposed)
+  cr: A004-CR-021
+  parents:
+  - A004-SCR-10
+  children: []
+- id: A004-ITEM-SCR06-18
+  type: ITEM
+  name: Focus mode button
+  control: icon button 48x48 dp in the top bar, tooltip "Focus mode" / "Show tools"
+  required: —
+  format: four corners out / in
+  default: —
+  source_data: editor focus state
+  editable: tap
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Give the whole screen to the page while writing (Owner 13/12, Samsung Notes level)
+    W3: Everyone writing a page
+    W6: Top bar, left of Save
+    W8: One tap in and out; close and Save stay so nothing is trapped
+    W10: User cannot find the tools again
+    H5: Focus mode sessions per page
+    W2: icon button
+    H1: tap
+  label: PROVISIONAL
+  source: CR-023 2026-12-13 (A004-DEC-23)
+  cr: A004-CR-023
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR06-19
+  type: ITEM
+  name: Mood chip
+  control: 'chip 48 dp target: colour dot + mood word + chevron, hint "Change mood"'
+  required: —
+  format: picked mood word
+  default: —
+  source_data: editor mood
+  editable: tap opens the five moods
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: After the mood is picked the five chips fold into one so the page gets the room (Owner 13/12)
+    W3: Everyone writing a page
+    W6: Top of the page, under the top bar
+    W8: Colour + word kept (RULE-01); one tap reopens the row
+    W10: User cannot change the mood
+    H5: Mood changes after the first pick
+    W2: chip
+    H1: tap
+  label: PROVISIONAL
+  source: CR-023 2026-12-13 (A004-DEC-23)
+  cr: A004-CR-023
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR06-20
+  type: ITEM
+  name: Pen bar
+  control: 'bottom bar in pen mode: colour dots and widths (48 dp), Delete and zoom chip when needed; 5 labelled tools Pen, Highlighter, Eraser (tap again: Whole lines / Part of line), Select, Done; Undo and Redo move to the top bar'
+  required: —
+  format: tools
+  default: —
+  source_data: editor pen state
+  editable: tap
+  parent_fn: FN-26
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Draw anywhere on the page with the tools a note app user expects (Owner 13/12, Samsung Notes level)
+    W3: People who write or doodle by finger or stylus
+    W6: Bottom of SCR-06 while pen mode is on
+    W8: Done always in view; labels wrap with large text, never cut; Undo/Redo in the top bar to keep the bar to one row of tools
+    W10: User trapped in pen mode or loses a drawing
+    H5: Pen sessions, tool switches
+    W2: bar
+    H1: tap
+  label: PROVISIONAL
+  source: CR-023 phase B 2026-12-13 (A004-DEC-23)
+  cr: A004-CR-023
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR06-21
+  type: ITEM
+  name: Page pen layer
+  control: drawing over the whole page; one finger or stylus draws, erases or circles; two fingers pan and pinch zoom 1x..3x; after a stylus, fingers never draw
+  required: —
+  format: strokes in page widths (x 0..1, y from page top)
+  default: —
+  source_data: entry.blocks_json key p
+  editable: pen mode
+  parent_fn: FN-26
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Handwriting and marks anywhere on the page, kept on their spot when the page scrolls (Owner 13/12)
+    W3: People who write or doodle by finger or stylus
+    W6: Over the page, under no other layer in pen mode
+    W8: Stored next to the blocks in blocks_json, so no table change and older pages read as before
+    W10: A palm or a second finger leaves stray lines
+    H5: Lines per page
+    W2: canvas
+    H1: draw
+  label: PROVISIONAL
+  source: CR-023 phase B 2026-12-13 (A004-DEC-23)
+  cr: A004-CR-023
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR06-22
+  type: ITEM
+  name: Writing prompt
+  control: hint text in the empty text field plus a small Another prompt text button
+  required: —
+  format: text, from ARB editor.prompt.*
+  default: by time of day
+  source_data: —
+  editable: empty text field
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: A blank page stops people; one question gets the first line out (Owner 13/12 proposal)
+    W3: Anyone opening a new page
+    W6: Only while the text is empty
+    W8: Fixed lines in ARB, no AI, nothing stored
+    W10: Prompt feels repetitive, so Another prompt cycles the set
+    H5: Share of new pages with text in the first minute
+    W2: hint
+    H1: tap
+  label: CONFIRMED
+  source: CR-028 2026-12-13 (A004-DEC-24)
+  cr: A004-CR-028
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR06-23
+  type: ITEM
+  name: Mood reason chips
+  control: row of 7 filter chips under the mood chip
+  required: —
+  format: adds or removes #Reason in the text
+  default: none selected
+  source_data: entry tags via #words
+  editable: after a mood is picked, while the page has no other tags
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Picked moods were not used again; a reason links mood to life and feeds insights
+    W3: Writers who picked a mood
+    W6: Right after the mood pick
+    W8: Ordinary #tags, so no new data and existing insights read them
+    W10: User wants other words, so they can type any #tag
+    H5: Share of pages with a reason tag
+    W2: chip
+    H1: tap
+  label: CONFIRMED
+  source: CR-028 2026-12-13 (A004-DEC-24)
+  cr: A004-CR-028
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR06-24
+  type: ITEM
+  name: First-use tool tips
+  control: one-line snackbar the first time a tool is opened
+  required: —
+  format: text, from ARB tip.*
+  default: —
+  source_data: TBL-07 hints.seen
+  editable: once per tool per install
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Tools looked present but unexplained; a one-line tip at the moment of use explains them
+    W3: New users
+    W6: First open of Pen, Photos, Scan, Voice, Frames, Stickers, Focus
+    W8: Snackbar 4 s, no blocking dialog
+    W10: Tip annoys, so it shows only once
+    H5: Second use of each tool
+    W2: snackbar
+    H1: read
+  label: CONFIRMED
+  source: CR-028 2026-12-13 (A004-DEC-24)
+  cr: A004-CR-028
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR06-25
+  type: ITEM
+  name: Page title
+  control: one-line text field at the top left, hint Untitled page
+  required: —
+  format: text, max 80 chars
+  default: empty (cards then use the first line)
+  source_data: entry.title
+  editable: always, also while the tools are folded
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Owner 13/12 - a diary page needs its own name to find it again
+    W3: Every writer
+    W6: Top left of SCR-06, always visible
+    W8: A column of its own (schema v4) so History and search can show it
+    W10: Left empty, so cards keep showing the first line
+    H5: Share of pages with a title
+    W2: text field
+    H1: type
+  label: CONFIRMED
+  source: CR-029 2026-12-13 (A004-DEC-25)
+  cr: A004-CR-029
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR06-26
+  type: ITEM
+  name: Page date line with time tick
+  control: small line under the title - a tick box then the date and time; the tick stamps the exact moment, the date opens the past date picker
+  required: —
+  format: date and time; ticked shows h:mm:ss.cc
+  default: the moment the page was opened (suggested)
+  source_data: entry.created_at, entry.local_date, entry.stamped_at_ms
+  editable: always
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Owner 13/12 - the page date is suggested as today and one tap fixes the exact moment, used for storage
+    W3: Every writer
+    W6: Under the title
+    W8: Tick stores milliseconds (stamped_at_ms) next to created_at seconds
+    W10: Wrong day, so tap the date for the past date picker
+    H5: Share of pages with a stamped time
+    W2: checkbox and text button
+    H1: tap
+  label: CONFIRMED
+  source: CR-029 2026-12-13 (A004-DEC-25)
+  cr: A004-CR-029
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR06-27
+  type: ITEM
+  name: Top tools button
+  control: faded round button at the top right while the top tools are folded
+  required: —
+  format: —
+  default: —
+  source_data: —
+  editable: folded state
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Owner 13/12 - while writing, Close, Focus, Save, moods and prompts fold into one faded button
+    W3: Writers
+    W6: Top right, in place of Focus and Save
+    W8: Opacity 0.55, 48 dp target
+    W10: User looks for Save, so one tap brings everything back
+    H5: Taps per saved page
+    W2: icon button
+    H1: tap
+  label: CONFIRMED
+  source: CR-029 2026-12-13 (A004-DEC-25)
+  cr: A004-CR-029
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR06-28
+  type: ITEM
+  name: Bottom tools button
+  control: faded round button at the bottom centre while the toolbar is folded
+  required: —
+  format: —
+  default: —
+  source_data: —
+  editable: folded state
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Owner 13/12 - the toolbar folds into one faded button so the page gets the room
+    W3: Writers
+    W6: Bottom centre, above the keyboard
+    W8: One tap hides the keyboard and shows the toolbar
+    W10: Tool needed while typing, so one tap
+    H5: Tool opens per page
+    W2: icon button
+    H1: tap
+  label: CONFIRMED
+  source: CR-029 2026-12-13 (A004-DEC-25)
+  cr: A004-CR-029
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR13-14
+  type: ITEM
+  name: Theme row
+  control: settings row with the current theme name; opens a sheet of 4 preview tiles (Classic, Futuristic, Fairyland, Pink stage)
+  required: —
+  format: one of 4
+  default: —
+  source_data: TBL-07 theme
+  editable: tap
+  parent_fn: FN-06
+  doc: 40_screen-specs/SCR-13
+  rationale:
+    W1: 'Make the app feel like the user''s own space (Owner 12/12: livelier look)'
+    W3: All users
+    W6: SCR-13 Appearance group
+    W8: Preview tiles show the real backdrop; a tap applies at once with no restart; Classic follows system dark mode
+    W10: User cannot read text on a busy backdrop
+    H5: Theme picks per theme
+    W2: row + sheet
+    H1: tap
+  label: PROVISIONAL
+  source: CR-010 2026-12-13 (A004-DEC-11)
+  cr: A004-CR-010
+  parents:
+  - A004-SCR-13
+  children: []
+- id: A004-ITEM-SCR07-07
+  type: ITEM
+  name: Word stickers
+  control: 'free section Words in the sticker sheet: 12 Korean and Japanese word badges drawn with subset fonts'
+  required: —
+  format: sticker id word.<name>
+  default: —
+  source_data: entry.sticker_json
+  editable: tap
+  parent_fn: FN-06
+  doc: 40_screen-specs/SCR-07
+  rationale:
+    W1: Cheerful words that suit the 16-25 audience (Owner 12/12)
+    W3: All users, every age band (free, no ads or purchase)
+    W6: Last section of the sticker sheet
+    W8: Each badge reads its English meaning to a screen reader; generic style only, no band names or logos
+    W10: Words look like translated UI text
+    H5: Word stickers placed
+    W2: tiles
+    H1: tap
+  label: PROVISIONAL
+  source: CR-010 2026-12-13 (A004-DEC-11)
+  cr: A004-CR-010
+  parents:
+  - A004-SCR-07
+  children: []

@@ -27,6 +27,7 @@ admob:
     - {name: A004_rewarded_framepack, format: rewarded, placement: framepack, scr_id: A004-SCR-16}
 core_action: entry_saved       # one saved entry = user got value; FN-01
 iap_skus: [remove_ads_lifetime]
+ad_holdout: {share: 0.05, remote_key: ad_holdout_share, default_without_remote: 0.05}
 markets:
   waves: [{wave: 1, countries: [US, CA, GB, AU, NZ, IE]}, {wave: 2, countries: [JP, DE]}]
   vn_release_locked: true

@@ -163,3 +163,114 @@
   impact: "FN-27, AC FN27-01..04, T-034, SCR-10 view switch, SCR-09 menu item, TBL-09, TBL-01 branch_id, Drift schema v3, backup .pbk format (branches included), ARB tree.* keys"
   size: L
   proposal: accept
+- id: A004-CR-021
+  title: Explicit end to choices and Undo after tree changes
+  requester: Owner (2026-12-12 23:11 local, thread message)
+  status: proposed
+  date: '2026-12-12'
+  content: "Frames / Layouts sheet gets a Done button with the hint that the look is kept when the page is saved (ITEM-SCR07-06). Save shows a small unsaved dot while the page has changes (ITEM-SCR06-17). Every tree change (move a page by drag, by the sheet or from Page view, reorder a branch, delete a branch) shows a 5 s bar with Undo (ITEM-SCR10-19); delete still asks first and Undo restores the branches and their pages."
+  impact: "SCR-06, SCR-07, SCR-09, SCR-10, FN-27, BranchRepository (delete returns a snapshot, restore, branchOf), ARB picker.done, picker.hint, editor.unsaved, tree.movedTo, tree.movedOut, tree.deleted, tree.reordered, tree.undo"
+  size: S
+  proposal: accept (built as the recommended option while the Owner card is open)
+- id: A004-CR-022
+  title: Stickers stay on the page spot; Frames sheet shows more at once
+  requester: Owner (2026-12-12 23:19 and 23:20 local, thread messages)
+  status: approved
+  decided: A004-DEC-21
+  date: '2026-12-12'
+  content: "Stickers were drawn over the screen and stayed still while the page scrolled. Now background, blocks and stickers scroll as one page in the Editor; a sticker keeps the spot where it was put. Sticker x stays a fraction of page width; y becomes the distance from the page top in page widths (stored as yw; older y values are read as a fraction of a 3:4 page). Page view and export use the same units. A finger on a sticker moves the sticker, never the page; a new sticker lands in the part of the page on screen. The Frames sheet uses 3 columns so 9 of the 11 tiles (Plain + 10 families) show without scrolling and the next row peeks."
+  impact: "ITEM-SCR06-15, ITEM-SCR07-03, StickerPlacement JSON (yw), page_render, editor layout, goldens T-009, T-010, T-012, T-031"
+  size: S
+  proposal: accept
+- id: A004-CR-023
+  title: Full-screen writing page with tools that step aside (focus editor)
+  requester: Owner (2026-12-13 thread message with screenshot; go-ahead 12:06 local)
+  status: approved
+  decided: A004-DEC-23
+  date: '2026-12-13'
+  content: "Phase A (no data change): words sit straight on the page with no grey boxes; a block's menu shows only on the block in use (always with a screen reader or switch access); the five moods fold into one chip once picked (a tap reopens them; the row never hides while no mood is picked); the mood row and tools fold away when the user scrolls down and come back on scroll up, at the top or on a tap on the empty page; tools also step aside while the keyboard is up; Focus mode button in the top bar keeps only Close, Focus and Save and uses immersive system bars (restored on exit and on close); on wide screens lines stop at 680 dp, centred. Phase B (built after A): Pen tool opens pen mode with a pen layer over the whole page: pen and highlighter (see-through, drawn under pen lines) in 4 colours and 3 widths, eraser for whole lines or part of a line (tap Eraser again), Select (lasso) to move, resize with the corner handle and Delete, Undo/Redo in the top bar, two fingers pan and pinch zoom 1x..3x (never draw), palm rejection after a stylus, Back leaves pen mode first. Strokes are stored in page widths like stickers. Storage choice: instead of a Drift schema v4 the layer is an extra key p inside entry.blocks_json next to the blocks (no table change, no migration, a reader that does not know p reads the blocks unchanged; .pbk backup carries it with blocks_json). Page view draws the layer with the same page top as stickers. Existing ink blocks stay readable and editable."
+  impact: "SCR-06 (ITEM-SCR06-04, -08, -14, new -18, -19), block_list, editor layout, glyphs focus/focusExit, ARB editor.focusOn, editor.focusOff, editor.moodChange, goldens T-009, T-010, T-012, T-031, T-033; phase B also page_blocks schema v4, page_render, export, Drift migration tests"
+  size: L
+  proposal: accept
+  risks:
+  - {risk: "Tests and screenshots built on the old layout break", control: "Every changed golden is regenerated on purpose and looked at; block menu tests now touch the block first; new tests in test/app/editor/focus_editor_test.dart"}
+  - {risk: "Tools hidden by accident (page moved by the app while typing)", control: "Only user scrolls (UserScrollNotification) hide them; scroll up, top of page or a tap on the empty page brings them back; test 'Following the cursor is not a user scroll'"}
+  - {risk: "Save blocked because the mood row is hidden", control: "The mood row never folds while no mood is picked; Save never hides"}
+  - {risk: "Screen reader or switch users lose block actions", control: "MediaQuery.accessibleNavigation shows every block menu; folded bars are excluded from semantics; tested"}
+  - {risk: "System bars left hidden after focus mode", control: "edgeToEdge restored when leaving focus mode and in dispose"}
+  - {risk: "Conflict with open CR-021 (Save unsaved dot) if the Owner rejects it", control: "CR-023 branch is stacked on PR 38 (which holds CR-021); the dot code is separate from the focus code, so a CR-021 revert does not touch CR-023"}
+  - {risk: "Phase B data loss on a schema change", control: "No schema change: the layer is an extra key in blocks_json; tests check older JSON decodes with no layer and an empty layer writes the same JSON as before; old ink blocks untouched"}
+  - {risk: "Stray lines from a palm or a second finger", control: "Two fingers cancel the line being drawn and only pan or zoom; after a stylus touches, fingers stop drawing; tested"}
+  - {risk: "Done or Undo out of reach (small screen, 200% font)", control: "Five tools share the width with Done always in view; Undo and Redo in the top bar; test at 200% font"}
+  - {risk: "Drawing over text moves when fonts differ between Editor and Page view", control: "Known limit noted: the layer keeps page positions (like stickers); text reflow between screens can shift words under a drawing"}
+  - {risk: "Look-alike of another brand's app", control: "Behaviour only; icons drawn in code (GSS Glyphs), no Samsung names, icons or colours"}
+  - {risk: "Diary text leaking to logs or analytics through new code", control: "No new events or logs; RULE-07 test FN01-03 still passes"}
+- id: A004-CR-024
+  title: Build follow-ups while finishing the missing tasks (toolbar More, photo collage)
+  requester: Build (T-011, 2026-12-13), under the Owner's 13/12 ask to finish every missing part
+  status: proposed
+  date: '2026-12-13'
+  content: "1) Toolbar (ITEM-SCR06-08): with Photo, Scan, Voice, Pen, Frames, Stickers and Add block the bar would hold 7 slots of about 51 dp at 360 dp, too tight for labels. The bar now shows up to 5 labelled slots; with more tools the first 4 stay and a More slot opens the rest in a sheet. Order: Voice, Photo, Pen, Frames or Layouts, Stickers, Add block, then Scan. 2) Photo slots (ITEM-SCR06-09): frames have no photo slots of their own, so photos placed next to each other form one collage whose shape follows the count (1 wide, 2 side by side, 3 one big and two small, 4 square grid, 5 two over three, 6 three over three); the same collage shows in Page view and export. Tap or long press a photo for Replace or Remove; a line under the collage says how many more fit and offers Add photo. 3) Page view bottom bar: Share and Edit shrink with an ellipsis at 360 dp instead of overflowing. New ARB keys photo.label, photo.editHint, photo.replace, photo.remove, photo.room, editor.more. 4) Scan (T-013): a scan is one of the six photo slots; its label reads Scan with the page date (media_item has no time column, so no schema change); key scan.tag. The scanner is ML Kit in full mode (edge finding, manual corners, flattening), one page per scan, gallery import off."
+  impact: "ITEM-SCR06-08, ITEM-SCR06-09, SCR-06 spec, SCR-09 bottom bar, goldens T-009, T-010, T-031, CR-023 notebook"
+  size: S
+  proposal: accept
+- id: A004-CR-025
+  title: Dreamy frame pack drawn in code, unlock offline notice, ad wiring (T-024)
+  requester: Build (T-024, 2026-12-13), under the Owner's 13/12 ask to finish every missing part
+  status: proposed
+  date: '2026-12-13'
+  content: "1) The first extra frame pack (FN-13, AD-04) is 'Dreamy': three frame families painted in code from the CR-010 themes (Neon grid, Fairy garden, Pink stage). Nothing is downloaded, so AC FN06-02's 'network-needed notice for a pack not downloaded' becomes: offline, Watch an ad shows MSG-I-04 and the pack stays locked; the 10 built-in families never need the network. 2) SCR-07: locked tiles keep their preview, carry a small lock badge and read '{name}, locked' to screen readers (key frame.locked); tapping one opens SCR-16 (STD-SCR-07 GssUnlockSheet) with a 3-frame preview. An unlock is permanent (TBL-07 frames.unlocked). Under 13 or with Remove ads every pack is open and no ad is offered. 3) AD-05 sticker rewarded unlocks now use the real rewarded adapter (unit A004_rewarded_sticker). 4) AD-03 runs only after a share finished (onShared), skips moods 1-2 (P-021), pacing 1 per 5 min and 3 per day on this device (TBL-07 ad_last_interstitial_at, ad_interstitials_today). 5) Ad unit ids: dev builds use Google's public test units; prod builds request no ad until the Owner creates the AdMob app and its units. New ARB keys msg.i04, frame.neonGrid, frame.fairyGarden, frame.pinkStage, pack.dreamy, unlock.forFree, frame.locked."
+  impact: "FN-13, AD-01..05, SCR-07, SCR-16, TBL-07 keys, AC FN06-02 wording, goldens docs/screens/T-024"
+  size: S
+  proposal: accept
+- id: A004-CR-026
+  title: Remove ads purchase build notes (T-025)
+  requester: Build (T-025, 2026-12-13), under the Owner's 13/12 ask to finish every missing part
+  status: proposed
+  date: '2026-12-13'
+  content: "1) Play Billing through the in_app_purchase plugin (adds the com.android.vending.BILLING permission; Data safety gains 'Purchase history', handled by Google Play). Every finished purchase is acknowledged. 2) TBL-08 keeps sku, state 'owned' and verified_at; purchase_token_hash stays empty because Play keeps the token and Restore purchases rebuilds the row (no server, ADR-0001). 3) Restore purchases also restores sticker packs (CR-017/018) and answers with a short snackbar: new ARB keys restore.done 'Purchases restored.' and restore.none 'No purchases found for this account.'. 4) After purchase the Remove ads row reads 'Ads removed' (settings.adsRemoved) instead of disappearing, so the user can see the purchase took effect. 5) SCR-15 offline: price unknown, the buy button stays disabled and MSG-E-15 shows. 6) gss_core gains STD-SCR-06 GssPurchaseScreen, AdFreeEntitlement and the EntitlementStore port; AdService.changes lets every ad slot drop its ad at once after the purchase. The price stays with the Owner's Money gate (Q-P4-06); the app only shows the store's price text."
+  impact: "FN-12, SCR-13 Purchases group, SCR-15, TBL-08, Data safety draft, goldens docs/screens/T-025"
+  size: S
+  proposal: accept
+- id: A004-CR-027
+  title: Ad-free holdout build notes (T-026)
+  requester: Build (T-026, 2026-12-13), under the Owner's 13/12 ask to finish every missing part
+  status: proposed
+  date: '2026-12-13'
+  content: "1) The cohort is drawn once per install at first start (secure random) and stored in TBL-07 gss.ad_cohort ('holdout' or 'ads'); it never changes afterwards. 2) Share: Remote Config key ad_holdout_share when available, else the built-in 5% (gss-app.yaml ad_holdout). IF-RC listed 'default: not in holdout'; since the Firebase project does not exist yet that default would give no holdout at all, so the built-in 5% is used instead (Owner to confirm). 3) The flag reaches analytics as the user property gss_ad_cohort, sent only while analytics is allowed; it is a code, never content. gss_ad_cohort is not yet in the GIC user_properties list, so it is proposed to G-001 and listed in gss-app.yaml app_user_properties meanwhile. 4) Code lives in lib/core/gss/experiments (gss_core) instead of lib/core/experiments, so other apps reuse it."
+  impact: "FN-21, IF-RC, TBL-07 key, gss-app.yaml, GIC user_properties (G-001)"
+  finance_impact: {screen: G-001 S-34, cell: LED.HO}
+  g001: {screen: S-34, metrics: [d1_retention_ads_vs_holdout, d7_retention_ads_vs_holdout, arpdau_ads, ad_revenue_forgone, holdout_share], control: holdout share (Remote Config ad_holdout_share)}
+  note: "Owner rule 13/12 (via GSS-11): money or performance features must show in G-001 before merge. gss_ad_cohort is in GIC since gss-core e82efb0 (Owner 14:27). When CR-027 is approved, the registry COHORT element gets the same g001 block." 
+  size: S
+  proposal: accept
+- id: A004-CR-028
+  title: "Wave 1 friendlier features: writing prompt, mood reasons, insights first, first-use tips, varied reminder"
+  requester: Owner (2026-12-13, agreed to the feature upgrade proposal)
+  status: approved
+  decided: A004-DEC-24
+  date: '2026-12-13'
+  content: "1) SCR-06 new page: once loaded the text field takes focus (keyboard up) unless the page already has blocks or a screen reader is on; the empty field shows a writing prompt picked from a fixed set by time of day (morning before 11, day 11-17, evening after 17), never AI and never stored; a small Another prompt button under it cycles the set while the text is empty (ITEM-SCR06-22). 2) After a mood is picked on a page without tags, a row 'What shaped it?' shows reason chips Work, Study, Family, Friends, Health, Sleep, Weather; a tap adds #Work (etc.) to the end of the text, a second tap removes it. They are ordinary #tags, so the existing FN-23 mood-by-tag insight and History search use them; nothing new is stored and nothing leaves the device (ADR-0004, RULE-07) (ITEM-SCR06-23). 3) SCR-12 Stats shows the insight sentences first, above the charts (conclusion first). 4) First use of Pen, Photos, Scan, Voice, Frames, Stickers and Focus shows a one-line tip once (snackbar, 4 s); seen tips are kept in TBL-07 hints.seen (ITEM-SCR06-24). 5) The daily reminder text rotates through 5 lines by day; every line stays content-free (RULE-07)."
+  impact: "SCR-06 (new ITEM-SCR06-22..24), SCR-12 order, SVC reminder copy, TBL-07 key hints.seen, ARB editor.prompt.*, editor.anotherPrompt, editor.reasons*, reason.*, tip.*, notif.prompt2..5, tests test/app/editor, stats, reminder"
+  size: M
+  proposal: accept
+- id: A004-CR-029
+  title: "Quiet writing page: tools fold into two faded buttons; page title and stamped date"
+  requester: Owner (2026-12-13 21:48 local, thread message with screenshot)
+  status: approved
+  decided: A004-DEC-25
+  date: '2026-12-13'
+  content: "1) A touch inside the page (text, empty page, blocks, pen) folds the top tools (Close, Focus, Save, moods, reason chips, prompt) into one faded button at the top right (ITEM-SCR06-27) and the toolbar into one faded button at the bottom centre (ITEM-SCR06-28). A tap on the top button shows the top tools; a tap on the bottom button hides the keyboard and shows the toolbar. Scrolling to the top no longer brings them back by itself; scrolling down still folds them. Save without a mood unfolds the top and shakes the moods (MSG-V-01). The moods fold too, even before one is picked (Android check 2026-12-17: the Owner circled them). Focus mode and pen mode keep their own bars. 2) The top left always shows a page title field (ITEM-SCR06-25, max 80, hint Untitled page) and under it a small date line (ITEM-SCR06-26): a tick box, then the date and time. Unticked it shows the moment the page was opened, as a suggestion; a tap on the tick stamps the exact current moment (shown to the hundredth of a second) and that moment is the page date for storage (created_at, local_date); untick goes back to the suggestion. A tap on the date still opens the past date picker (EVT-SCR06-09), which clears the stamp. 3) Data: schema v4 adds entry.title and entry.stamped_at_ms (both nullable; old pages read as before; .pbk carries them; migration tests from v3 and v2). History cards and Page view show the title when set, else the first line as today."
+  impact: "SCR-06 (ITEM-SCR06-01 date button becomes ITEM-SCR06-26; new -25, -27, -28; CR-023 scroll-up rule), TBL-01 v4, REPO-ENTRY, draft store, backup .pbk, SCR-08 cards, SCR-09 header, ARB editor.title*, editor.stamp*, editor.showTools, editor.showToolbar, goldens"
+  size: M
+  proposal: accept
+- id: A004-CR-030
+  title: "Motion and polish from the 98_UIUX knowledge (no new flows)"
+  requester: Owner (2026-12-17, thread message)
+  status: approved
+  decided: A004-DEC-27
+  date: '2026-12-17'
+  content: "1) lib/theme/motion.dart holds every motion timing (fold 180 ms, quick 150, follow 250, shake 360, count 420, saved tick 450) and Motion.of returns zero when the system removes animations (MediaQuery.disableAnimations): editor bars, cursor follow, editor and lock shakes, tree chevrons follow it. 2) Stats: mood counts roll to their new value (Odometer, tabular figures, read as plain text) and mood bars grow to their length. 3) Save: a tick draws itself in place of Save (label Saved, live region), then the editor closes; with animations off it is drawn at once. 4) Stats under 3 pages: the hint gets one Write a page button (ITEM-SCR12-06). 5) Page cards (Today, History, Trash, calendar sheet) get a near and a far shadow like a sheet of paper. 6) Dark theme colours move into Brand (no inline colours in themes). Not taken: sign in and OTP patterns (no accounts), gauges, neon and glass styles, payment screens (Google Play draws them). Source: 98_UIUX is web code (React, Tailwind); only ideas and numbers are used, rewritten in Dart; no copied code, names or assets."
+  impact: "SCR-05, SCR-06, SCR-10, SCR-11 sheet, SCR-12, SCR-19 cards, lock shake, ARB stats.writePage and editor.saved, goldens"
+  size: S
+  proposal: accept

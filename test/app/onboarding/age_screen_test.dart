@@ -44,7 +44,7 @@ void main() {
     expect(chosen, isEmpty);
     await tester.drag(
       find.byKey(AgeCheckScreen.wheelKey),
-      const Offset(0, -48.0 * 21),
+      const Offset(0, -48.0), // one row past the empty slot = 20 years back
     );
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(AgeCheckScreen.continueKey));
@@ -70,7 +70,7 @@ void main() {
       await pump(tester, b: Brightness.dark);
       await tester.drag(
         find.byKey(AgeCheckScreen.wheelKey),
-        const Offset(0, -48.0 * 21),
+        const Offset(0, -48.0), // one row past the empty slot = 20 years back
       );
       await tester.pumpAndSettle();
       await expectLater(

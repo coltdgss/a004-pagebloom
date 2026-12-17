@@ -1,5 +1,9 @@
 // © 2026 G-SS CO.,LTD
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
+
+import '../theme/appearance.dart';
 
 import '../data/repos/profile_repository.dart';
 import '../features/backup/backup_ports.dart';
@@ -14,14 +18,18 @@ import '../features/insights/insight_view.dart';
 import '../features/insights/streak.dart';
 import '../features/lock/lock_ports.dart';
 import '../features/profile/photo_source.dart';
+import '../features/purchase/remove_ads.dart';
 import '../features/profile/profile_screen.dart';
+import '../features/settings/legal_texts.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/shortcuts/app_shortcuts.dart';
 import '../features/stats/stats_screen.dart';
 import '../features/today/today_screen.dart';
 import '../features/widget/widget_launch.dart';
 import '../features/trash/trash_screen.dart';
+import '../l10n/gen/app_localizations.dart';
 import 'bootstrap.dart';
+import 'flavor.dart';
 import 'restart.dart';
 import 'shell/app_shell.dart';
 
@@ -34,7 +42,11 @@ class PagebloomHome extends StatelessWidget {
     required this.photos,
     required this.version,
     required this.biometrics,
+    this.appearance,
   });
+
+  /// CR-010 theme (Settings > Appearance).
+  final Appearance? appearance;
 
   final AppServices services;
   final Profile profile;
@@ -67,6 +79,7 @@ class PagebloomHome extends StatelessWidget {
     final id = await Navigator.of(context).push<String>(
       MaterialPageRoute(
         builder: (_) => EditorScreen(
+          showTips: true,
           mode: mode,
           initialDate: day,
           openVoice: voice,
@@ -74,9 +87,15 @@ class PagebloomHome extends StatelessWidget {
           writer: services.writer,
           drafts: services.drafts,
           analytics: services.analytics,
-          voice: services.voice,
+          voice: services.capture ? services.voice : null,
+          photos: services.capture ? services.photos : null,
+          scanner: services.capture ? services.scanner : null,
           onSaveError: services.review.saveFailed,
           stickers: services.stickers,
+          framePacks: services.framePacks,
+          onRemoveAds: services.removeAds.offered
+              ? () => _removeAds(context)
+              : null,
         ),
       ),
     );
@@ -102,26 +121,50 @@ class PagebloomHome extends StatelessWidget {
             exporter: ExportService(version: version.split(' ').first),
             share: SystemShare(),
             branches: services.branches,
-            // AD-03 interstitial after a share arrives with T-024.
+            onShared: _afterShare,
             onEdit: (id) => _editPage(c, id),
           ),
         ),
       );
+
+  /// SCR-15 from Settings or an unlock sheet (never under 13). Logs
+  /// gss_feature_use for FN-12 once the purchase went through.
+  Future<void> _removeAds(BuildContext context) => openRemoveAds(
+    context,
+    services.removeAds,
+    onPurchased: () => logFeatureUseOncePerDay(
+      services.settings,
+      services.analytics,
+      'FN-12',
+      localDateKey(DateTime.now()),
+    ),
+  );
+
+  /// AD-03: after a finished share, an interstitial may show (RULE-05 pacing),
+  /// never for a page in a low mood (P-021: mood 1-2).
+  void _afterShare(int mood) => unawaited(services.placements.afterShare(mood));
 
   /// EVT-SCR09-03 → SCR-06 on the saved page.
   Future<void> _editPage(BuildContext context, String id) async {
     await Navigator.of(context).push<String>(
       MaterialPageRoute(
         builder: (_) => EditorScreen(
+          showTips: true,
           mode: 'personal', // replaced by the page's own mode on load
           entryId: id,
           reader: services.entries,
           writer: services.writer,
           drafts: services.drafts,
           analytics: services.analytics,
-          voice: services.voice,
+          voice: services.capture ? services.voice : null,
+          photos: services.capture ? services.photos : null,
+          scanner: services.capture ? services.scanner : null,
           onSaveError: services.review.saveFailed,
           stickers: services.stickers,
+          framePacks: services.framePacks,
+          onRemoveAds: services.removeAds.offered
+              ? () => _removeAds(context)
+              : null,
         ),
       ),
     );
@@ -231,6 +274,7 @@ class PagebloomHome extends StatelessWidget {
               },
               onCalendar: () => _openCalendar(context),
               branches: services.branches,
+              adSlot: services.placements.history,
             ),
             AppTab.stats: StatsScreen(
               entries: services.entries,
@@ -241,8 +285,15 @@ class PagebloomHome extends StatelessWidget {
                 service: services.insights,
                 actions: _insightActions(context),
                 onUsed: _logInsightUse,
+                limit: 3,
               ),
-              // AD-02 banner slot arrives with T-024.
+              adSlot: services.placements.stats,
+              onWrite: () async {
+                final p = await services.profile.load();
+                if (context.mounted) {
+                  _newPage(context, p?.mainMode ?? profile.mainMode);
+                }
+              },
             ),
             AppTab.settings: SettingsScreen(
               profiles: services.profile,
@@ -255,6 +306,10 @@ class PagebloomHome extends StatelessWidget {
               version: version,
               reminder: services.reminder,
               insights: services.insights,
+              appearance: appearance,
+              removeAds: services.removeAds,
+              onRemoveAds: () => _removeAds(context),
+              onRestored: services.stickers.restore,
               onOpenBackup: () => Navigator.of(context).push(
                 MaterialPageRoute<void>(
                   builder: (_) => BackupScreen(
@@ -275,7 +330,11 @@ class PagebloomHome extends StatelessWidget {
                   ),
                 ),
               ),
-              // Terms and Privacy policy rows appear once LEG-004 texts are bundled.
+              // LEG-004 drafts: dev builds only until reviewed.
+              legalDocuments: legalDocuments(
+                AppLocalizations.of(context),
+                currentFlavor(),
+              ),
             ),
           },
         ),

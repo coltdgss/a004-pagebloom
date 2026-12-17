@@ -11,6 +11,7 @@ import '../app/editor/editor_fakes.dart';
 import '../app/shell/shell_test.dart' show loadBrandFont;
 import '../app/stickers/sticker_fakes.dart';
 import '../app/stickers/sticker_shop_test.dart' show phone, pumpPicker;
+import '../app/editor/chrome_helpers.dart';
 
 void main() {
   setUpAll(loadBrandFont);
@@ -30,11 +31,14 @@ void main() {
       await tester.tap(find.text('Stickers'));
       await tester.pumpAndSettle();
       expect(find.text('6 of 24 collected'), findsOneWidget);
-      expect(find.bySemanticsLabel('Sticker'), findsNWidgets(6));
-      expect(find.bySemanticsLabel('Locked sticker'), findsNWidgets(18));
+      expect(
+        find.bySemanticsLabel('Toast'),
+        findsOneWidget,
+      ); // free starter, named
+      expect(find.bySemanticsLabel(RegExp(r', locked$')), findsNWidgets(18));
       await tester.tap(find.byKey(StickerPicker.tileKey('grump.sheet')));
       await tester.pumpAndSettle();
-      await tester.tap(find.byKey(EditorScreen.saveKey));
+      await tapSave(tester);
       await tester.pumpAndSettle();
       final row = (await eh.reader.byLocalDate('2026-12-12')).single;
       expect(row.stickerJson, contains('grump.sheet'));
@@ -65,7 +69,7 @@ void main() {
       phone(tester);
       final h = ShopHarness(gates: ShopGates.none);
       await pumpPicker(tester, h.shop);
-      expect(find.bySemanticsLabel('Locked sticker'), findsNothing);
+      expect(find.bySemanticsLabel(RegExp(r', locked$')), findsNothing);
       expect(find.byKey(StickerPicker.progressKey), findsNothing);
       expect(await h.shop.buyPack('goofy_buds'), StorePurchaseResult.failed);
       expect(h.store.bought, isEmpty);

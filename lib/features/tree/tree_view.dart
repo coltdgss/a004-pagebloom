@@ -9,6 +9,7 @@ import '../../data/repos/branch_repository.dart';
 import '../../data/repos/entry_repository.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../theme/brand.dart';
+import '../../theme/motion.dart';
 import '../../theme/glyphs.dart';
 import '../insights/mood.dart';
 import 'branch_dialogs.dart';
@@ -80,15 +81,41 @@ class _TreeSliverState extends State<LineTreeSliver> {
           colour: input.colour,
           parentId: input.parentId,
         );
-      case _Act.up:
-        await widget.branches.move(b.id, up: true);
-      case _Act.down:
-        await widget.branches.move(b.id, up: false);
+      case _Act.up || _Act.down:
+        final up = act == _Act.up;
+        await widget.branches.move(b.id, up: up);
+        if (!mounted) return;
+        showUndoBar(
+          context,
+          message: AppLocalizations.of(context).treeReordered,
+          undo: () => widget.branches.move(b.id, up: !up),
+        );
       case _Act.delete:
         if (await confirmDeleteBranch(context, b.name)) {
-          await widget.branches.delete(b.id);
+          final snap = await widget.branches.delete(b.id);
+          if (!mounted) return;
+          showUndoBar(
+            context,
+            message: AppLocalizations.of(context).treeDeleted,
+            undo: () => widget.branches.restore(snap),
+          );
         }
     }
+  }
+
+  /// CR-021: a page dropped on a branch row, with Undo.
+  Future<void> _drop(String entryId, String? branchId) async {
+    final from = await widget.branches.branchOf(entryId);
+    await widget.branches.moveEntry(entryId, branchId);
+    if (!mounted) return;
+    final name = _all.where((b) => b.id == branchId).firstOrNull?.name;
+    await announceMove(
+      context,
+      branches: widget.branches,
+      entryId: entryId,
+      from: from,
+      toName: branchId == null ? null : (name ?? ''),
+    );
   }
 
   @override
@@ -143,8 +170,7 @@ class _TreeSliverState extends State<LineTreeSliver> {
                       entryId: e.id,
                       current: e.branchId,
                     ),
-                    onDrop: (entryId, branchId) =>
-                        widget.branches.moveEntry(entryId, branchId),
+                    onDrop: _drop,
                     onBranchAction: _branchAction,
                   ),
                 ),
@@ -401,7 +427,7 @@ class _Toggle extends StatelessWidget {
             children: [
               AnimatedRotation(
                 turns: row.expanded ? 0 : -0.25,
-                duration: const Duration(milliseconds: 150),
+                duration: Motion.of(context, Motion.quick),
                 child: const GlyphIcon(GssGlyph.chevronDown, size: 18),
               ),
               const SizedBox(width: 6),

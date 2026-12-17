@@ -6,6 +6,7 @@ import 'package:pagebloom/data/repos/entry_repository.dart';
 import 'package:pagebloom/features/editor/editor_screen.dart';
 
 import '../app/review/review_fakes.dart';
+import '../app/editor/chrome_helpers.dart';
 
 class _FailingWriter extends EntryWriter {
   _FailingWriter(super.db);
@@ -58,7 +59,7 @@ void main() {
           ),
         );
         await tester.tap(find.byKey(EditorScreen.moodKey(4)));
-        await tester.tap(find.byKey(EditorScreen.saveKey));
+        await tapSave(tester);
         await tester.pumpAndSettle();
         expect(
           await h.trigger.afterSave(await h.savePage()),

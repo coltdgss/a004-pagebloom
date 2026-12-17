@@ -10,6 +10,8 @@ import '../../data/repos/entry_repository.dart';
 import '../../data/repos/settings_repository.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../theme/brand.dart';
+import '../../theme/motion.dart';
+import '../../theme/odometer.dart';
 import '../insights/feature_use.dart';
 import '../insights/mood.dart';
 import '../insights/streak.dart';
@@ -27,6 +29,7 @@ class StatsScreen extends StatefulWidget {
     required this.mode,
     this.adSlot,
     this.insights,
+    this.onWrite,
     this.clock = DateTime.now,
   });
 
@@ -42,6 +45,9 @@ class StatsScreen extends StatefulWidget {
 
   /// ITEM-SCR12-07 "Patterns" list (FN-23), under the charts.
   final Widget? insights;
+
+  /// CR-030 empty state: one line and one button that opens a new page.
+  final VoidCallback? onWrite;
   final DateTime Function() clock;
 
   static const rangeKey = ValueKey('stats.range');
@@ -49,6 +55,7 @@ class StatsScreen extends StatefulWidget {
   static const moodsKey = ValueKey('stats.moods');
   static const weeksKey = ValueKey('stats.weeks');
   static const streakKey = ValueKey('stats.streak');
+  static const writeKey = ValueKey('stats.write');
   static ValueKey<String> moodBarKey(int level) =>
       ValueKey('stats.mood.$level');
 
@@ -100,6 +107,11 @@ class _StatsScreenState extends State<StatsScreen> {
                   ),
                 ),
                 const SizedBox(height: 12),
+                // CR-028: what the numbers mean comes first, charts below.
+                if (widget.insights != null) ...[
+                  widget.insights!,
+                  const SizedBox(height: 12),
+                ],
                 // ITEM-SCR12-01.
                 SegmentedButton<int>(
                   key: StatsScreen.rangeKey,
@@ -117,10 +129,22 @@ class _StatsScreenState extends State<StatsScreen> {
                   Padding(
                     key: StatsScreen.hintKey,
                     padding: const EdgeInsets.symmetric(vertical: 48),
-                    child: Text(
-                      l10n.statsNotEnough,
-                      textAlign: TextAlign.center,
-                      style: theme.textTheme.titleMedium,
+                    child: Column(
+                      children: [
+                        Text(
+                          l10n.statsNotEnough,
+                          textAlign: TextAlign.center,
+                          style: theme.textTheme.titleMedium,
+                        ),
+                        if (widget.onWrite != null) ...[
+                          const SizedBox(height: 16),
+                          FilledButton(
+                            key: StatsScreen.writeKey,
+                            onPressed: widget.onWrite,
+                            child: Text(l10n.statsWritePage),
+                          ),
+                        ],
+                      ],
                     ),
                   )
                 else ...[
@@ -138,7 +162,6 @@ class _StatsScreenState extends State<StatsScreen> {
                     key: StatsScreen.streakKey,
                     title: l10n.statsBestStreak(s.bestStreak),
                   ),
-                  if (widget.insights != null) widget.insights!,
                   if (widget.adSlot != null) widget.adSlot!(context),
                 ],
               ],
@@ -195,16 +218,18 @@ class _MoodBars extends StatelessWidget {
     return Column(
       children: [
         for (var level = 5; level >= 1; level--)
-          Semantics(
-            key: StatsScreen.moodBarKey(level),
-            label: moodWord(l10n, mode, level),
-            value: fmt.formatDecimal(counts[level - 1]),
-            excludeSemantics: true,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 4),
-              child: Row(
-                children: [
-                  SizedBox(
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 4),
+            child: Row(
+              children: [
+                // One node per bar, on the word: the screen reader reads
+                // "Great, 4"; the bar and number are drawn only.
+                Semantics(
+                  key: StatsScreen.moodBarKey(level),
+                  label: moodWord(l10n, mode, level),
+                  value: fmt.formatDecimal(counts[level - 1]),
+                  excludeSemantics: true,
+                  child: SizedBox(
                     width: 88,
                     child: Text(
                       moodWord(l10n, mode, level),
@@ -212,37 +237,44 @@ class _MoodBars extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
-                  Expanded(
-                    child: LayoutBuilder(
-                      builder: (context, c) {
-                        final n = counts[level - 1];
-                        final w = max == 0 ? 0.0 : c.maxWidth * n / max;
-                        return Align(
-                          alignment: Alignment.centerLeft,
-                          child: Container(
-                            width: n == 0 ? 2 : w,
-                            height: 14,
-                            decoration: BoxDecoration(
-                              color: Brand.mood(level),
-                              borderRadius: BorderRadius.circular(7),
-                            ),
+                ),
+                Expanded(
+                  child: LayoutBuilder(
+                    builder: (context, c) {
+                      final n = counts[level - 1];
+                      final w = max == 0 ? 0.0 : c.maxWidth * n / max;
+                      return Align(
+                        alignment: Alignment.centerLeft,
+                        // CR-030: the bar grows to its new length.
+                        child: AnimatedContainer(
+                          duration: Motion.of(context, Motion.count),
+                          curve: Motion.enter,
+                          width: n == 0 ? 2 : w,
+                          height: 14,
+                          decoration: BoxDecoration(
+                            color: Brand.mood(level),
+                            borderRadius: BorderRadius.circular(7),
                           ),
-                        );
-                      },
-                    ),
+                        ),
+                      );
+                    },
                   ),
-                  SizedBox(
+                ),
+                ExcludeSemantics(
+                  child: SizedBox(
                     width: 32,
-                    child: Text(
-                      fmt.formatDecimal(counts[level - 1]),
-                      textAlign: TextAlign.end,
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        fontWeight: FontWeight.w700,
+                    child: Align(
+                      alignment: Alignment.centerRight,
+                      child: Odometer(
+                        text: fmt.formatDecimal(counts[level - 1]),
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                     ),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
       ],

@@ -1,5 +1,6 @@
 // © 2026 G-SS CO.,LTD
 // A004-T-014 SCR-09 ITEM-02/06: the read-only page, shared by Page view and export.
+import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
@@ -12,7 +13,9 @@ import '../../l10n/gen/app_localizations.dart';
 import '../../theme/brand.dart';
 import '../../theme/glyphs.dart';
 import '../ink/ink_canvas.dart';
+import '../ink/page_pen_layer.dart' show PageInkPainter;
 import '../insights/mood.dart';
+import '../photos/photo_grid.dart';
 import '../stickers/sticker_picker.dart';
 import '../templates/frames.dart';
 import '../templates/template_catalog.dart';
@@ -24,7 +27,9 @@ class PageData {
     required this.blocks,
     this.voiceMs = const {},
     this.photos = const {},
+    this.scans = const {},
     this.stickers = const [],
+    this.pen = const [],
   });
 
   final EntryRow entry;
@@ -35,7 +40,13 @@ class PageData {
 
   /// media_item id → decrypted photo or scan (memory only, never written out).
   final Map<String, Uint8List> photos;
+
+  /// media ids of scanned paper pages (labelled "Scan · date", FN-03).
+  final Set<String> scans;
   final List<StickerPlacement> stickers;
+
+  /// CR-023 page pen layer (page widths, from the Editor's page top).
+  final List<InkStroke> pen;
 
   /// Null when the page is gone or in Trash.
   static Future<PageData?> load(
@@ -68,7 +79,12 @@ class PageData {
           if (m.kind == 'voice') m.id: m.durationMs ?? 0,
       },
       photos: photos,
+      scans: {
+        for (final m in rows)
+          if (m.kind == 'scan') m.id,
+      },
       stickers: StickerPlacement.decode(e.stickerJson),
+      pen: PageBlocks.decodePen(e.blocksJson),
     );
   }
 }
@@ -115,53 +131,152 @@ class PageRender extends StatelessWidget {
       // the text sits inside the frame's content area.
       final h0 = w * 4 / 3;
       final i = frame?.contentInsets;
-      return Padding(
-        padding: i == null
-            ? const EdgeInsets.fromLTRB(20, 20, 20, 24)
-            : EdgeInsets.fromLTRB(
-                w * i.left,
-                h0 * i.top,
-                w * i.right,
-                h0 * i.bottom,
-              ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            // ITEM-SCR09-06: same chip as Today, colour + word (RULE-01).
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              decoration: BoxDecoration(
-                color: Color.alphaBlend(mood.withValues(alpha: .28), paper),
-                border: Border.all(color: mood),
-                borderRadius: BorderRadius.circular(999),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Container(
-                    width: 10,
-                    height: 10,
-                    decoration: BoxDecoration(
-                      color: mood,
-                      shape: BoxShape.circle,
-                    ),
+      final pad = i == null
+          ? const EdgeInsets.fromLTRB(20, 20, 20, 24)
+          : EdgeInsets.fromLTRB(
+              w * i.left,
+              h0 * i.top,
+              w * i.right,
+              h0 * i.bottom,
+            );
+      // Stickers are placed in the Editor relative to the top of its page,
+      // which starts with the blocks (the mood and date sit above it there).
+      // So here they are placed relative to the blocks too, below the mood
+      // chip and date, never on top of them. editorTop matches the Editor's
+      // own top padding (EditorScreen._contentPadding).
+      final editorTop = i == null ? 4.0 : h0 * i.top;
+      double top(StickerPlacement s) => s.y * w - editorTop - 48 * s.scale;
+      var low = 0.0;
+      for (final s in data.stickers) {
+        final bottom = top(s) + 96 * s.scale;
+        if (bottom > low) low = bottom;
+      }
+      for (final s in data.pen) {
+        for (final p in s.points) {
+          final bottom = p.y * w - editorTop + 8;
+          if (bottom > low) low = bottom;
+        }
+      }
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: EdgeInsets.fromLTRB(pad.left, pad.top, pad.right, 16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // ITEM-SCR09-06: same chip as Today, colour + word (RULE-01).
+                Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 6,
                   ),
-                  const SizedBox(width: 6),
-                  Text(
-                    moodWord(l10n, e.mode, e.mood),
-                    style: text.labelLarge?.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
+                  decoration: BoxDecoration(
+                    color: Color.alphaBlend(mood.withValues(alpha: .28), paper),
+                    border: Border.all(color: mood),
+                    borderRadius: BorderRadius.circular(999),
                   ),
-                ],
-              ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Container(
+                        width: 10,
+                        height: 10,
+                        decoration: BoxDecoration(
+                          color: mood,
+                          shape: BoxShape.circle,
+                        ),
+                      ),
+                      const SizedBox(width: 6),
+                      Text(
+                        moodWord(l10n, e.mode, e.mood),
+                        style: text.labelLarge?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(date, style: text.titleMedium),
+              ],
             ),
-            const SizedBox(height: 8),
-            Text(date, style: text.titleMedium),
-            const SizedBox(height: 16),
-            for (final b in data.blocks) ..._block(context, l10n, text, ink, b),
-          ],
-        ),
+          ),
+          Stack(
+            clipBehavior: Clip.none,
+            children: [
+              SizedBox(height: low),
+              // Ruled frames: rules from the top of the text, one under
+              // each line, as in the Editor (Android check 13/12).
+              if (frame?.ruleGap(w) case final gap?)
+                Positioned(
+                  top: 0,
+                  left: 0,
+                  right: 0,
+                  // Under all the text however long, and one page more so a
+                  // short page is ruled to its bottom; the card clips the rest.
+                  bottom: -w * 4 / 3,
+                  child: CustomPaint(
+                    painter: RulesPainter(
+                      gap,
+                      fontSize: text.bodyLarge?.fontSize ?? 16,
+                    ),
+                  ),
+                ),
+              Padding(
+                padding: EdgeInsets.fromLTRB(
+                  pad.left,
+                  0,
+                  pad.right,
+                  pad.bottom,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    ..._blocks(
+                      context,
+                      l10n,
+                      frame?.ruleGap(w) == null
+                          ? text
+                          : text.copyWith(
+                              bodyLarge: ruledStyle(
+                                text.bodyLarge,
+                                frame!.ruleGap(w),
+                              ),
+                            ),
+                      ink,
+                      rule: frame?.ruleGap(w),
+                    ),
+                  ],
+                ),
+              ),
+              // The pen layer uses the same page top as the stickers.
+              if (data.pen.isNotEmpty)
+                Positioned(
+                  left: 0,
+                  top: -editorTop,
+                  width: w,
+                  height: math.max(low + editorTop, w),
+                  child: Semantics(
+                    container: true,
+                    label: l10n.penLayer(data.pen.length),
+                    child: CustomPaint(painter: PageInkPainter(data.pen, ink)),
+                  ),
+                ),
+              for (final s in data.stickers)
+                Positioned(
+                  left: s.x * w - 48 * s.scale,
+                  top: top(s),
+                  width: 96 * s.scale,
+                  height: 96 * s.scale,
+                  child: Transform.rotate(
+                    angle: s.rotation,
+                    child: stickerArt(s.stickerId),
+                  ),
+                ),
+            ],
+          ),
+        ],
       );
     }
 
@@ -171,7 +286,13 @@ class PageRender extends StatelessWidget {
         children: [
           Positioned.fill(
             child: frame != null
-                ? CustomPaint(painter: FramePainter(frame, base: colour?.color))
+                ? CustomPaint(
+                    painter: FramePainter(
+                      frame,
+                      base: colour?.color,
+                      rules: false,
+                    ),
+                  )
                 : ColoredBox(color: paper),
           ),
           LayoutBuilder(
@@ -189,29 +310,51 @@ class PageRender extends StatelessWidget {
               ),
             ),
           ),
-          if (data.stickers.isNotEmpty)
-            Positioned.fill(
-              child: LayoutBuilder(
-                builder: (context, c) => Stack(
-                  children: [
-                    for (final s in data.stickers)
-                      Positioned(
-                        left: s.x * c.maxWidth - 48 * s.scale,
-                        top: s.y * c.maxHeight - 48 * s.scale,
-                        width: 96 * s.scale,
-                        height: 96 * s.scale,
-                        child: Transform.rotate(
-                          angle: s.rotation,
-                          child: stickerArt(s.stickerId),
-                        ),
-                      ),
-                  ],
-                ),
-              ),
-            ),
         ],
       ),
     );
+  }
+
+  /// All blocks in order; photos next to each other share one collage
+  /// (T-011), the same as in the editor.
+  Iterable<Widget> _blocks(
+    BuildContext context,
+    AppLocalizations l10n,
+    TextTheme text,
+    Color ink, {
+    double? rule,
+  }) sync* {
+    final blocks = data.blocks;
+    for (var i = 0; i < blocks.length; i++) {
+      if (blocks[i].kind != BlockKind.photo) {
+        yield* _block(context, l10n, text, ink, blocks[i], rule: rule);
+        continue;
+      }
+      final run = <Uint8List>[];
+      final captions = <String?>[];
+      final scanTag = l10n.scanTag(
+        MaterialLocalizations.of(context)
+            .formatShortMonthDay(data.entry.createdAt.toLocal()),
+      );
+      while (i < blocks.length && blocks[i].kind == BlockKind.photo) {
+        final id = blocks[i].mediaId;
+        final bytes = data.photos[id];
+        if (bytes != null) {
+          run.add(bytes);
+          captions.add(data.scans.contains(id) ? scanTag : null);
+        }
+        i++;
+      }
+      i--;
+      for (var k = 0; k < run.length; k += 6) {
+        final end = math.min(k + 6, run.length);
+        yield PhotoGrid(
+          photos: run.sublist(k, end),
+          captions: captions.sublist(k, end),
+        );
+        yield SizedBox(height: rule ?? 12);
+      }
+    }
   }
 
   Iterable<Widget> _block(
@@ -219,9 +362,12 @@ class PageRender extends StatelessWidget {
     AppLocalizations l10n,
     TextTheme text,
     Color ink,
-    PageBlock b,
-  ) sync* {
-    const gap = SizedBox(height: 12);
+    PageBlock b, {
+    double? rule,
+  }) sync* {
+    // On ruled pages a paragraph gap is one whole line, so the next
+    // paragraph still sits on the rules.
+    final gap = SizedBox(height: rule ?? 12);
     switch (b.kind) {
       case BlockKind.text:
         if (b.text.trim().isEmpty) return;
@@ -301,13 +447,7 @@ class PageRender extends StatelessWidget {
         );
         yield gap;
       case BlockKind.photo:
-        final bytes = data.photos[b.mediaId];
-        if (bytes == null) return;
-        yield ClipRRect(
-          borderRadius: Brand.signature(12),
-          child: Image.memory(bytes, fit: BoxFit.cover),
-        );
-        yield gap;
+        return; // laid out by [_blocks] as a collage
       case BlockKind.ink:
         if (b.strokes.isEmpty) return;
         yield InkView(strokes: b.strokes, ink: ink);
