@@ -16,7 +16,7 @@ owner_track: docs/spec/joryu/owner_track.yaml
 release:               # store rail (references/24 §9.10); owner: true = only the Owner can do it
   - {id: R1, step: Developer account verified, owner: true, done: true}   # Play Console org account verified 2026-12-13
   - {id: R2, step: Upload key + Play App Signing, owner: true, done: false}
-  - {id: R3, step: Service account with release-manager access for the Play API (internal track only), owner: true, done: false}
+  - {id: R3, step: Service account with release-manager access for the Play API (internal track only), owner: true, done: true}   # 2026-12-17 Owner allowed: Play app created (app id 4972005260410988782), service account invited with view info, view quality, release to testing tracks only (no production). JSON key stays on the Owner PC, used only in Remote Control runs, never in the repo. Access can take up to ~24 h.
   - {id: R4, step: Signed AAB built and uploaded to Internal testing, owner: false, done: false}
   - {id: R5, step: Store listing, Data safety, content rating drafts, owner: false, done: false}
   - {id: R6, step: Closed test 12 testers x 14 days (personal accounts), owner: true, done: false, started: null}
