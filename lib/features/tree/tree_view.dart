@@ -9,6 +9,7 @@ import '../../data/repos/branch_repository.dart';
 import '../../data/repos/entry_repository.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../theme/brand.dart';
+import '../../theme/motion.dart';
 import '../../theme/glyphs.dart';
 import '../insights/mood.dart';
 import 'branch_dialogs.dart';
@@ -426,7 +427,7 @@ class _Toggle extends StatelessWidget {
             children: [
               AnimatedRotation(
                 turns: row.expanded ? 0 : -0.25,
-                duration: const Duration(milliseconds: 150),
+                duration: Motion.of(context, Motion.quick),
                 child: const GlyphIcon(GssGlyph.chevronDown, size: 18),
               ),
               const SizedBox(width: 6),

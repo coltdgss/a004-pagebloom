@@ -2628,5 +2628,15 @@
   "@editorShowToolbar": {
     "description": "SCR-06 ITEM-SCR06-28 faded bottom button tooltip (CR-029); max 20 chars",
     "x-spec-key": "editor.showToolbar"
+  },
+  "statsWritePage": "Write a page",
+  "@statsWritePage": {
+    "description": "SCR-12 Stats empty state button (CR-030); opens a new page; max 20 chars",
+    "x-spec-key": "stats.writePage"
+  },
+  "editorSaved": "Saved",
+  "@editorSaved": {
+    "description": "SCR-06 screen reader label of the tick drawn after a save (CR-030); max 12 chars",
+    "x-spec-key": "editor.saved"
   }
 }

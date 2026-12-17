@@ -10,8 +10,8 @@ merge_policy:
   merge_when: green    # a task PR merges into main when CI/local checks are green and its AC have run records
   stale_days: 3        # a task in_progress longer than this without a commit = PL-04
 ci:
-  where: owner_pc      # A004-DEC-26: tests in the Claude Linux container (goldens), Android build on the Owner PC
-  #      # Owner 2026-12-17: checks run on the Owner's local PC (Remote Control); github_actions | owner_pc | public_mirror (private repos need GitHub billing; 10 §10)
+  tests: container_linux   # A004-DEC-26: goldens are rendered on Linux (skill 4.32 split keys)
+  android_build: owner_pc  # Remote Control on the Owner PC (Android SDK + emulator)
 owner_track: docs/spec/joryu/owner_track.yaml
 release:               # store rail (references/24 §9.10); owner: true = only the Owner can do it
   - {id: R1, step: Developer account verified, owner: true, done: true}   # Play Console org account verified 2026-12-13

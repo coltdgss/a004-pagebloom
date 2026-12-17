@@ -17,6 +17,28 @@ abstract final class Brand {
   static const mute = Color(0xFF6B7885);
   static const chip = Color(0xFFF1F4F8);
 
+  /// Dark mode counterparts (CR-030: no colour written inline in themes).
+  static const darkLine = Color(0xFF243746);
+  static const darkChip = Color(0xFF1C3243);
+  static const darkMute = Color(0xFF9FB0BE);
+
+  /// Text on a light accent (CR-010 themes).
+  static const ink = Color(0xFF14101C);
+
+  /// CR-030: paper-like lift for page cards: a near shadow and a soft far one.
+  static List<BoxShadow> pageShadow(bool dark) => [
+    BoxShadow(
+      color: Colors.black.withValues(alpha: dark ? .28 : .06),
+      blurRadius: 2,
+      offset: const Offset(0, 1),
+    ),
+    BoxShadow(
+      color: Colors.black.withValues(alpha: dark ? .22 : .07),
+      blurRadius: 14,
+      offset: const Offset(0, 6),
+    ),
+  ];
+
   /// Mood level 1..5 (mockup classes m1..m5). Always shown with a text label or
   /// symbol, never colour alone (AC FN06-03, FN17-03).
   static const moods = [violet, blue, mint, yellow, orange];
