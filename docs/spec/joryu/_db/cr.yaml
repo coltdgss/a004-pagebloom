@@ -264,3 +264,13 @@
   impact: "SCR-06 (ITEM-SCR06-01 date button becomes ITEM-SCR06-26; new -25, -27, -28; CR-023 scroll-up rule), TBL-01 v4, REPO-ENTRY, draft store, backup .pbk, SCR-08 cards, SCR-09 header, ARB editor.title*, editor.stamp*, editor.showTools, editor.showToolbar, goldens"
   size: M
   proposal: accept
+- id: A004-CR-030
+  title: "Motion and polish from the 98_UIUX knowledge (no new flows)"
+  requester: Owner (2026-12-17, thread message)
+  status: approved
+  decided: A004-DEC-27
+  date: '2026-12-17'
+  content: "1) lib/theme/motion.dart holds every motion timing (fold 180 ms, quick 150, follow 250, shake 360, count 420, saved tick 450) and Motion.of returns zero when the system removes animations (MediaQuery.disableAnimations): editor bars, cursor follow, editor and lock shakes, tree chevrons follow it. 2) Stats: mood counts roll to their new value (Odometer, tabular figures, read as plain text) and mood bars grow to their length. 3) Save: a tick draws itself in place of Save (label Saved, live region), then the editor closes; with animations off it is drawn at once. 4) Stats under 3 pages: the hint gets one Write a page button (ITEM-SCR12-06). 5) Page cards (Today, History, Trash, calendar sheet) get a near and a far shadow like a sheet of paper. 6) Dark theme colours move into Brand (no inline colours in themes). Not taken: sign in and OTP patterns (no accounts), gauges, neon and glass styles, payment screens (Google Play draws them). Source: 98_UIUX is web code (React, Tailwind); only ideas and numbers are used, rewritten in Dart; no copied code, names or assets."
+  impact: "SCR-05, SCR-06, SCR-10, SCR-11 sheet, SCR-12, SCR-19 cards, lock shake, ARB stats.writePage and editor.saved, goldens"
+  size: S
+  proposal: accept

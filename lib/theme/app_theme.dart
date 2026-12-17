@@ -18,7 +18,7 @@ abstract final class AppTheme {
     final b = t.isDark ? Brightness.dark : Brightness.light;
     final base = _build(b);
     final onAccent = t.accent.computeLuminance() > .4
-        ? const Color(0xFF14101C)
+        ? Brand.ink
         : Colors.white;
     final scheme = base.colorScheme.copyWith(
       primary: t.accent,
@@ -56,7 +56,7 @@ abstract final class AppTheme {
           secondary: Brand.violet,
           surface: dark ? Brand.navy : Colors.white,
           onSurface: dark ? Brand.paper : Brand.navy,
-          outlineVariant: dark ? const Color(0xFF243746) : Brand.line,
+          outlineVariant: dark ? Brand.darkLine : Brand.line,
         );
     final shape = RoundedRectangleBorder(borderRadius: Brand.signature(12));
     return ThemeData(
@@ -73,7 +73,7 @@ abstract final class AppTheme {
       navigationBarTheme: NavigationBarThemeData(
         height: Brand.tabBarHeight,
         backgroundColor: scheme.surface,
-        indicatorColor: dark ? const Color(0xFF1C3243) : Brand.chip,
+        indicatorColor: dark ? Brand.darkChip : Brand.chip,
         indicatorShape: shape,
         labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
         labelTextStyle: WidgetStateProperty.resolveWith(
@@ -83,7 +83,7 @@ abstract final class AppTheme {
             fontWeight: FontWeight.w600,
             color: s.contains(WidgetState.selected)
                 ? scheme.onSurface
-                : (dark ? const Color(0xFF9FB0BE) : Brand.mute),
+                : (dark ? Brand.darkMute : Brand.mute),
           ),
         ),
       ),

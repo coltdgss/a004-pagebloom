@@ -11,6 +11,7 @@ class StatsHarness extends TodayHarness {
     WidgetTester tester, {
     String mode = 'personal',
     WidgetBuilder? adSlot,
+    VoidCallback? onWrite,
   }) async {
     await tester.pumpWidget(
       PagebloomApp(
@@ -21,6 +22,7 @@ class StatsHarness extends TodayHarness {
           mode: mode,
           clock: () => testNow,
           adSlot: adSlot,
+          onWrite: onWrite,
         ),
       ),
     );

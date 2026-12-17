@@ -288,6 +288,12 @@ class PagebloomHome extends StatelessWidget {
                 limit: 3,
               ),
               adSlot: services.placements.stats,
+              onWrite: () async {
+                final p = await services.profile.load();
+                if (context.mounted) {
+                  _newPage(context, p?.mainMode ?? profile.mainMode);
+                }
+              },
             ),
             AppTab.settings: SettingsScreen(
               profiles: services.profile,
