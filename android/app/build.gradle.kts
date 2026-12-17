@@ -8,6 +8,11 @@ plugins {
 
 // Release signing (A004-T-001). The upload key is held by the Owner only (governance):
 // android/key.properties and the keystore are git-ignored and never committed.
+// AdMob app IDs (IF-ADMOB). dev uses Google's public sample app ID, which serves test ads only.
+// prod needs the Owner's real ID: pass -PadmobAppId=ca-app-pub-...~... (gss-app.yaml admob.app_id_android).
+val admobSampleAppId = "ca-app-pub-3940256099942544~3347511713"
+val admobAppIdProd = project.findProperty("admobAppId") as String?
+
 val keyProperties = Properties().apply {
     val f = rootProject.file("key.properties")
     if (f.exists()) f.inputStream().use { load(it) }
@@ -39,10 +44,12 @@ android {
             applicationIdSuffix = ".dev"
             versionNameSuffix = "-dev"
             resValue("string", "app_name", "Pagebloom Dev")
+            manifestPlaceholders["admobAppId"] = admobSampleAppId
         }
         create("prod") {
             dimension = "env"
             resValue("string", "app_name", "Pagebloom")
+            manifestPlaceholders["admobAppId"] = admobAppIdProd ?: "MISSING_ADMOB_APP_ID"
         }
     }
 
@@ -61,6 +68,15 @@ android {
         release {
             // Without the Owner's key.properties a release build stays unsigned and cannot be uploaded.
             signingConfig = signingConfigs.findByName("release")
+        }
+    }
+}
+
+// A prod release must never ship without the Owner's AdMob app ID.
+tasks.matching { it.name in setOf("assembleProdRelease", "bundleProdRelease") }.configureEach {
+    doFirst {
+        if (admobAppIdProd.isNullOrBlank()) {
+            throw GradleException("prod release needs -PadmobAppId (Owner's AdMob app ID)")
         }
     }
 }

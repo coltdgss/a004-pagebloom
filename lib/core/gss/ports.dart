@@ -1,0 +1,55 @@
+import 'consent.dart';
+
+/// Ports the shared core needs from the platform. Adapters live in `adapters/`;
+/// tests use fakes. No port ever receives user content (RULE-07).
+
+abstract interface class ConsentPort {
+  /// Refreshes consent info and shows the consent form when required.
+  /// Must complete before any ads SDK call (AC FN19-01).
+  Future<ConsentSnapshot> gatherConsent({required bool underAgeOfConsent});
+
+  /// Reopens the consent choices (Privacy options, AC FN19-03).
+  Future<ConsentSnapshot> showPrivacyOptions();
+
+  /// Last known state without network.
+  Future<ConsentSnapshot> current();
+}
+
+abstract interface class AgeSignalPort {
+  /// Lower bound of the store age range, or null when the store gives no signal.
+  Future<int?> minAge();
+}
+
+/// Ad request settings derived from a PrivacyDecision.
+class AdRequestSettings {
+  const AdRequestSettings({
+    required this.nonPersonalised,
+    required this.maxAdContentRating,
+    required this.teenTreatment,
+  });
+
+  final bool nonPersonalised;
+  final String maxAdContentRating;
+  final bool teenTreatment;
+}
+
+abstract interface class AdsSdkPort {
+  bool get initialised;
+
+  /// Applies settings, then initialises the SDK once.
+  Future<void> start(AdRequestSettings settings);
+
+  /// Applies new settings to future requests (age or consent changed).
+  Future<void> update(AdRequestSettings settings);
+}
+
+abstract interface class AnalyticsPort {
+  Future<void> setCollectionEnabled(bool enabled);
+  Future<void> logEvent(String name, Map<String, Object> params);
+}
+
+/// Small key-value store for privacy state (backed by TBL-07 settings in the app).
+abstract interface class PrivacyStore {
+  Future<String?> read(String key);
+  Future<void> write(String key, String value);
+}

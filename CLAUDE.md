@@ -12,6 +12,7 @@
 - Read only what the task file lists: the screen specs in `docs/spec/joryu/40_screen-specs/`, `42_ad-placement-map.md` for ads, and the ADRs.
 - Architecture: Flutter, local-first, no server (ADR-0001). SQLCipher database with its key wrapped by Android Keystore (ADR-0002). No ads, no analytics and no purchases for users under 13 (ADR-0003).
 - Standard screens STD-SCR-nn come from gss_core and are not re-implemented. Consent, age, ads, billing and analytics also go through gss_core.
+- Until the `gss_core` package exists, its code lives in `lib/core/gss/` (Owner, 2026-12-12: the package is extracted from here). That folder must not import other Pagebloom code, screens or tables; apps talk to it through `lib/core/gss/ports.dart`. Only `PrivacyService` starts the ads SDK, and every ad request is built with `MobileAdsAdapter.adRequest`. When the age, consent, ads or analytics tasks finish, tell thread G-001.
 - Tests: `flutter test test/acceptance`. Every AC has a test with its ID; replace the `fail('Not implemented')` body.
 - Checks, from the vendored skill scripts in `tools/joryu/` (skill gss-joryu-brain v4.11.0, see `tools/joryu/VERSION`), must stay green (CI `.github/workflows/joryu.yml` runs them all):
   - `python3 tools/joryu/validate_db.py docs/spec/joryu/_db` and `baseline.py docs/spec/joryu/_db verify` (J5 baseline; a `_db` change needs an approved CR)

@@ -25,6 +25,16 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
+        <!-- IF-ADMOB app ID, set per flavor in app/build.gradle.kts. The SDK starts only after
+             age and consent are known (lib/core/gss/privacy_service.dart). -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="${admobAppId}" />
+        <!-- No ads-SDK app measurement before MobileAds.initialize(), so nothing runs for
+             under-13 users or before consent (ADR-0003, AC FN19-01). -->
+        <meta-data
+            android:name="com.google.android.gms.ads.DELAY_APP_MEASUREMENT_INIT"
+            android:value="true" />
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data
