@@ -1,0 +1,27 @@
+# © 2026 G-SS CO.,LTD
+# Per-app pipeline state (references/33). Lives at docs/spec/joryu/pipeline.yaml in the app repo.
+# AI sessions update it; scripts/pipeline_status.py reads it with _db/ and prints the next tasks and the
+# "waiting for Owner" list (JSON for T-HUB). Owner gates never move here without an Owner answer.
+app_code: A004
+stage: build          # J5 baseline 2026-12-12 (A004-DEC-10)
+merge_policy:
+  max_stack: 3         # open stacked PRs above this = PL-03 (merge the bottom first)
+  auto_merge: true     # A004-DEC-26, Owner 2026-12-17 "Cho tự gộp"
+  merge_when: green    # a task PR merges into main when CI/local checks are green and its AC have run records
+  stale_days: 3        # a task in_progress longer than this without a commit = PL-04
+ci:
+  where: owner_pc      # A004-DEC-26: tests in the Claude Linux container (goldens), Android build on the Owner PC
+  #      # Owner 2026-12-17: checks run on the Owner's local PC (Remote Control); github_actions | owner_pc | public_mirror (private repos need GitHub billing; 10 §10)
+owner_track: docs/spec/joryu/owner_track.yaml
+release:               # store rail (references/24 §9.10); owner: true = only the Owner can do it
+  - {id: R1, step: Developer account verified, owner: true, done: true}   # Play Console org account verified 2026-12-13
+  - {id: R2, step: Upload key + Play App Signing, owner: true, done: false}
+  - {id: R3, step: Service account with release-manager access for the Play API (internal track only), owner: true, done: false}
+  - {id: R4, step: Signed AAB built and uploaded to Internal testing, owner: false, done: false}
+  - {id: R5, step: Store listing, Data safety, content rating drafts, owner: false, done: false}
+  - {id: R6, step: Closed test 12 testers x 14 days (personal accounts), owner: true, done: false, started: null}
+  - {id: R7, step: Legal pack reviewed, prices set, owner: true, done: false}
+  - {id: R8, step: Production staged rollout (Owner presses the button), owner: true, done: false}
+operate:
+  review_cadence_days: 7   # AI reads ratings, crashes, Android vitals and files change_intake proposals
+gates_waiting: []          # filled by AI: {gate: J3, asked: 2026-12-17, card: <link or id>}

@@ -1,0 +1,406 @@
+# flutter test test/app test/acceptance (Linux container, Flutter 3.50.3), 2026-12-17
+success	24 stickers, unique ids, 12 per pack
+success	micro mark fits BRM-09b: 18 shapes inside the unit square
+success	micro mark sits inside every body and never on the face
+success	sample sheet goofy_buds
+success	sample sheet grumplings
+success	page view: mood, date, text, voice; screenshot
+success	wallet and shop 3 free stickers per pack; nothing else owned at start
+success	wallet and shop rewarded unlock: 3 a day, resets the next day, kept on disk
+success	wallet and shop a skipped video unlocks nothing
+success	wallet and shop under 13: no locked stickers, no prices, no buying
+success	wallet and shop buy a pack: gift of up to 3 from other packs, then one offer
+success	wallet and shop pending and failed purchases grant nothing
+success	wallet and shop restore on a new phone: packs come back, no new gift
+success	Move to branch: pick a branch or make one (FN-27)
+success	work page with sections and a checklist
+success	picker free and locked tiles, progress, golden
+success	picker locked -> buy -> pick a gift -> exactly one offer
+success	picker watch a video unlocks the sticker
+success	share preview: shapes, square 1080x1080, story 9:16
+success	picker store and ads offline: the sheet says so, no dead buttons
+success	picker under 13: only owned stickers, no progress bar
+success	picker CR-010 word stickers: free for every age band, named in English, a tap picks one
+success	free shape: the corner handle resizes the frame
+success	dismissed share sheet: no interstitial hook; double tap = one
+success	editor: Stickers tool places a free sticker, saved with the page
+success	CR-022: a sticker scrolls with the page and stays on its spot
+success	a page taller than 4000 px is split
+success	Android check 13/12: a new sticker sits below the mood and date in Page view, and list cards show the page look
+success	move to Trash after MSG-W-03; Cancel keeps it
+success	deleted elsewhere: MSG-E-14 and back; Edit opens the editor
+success	PageBlocks encode/decode round trip, plain text in order, unknown kinds kept
+success	PageBlocks legacy pages read as one text block plus media
+success	PageBlocks sticker placements clamp and round trip
+success	touching the page folds the top and bottom bars into two faded buttons; each button brings its bar back
+success	the faded buttons have names for screen readers
+success	Save without a mood opens the folded top bar to show the mood row
+success	add a quote, move it up, save: order and body follow the blocks
+success	page title is saved, shown on the card and found by search
+success	remove a block; a legacy page keeps its media on save
+success	a blank title is stored as no title
+success	sticker layer: drag moves, long-press removes
+success	the tick box stamps the exact time to the hundredth of a second; unticking goes back; it is stored with the page
+success	stampLabel shows hours to hundredths of a second
+success	tags parses #words, unicode, de-duplicates case-insensitively
+success	tags ignores # inside words and lone #
+success	tags 11th tag is not added and flags the limit
+success	tags removeTag drops every occurrence and tidies spaces
+success	a picked mood folds into one chip; a tap opens the five
+success	new page: moods by mode, placeholder, screenshot
+success	scrolling down hides the tools; CR-029: only the faded buttons bring them back
+success	the mood row never hides while no mood is picked
+success	tags become chips, ✕ removes the tag, saved with the page
+success	focus mode: only close, focus and Save stay; it comes back
+success	11th tag shows MSG tagLimit
+success	a wide screen keeps lines at 680 dp or less, centred
+success	counter appears from 9,500 characters; 10,000 is the limit
+success	close with changes asks MSG-W-02; Keep editing stays
+success	blocks have no box; with a screen reader every menu shows
+success	close without changes leaves at once
+success	Android check 13/12: a scroll that starts at the top hides the tools
+success	autosave every 2 s; reopening restores the draft with Undo
+success	save error shows MSG-E-12 and keeps the draft
+success	Android check 13/12: on the Notebook frame each line of text sits on a rule, in the Editor and in Page view
+success	editing an existing page updates it; back-dated date kept
+success	date picker back-dates a new page (past only)
+success	200% font: no overflow
+success	draft JSON round trip and broken JSON is dropped
+success	Argon2id hash verifies the PIN only, salted
+success	default parameters are the OWASP minimum (m=12 MiB, t=3)
+success	PIN must be 4 to 6 digits; length is stored
+success	waits double up to 5 minutes; success resets
+success	new page: text has focus and Another prompt changes the question; an existing draft text hides the button
+success	screen reader on: no autofocus
+success	gate: dots, keypad 64 dp, biometric button, screenshot
+success	wrong PIN shows MSG-E-01; no biometrics hides the button
+success	reason chips show after a mood, add and remove #tags, and are saved as ordinary tags
+success	locked out: countdown, keypad disabled, screenshot
+success	a tag of the user's own hides the reason row
+success	Forgot PIN explains the honest recovery path
+success	Lock off: content shows directly
+success	200% font: keypad stays 3x4, no overflow
+success	first use of Pen shows its tip once
+success	bestStreak (SK-010) consecutive days
+success	bestStreak (SK-010) one miss per 7 days is forgiven, two in a row end the run
+success	weeks shown: at least 4, else the range in weeks
+success	empty: No pages yet + Write your first page, no search, no ads
+success	list: day headers newest first, top tags, open a card
+success	under 3 pages: hint only, no charts
+success	search: 2+ characters, body or tag, debounce; clear
+success	7 and 30 days: counts per mood, weeks, best streak
+success	tag chip filters; tapping it again shows all
+success	ad slot after every 8th entry; paging loads more
+success	a page deleted elsewhere disappears
+success	200% font: no overflow
+success	buildTree no branches: years > months > days > pages, newest first; months past the newest 3 start collapsed
+success	buildTree with branches: branches first, sub-branches inside, No branch last; counts include sub-branches
+success	BranchRepository two levels only; empty names refused; names trimmed and capped
+success	BranchRepository order moves between siblings and survives a new repository
+success	BranchRepository delete keeps every page; sub-branches go too
+success	ReminderService arms today and the next 7 days with fixed text only
+success	ReminderService skips today once a page exists or the time has passed
+success	ReminderService no permission or off: nothing armed
+success	ReminderService time parsing rejects junk
+success	tree: year, months, days; collapse and expand; open a page
+success	Settings reminder row and SCR-20 granted: pick a time, row shows it; switch off clears
+success	Settings reminder row and SCR-20 cancelled picker keeps the reminder off
+success	Settings reminder row and SCR-20 askable: pre-prompt first, Allow opens the system prompt
+success	Settings reminder row and SCR-20 askable: Not now keeps the reminder off, no system prompt
+success	Settings reminder row and SCR-20 denied: MSG-I-07 with Open settings, reminder stays off
+success	branch: create Work > Project A, move by menu and by drag, delete keeps pages
+success	200% text and the new branch dialog fit at 360 dp
+success	24 system avatars, unique refs, default is one of them
+success	name is trimmed, empty becomes null, capped at 24 characters
+success	replacing an own photo deletes the old encrypted file
+success	hold records; the clip is encrypted and the temp file gone
+success	shorter than 1 s is discarded with MSG-I-10
+success	first use: MSG-I-02 pre-text, then the system prompt
+success	welcome card 1 and card 2 screenshots
+success	tap mode with TalkBack: tap starts, tap stops
+success	profile screenshot (dark)
+success	chip plays a decrypted temp copy, deleted when done
+success	needs 5 pages on 3 days
+success	5 pages on 2 days is not enough
+success	at most once in 60 days
+success	store cannot show the sheet: nothing stored, retried later
+success	a suppressed save clears the block for the next one
+success	save attaches the clip (TBL-02 voice, duration)
+success	discarding a new page deletes its clips
+success	long-press removes a saved clip; save deletes its file
+success	four tabs with labels from the ARB, Today first
+success	tab bar is 64 dp and every tab target is at least 48 dp
+success	chip reads "Voice note, 32 seconds, play"
+success	tapping a tab selects it
+success	200% font scale at 360x640, dark: no overflow
+success	200% font scale at 360x640, light: no overflow
+success	dark mode follows the system
+success	screenshots shell light
+success	screenshots shell dark
+success	screenshots shell light_200
+success	frame families
+success	page colours
+success	stickers
+success	Work layouts
+success	themes
+success	word stickers
+success	every theme keeps 4.5:1 text contrast
+success	word sticker ids are unique and glyphs ship in the subset fonts
+success	storage pen layer sits next to the blocks and round-trips
+success	storage pages saved before CR-023 have no pen layer and stay the same
+success	geometry stroke eraser removes whole lines it touches
+success	geometry area eraser cuts a line in two
+success	geometry lasso picks lines mostly inside; move and resize stay on page
+success	groups, rows and version; later rows stay hidden
+success	profile card opens SCR-14 with the current profile
+success	Privacy options offline shows MSG-E-15
+success	editor draw on the page, Done, Save: the drawing is kept and the words are unchanged
+success	App lock on: choose and confirm a PIN, FLAG_SECURE on
+success	PIN mismatch starts again; back leaves Lock off
+success	editor stroke eraser, Undo and Redo
+success	App lock off asks for the current PIN first (10e)
+success	Mood symbols switch is stored in TBL-07
+success	Trash row shows the count and opens SCR-19
+success	editor a second tap on Eraser erases only part of a line
+success	Legal and about: bundled texts, Licences, version
+success	editor lasso: circle a line, drag it, resize it, delete it
+success	dev builds list Terms and Privacy; prod waits for review
+success	texts exist, name the publisher and carry no internal notes
+success	editor two fingers never draw; pinch zooms and the chip resets
+success	editor after a stylus, a finger (palm) does not draw
+success	editor back in pen mode leaves pen mode, not the page
+success	editor pen bar at 200% font: no overflow, Done in view
+success	Appearance > Theme: pick Futuristic, it applies at once and is kept
+success	every theme keeps text at 4.5:1 on its surface
+success	the theme is kept in TBL-07 and read back at start
+success	SQLCipher is the loaded library
+success	entry body is not stored in plain text and a wrong key cannot open the file
+success	repositories create, tags, update, trash, restore
+success	repositories mood outside 1-5 is rejected by the table
+success	round trip, file is not plain and has no image header
+success	wrong key, tampering or a renamed file do not decrypt
+success	repositories BAT-02 purge removes entries trashed over 30 days and returns their files
+success	delete ignores missing files; names cannot escape the folder
+success	cleanTemp removes interrupted writes
+success	repositories settings key/value
+success	avatar: centre square, 512 px JPEG
+success	schema v1: a new database matches the v1 dump
+success	v1 -> v2 (CR-016): schema matches and old pages keep every byte
+success	schema v2: a new database matches the v2 dump
+success	v1 -> v3 (CR-020): schema matches, pages kept with No branch
+success	v2 -> v3 (CR-020): schema matches, pages kept with No branch
+success	schema v3: a new database matches the v3 dump
+success	v3 -> v4 (CR-029): pages and branches kept, title and stamp empty
+success	schema v4: a new database matches the v4 dump
+success	schemaVersion has a dump
+success	computeStreak (SVC-06) no pages: no streak
+success	computeStreak (SVC-06) today not written yet does not break the streak
+success	computeStreak (SVC-06) consecutive days including today
+success	computeStreak (SVC-06) one missed day is forgiven and flagged
+success	computeStreak (SVC-06) two missed days in a row end the streak
+success	computeStreak (SVC-06) two misses within 7 days: only the newest is forgiven
+success	computeStreak (SVC-06) misses 7 days apart are both forgiven; old skip not flagged
+success	computeStreak (SVC-06) last page 3 days ago: no streak
+success	computeStreak (SVC-06) crosses a month boundary
+success	SCR-15 shows two facts and the store price
+success	Settings Purchases group, before and after
+success	empty state: greeting without name, no streak chip
+success	with data: cards newest first, mood word, open card
+success	New page uses the switch mode, double tap opens one editor
+success	error state shows MSG-E-11 and Retry reloads
+success	loading shows skeleton cards
+success	200% font: greeting wraps, nothing overflows
+success	A004-T-001 scaffold TC-NFR-ENV-01: app starts on a 360x640 dp screen
+success	A004-T-001 scaffold TC-NFR-ENV-03: English localizations load from the ARB
+success	A004-T-001 scaffold TC-NFR-ENV-03: shipped ARB has no Vietnamese or internal notes
+success	A004-T-001 scaffold flavor: prod only when built with --flavor prod
+success	every catalogue event in events.dart exists in events.yaml with the same params
+success	AgeBand bands follow CODE-AGE
+success	AgeBand birth year uses the lower possible age
+success	AgeBand analytics band never logs u13
+success	PrivacyDecision u13: no ads SDK, no analytics, purchases hidden, no rewarded (ADR-0003)
+success	PrivacyDecision age unknown: nothing starts
+success	PrivacyDecision canRequestAds false or consent unknown blocks ads
+success	PrivacyDecision adult with consent: personalised; without, or Do not sell: non-personalised
+success	PrivacyService no signal: asks the birth year and starts nothing
+success	PrivacyService consent is gathered before the ads SDK starts (AC FN19-01 order)
+success	PrivacyService u13 birth year: no consent form, no ads SDK, no analytics
+success	PrivacyService stored band is reused on next start
+success	PrivacyService Do not sell switches requests to non-personalised
+success	GssAnalytics drops everything when not allowed
+success	GssAnalytics rejects names outside the catalogue
+success	GssAnalytics rejects free text in params (RULE-07)
+success	GssAnalytics accepts code values
+success	Continue only after a year; one tap only (no double submit)
+success	200% font at 360x640: no overflow
+success	screenshots age empty (light)
+success	screenshots age picked (dark)
+success	layout: scope statement, actions, red delete
+success	export then import on a fresh device restores everything except consent, age and PIN
+success	branches come back with their pages (CR-020), parents first
+success	wrong password: refused, existing data untouched
+success	damaged or cut-off file is refused; newer format asks to update
+success	export as text: dates, moods, tags, text; no media
+success	delete all erases pages, media, settings, profile
+success	device-only keys
+success	KDF bounds reject crafted headers
+success	file is not held in memory: records are per media file
+success	export: password rules, then the share sheet
+success	export failure shows MSG-E-07 and shares nothing
+success	days left: 30 on the day of deletion, never below 1
+success	import: MSG-W-04 first; wrong password keeps data
+success	import from a newer app: MSG-E-16
+success	export as text: MSG-W-06 then share a .txt
+success	delete all: typed word enables Delete, then everything goes
+success	empty state with footer
+success	list: oldest deletion first, days left (plural)
+success	opening Trash purges pages past 30 days
+success	200% font: no overflow
+success	no pages: Start today for every day
+success	streak labels for today and the next two days
+success	widget + opens a new page once and logs nothing else
+success	Android layout holds only the label and the + button
+success	preview start light
+success	preview streak light
+success	preview start dark
+success	preview streak dark
+success	compressPhoto keeps a small photo small and turns big ones into JPEGs of at most 300 KB
+success	PhotoGrid rows follow the count
+success	month: highest mood colours the day, legend in words
+success	day with pages opens the sheet; future days are disabled
+success	arrows move months, never past the current one; empty month
+success	editor photos three photos make one big and two small slots
+success	mood symbols show levels 1-5 when turned on
+success	editor photos remove a new photo: its file is deleted at once
+success	editor photos replace a photo keeps its place and drops the old file
+success	Today card: reminder fit, action and golden
+success	Why sheet explains and can turn insights off
+success	editor photos a draft keeps new photos; Discard deletes their files
+success	closing a card hides that kind for 14 days
+success	Stats lists every pattern
+success	facts reader never selects the body
+success	RULE-14: back-off arms every other day
+success	editor photos removing a saved photo deletes its row and file on Save
+success	Page view lays out photos next to each other as one collage
+success	with more than five tools the rest sit behind More
+success	reminder fit needs 5 pages and a 60 min gap
+success	weekday mood: positive only
+success	tag, mode and photo patterns are positive and need 4 pages
+success	month recap on the 1st to 3rd, week recap on Sunday and Monday
+success	on this day, milestones and priority order
+success	weekly rhythm: a quiet weekday is named on that weekday
+success	RULE-14 ignored reminder days
+success	Page view labels a scanned page with Scan and the date
+success	A004-FN-27 A004-AC-FN27-01
+success	locked pack tiles and the unlock sheet
+success	A004-FN-27 A004-AC-FN27-02
+success	A004-FN-27 A004-AC-FN27-03
+success	A004-FN-19 Mở app lần đầu: tuổi, UMP, chọn chế độ; mục Quyền riêng tư trong Cài đặt A004-AC-FN19-01
+success	A004-FN-19 Mở app lần đầu: tuổi, UMP, chọn chế độ; mục Quyền riêng tư trong Cài đặt A004-AC-FN19-02
+success	A004-FN-27 A004-AC-FN27-04
+success	A004-FN-19 Mở app lần đầu: tuổi, UMP, chọn chế độ; mục Quyền riêng tư trong Cài đặt A004-AC-FN19-03
+success	A004-FN-19 Mở app lần đầu: tuổi, UMP, chọn chế độ; mục Quyền riêng tư trong Cài đặt A004-AC-FN19-04
+success	A004-FN-19 Mở app lần đầu: tuổi, UMP, chọn chế độ; mục Quyền riêng tư trong Cài đặt A004-AC-FN19-05
+success	A004-FN-19 Mở app lần đầu: tuổi, UMP, chọn chế độ; mục Quyền riêng tư trong Cài đặt A004-AC-FN19-06
+success	A004-NFR-ENV-02 Accessibility on the main screens Today
+success	only SDK adapters may reach the network
+success	A004-NFR-ENV-02 Accessibility on the main screens Editor
+success	A004-NFR-ENV-02 Accessibility on the main screens History
+success	A004-NFR-ENV-02 Accessibility on the main screens Stats
+success	A004-NFR-ENV-02 Accessibility on the main screens Page view
+success	A004-NFR-ENV-02 Accessibility on the main screens Settings
+success	A004-NFR-ENV-02 200% text on the main screens Today
+success	A004-NFR-ENV-02 200% text on the main screens Editor
+success	A004-NFR-ENV-02 200% text on the main screens History
+success	A004-NFR-ENV-02 200% text on the main screens Stats
+success	A004-NFR-ENV-02 200% text on the main screens Page view
+success	A004-NFR-ENV-02 200% text on the main screens Settings
+success	write, save, open and share a page offline
+success	A004-AD-04 Rewarded unlock of a frame pack A004-AC-AD04-01
+success	A004-FN-23 On-device insights and smart suggestions A004-AC-FN23-01
+success	A004-FN-23 On-device insights and smart suggestions A004-AC-FN23-02
+success	A004-FN-23 On-device insights and smart suggestions A004-AC-FN23-03
+success	A004-FN-23 On-device insights and smart suggestions A004-AC-FN23-04
+success	A004-AD-04 Rewarded unlock of a frame pack A004-AC-AD04-02
+success	A004-FN-23 On-device insights and smart suggestions A004-AC-FN23-05
+success	A004-FN-23 On-device insights and smart suggestions A004-AC-FN23-06
+success	A004-AD-04 Rewarded unlock of a frame pack A004-AC-AD04-03
+success	A004-FN-17 Lịch tháng tô màu tâm trạng A004-AC-FN17-01
+success	A004-FN-17 Lịch tháng tô màu tâm trạng A004-AC-FN17-02
+success	A004-FN-17 Lịch tháng tô màu tâm trạng A004-AC-FN17-03
+success	A004-AD-03 Interstitial after a finished share A004-AC-AD03-01
+success	A004-AD-03 Interstitial after a finished share A004-AC-AD03-02
+success	A004-AD-03 Interstitial after a finished share A004-AC-AD03-03
+success	A004-FN-06 Personal mode: 10 frame families, colour, stickers A004-AC-FN06-01
+success	A004-FN-08 Hồ sơ: tên, avatar riêng hoặc của hệ thống A004-AC-FN08-01
+success	A004-FN-06 Personal mode: 10 frame families, colour, stickers A004-AC-FN06-02
+success	A004-FN-08 Hồ sơ: tên, avatar riêng hoặc của hệ thống A004-AC-FN08-02
+success	A004-FN-08 Hồ sơ: tên, avatar riêng hoặc của hệ thống A004-AC-FN08-03
+success	A004-FN-06 Personal mode: 10 frame families, colour, stickers A004-AC-FN06-03
+success	A004-AD-02 Banner at the end of Stats A004-AC-AD02-01
+success	A004-AD-02 Banner at the end of Stats A004-AC-AD02-02
+success	A004-AD-02 Banner at the end of Stats A004-AC-AD02-03
+success	A004-FN-25 Stickers A004-AC-FN25-01
+success	A004-FN-04 Thêm tối đa 6 ảnh vào khung A004-AC-FN04-01
+success	A004-FN-25 Stickers A004-AC-FN25-02
+success	A004-FN-25 Stickers A004-AC-FN25-03
+success	A004-FN-25 Stickers A004-AC-FN25-04
+success	A004-FN-04 Thêm tối đa 6 ảnh vào khung A004-AC-FN04-02
+success	A004-FN-25 Stickers A004-AC-FN25-05
+success	A004-FN-04 Thêm tối đa 6 ảnh vào khung A004-AC-FN04-03
+success	A004-FN-13 Unlock frame packs and stickers with a rewarded ad A004-AC-FN13-01
+success	A004-FN-13 Unlock frame packs and stickers with a rewarded ad A004-AC-FN13-02
+success	A004-FN-01 Ghi mục: chữ, tâm trạng 5 mức, #tag A004-AC-FN01-01
+success	A004-FN-13 Unlock frame packs and stickers with a rewarded ad A004-AC-FN13-03
+success	A004-FN-01 Ghi mục: chữ, tâm trạng 5 mức, #tag A004-AC-FN01-02
+success	A004-FN-01 Ghi mục: chữ, tâm trạng 5 mức, #tag A004-AC-FN01-03
+success	A004-FN-01 Ghi mục: chữ, tâm trạng 5 mức, #tag A004-AC-TR-01
+success	A004-FN-01 Ghi mục: chữ, tâm trạng 5 mức, #tag A004-AC-TR-02
+success	A004-FN-01 Ghi mục: chữ, tâm trạng 5 mức, #tag A004-AC-TR-03
+success	A004-FN-12 Remove ads, one-time purchase A004-AC-FN12-01
+success	A004-FN-01 Ghi mục: chữ, tâm trạng 5 mức, #tag A004-AC-FN01-04
+success	A004-FN-12 Remove ads, one-time purchase A004-AC-FN12-02
+success	A004-FN-01 Ghi mục: chữ, tâm trạng 5 mức, #tag A004-AC-FN01-05
+success	A004-FN-12 Remove ads, one-time purchase A004-AC-FN12-03
+success	A004-FN-12 Remove ads, one-time purchase A004-AC-FN12-04
+success	A004-FN-24 Launcher shortcuts A004-AC-FN24-01
+success	A004-FN-11 Nhắc viết mỗi ngày và widget A004-AC-FN11-01
+success	A004-FN-03 Chụp hoặc scan trang giấy thành ảnh A004-AC-FN03-01
+success	A004-FN-11 Nhắc viết mỗi ngày và widget A004-AC-FN11-02
+success	A004-FN-11 Nhắc viết mỗi ngày và widget A004-AC-FN11-03
+success	A004-FN-03 Chụp hoặc scan trang giấy thành ảnh A004-AC-FN03-02
+success	A004-FN-03 Chụp hoặc scan trang giấy thành ảnh A004-AC-FN03-03
+success	A004-FN-02 Ghi âm gắn vào trang, tối đa 3 phút A004-AC-FN02-01
+success	A004-FN-09 Hôm nay, Lịch sử, chuỗi ngày, Thống kê 7/30 ngày A004-AC-FN09-01
+success	A004-FN-09 Hôm nay, Lịch sử, chuỗi ngày, Thống kê 7/30 ngày A004-AC-FN09-02
+success	A004-FN-09 Hôm nay, Lịch sử, chuỗi ngày, Thống kê 7/30 ngày A004-AC-FN09-03
+success	A004-FN-02 Ghi âm gắn vào trang, tối đa 3 phút A004-AC-FN02-02
+success	A004-FN-02 Ghi âm gắn vào trang, tối đa 3 phút A004-AC-FN02-03
+success	A004-FN-22 Rating prompt after a success moment (store in-app review) A004-AC-FN22-01
+success	A004-FN-07 Export or share a page as an image A004-AC-FN07-01
+success	A004-FN-22 Rating prompt after a success moment (store in-app review) A004-AC-FN22-02
+success	A004-FN-22 Rating prompt after a success moment (store in-app review) A004-AC-FN22-03
+success	A004-FN-07 Export or share a page as an image A004-AC-FN07-02
+success	A004-FN-07 Export or share a page as an image A004-AC-FN07-03
+success	A004-FN-07 Export or share a page as an image A004-AC-FN07-04
+success	A004-AD-01 Native card in History A004-AC-AD01-01
+success	A004-AD-01 Native card in History A004-AC-AD01-02
+success	A004-FN-07 Export or share a page as an image A004-AC-FN07-05
+success	A004-AD-01 Native card in History A004-AC-AD01-03
+success	A004-FN-20 Backup: password file (full) + Android system backup (text and moods only, Android 9+) A004-AC-FN20-01
+success	A004-FN-20 Backup: password file (full) + Android system backup (text and moods only, Android 9+) A004-AC-FN20-02
+success	A004-FN-20 Backup: password file (full) + Android system backup (text and moods only, Android 9+) A004-AC-FN20-03
+success	A004-FN-20 Backup: password file (full) + Android system backup (text and moods only, Android 9+) A004-AC-FN20-04
+success	A004-FN-20 Backup: password file (full) + Android system backup (text and moods only, Android 9+) A004-AC-FN20-05
+success	A004-FN-26 Handwriting block A004-AC-FN26-01
+success	A004-FN-26 Handwriting block A004-AC-FN26-02
+success	A004-FN-26 Handwriting block A004-AC-FN26-03
+success	A004-FN-26 Handwriting block A004-AC-FN26-04
+success	A004-FN-05 Work mode: 6 layouts A004-AC-FN05-01
+success	A004-FN-05 Work mode: 6 layouts A004-AC-FN05-02
+success	A004-FN-05 Work mode: 6 layouts A004-AC-FN05-03
+success	A004-FN-10 Khóa app bằng sinh trắc học hoặc PIN A004-AC-FN10-01
+success	A004-FN-10 Khóa app bằng sinh trắc học hoặc PIN A004-AC-FN10-02
+success	A004-FN-10 Khóa app bằng sinh trắc học hoặc PIN A004-AC-FN10-03
+success	A004-FN-21 Ad-free holdout cohort (5% of new installs) to measure BR-05 A004-AC-FN21-01
+# total 404, success 404
