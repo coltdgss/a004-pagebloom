@@ -1520,7 +1520,9 @@ class _EditorScreenState extends State<EditorScreen>
           child: Column(
             children: [
               _Fold(
-                show: showChrome || _mood == null && !_focus,
+                // CR-029 (Android check 17/12): the moods fold with the top bar
+                // even before one is picked; Save without a mood opens it again.
+                show: showChrome,
                 child: AnimatedBuilder(
                   animation: _shake,
                   builder: (context, child) {

@@ -35,7 +35,8 @@ void main() {
       await tester.tap(find.byType(VoiceChip));
       await tester.pumpAndSettle();
       expect(h.player.played, hasLength(1)); // plays back
-      // Attached to the page on save.
+      // Attached to the page on save (CR-029: the moods folded with the top).
+      await showTopTools(tester);
       await tester.tap(find.byKey(EditorScreen.moodKey(3)));
       await tapSave(tester);
       await tester.pumpAndSettle();
