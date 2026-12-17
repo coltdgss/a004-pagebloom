@@ -3,7 +3,7 @@
 Generated from `docs/spec/joryu/_db/registry.yaml` at P5 (2026-12-12). One task = one draft PR on its branch. Tick only after the Owner merges.
 
 ## P0 (MVP)
-- [ ] T-001 App scaffold, CI and copy guard (after —) · docs/tasks/T-001.md
+- [ ] T-001 App scaffold, CI and copy guard (after —) · in review: draft PR · docs/tasks/T-001.md
 - [ ] T-002 gss_core: age band, consent, ads gate, billing, analytics (after T-001) · docs/tasks/T-002.md
 - [ ] T-003 Encrypted local database and repositories (after T-001) · docs/tasks/T-003.md
 - [ ] T-004 Encrypted media file store (after T-003) · docs/tasks/T-004.md

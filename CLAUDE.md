@@ -13,8 +13,13 @@
 - Architecture: Flutter, local-first, no server (ADR-0001). SQLCipher database with its key wrapped by Android Keystore (ADR-0002). No ads, no analytics and no purchases for users under 13 (ADR-0003).
 - Standard screens STD-SCR-nn come from gss_core and are not re-implemented. Consent, age, ads, billing and analytics also go through gss_core.
 - Tests: `flutter test test/acceptance`. Every AC has a test with its ID; replace the `fail('Not implemented')` body.
-- Checks, from the vendored skill scripts in `tools/joryu/` (skill gss-joryu-brain v4.10.1), must stay green:
-  - `validate_db.py docs/spec/joryu/_db`
-  - `scan_copy.py`
-  - `gic_check.py gss-app.yaml`
+- Checks, from the vendored skill scripts in `tools/joryu/` (skill gss-joryu-brain v4.11.0, see `tools/joryu/VERSION`), must stay green (CI `.github/workflows/joryu.yml` runs them all):
+  - `python3 tools/joryu/validate_db.py docs/spec/joryu/_db` and `baseline.py docs/spec/joryu/_db verify` (J5 baseline; a `_db` change needs an approved CR)
+  - `python3 tools/arb_sync.py --check` and `python3 tools/joryu/scan_copy.py lib/l10n`
+  - `python3 tools/check_strings.py lib` (no hard-coded user text in Dart)
+  - `python3 tools/joryu/gic_check.py gss-app.yaml events.yaml docs/spec/joryu/_db --code lib`
+  - `flutter analyze` and `flutter test test/app`
+- ARB: the master is `docs/spec/joryu/arb/app_en.arb`. Edit it there, then run `python3 tools/arb_sync.py`; it writes `lib/l10n/app_en.arb` with Dart keys (`today.greeting` -> `AppLocalizations.of(context).todayGreeting`). Generated code in `lib/l10n/gen/` is not committed.
+- Flavors: `flutter run --flavor dev` (id `com.gsslabs.pagebloom.dev`) or `--flavor prod`. minSdk 26. Release signing reads the Owner's `android/key.properties`, which is never committed.
+- `events.yaml` is a vendored copy of the G-001 event catalogue; refresh it from the master, do not edit it here.
 - When building shows the spec is wrong, open a CR in `docs/spec/joryu/_db/cr.yaml`. Never let the code silently diverge from the spec.
