@@ -24,6 +24,8 @@ import '../features/purchase/remove_ads.dart';
 import '../features/profile/profile_screen.dart';
 import '../features/settings/legal_texts.dart';
 import '../features/settings/settings_screen.dart';
+import '../features/spaces/space_layer.dart';
+import '../features/spaces/space_scene.dart';
 import '../features/shortcuts/app_shortcuts.dart';
 import '../features/stats/stats_screen.dart';
 import '../features/today/today_screen.dart';
@@ -80,6 +82,7 @@ class PagebloomHome extends StatelessWidget {
   }) async {
     final id = await Navigator.of(context).push<String>(
       MaterialPageRoute(
+        settings: const RouteSettings(name: SpaceLayer.quietRoute),
         builder: (_) => EditorScreen(
           showTips: true,
           mode: mode,
@@ -103,8 +106,11 @@ class PagebloomHome extends StatelessWidget {
     );
     // EVT-SCR21-01: a successful save may lead to the store's review sheet.
     if (id == null) return;
-    // CR-031: a flower opens over Today for a saved page.
-    if (context.mounted) showBloom(context);
+    // CR-032: the Space's pace follows the mood of the page just saved.
+    SpaceScene.mood.value = (await services.entries.byId(id))?.mood;
+    // CR-031: a flower opens over Today for a saved page; CR-032: the open
+    // Space adds its own burst (petals, bubbles, stars...).
+    if (context.mounted) showBloom(context, theme: appearance?.value);
     // BAT-03: today's reminder is dropped once a page exists today.
     await services.reminder.rearm();
     await services.homeWidget.sync(); // BAT-04: the streak may have changed
@@ -152,6 +158,7 @@ class PagebloomHome extends StatelessWidget {
   Future<void> _editPage(BuildContext context, String id) async {
     await Navigator.of(context).push<String>(
       MaterialPageRoute(
+        settings: const RouteSettings(name: SpaceLayer.quietRoute),
         builder: (_) => EditorScreen(
           showTips: true,
           mode: 'personal', // replaced by the page's own mode on load
@@ -311,6 +318,8 @@ class PagebloomHome extends StatelessWidget {
               reminder: services.reminder,
               insights: services.insights,
               appearance: appearance,
+              spaces: services.spaces,
+              spacesPack: services.spacesPack,
               removeAds: services.removeAds,
               onRemoveAds: () => _removeAds(context),
               onRestored: services.stickers.restore,

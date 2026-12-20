@@ -2,6 +2,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../data/repos/settings_repository.dart';
+import '../features/spaces/space_layer.dart';
 import '../features/templates/themes.dart';
 
 /// CR-010 app theme picked in SCR-13 Appearance, stored in TBL-07 `theme`.
@@ -22,7 +23,8 @@ class Appearance extends ValueNotifier<PagebloomTheme> {
 
 /// Paints the theme's backdrop behind every full screen. Each route carries
 /// its own backdrop, so two screens never show through each other while one
-/// slides in.
+/// slides in. Since CR-032 the backdrop is a live [SpaceLayer]; the writing
+/// page (route name [SpaceLayer.quietRoute]) gets its calm version.
 class BackdropPageTransitions extends PageTransitionsBuilder {
   const BackdropPageTransitions(this.theme);
   final PagebloomTheme theme;
@@ -40,6 +42,10 @@ class BackdropPageTransitions extends PageTransitionsBuilder {
     context,
     animation,
     secondaryAnimation,
-    CustomPaint(painter: ThemeBackdropPainter(theme), child: child),
+    SpaceLayer(
+      theme: theme,
+      quiet: route.settings.name == SpaceLayer.quietRoute,
+      child: child,
+    ),
   );
 }

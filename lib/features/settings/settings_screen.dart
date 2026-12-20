@@ -8,6 +8,9 @@ import '../../core/gss/billing/ad_free.dart';
 
 import '../../theme/appearance.dart';
 import '../templates/themes.dart';
+import '../spaces/space_picker.dart';
+import '../spaces/space_scene.dart';
+import '../spaces/space_unlocks.dart';
 
 import '../export/export_service.dart';
 import '../../core/gss/analytics.dart';
@@ -58,6 +61,8 @@ class SettingsScreen extends StatefulWidget {
     this.reminder,
     this.insights,
     this.appearance,
+    this.spaces,
+    this.spacesPack,
     this.onOpenBackup,
     this.pickTime,
     this.removeAds,
@@ -109,7 +114,15 @@ class SettingsScreen extends StatefulWidget {
   /// CR-010 Appearance > Theme. Null hides the group.
   final Appearance? appearance;
   static const themeRowKey = ValueKey('settings.theme');
-  static ValueKey<String> themeKey(String id) => ValueKey('settings.theme.$id');
+  static ValueKey<String> themeKey(String id) => SpacePicker.tileKey(id);
+
+  /// CR-032 S3: locked Spaces and the Spaces pack. Null: every Space open.
+  final SpaceUnlocks? spaces;
+  final AdFreeEntitlement? spacesPack;
+  static const effectsRowKey = ValueKey('settings.effects');
+  static const tiltRowKey = ValueKey('settings.tilt');
+  static ValueKey<String> effectsKey(String id) =>
+      ValueKey('settings.effects.$id');
 
   /// The time picker; tests inject one. Default: the Material dial.
   final Future<TimeOfDay?> Function(BuildContext context, TimeOfDay initial)?
@@ -240,7 +253,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Future<void> _restore(AdFreeEntitlement ent) async {
     final l10n = AppLocalizations.of(context);
     final messenger = ScaffoldMessenger.of(context);
-    final found = await ent.restore();
+    var found = await ent.restore();
+    if (widget.spacesPack case final p?) found = await p.restore() || found;
     await widget.onRestored?.call();
     messenger.showSnackBar(
       SnackBar(content: Text(found ? l10n.restoreDone : l10n.restoreNone)),
@@ -377,50 +391,57 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
   }
 
-  /// CR-010: each theme shows a small preview; a tap applies it at once.
+  /// CR-010/CR-032: each Space shows a small live preview; a tap applies an
+  /// open one at once, a locked one offers its unlock. A 30-day streak opens
+  /// the gift Space first (A004-DEC-24).
   Future<void> _pickTheme(Appearance a) async {
     final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    if (widget.spaces case final u?) {
+      final streak = computeStreak(
+        await widget.entries.liveDates(),
+        widget.clock(),
+      );
+      if (await u.grantStreakGift(streak.days)) {
+        messenger.showSnackBar(SnackBar(content: Text(l10n.spaceStreakGift)));
+      }
+    }
+    if (!mounted) return;
     await showModalBottomSheet<void>(
       context: context,
       showDragHandle: true,
       isScrollControlled: true,
+      builder: (c) => SpacePicker(
+        current: a.value,
+        unlocks: widget.spaces,
+        pack: widget.spacesPack,
+        onChoose: (t) => a.choose(widget.settings, t),
+      ),
+    );
+  }
+
+  /// CR-032: Full / Light / Off.
+  Future<void> _pickEffects() async {
+    final l10n = AppLocalizations.of(context);
+    final picked = await showModalBottomSheet<SpaceEffects>(
+      context: context,
+      showDragHandle: true,
       builder: (c) => SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                l10n.themePickerTitle,
-                style: Theme.of(c).textTheme.titleMedium,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (final e in SpaceEffects.values)
+              ListTile(
+                key: SettingsScreen.effectsKey(e.id),
+                title: Text(effectsName(l10n, e)),
+                selected: SpaceScene.effects.value == e,
+                onTap: () => Navigator.of(c).pop(e),
               ),
-              const SizedBox(height: 12),
-              GridView.count(
-                crossAxisCount: 2,
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                mainAxisSpacing: 12,
-                crossAxisSpacing: 12,
-                childAspectRatio: .8,
-                children: [
-                  for (final t in PagebloomTheme.values)
-                    _ThemeTile(
-                      key: SettingsScreen.themeKey(t.id),
-                      theme: t,
-                      name: themeName(l10n, t),
-                      selected: a.value == t,
-                      onTap: () async {
-                        await a.choose(widget.settings, t);
-                        if (c.mounted) Navigator.of(c).pop();
-                      },
-                    ),
-                ],
-              ),
-            ],
-          ),
+          ],
         ),
       ),
     );
+    if (picked != null) await SpaceScene.setEffects(widget.settings, picked);
   }
 
   @override
@@ -553,6 +574,26 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   onTap: () => _pickTheme(a),
                 ),
               ),
+              // CR-032 ITEM-SCR13-15: how much the Space moves.
+              ValueListenableBuilder(
+                valueListenable: SpaceScene.effects,
+                builder: (context, e, _) => GssSettingsRow(
+                  key: SettingsScreen.effectsRowKey,
+                  title: l10n.settingsEffects,
+                  value: effectsName(l10n, e),
+                  onTap: _pickEffects,
+                ),
+              ),
+              // CR-032 ITEM-SCR13-16: depth follows the phone's tilt.
+              ValueListenableBuilder(
+                valueListenable: SpaceScene.tilt,
+                builder: (context, on, _) => GssSwitchRow(
+                  key: SettingsScreen.tiltRowKey,
+                  title: l10n.settingsTilt,
+                  value: on,
+                  onChanged: (v) => SpaceScene.setTilt(widget.settings, v),
+                ),
+              ),
             ],
           ),
         GssSettingsGroup(
@@ -655,91 +696,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 }
 
-String themeName(AppLocalizations l, PagebloomTheme t) => switch (t) {
-  PagebloomTheme.classic => l.themeClassic,
-  PagebloomTheme.futuristic => l.themeFuturistic,
-  PagebloomTheme.fairyland => l.themeFairyland,
-  PagebloomTheme.kpop => l.themeKpop,
+String themeName(AppLocalizations l, PagebloomTheme t) => spaceName(l, t);
+
+String effectsName(AppLocalizations l, SpaceEffects e) => switch (e) {
+  SpaceEffects.full => l.effectsFull,
+  SpaceEffects.light => l.effectsLight,
+  SpaceEffects.off => l.effectsOff,
 };
-
-/// A theme preview: its backdrop with a sample card and the name.
-class _ThemeTile extends StatelessWidget {
-  const _ThemeTile({
-    super.key,
-    required this.theme,
-    required this.name,
-    required this.selected,
-    required this.onTap,
-  });
-  final PagebloomTheme theme;
-  final String name;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return Semantics(
-      button: true,
-      selected: selected,
-      label: name,
-      excludeSemantics: true,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(16),
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(
-              color: selected ? scheme.primary : scheme.outlineVariant,
-              width: selected ? 3 : 1,
-            ),
-          ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(14),
-            child: CustomPaint(
-              painter: ThemeBackdropPainter(theme),
-              child: Center(
-                child: Container(
-                  margin: const EdgeInsets.symmetric(horizontal: 14),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 8,
-                  ),
-                  decoration: BoxDecoration(
-                    color: theme.surface,
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                  child: Row(
-                    children: [
-                      Container(
-                        width: 10,
-                        height: 10,
-                        decoration: BoxDecoration(
-                          color: theme.accent,
-                          shape: BoxShape.circle,
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        child: Text(
-                          name,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            color: theme.ink,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}

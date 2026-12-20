@@ -14,7 +14,7 @@ void phone(WidgetTester tester) {
 }
 
 void main() {
-  testWidgets('Appearance > Theme: pick Futuristic, it applies at once and '
+  testWidgets('Appearance > Space: pick Neon City (was Futuristic), it applies at once and '
       'is kept', (tester) async {
     phone(tester);
     final h = SettingsHarness();
@@ -41,7 +41,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 400));
     }
     expect(a.value, PagebloomTheme.futuristic);
-    expect(find.text('Futuristic'), findsOneWidget); // the row's value
+    expect(find.text('Neon City'), findsOneWidget); // the row's value (CR-032)
     final scheme = Theme.of(
       tester.element(find.byKey(SettingsScreen.themeRowKey)),
     ).colorScheme;
