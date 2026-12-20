@@ -23,6 +23,9 @@ abstract final class Motion {
   /// The tick drawn when a page is saved, then the editor closes.
   static const check = Duration(milliseconds: 450);
 
+  /// The flower that opens on Today after a save (CR-031), under 1 s.
+  static const bloom = Duration(milliseconds: 900);
+
   static const enter = Curves.easeOutCubic;
 
   /// True when the person asked the system for fewer animations.

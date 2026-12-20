@@ -3,6 +3,8 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/bloom.dart';
+
 import '../theme/appearance.dart';
 
 import '../data/repos/profile_repository.dart';
@@ -101,6 +103,8 @@ class PagebloomHome extends StatelessWidget {
     );
     // EVT-SCR21-01: a successful save may lead to the store's review sheet.
     if (id == null) return;
+    // CR-031: a flower opens over Today for a saved page.
+    if (context.mounted) showBloom(context);
     // BAT-03: today's reminder is dropped once a page exists today.
     await services.reminder.rearm();
     await services.homeWidget.sync(); // BAT-04: the streak may have changed
