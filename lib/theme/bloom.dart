@@ -3,6 +3,8 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../features/spaces/particles.dart';
+import '../features/templates/themes.dart';
 import 'brand.dart';
 import 'motion.dart';
 
@@ -10,13 +12,17 @@ import 'motion.dart';
 /// Today and fades, under one second: the "bloom" in Pagebloom, a reward for
 /// writing. Decorative only: no touch, no screen reader node (the saved tick
 /// already says Saved), and nothing at all when the system removes animations.
-void showBloom(BuildContext context) {
+///
+/// A004-CR-032: with a Space open, a burst of that Space's own particles
+/// (petals, bubbles, stars, sweets...) flies out from the flower.
+void showBloom(BuildContext context, {PagebloomTheme? theme}) {
   if (Motion.reduced(context)) return;
   final overlay = Overlay.maybeOf(context);
   if (overlay == null) return;
   late final OverlayEntry entry;
   entry = OverlayEntry(
     builder: (_) => Bloom(
+      theme: theme,
       onDone: () {
         if (entry.mounted) entry.remove();
       },
@@ -26,8 +32,9 @@ void showBloom(BuildContext context) {
 }
 
 class Bloom extends StatefulWidget {
-  const Bloom({super.key = bloomKey, required this.onDone});
+  const Bloom({super.key = bloomKey, required this.onDone, this.theme});
   final VoidCallback onDone;
+  final PagebloomTheme? theme;
 
   static const bloomKey = ValueKey('bloom');
 
@@ -56,8 +63,14 @@ class _BloomState extends State<Bloom> with SingleTickerProviderStateMixin {
           child: AnimatedBuilder(
             animation: _c,
             builder: (context, _) => CustomPaint(
-              size: const Size.square(140),
-              painter: _FlowerPainter(_c.value),
+              // Room for a Space's burst; the flower alone keeps 140.
+              size: Size.square(
+                (widget.theme?.particles ?? ParticleKind.none) ==
+                        ParticleKind.none
+                    ? 140
+                    : 220,
+              ),
+              painter: _FlowerPainter(_c.value, widget.theme),
             ),
           ),
         ),
@@ -67,8 +80,9 @@ class _BloomState extends State<Bloom> with SingleTickerProviderStateMixin {
 }
 
 class _FlowerPainter extends CustomPainter {
-  _FlowerPainter(this.t);
+  _FlowerPainter(this.t, this.theme);
   final double t;
+  final PagebloomTheme? theme;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -77,7 +91,24 @@ class _FlowerPainter extends CustomPainter {
     final fade = 1 - ((t - .6) / .4).clamp(0.0, 1.0);
     if (fade <= 0) return;
     final c = size.center(Offset.zero);
-    final r = size.shortestSide / 2 * open;
+    final r = 70 * open; // the flower keeps its CR-031 size (140)
+    final space = theme;
+    if (space != null && space.particles != ParticleKind.none) {
+      // 12 shapes fly out and turn while the flower opens.
+      final go = Curves.easeOut.transform(t);
+      for (var i = 0; i < 12; i++) {
+        final a = i * 2 * math.pi / 12 + .3;
+        final at = c + Offset(math.cos(a), math.sin(a)) * (30 + 75 * go);
+        SpaceParticlesPainter.drawOne(
+          canvas,
+          space.particles,
+          at,
+          7,
+          space.sparks[i % 3].withValues(alpha: .9 * fade),
+          a + t * 3,
+        );
+      }
+    }
     canvas.save();
     canvas.translate(c.dx, c.dy);
     canvas.rotate(-math.pi / 10 * (1 - open));
@@ -106,5 +137,5 @@ class _FlowerPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_FlowerPainter old) => old.t != t;
+  bool shouldRepaint(_FlowerPainter old) => old.t != t || old.theme != theme;
 }

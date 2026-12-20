@@ -2,6 +2,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pagebloom/core/gss/billing/ad_free.dart';
 import 'package:pagebloom/theme/appearance.dart';
+import 'package:pagebloom/features/spaces/space_unlocks.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pagebloom/app/app.dart';
 import 'package:pagebloom/core/gss/analytics.dart';
@@ -65,6 +66,8 @@ class SettingsHarness extends LockHarness {
     AdFreeEntitlement? removeAds,
     Future<void> Function()? onRemoveAds,
     Future<void> Function()? onRestored,
+    SpaceUnlocks? spaces,
+    AdFreeEntitlement? spacesPack,
   }) async {
     await privacy.start();
     await tester.pumpWidget(
@@ -93,6 +96,8 @@ class SettingsHarness extends LockHarness {
                 pickTime: pickTime,
                 onMoreApps: onMoreApps,
                 appearance: appearance,
+                spaces: spaces,
+                spacesPack: spacesPack,
                 removeAds: removeAds,
                 onRemoveAds: onRemoveAds,
                 onRestored: onRestored,
