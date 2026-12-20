@@ -274,3 +274,13 @@
   impact: "SCR-05, SCR-06, SCR-10, SCR-11 sheet, SCR-12, SCR-19 cards, lock shake, ARB stats.writePage and editor.saved, goldens"
   size: S
   proposal: accept
+- id: A004-CR-031
+  title: "Bloom: a flower opens over Today after a save"
+  requester: Owner (2026-12-20, decision card on the 98_UIUX ideas)
+  status: approved
+  decided: A004-DEC-28
+  date: '2026-12-20'
+  content: "When the editor closes after a successful save (after the CR-030 tick), a five-petal flower in the five mood colours opens over Today (centre, upper third) and fades: open 0.54 s, fade 0.36 s, 0.9 s in all (Motion.bloom). It ignores touches and is hidden from screen readers (the tick already announced Saved). Nothing is shown when the system removes animations. Why: ties the act of writing to the app name and gives a small reward each time (98_UIUX principle: one physical metaphor per screen, on its main action)."
+  impact: "SCR-05 (overlay only), lib/theme/bloom.dart, lib/theme/motion.dart, home save flow; no data, no text, no analytics"
+  size: S
+  proposal: accept
