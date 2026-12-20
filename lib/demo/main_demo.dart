@@ -10,6 +10,9 @@ import 'package:drift/wasm.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sqlite3/wasm.dart';
 
+import '../features/spaces/space_scene.dart';
+import '../features/spaces/space_unlocks.dart';
+import '../features/templates/themes.dart';
 import '../app/app.dart';
 import '../app/bootstrap.dart';
 import '../app/home.dart';
@@ -106,6 +109,19 @@ Future<void> _run() async {
   await s.holdout.load();
   await s.removeAds.load();
   await s.framePacks.load();
+  // CR-032 preview: every Space open so all eight can be tried, and the
+  // preview starts in Blossom Garden so the motion shows at once.
+  await settings.write(
+    SpaceUnlocks.key,
+    [
+      for (final t in PagebloomTheme.values)
+        if (!t.free) t.id,
+    ].join(','),
+  );
+  await settings.write(Appearance.key, PagebloomTheme.fairyland.id);
+  await s.spacesPack.load();
+  await s.spaces.load();
+  await SpaceScene.load(settings);
 
   // Onboarding done: adult, profile named, personal mode.
   if (await privacy.start()) await privacy.setBirthYear(2001);
