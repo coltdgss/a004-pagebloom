@@ -2364,6 +2364,9 @@
   - A004-ITEM-SCR13-12
   - A004-ITEM-SCR13-13
   - A004-ITEM-SCR13-14
+  - A004-ITEM-SCR13-15
+  - A004-ITEM-SCR13-16
+  - A004-ITEM-SCR13-17
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -12547,10 +12550,10 @@
   children: []
 - id: A004-ITEM-SCR13-14
   type: ITEM
-  name: Theme row
-  control: settings row with the current theme name; opens a sheet of 4 preview tiles (Classic, Futuristic, Fairyland, Pink stage)
+  name: Space row (was Theme row)
+  control: 'settings row "Space" with the current Space name; opens a sheet of 9 live preview tiles, 3 per row (CR-032: Classic, Blossom Garden, Dreamy Sky, Starry Galaxy free; Ocean Bubbles, Firefly Forest, Candy Pop 3D, Neon City, K-pop Stage locked until opened)'
   required: —
-  format: one of 4
+  format: one of 9
   default: —
   source_data: TBL-07 theme
   editable: tap
@@ -12566,8 +12569,88 @@
     W2: row + sheet
     H1: tap
   label: PROVISIONAL
-  source: CR-010 2026-12-13 (A004-DEC-11)
-  cr: A004-CR-010
+  source: CR-010 2026-12-13 (A004-DEC-11); CR-032 2026-12-21 (A004-DEC-29)
+  cr: A004-CR-032
+  parents:
+  - A004-SCR-13
+  children: []
+- id: A004-ITEM-SCR13-15
+  type: ITEM
+  name: Effects row
+  control: 'settings row "Effects" with Full / Light / Off; a tap opens a sheet with the three choices'
+  required: —
+  format: full | light | off
+  default: full (still in widget tests until loaded)
+  source_data: TBL-07 space.effects
+  editable: tap
+  parent_fn: FN-06
+  doc: 40_screen-specs/SCR-13
+  rationale:
+    W1: 'Let each person choose how lively the Space is (Owner 20/12: playful 3D modes)'
+    W3: All users; Light for older phones, Off for people who dislike motion
+    W6: SCR-13 Appearance group, under Space
+    W8: Three levels instead of a switch, so a calmer middle exists; the system "remove animations" setting always wins
+    W10: Motion sickness or battery worry → Off; the scene is then drawn once, still
+    H3: Full ≤60 particles (≤12 on the writing page), Light ≤24 (≤6)
+    H5: AC in test/app/cr032_test.dart
+    W2: row + sheet
+    H1: tap
+  label: PROVISIONAL
+  source: CR-032 2026-12-21 (A004-DEC-29)
+  cr: A004-CR-032
+  parents:
+  - A004-SCR-13
+  children: []
+- id: A004-ITEM-SCR13-16
+  type: ITEM
+  name: Tilt to move switch
+  control: 'switch row "Tilt to move": the Space''s depth follows the phone''s tilt (accelerometer, no permission on Android)'
+  required: —
+  format: on | off
+  default: off
+  source_data: TBL-07 space.tilt
+  editable: tap
+  parent_fn: FN-06
+  doc: 40_screen-specs/SCR-13
+  rationale:
+    W1: The 3D feel of a Space, by the person's choice
+    W3: Users who like motion
+    W6: SCR-13 Appearance group
+    W8: Off by default (Owner-approved proposal) because sensors cost a little battery; without it depth follows scrolling
+    W10: No sensor or Effects not Full → never listened to
+    H5: AC in test/app/cr032_test.dart
+    W2: switch
+    H1: tap
+  label: PROVISIONAL
+  source: CR-032 2026-12-21 (A004-DEC-29)
+  cr: A004-CR-032
+  parents:
+  - A004-SCR-13
+  children: []
+- id: A004-ITEM-SCR13-17
+  type: ITEM
+  name: Space lock badge and unlock
+  control: 'small lock glyph on a locked Space tile; a tap opens SCR-16 (STD-SCR-07) with the live preview, Watch an ad (AD-04) and, when the store has a price, "Get all spaces · price"'
+  required: —
+  format: —
+  default: locked for the 5 non-free Spaces
+  source_data: TBL-07 spaces.unlocked; TBL-08 spaces_pack_lifetime
+  editable: tap
+  parent_fn: FN-13
+  doc: 40_screen-specs/SCR-13
+  rationale:
+    W1: Revenue from decoration without coins (A004-DEC-18), IAP + ads per app (revenue rule)
+    W3: 13+ users; under 13 locked Spaces are not listed at all (ADR-0003)
+    W6: SCR-13 Spaces sheet
+    W8: One earned reward opens a Space for good; the pack opens all; a 30-day streak opens Candy Pop 3D (A004-DEC-24)
+    W10: No ad and no price → MSG-I-04 snackbar, nothing changes
+    H2: Pack price at the Owner's Money gate; the buy line is hidden until the store returns a price
+    H5: AC in test/app/cr032_test.dart
+    W2: badge + sheet
+    H1: tap
+  label: PROVISIONAL
+  source: CR-032 2026-12-21 (A004-DEC-29)
+  cr: A004-CR-032
   parents:
   - A004-SCR-13
   children: []

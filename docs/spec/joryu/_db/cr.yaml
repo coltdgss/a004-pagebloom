@@ -284,3 +284,14 @@
   impact: "SCR-05 (overlay only), lib/theme/bloom.dart, lib/theme/motion.dart, home save flow; no data, no text, no analytics"
   size: S
   proposal: accept
+- id: A004-CR-032
+  title: "Spaces: lively 3D scenes with flying particles, chosen by the user"
+  requester: Owner (2026-12-20, via the coordinator; proposal Doc https://claude.ai/artifact/FgT2cHHGoXxvkjAFv5Yaec)
+  status: approved
+  decided: A004-DEC-29
+  date: '2026-12-21'
+  content: "The CR-010 themes grow into Spaces. Each Space has five layers: a sky tinted by the time of day (top band, at most 10%), still scenery moved a little for depth, moving particles drawn in code, matching frames and stickers, and its own burst around the CR-031 flower after a save. 8 Spaces plus Classic: free Blossom Garden (was Fairyland, same id), Dreamy Sky, Starry Galaxy; locked Ocean Bubbles, Firefly Forest, Candy Pop 3D, Neon City (was Futuristic), K-pop Stage (was Pink stage; a generic style, no real group, name or logo). The mood of the last saved page sets the pace and density (low day slower and thinner). Effects Full / Light / Off (ITEM-SCR13-15) and Tilt to move, off by default (ITEM-SCR13-16, sensors_plus, no permission). The scene moves only when allowed: Effects not Off, the system not asking for fewer animations, no battery saver (Android PowerManager through channel com.gsslabs.pagebloom/power), the route on top, touched in the last 20 s, and on the writing page never while typing (3 s hold; at most 12 particles there). At most 30 frames a second, no 3D engine, nothing downloaded. Text keeps 4.5:1 on every Space. Locked Spaces open for good with one rewarded ad (reusing AD-04 A004_rewarded_framepack and the SCR-16 sheet), with the one-time Spaces pack (SKU spaces_pack_lifetime; price at the Owner's Money gate, the buy line stays hidden until the store returns a price), or Candy Pop 3D with a 30-day streak (A004-DEC-24). Under 13 only the free Spaces are listed: no ad, no purchase, no gift (ADR-0003). No coins (A004-DEC-18). Nothing about Spaces leaves the phone."
+  impact: "Every screen backdrop (BackdropPageTransitions → SpaceLayer), SCR-13 Appearance (ITEM-SCR13-14 changed, 15–17 new), SCR-16 reuse, SCR-05 save burst, lib/features/spaces/*, lib/features/templates/themes.dart, lib/theme/bloom.dart, MainActivity power channel, pubspec sensors_plus, ARB theme names and new space.*/effects.* keys, TBL-07 keys space.effects, space.tilt, spaces.unlocked, TBL-08 spaces_pack_lifetime, goldens CR-010 picker and CR-032. Revenue: AD-04 now also unlocks Spaces; new IAP line waits for a price."
+  size: L
+  proposal: accept
+  waves: "S1 frame of Spaces, picker with live previews, Effects, 3 free Spaces; S2 Ocean, Firefly, Candy, mood pace, tilt; S3 Neon City, K-pop Stage, unlocks and pack. Owner chose to build S1 to S3 in one go."

@@ -5,6 +5,7 @@ import 'dart:math' as math;
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../spaces/space_scene.dart';
 import '../../core/gss/analytics.dart';
 import '../../core/gss/stickers/sticker_shop.dart';
 import '../../data/page_blocks.dart';
@@ -1082,6 +1083,8 @@ class _EditorScreenState extends State<EditorScreen>
   void _onText() {
     final changed = _lastText != _text.text;
     _lastText = _text.text;
+    if (changed) SpaceScene.poke(); // CR-032: the Space holds still
+
     final parsed = parseTags(_text.text);
     if (parsed.overLimit && !_tagWarned) {
       _tagWarned = true;

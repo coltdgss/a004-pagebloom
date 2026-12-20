@@ -2344,9 +2344,9 @@
     "description": "SCR-13 group title (CR-010); max 24 chars",
     "x-spec-key": "settings.groupAppearance"
   },
-  "settingsTheme": "Theme",
+  "settingsTheme": "Space",
   "@settingsTheme": {
-    "description": "SCR-13 row that opens the theme picker (CR-010); max 20 chars",
+    "description": "SCR-13 row that opens the Spaces picker (CR-010, renamed by CR-032); max 20 chars",
     "x-spec-key": "settings.theme"
   },
   "themeClassic": "Classic",
@@ -2354,24 +2354,24 @@
     "description": "SCR-13 theme name (CR-010); max 16 chars",
     "x-spec-key": "theme.classic"
   },
-  "themeFuturistic": "Futuristic",
+  "themeFuturistic": "Neon City",
   "@themeFuturistic": {
-    "description": "SCR-13 theme name (CR-010); max 16 chars",
+    "description": "SCR-13 Space name (CR-032, was Futuristic); max 16 chars",
     "x-spec-key": "theme.futuristic"
   },
-  "themeFairyland": "Fairyland",
+  "themeFairyland": "Blossom Garden",
   "@themeFairyland": {
-    "description": "SCR-13 theme name (CR-010); max 16 chars",
+    "description": "SCR-13 Space name (CR-032, was Fairyland); max 16 chars",
     "x-spec-key": "theme.fairyland"
   },
-  "themeKpop": "Pink stage",
+  "themeKpop": "K-pop Stage",
   "@themeKpop": {
-    "description": "SCR-13 theme name (CR-010); max 16 chars",
+    "description": "SCR-13 Space name (CR-032, generic style, no real group); max 16 chars",
     "x-spec-key": "theme.kpop"
   },
-  "themePickerTitle": "Choose a theme",
+  "themePickerTitle": "Choose your space",
   "@themePickerTitle": {
-    "description": "SCR-13 theme sheet title (CR-010); max 28 chars",
+    "description": "SCR-13 Spaces sheet title (CR-032); max 28 chars",
     "x-spec-key": "theme.pickerTitle"
   },
   "msgI04": "No ad available right now. Try again later.",
@@ -2638,5 +2638,90 @@
   "@editorSaved": {
     "description": "SCR-06 screen reader label of the tick drawn after a save (CR-030); max 12 chars",
     "x-spec-key": "editor.saved"
+  },
+  "themeSky": "Dreamy Sky",
+  "@themeSky": {
+    "description": "SCR-13 Space name (CR-032); max 16 chars",
+    "x-spec-key": "theme.sky"
+  },
+  "themeGalaxy": "Starry Galaxy",
+  "@themeGalaxy": {
+    "description": "SCR-13 Space name (CR-032); max 16 chars",
+    "x-spec-key": "theme.galaxy"
+  },
+  "themeOcean": "Ocean Bubbles",
+  "@themeOcean": {
+    "description": "SCR-13 Space name (CR-032); max 16 chars",
+    "x-spec-key": "theme.ocean"
+  },
+  "themeFirefly": "Firefly Forest",
+  "@themeFirefly": {
+    "description": "SCR-13 Space name (CR-032); max 16 chars",
+    "x-spec-key": "theme.firefly"
+  },
+  "themeCandy": "Candy Pop 3D",
+  "@themeCandy": {
+    "description": "SCR-13 Space name (CR-032); max 16 chars",
+    "x-spec-key": "theme.candy"
+  },
+  "spaceLocked": "{name}, locked",
+  "@spaceLocked": {
+    "description": "SCR-13 screen reader label of a locked Space tile (CR-032)",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "space.locked"
+  },
+  "spaceUnlockBody": "Watch one short ad and keep this space for good.",
+  "@spaceUnlockBody": {
+    "description": "SCR-16 body when unlocking a Space (CR-032); max 70 chars",
+    "x-spec-key": "space.unlockBody"
+  },
+  "spacePack": "Get all spaces · {price}",
+  "@spacePack": {
+    "description": "SCR-16 quieter paid choice: the Spaces pack with the store's price (CR-032); max 32 chars",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "space.pack"
+  },
+  "spaceStreakHint": "Free with a 30-day streak",
+  "@spaceStreakHint": {
+    "description": "SCR-16 line under the Candy Pop preview (CR-032); max 40 chars",
+    "x-spec-key": "space.streakHint"
+  },
+  "spaceStreakGift": "30 days in a row! Candy Pop 3D is yours.",
+  "@spaceStreakGift": {
+    "description": "SCR-13 snackbar when the 30-day streak gift opens (CR-032); max 48 chars",
+    "x-spec-key": "space.streakGift"
+  },
+  "settingsEffects": "Effects",
+  "@settingsEffects": {
+    "description": "SCR-13 row: how much a Space moves (CR-032); max 20 chars",
+    "x-spec-key": "settings.effects"
+  },
+  "effectsFull": "Full",
+  "@effectsFull": {
+    "description": "SCR-13 effects level (CR-032); max 12 chars",
+    "x-spec-key": "effects.full"
+  },
+  "effectsLight": "Light",
+  "@effectsLight": {
+    "description": "SCR-13 effects level (CR-032); max 12 chars",
+    "x-spec-key": "effects.light"
+  },
+  "effectsOff": "Off",
+  "@effectsOff": {
+    "description": "SCR-13 effects level (CR-032); max 12 chars",
+    "x-spec-key": "effects.off"
+  },
+  "settingsTilt": "Tilt to move",
+  "@settingsTilt": {
+    "description": "SCR-13 switch: the Space follows the phone's tilt (CR-032); max 24 chars",
+    "x-spec-key": "settings.tilt"
   }
 }

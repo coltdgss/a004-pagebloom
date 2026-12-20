@@ -1,6 +1,8 @@
 // © 2026 G-SS CO.,LTD
 package com.gsslabs.pagebloom
 
+import android.content.Context
+import android.os.PowerManager
 import android.view.WindowManager
 import io.flutter.embedding.android.FlutterFragmentActivity
 import io.flutter.embedding.engine.FlutterEngine
@@ -21,6 +23,16 @@ class MainActivity : FlutterFragmentActivity() {
                         window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
                     }
                     result.success(null)
+                } else {
+                    result.notImplemented()
+                }
+            }
+        // A004-CR-032: Spaces stop moving while the phone saves battery.
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.gsslabs.pagebloom/power")
+            .setMethodCallHandler { call, result ->
+                if (call.method == "isPowerSaveMode") {
+                    val pm = getSystemService(Context.POWER_SERVICE) as PowerManager
+                    result.success(pm.isPowerSaveMode)
                 } else {
                     result.notImplemented()
                 }

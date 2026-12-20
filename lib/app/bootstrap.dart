@@ -46,6 +46,8 @@ import '../features/widget/home_widget_sync.dart';
 import '../features/photos/photo_service.dart';
 import '../features/purchase/remove_ads.dart';
 import '../features/scan/scan_port.dart';
+import '../features/spaces/space_scene.dart';
+import '../features/spaces/space_unlocks.dart';
 import '../features/voice/voice_service.dart';
 
 /// TBL-07-backed store for the shared core's privacy state.
@@ -158,6 +160,23 @@ class AppServices {
     rewardedOffered: () => privacy.decision.rewardedOffered,
     rewarded: ads.rewarded(AdPlacements.framePackUnit),
   );
+
+  /// CR-032 S3: the Spaces pack (one-time; price at the Owner's Money gate).
+  late final AdFreeEntitlement spacesPack = AdFreeEntitlement(
+    productId: spacesPackSku,
+    store: store,
+    entitlements: EntitlementRepository(db),
+    purchasesVisible: () => privacy.decision.purchasesVisible,
+  );
+
+  /// CR-032 S3: which Spaces are open (rewarded AD-04, pack, streak gift).
+  late final SpaceUnlocks spaces = SpaceUnlocks(
+    settings: settings,
+    packOwned: () => spacesPack.owned,
+    under13: () => privacy.band == AgeBand.u13,
+    rewardedOffered: () => privacy.decision.rewardedOffered,
+    rewarded: ads.rewarded(AdPlacements.framePackUnit),
+  );
   late final EntryReader entries = EntryReader(db);
   late final SettingsRepository settings = SettingsRepository(db);
   late final EntryWriter writer = EntryWriter(db);
@@ -255,6 +274,9 @@ class AppServices {
     await services.holdout.load();
     await services.removeAds.load();
     await services.framePacks.load();
+    await services.spacesPack.load();
+    await services.spaces.load();
+    await SpaceScene.load(services.settings);
     return services;
   }
 }
