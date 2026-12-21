@@ -2,6 +2,7 @@
 // A004-T-032: sticker unlocks, gift choice, one upgrade offer (CR-017/018).
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:pagebloom/features/stickers/sticker_tray.dart';
 import 'package:pagebloom/core/gss/ports.dart';
 import 'package:pagebloom/core/gss/stickers/sticker_shop.dart';
 import 'package:pagebloom/core/gss/stickers/sticker_wallet.dart';
@@ -256,6 +257,9 @@ void main() {
       await tester.tap(find.byKey(EditorScreen.moodKey(4)));
       await tester.tap(find.text('Stickers'));
       await tester.pumpAndSettle();
+      // CR-038: the tool opens the tray; All opens the full sheet.
+      await tester.tap(find.byKey(StickerTray.allKey));
+      await tester.pumpAndSettle();
       await tester.tap(find.byKey(StickerPicker.tileKey('goofy.toast')));
       await tester.pumpAndSettle();
       expect(find.byKey(EditorScreen.stickerLayerKey), findsOneWidget);
@@ -282,6 +286,9 @@ void main() {
     );
     await tester.pumpAndSettle();
     await tester.tap(find.text('Stickers'));
+    await tester.pumpAndSettle();
+    // CR-038: the tool opens the tray; All opens the full sheet.
+    await tester.tap(find.byKey(StickerTray.allKey));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(StickerPicker.tileKey('goofy.toast')));
     await tester.pumpAndSettle();
@@ -317,6 +324,9 @@ void main() {
     );
     await tester.pumpAndSettle();
     await tester.tap(find.text('Stickers'));
+    await tester.pumpAndSettle();
+    // CR-038: the tool opens the tray; All opens the full sheet.
+    await tester.tap(find.byKey(StickerTray.allKey));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(StickerPicker.tileKey('goofy.toast')));
     await tester.pumpAndSettle();

@@ -44,6 +44,7 @@ import '../features/review/review_trigger.dart';
 import '../features/trash/trash_service.dart';
 import '../features/voice/voice_ports.dart';
 import '../features/widget/home_widget_sync.dart';
+import '../features/photos/photo_grid.dart';
 import '../features/photos/photo_service.dart';
 import '../features/purchase/remove_ads.dart';
 import '../features/scan/scan_port.dart';
@@ -168,6 +169,14 @@ class AppServices {
   final DiaryStyleSetting diaryStyle = DiaryStyleSetting();
   final WritingDeskSetting writingDesk = WritingDeskSetting();
 
+  /// CR-038: photos become taped polaroids in the paper diary styles.
+  void followDiaryLooks() {
+    void apply() =>
+        PhotoGrid.polaroids.value = diaryStyle.value != DiaryStyle.classic;
+    apply();
+    diaryStyle.addListener(apply);
+  }
+
   /// CR-036 default bullet icon (TBL-07 editor.bullet).
   final BulletMarkerSetting bulletMarker = BulletMarkerSetting();
   late final EntryReader entries = EntryReader(db);
@@ -273,6 +282,7 @@ class AppServices {
     await services.diaryStyle.load(services.settings);
     await services.writingDesk.load(services.settings);
     await services.bulletMarker.load(services.settings);
+    services.followDiaryLooks();
     return services;
   }
 }

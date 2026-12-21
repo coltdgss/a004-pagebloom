@@ -32,7 +32,17 @@ class StickerLayer extends StatefulWidget {
     this.removeLabel,
     this.flipLabel,
     this.labelOf,
+    this.onMove,
+    this.onDrop,
   });
+
+  /// CR-038: a placed sticker is being dragged; the finger is at this global
+  /// point (the editor lights the tray under it).
+  final void Function(String id, Offset global)? onMove;
+
+  /// CR-038: a dragged sticker was let go here. True when the editor took it
+  /// (dropped on the tray: put away).
+  final bool Function(String id, Offset global)? onDrop;
 
   /// Screen reader name of a placed sticker, by sticker id.
   final String Function(String stickerId)? labelOf;
@@ -70,6 +80,7 @@ class _StickerLayerState extends State<StickerLayer> {
   /// lifts off the page, larger with a far shadow; it settles when let go.
   String? _lifted;
   Offset _focal = Offset.zero;
+  Offset _last = Offset.zero;
   bool _moved = false;
   Timer? _hold;
 
@@ -155,12 +166,13 @@ class _StickerLayerState extends State<StickerLayer> {
                                   _moved = false;
                                   setState(() => _lifted = s.id);
                                   _focal = d.focalPoint;
+                                  _last = d.focalPoint;
                                   _cancelHold();
                                   _hold = Timer(StickerLayer.removeDelay, () {
                                     _hold = null;
                                     _start = null;
                                     _lifted = null;
-                                    _moved = true;
+                                    _moved = false; // neither a tap nor a drag
                                     _remove(s.id);
                                   });
                                 }
@@ -174,6 +186,8 @@ class _StickerLayerState extends State<StickerLayer> {
                                     _moved = true;
                                   }
                                   if (_hold != null) return;
+                                  _last = d.focalPoint;
+                                  widget.onMove?.call(s.id, d.focalPoint);
                                   _update(
                                     st.copyWith(
                                       x: st.x + delta.dx / w,
@@ -190,8 +204,16 @@ class _StickerLayerState extends State<StickerLayer> {
                                 }
                                 ..onEnd = (_) {
                                   final tap = !_moved && _hold != null;
+                                  final dragged = _moved && _hold == null;
                                   _cancelHold();
                                   _start = null;
+                                  if (dragged &&
+                                      widget.onDrop?.call(s.id, _last) ==
+                                          true) {
+                                    if (_selected == s.id) _selected = null;
+                                    setState(() => _lifted = null);
+                                    return;
+                                  }
                                   setState(() {
                                     _lifted = null;
                                     // A tap (no move, no hold) selects.
