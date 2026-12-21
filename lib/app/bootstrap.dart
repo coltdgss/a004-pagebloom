@@ -31,6 +31,7 @@ import '../data/repos/entry_repository.dart';
 import '../data/repos/profile_repository.dart';
 import '../data/repos/settings_repository.dart';
 import '../features/ads/ad_placements.dart';
+import '../features/styles/diary_style.dart';
 import '../features/ads/frame_packs.dart';
 import '../features/backup/backup_service.dart';
 import '../features/editor/draft_store.dart';
@@ -177,6 +178,9 @@ class AppServices {
     rewardedOffered: () => privacy.decision.rewardedOffered,
     rewarded: ads.rewarded(AdPlacements.framePackUnit),
   );
+
+  /// CR-035 diary style (Classic, Notebook, Keepsake, Bullet).
+  final DiaryStyleSetting diaryStyle = DiaryStyleSetting();
   late final EntryReader entries = EntryReader(db);
   late final SettingsRepository settings = SettingsRepository(db);
   late final EntryWriter writer = EntryWriter(db);
@@ -277,6 +281,7 @@ class AppServices {
     await services.spacesPack.load();
     await services.spaces.load();
     await SpaceScene.load(services.settings);
+    await services.diaryStyle.load(services.settings);
     return services;
   }
 }

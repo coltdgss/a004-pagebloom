@@ -2226,5 +2226,96 @@
  "settings.tilt": "Tilt to move",
  "@settings.tilt": {
   "description": "SCR-13 switch: the Space follows the phone's tilt (CR-032); max 24 chars"
+ },
+ "settings.diaryStyle": "Diary style",
+ "@settings.diaryStyle": {
+  "description": "SCR-13 row: how Today and pages look (CR-035); max 20 chars"
+ },
+ "diaryStyle.title": "Choose your diary style",
+ "@diaryStyle.title": {
+  "description": "SCR-13 diary style sheet title (CR-035); max 32 chars"
+ },
+ "diaryStyle.classic": "Classic",
+ "@diaryStyle.classic": {
+  "description": "Diary style name (CR-035); max 16 chars"
+ },
+ "diaryStyle.classicHint": "Clean cards, nothing extra",
+ "@diaryStyle.classicHint": {
+  "description": "Diary style one-line hint (CR-035); max 40 chars"
+ },
+ "diaryStyle.notebook": "Notebook",
+ "@diaryStyle.notebook": {
+  "description": "Diary style name: a real notebook you decorate (CR-035); max 16 chars"
+ },
+ "diaryStyle.notebookHint": "A notebook to decorate, a mood jar",
+ "@diaryStyle.notebookHint": {
+  "description": "Diary style one-line hint (CR-035); max 40 chars"
+ },
+ "diaryStyle.keepsake": "Keepsake",
+ "@diaryStyle.keepsake": {
+  "description": "Diary style name: polaroids and stamps (CR-035); max 16 chars"
+ },
+ "diaryStyle.keepsakeHint": "Polaroids, date stamps, memories",
+ "@diaryStyle.keepsakeHint": {
+  "description": "Diary style one-line hint (CR-035); max 40 chars"
+ },
+ "diaryStyle.bullet": "Bullet",
+ "@diaryStyle.bullet": {
+  "description": "Diary style name: bullet journal week (CR-035); max 16 chars"
+ },
+ "diaryStyle.bulletHint": "Your week at a glance, light and quick",
+ "@diaryStyle.bulletHint": {
+  "description": "Diary style one-line hint (CR-035); max 40 chars"
+ },
+ "today.notebookLabel": "{name}'s pages",
+ "@today.notebookLabel": {
+  "description": "SCR-05 Notebook cover label (CR-035); max 22 chars",
+  "placeholders": {
+   "name": {
+    "type": "String"
+   }
+  }
+ },
+ "today.notebookLabelNoName": "My pages",
+ "@today.notebookLabelNoName": {
+  "description": "SCR-05 Notebook cover label without a name (CR-035); max 22 chars"
+ },
+ "today.notebookTap": "Tap the notebook to open today's page",
+ "@today.notebookTap": {
+  "description": "SCR-05 Notebook hint under the cover (CR-035); max 44 chars"
+ },
+ "today.jarTitle": "Your mood jar",
+ "@today.jarTitle": {
+  "description": "SCR-05 Notebook mood jar card title (CR-035); max 24 chars"
+ },
+ "today.jarCount": "{count, plural, =0{Save a page to drop your first marble} =1{1 marble this month} other{{count} marbles this month}}",
+ "@today.jarCount": {
+  "description": "SCR-05 mood jar: one marble per saved page this month (CR-035); max 44 chars",
+  "placeholders": {
+   "count": {
+    "type": "int"
+   }
+  }
+ },
+ "today.keepsakeEmpty": "Today's keepsake develops when you write",
+ "@today.keepsakeEmpty": {
+  "description": "SCR-05 Keepsake polaroid before any page today (CR-035); max 44 chars"
+ },
+ "today.keepsakeUntitled": "Today",
+ "@today.keepsakeUntitled": {
+  "description": "SCR-05 Keepsake polaroid caption when the page has no title (CR-035); max 20 chars"
+ },
+ "today.weekTitle": "Week {week}",
+ "@today.weekTitle": {
+  "description": "SCR-05 Bullet week heading (CR-035); max 12 chars",
+  "placeholders": {
+   "week": {
+    "type": "int"
+   }
+  }
+ },
+ "today.weekWrite": "Tap to write today",
+ "@today.weekWrite": {
+  "description": "SCR-05 Bullet: today's row when empty (CR-035); max 28 chars"
  }
 }

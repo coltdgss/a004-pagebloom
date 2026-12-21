@@ -2,6 +2,7 @@
 import 'dart:async';
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/gss/analytics.dart';
@@ -17,6 +18,8 @@ import '../insights/feature_use.dart';
 import '../insights/streak.dart';
 import '../profile/avatars.dart';
 import '../profile/profile_service.dart';
+import '../styles/diary_style.dart';
+import '../styles/today_hero.dart';
 
 /// SCR-05 Today (FN-09): greeting, avatar, streak chip, mode switch, today's pages
 /// and the New page button. No ad slot (RULE-04).
@@ -32,6 +35,7 @@ class TodayScreen extends StatefulWidget {
     required this.onOpenEntry,
     required this.onOpenProfile,
     this.insight,
+    this.style,
     this.clock = DateTime.now,
   });
 
@@ -52,6 +56,9 @@ class TodayScreen extends StatefulWidget {
 
   /// ITEM-SCR05-10 insight card (FN-23), below the mode switch.
   final Widget? insight;
+
+  /// CR-035 diary style; null or Classic shows no hero.
+  final ValueListenable<DiaryStyle>? style;
 
   final DateTime Function() clock;
 
@@ -230,6 +237,28 @@ class _TodayScreenState extends State<TodayScreen> {
                 ),
               ),
             ),
+            if (widget.style case final style?)
+              ValueListenableBuilder<DiaryStyle>(
+                valueListenable: style,
+                builder: (context, s, _) => SliverPadding(
+                  padding: EdgeInsets.fromLTRB(
+                    20,
+                    s == DiaryStyle.classic ? 0 : 12,
+                    20,
+                    0,
+                  ),
+                  sliver: SliverToBoxAdapter(
+                    child: TodayHero(
+                      style: s,
+                      entries: widget.entries,
+                      now: widget.clock(),
+                      name: name,
+                      onNewPage: _newPage,
+                      onOpenEntry: widget.onOpenEntry,
+                    ),
+                  ),
+                ),
+              ),
             SliverPadding(
               padding: const EdgeInsets.fromLTRB(20, 12, 20, 8),
               sliver: SliverToBoxAdapter(

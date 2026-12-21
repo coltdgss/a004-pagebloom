@@ -2043,6 +2043,7 @@
   - A004-ITEM-SCR05-08
   - A004-ITEM-SCR05-10
   - A004-ITEM-SCR05-11
+  - A004-ITEM-SCR05-12
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -2367,6 +2368,7 @@
   - A004-ITEM-SCR13-15
   - A004-ITEM-SCR13-16
   - A004-ITEM-SCR13-17
+  - A004-ITEM-SCR13-18
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -12653,6 +12655,55 @@
   cr: A004-CR-032
   parents:
   - A004-SCR-13
+  children: []
+- id: A004-ITEM-SCR13-18
+  type: ITEM
+  name: Diary style
+  control: 'row in Appearance with the current style name; a tap opens a bottom sheet with 4 choices (Classic, Notebook, Keepsake, Bullet), each with a small drawn preview and one line of hint'
+  required: —
+  format: enum classic|notebook|keepsake|bullet
+  default: classic
+  source_data: TBL-07 diary.style
+  editable: tap
+  parent_fn: FN-13
+  doc: 40_screen-specs/SCR-13
+  rationale:
+    W1: 'Owner 2026-12-21: Pagebloom carries every diary3d direction and the user picks the style in Settings (retention: the diary looks like theirs)'
+    W2: 4 styles, all free, no lock, no ad
+    W3: All users, under 13 included (no revenue tie)
+    W6: SCR-13 Appearance, under Theme
+    W8: 'UI/UX KB diary3d (mobile-offline-ads, Mobile ✓ only): Notebook = tu-trang-tri-bia-so + lo-tam-trang-bang-bi-thuy-tinh; Keepsake = lac-polaroid-cho-anh-hien-hinh + dong-dau-ngay-thang; Bullet = trang-tuan-kieu-bullet-journal. Tokens data-theme clear, data-tone plum (Notebook, Keepsake) or sunset (Bullet)'
+    W10: Unknown stored id → Classic
+    H1: tap row → sheet → tap a style → Today changes at once
+    H5: AC in test/app/cr035_styles_test.dart
+  label: PROVISIONAL
+  source: CR-035 2026-12-21 (A004-DEC-31)
+  cr: A004-CR-035
+  parents:
+  - A004-SCR-13
+  children: []
+- id: A004-ITEM-SCR05-12
+  type: ITEM
+  name: Style hero
+  control: 'between the streak row and the Work/Personal switch, by diary style: Notebook = tilted cover (tap opens today''s page) + mood jar (one marble per page this month, mood colour); Keepsake = polaroid of today''s first page that develops + date stamp; Bullet = this week Mon–Sun in hand lettering with mood dots, today highlighted. Classic shows nothing'
+  required: —
+  format: —
+  default: hidden (Classic)
+  source_data: TBL-01 entries (local, read only, current month or week)
+  editable: tap
+  parent_fn: FN-09
+  doc: 40_screen-specs/SCR-05
+  rationale:
+    W1: Make Today feel like a real diary object (Gen Z keepsake look) without new data
+    W2: 3 heroes, read-only views of existing pages
+    W8: 'Motion ≤ level 2: marbles drop once (Motion.count), polaroid develops once 1.4 s; both 0 with reduced motion. Today has no ads (RULE-04)'
+    W10: No page today → empty polaroid invites writing; tap still opens a new page
+    H5: AC in test/app/cr035_styles_test.dart; goldens docs/screens/CR-035
+  label: PROVISIONAL
+  source: CR-035 2026-12-21 (A004-DEC-31)
+  cr: A004-CR-035
+  parents:
+  - A004-SCR-05
   children: []
 - id: A004-ITEM-SCR07-07
   type: ITEM
