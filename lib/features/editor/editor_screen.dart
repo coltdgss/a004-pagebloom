@@ -2168,7 +2168,10 @@ class _EditorScreenState extends State<EditorScreen>
     if (i == null) {
       // CR-023: on a wide screen the lines stop at maxLine, centred.
       final side = math.max(20.0, (w - EditorScreen.maxLine) / 2);
-      return EdgeInsets.fromLTRB(side, 4, side, 24);
+      // CR-039: room at the end of a paper page for the date stamp, so it
+      // never sits on the last line, a photo or the Add photo row.
+      final stamp = _desk?.desk == WritingDesk.paper;
+      return EdgeInsets.fromLTRB(side, 4, side, stamp ? 96 : 24);
     }
     final h0 = w * 4 / 3;
     return EdgeInsets.fromLTRB(
