@@ -41,7 +41,41 @@ class DictationEnd extends DictationEvent {
   const DictationEnd();
 }
 
+/// CR-045: news about a language pack download.
+class DictationPack extends DictationEvent {
+  const DictationPack(this.state, [this.progress]);
+  final PackDownload state;
+
+  /// 0..100 while downloading (Android 14+ only).
+  final int? progress;
+}
+
+enum PackDownload { progress, scheduled, done, failed }
+
 enum DictationStart { started, micDenied, unavailable }
+
+/// CR-045: is the phone's speech pack for a language there?
+enum SpeechPackState {
+  ready,
+
+  /// The phone can get it: offer the download.
+  missing,
+  downloading,
+
+  /// The phone has no on-device pack for this language.
+  unsupported,
+
+  /// The phone cannot tell (Android 12): just try to listen.
+  unknown,
+}
+
+/// [name] is the language's English name from the phone (for example
+/// "English"), or empty.
+typedef SpeechPack = ({SpeechPackState state, String name});
+
+/// Android SpeechRecognizer error codes that mean the language pack is not
+/// on the phone (ERROR_LANGUAGE_NOT_SUPPORTED, ERROR_LANGUAGE_UNAVAILABLE).
+const packErrorCodes = {12, 13};
 
 /// CR-044 Speak to write. Implementations must recognize ON THE DEVICE only:
 /// the diary's audio and words never leave the phone (RULE-07). Where that
@@ -56,6 +90,13 @@ abstract interface class DictationPort {
   /// Stop and drop what was not finished.
   Future<void> cancel();
   Stream<DictationEvent> get events;
+
+  /// CR-045: whether the language pack for [locale] is on the phone.
+  Future<SpeechPack> pack(String locale);
+
+  /// CR-045: ask the phone's speech service to download the pack. Progress
+  /// comes as [DictationPack] events. False when the phone cannot.
+  Future<bool> download(String locale);
 }
 
 /// Android 12+ on-device SpeechRecognizer (MainActivity → Dictation.kt).
@@ -80,8 +121,50 @@ class AndroidDictation implements DictationPort {
       'level' => DictationLevel((raw['level'] as num? ?? 0).toDouble()),
       'error' => DictationError(raw['code'] as int? ?? 0),
       'end' => const DictationEnd(),
+      'pack' => DictationPack(switch (raw['state']) {
+        'progress' => PackDownload.progress,
+        'done' => PackDownload.done,
+        'failed' => PackDownload.failed,
+        _ => PackDownload.scheduled,
+      }, raw['progress'] as int?),
       _ => null,
     };
+  }
+
+  @override
+  Future<SpeechPack> pack(String locale) async {
+    const unknown = (state: SpeechPackState.unknown, name: '');
+    if (kIsWeb || !Platform.isAndroid) return unknown;
+    try {
+      final raw = await _calls.invokeMethod<Map<Object?, Object?>>('pack', {
+        'locale': locale,
+      });
+      final state = switch (raw?['state']) {
+        'ready' => SpeechPackState.ready,
+        'missing' => SpeechPackState.missing,
+        'downloading' => SpeechPackState.downloading,
+        'unsupported' => SpeechPackState.unsupported,
+        _ => SpeechPackState.unknown,
+      };
+      return (state: state, name: raw?['name'] as String? ?? '');
+    } on MissingPluginException {
+      return unknown;
+    } on PlatformException {
+      return unknown;
+    }
+  }
+
+  @override
+  Future<bool> download(String locale) async {
+    if (kIsWeb || !Platform.isAndroid) return false;
+    try {
+      return await _calls.invokeMethod<bool>('download', {'locale': locale}) ??
+          false;
+    } on MissingPluginException {
+      return false;
+    } on PlatformException {
+      return false;
+    }
   }
 
   @override

@@ -407,3 +407,13 @@
   impact: "android/app/src/main/kotlin/.../Dictation.kt (new), MainActivity.kt, lib/features/dictation/ (new), editor_screen.dart, bootstrap.dart, home.dart, glyphs.dart (speak). No new permission (RECORD_AUDIO exists), no network, no schema change."
   size: M
   proposal: accept
+- id: A004-CR-045
+  title: "Offer the phone's own speech language pack for Speak"
+  requester: Owner (2026-12-21T09:46Z "Có gợi ý tải gói ngôn ngữ cần thiết trực tiếp từ thiết bị để hỗ trợ việc nhập liệu")
+  status: approved
+  decided: A004-DEC-41
+  date: '2026-12-21'
+  content: "Before listening, the Speak bar checks the on-device pack for the phone's language (SpeechRecognizer.checkRecognitionSupport, Android 13+). Missing → message + Get pack, which calls triggerModelDownload (the system speech service downloads it; progress on Android 14+, otherwise Check again). Pack being downloaded → wait message + Check again. No pack for the language → say so and point to the keyboard mic. A language error while listening (codes 12/13) re-checks and offers the pack. Android 12 cannot tell: listen as before."
+  impact: "Dictation.kt (pack, download, pack events), lib/features/dictation/dictation.dart (port pack/download, DictationPack), speak_bar.dart (pack phases), ARB speak.pack*. No new permission, no app network use (the system service downloads), no schema change."
+  size: S
+  proposal: accept
