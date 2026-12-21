@@ -397,3 +397,13 @@
   impact: "lib/features/photos/free_photo.dart (new), editor_screen.dart, page_render.dart, entry_card.dart. Uses entry.sticker_json; no schema, permission or revenue change."
   size: S
   proposal: accept
+- id: A004-CR-044
+  title: "Speak to write with the phone's on-device recognizer (Android)"
+  requester: Owner (2026-12-21T09:28Z question; card 09:33Z "Làm ngay bản Android")
+  status: approved
+  decided: A004-DEC-40
+  date: '2026-12-21'
+  content: "Speak tool + bar (ITEM-SCR06-40). Android 12+ on-device SpeechRecognizer through MainActivity channel com.gsslabs.pagebloom/dictation; partial words shown faded, finished phrases inserted at the caret; continuous across pauses until Done. ML Kit GenAI advanced mode (Gemini Nano phones) and iOS SpeechAnalyzer/DictationTranscriber are later steps."
+  impact: "android/app/src/main/kotlin/.../Dictation.kt (new), MainActivity.kt, lib/features/dictation/ (new), editor_screen.dart, bootstrap.dart, home.dart, glyphs.dart (speak). No new permission (RECORD_AUDIO exists), no network, no schema change."
+  size: M
+  proposal: accept

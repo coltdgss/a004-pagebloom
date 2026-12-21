@@ -2125,6 +2125,7 @@
   - A004-ITEM-SCR06-37
   - A004-ITEM-SCR06-38
   - A004-ITEM-SCR06-39
+  - A004-ITEM-SCR06-40
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -13213,6 +13214,29 @@
   label: PROVISIONAL
   source: CR-043 2026-12-21 (A004-DEC-39)
   cr: A004-CR-043
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR06-40
+  type: ITEM
+  name: Speak to write
+  control: 'Speak tool (first capture tool, shown only when the phone has an on-device recognizer for its language): opens a bar under the page that starts listening at once; words of the phrase show faded, each finished phrase goes into the text at the caret (capital at a sentence start, "new line"/"new paragraph" become breaks); keeps listening across pauses until Done; Close drops the unfinished phrase. Mic ring follows the voice (static with reduced motion); the line "Heard on this phone only" stays visible'
+  required: —
+  format: text into TBL-01 entry.body (max 10,000 characters)
+  default: closed
+  source_data: Android SpeechRecognizer.createOnDeviceSpeechRecognizer (API 31+), EXTRA_PREFER_OFFLINE, formatting optimize quality (API 33+); IF none, no tool
+  editable: tap
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Owner 2026-12-21T09:28Z - voice input using the phone's own software and hardware for the best quality; card "Làm ngay bản Android" 09:33Z
+    W5: Audio and words stay on the device (RULE-07); the app never sends audio to a server, so Data safety does not change; RECORD_AUDIO already declared for voice notes (RULE-09 asks on first use)
+    W8: 'UI/UX KB pattern bottom bar with live text, Mobile ✓, motion level 1 (ring), no ads on SCR-06 (RULE-04); screen stays on and a light haptic marks start/end'
+    W10: No on-device model or Android 11 and older → no tool, the keyboard mic still works; mic denied → message + Open settings; recognizer error → Try again; leaving the app ends listening and keeps finished words
+    H5: AC in test/app/dictation/cr044_speak_test.dart; device check on the Owner's PC build (Remote Control)
+  label: PROVISIONAL
+  source: CR-044 2026-12-21 (A004-DEC-40)
+  cr: A004-CR-044
   parents:
   - A004-SCR-06
   children: []

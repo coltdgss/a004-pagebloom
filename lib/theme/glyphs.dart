@@ -38,6 +38,7 @@ enum GssGlyph {
   photo,
   scan,
   calendar,
+  speak,
 }
 
 class GlyphIcon extends StatelessWidget {
@@ -164,6 +165,25 @@ class _GlyphPainter extends CustomPainter {
           stroke,
         );
         canvas.drawLine(const Offset(12, 17.5), const Offset(12, 21), stroke);
+      case GssGlyph.speak: // a small mic beside written lines (speak to write)
+        final body = sig(const Rect.fromLTWH(3.5, 4, 5.5, 9.5), 2.75);
+        if (filled) canvas.drawRRect(body, fill);
+        canvas.drawRRect(body, stroke);
+        canvas.drawArc(
+          const Rect.fromLTWH(1, 6, 10.5, 10.5),
+          0.2,
+          2.74,
+          false,
+          stroke,
+        );
+        canvas.drawLine(
+          const Offset(6.25, 16.5),
+          const Offset(6.25, 20),
+          stroke,
+        );
+        canvas.drawLine(const Offset(14, 7), const Offset(21, 7), stroke);
+        canvas.drawLine(const Offset(14, 12), const Offset(21, 12), stroke);
+        canvas.drawLine(const Offset(14, 17), const Offset(18.5, 17), stroke);
       case GssGlyph.play: // rounded triangle
         final tri = Path()
           ..moveTo(8, 5.5)

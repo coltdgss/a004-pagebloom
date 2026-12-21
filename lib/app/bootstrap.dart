@@ -42,6 +42,7 @@ import '../features/reminder/notification_ports.dart';
 import '../features/reminder/reminder_service.dart';
 import '../features/review/review_trigger.dart';
 import '../features/trash/trash_service.dart';
+import '../features/dictation/dictation.dart';
 import '../features/voice/voice_ports.dart';
 import '../features/widget/home_widget_sync.dart';
 import '../features/photos/photo_grid.dart';
@@ -237,6 +238,9 @@ class AppServices {
     source: SystemMultiPhotoPicker(),
   );
   final ScanPort scanner = MlKitScanPort();
+
+  /// CR-044 Speak to write: on-device recognizer only (Android 12+).
+  final DictationPort dictation = AndroidDictation();
   late final VoiceService voice = VoiceService(
     media: media,
     recorder: SystemRecorder(),
