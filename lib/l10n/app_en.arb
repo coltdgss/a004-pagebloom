@@ -2833,5 +2833,105 @@
   "@todayWeekWrite": {
     "description": "SCR-05 Bullet: today's row when empty (CR-035); max 28 chars",
     "x-spec-key": "today.weekWrite"
+  },
+  "settingsWritingDesk": "Writing desk",
+  "@settingsWritingDesk": {
+    "description": "SCR-13 Appearance row (CR-035 wave 2)",
+    "x-spec-key": "settings.writingDesk"
+  },
+  "writingDeskTitle": "Where do you write?",
+  "@writingDeskTitle": {
+    "description": "Writing desk sheet title (CR-035)",
+    "x-spec-key": "writingDesk.title"
+  },
+  "writingDeskPaper": "Paper",
+  "@writingDeskPaper": {
+    "description": "Writing desk name (CR-035)",
+    "x-spec-key": "writingDesk.paper"
+  },
+  "writingDeskPaperHint": "Paper that matches your diary style",
+  "@writingDeskPaperHint": {
+    "description": "Writing desk hint; max 40 chars",
+    "x-spec-key": "writingDesk.paperHint"
+  },
+  "writingDeskTypewriter": "Typewriter",
+  "@writingDeskTypewriter": {
+    "description": "Writing desk name (CR-035)",
+    "x-spec-key": "writingDesk.typewriter"
+  },
+  "writingDeskTypewriterHint": "Typed letters, one key at a time",
+  "@writingDeskTypewriterHint": {
+    "description": "Writing desk hint; max 40 chars",
+    "x-spec-key": "writingDesk.typewriterHint"
+  },
+  "writingDeskRain": "Rainy window",
+  "@writingDeskRain": {
+    "description": "Writing desk name (CR-035)",
+    "x-spec-key": "writingDesk.rain"
+  },
+  "writingDeskRainHint": "Write on misted glass at night",
+  "@writingDeskRainHint": {
+    "description": "Writing desk hint; max 40 chars",
+    "x-spec-key": "writingDesk.rainHint"
+  },
+  "writingDeskLamp": "Night lamp",
+  "@writingDeskLamp": {
+    "description": "Writing desk name (CR-035)",
+    "x-spec-key": "writingDesk.lamp"
+  },
+  "writingDeskLampHint": "A warm light follows your finger",
+  "@writingDeskLampHint": {
+    "description": "Writing desk hint; max 40 chars",
+    "x-spec-key": "writingDesk.lampHint"
+  },
+  "editorVellumLift": "Lift the tracing paper",
+  "@editorVellumLift": {
+    "description": "Screen reader label of the pressed flower corner on Keepsake paper (CR-035)",
+    "x-spec-key": "editor.vellumLift"
+  },
+  "stickerPaper": "Washi and paper",
+  "@stickerPaper": {
+    "description": "Free sticker section title (CR-035)",
+    "x-spec-key": "sticker.paper"
+  },
+  "stickerWashiDots": "Dotted washi tape",
+  "@stickerWashiDots": {
+    "description": "Sticker name for screen readers",
+    "x-spec-key": "sticker.washiDots"
+  },
+  "stickerWashiStripes": "Striped washi tape",
+  "@stickerWashiStripes": {
+    "description": "Sticker name for screen readers",
+    "x-spec-key": "sticker.washiStripes"
+  },
+  "stickerWashiGrid": "Grid washi tape",
+  "@stickerWashiGrid": {
+    "description": "Sticker name for screen readers",
+    "x-spec-key": "sticker.washiGrid"
+  },
+  "stickerWashiFloral": "Floral washi tape",
+  "@stickerWashiFloral": {
+    "description": "Sticker name for screen readers",
+    "x-spec-key": "sticker.washiFloral"
+  },
+  "stickerWashiGold": "Gold foil washi tape",
+  "@stickerWashiGold": {
+    "description": "Sticker name for screen readers",
+    "x-spec-key": "sticker.washiGold"
+  },
+  "stickerPaperTicket": "Train ticket",
+  "@stickerPaperTicket": {
+    "description": "Sticker name for screen readers",
+    "x-spec-key": "sticker.paperTicket"
+  },
+  "stickerPaperFlower": "Pressed flower",
+  "@stickerPaperFlower": {
+    "description": "Sticker name for screen readers",
+    "x-spec-key": "sticker.paperFlower"
+  },
+  "stickerPaperCoffee": "Coffee ring",
+  "@stickerPaperCoffee": {
+    "description": "Sticker name for screen readers",
+    "x-spec-key": "sticker.paperCoffee"
   }
 }

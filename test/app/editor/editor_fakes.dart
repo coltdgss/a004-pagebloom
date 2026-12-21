@@ -1,4 +1,6 @@
 // © 2026 G-SS CO.,LTD
+import 'package:flutter/foundation.dart' show ValueListenable;
+import 'package:pagebloom/features/styles/diary_style.dart';
 import 'package:pagebloom/core/gss/stickers/sticker_shop.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -44,6 +46,8 @@ class EditorHarness extends TodayHarness {
     FramePacks? framePacks,
     bool showTips = false,
     DateTime Function()? clock,
+    ValueListenable<DiaryStyle>? style,
+    ValueListenable<WritingDesk>? desk,
   }) => EditorScreen(
     mode: mode,
     entryId: entryId,
@@ -60,6 +64,8 @@ class EditorHarness extends TodayHarness {
     stickers: stickers,
     framePacks: framePacks,
     showTips: showTips,
+    style: style,
+    desk: desk,
   );
 
   /// Pumps Today; + opens the editor on top, as in the app.

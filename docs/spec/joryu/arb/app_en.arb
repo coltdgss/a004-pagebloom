@@ -2317,5 +2317,85 @@
  "today.weekWrite": "Tap to write today",
  "@today.weekWrite": {
   "description": "SCR-05 Bullet: today's row when empty (CR-035); max 28 chars"
+ },
+ "settings.writingDesk": "Writing desk",
+ "@settings.writingDesk": {
+  "description": "SCR-13 Appearance row (CR-035 wave 2)"
+ },
+ "writingDesk.title": "Where do you write?",
+ "@writingDesk.title": {
+  "description": "Writing desk sheet title (CR-035)"
+ },
+ "writingDesk.paper": "Paper",
+ "@writingDesk.paper": {
+  "description": "Writing desk name (CR-035)"
+ },
+ "writingDesk.paperHint": "Paper that matches your diary style",
+ "@writingDesk.paperHint": {
+  "description": "Writing desk hint; max 40 chars"
+ },
+ "writingDesk.typewriter": "Typewriter",
+ "@writingDesk.typewriter": {
+  "description": "Writing desk name (CR-035)"
+ },
+ "writingDesk.typewriterHint": "Typed letters, one key at a time",
+ "@writingDesk.typewriterHint": {
+  "description": "Writing desk hint; max 40 chars"
+ },
+ "writingDesk.rain": "Rainy window",
+ "@writingDesk.rain": {
+  "description": "Writing desk name (CR-035)"
+ },
+ "writingDesk.rainHint": "Write on misted glass at night",
+ "@writingDesk.rainHint": {
+  "description": "Writing desk hint; max 40 chars"
+ },
+ "writingDesk.lamp": "Night lamp",
+ "@writingDesk.lamp": {
+  "description": "Writing desk name (CR-035)"
+ },
+ "writingDesk.lampHint": "A warm light follows your finger",
+ "@writingDesk.lampHint": {
+  "description": "Writing desk hint; max 40 chars"
+ },
+ "editor.vellumLift": "Lift the tracing paper",
+ "@editor.vellumLift": {
+  "description": "Screen reader label of the pressed flower corner on Keepsake paper (CR-035)"
+ },
+ "sticker.paper": "Washi and paper",
+ "@sticker.paper": {
+  "description": "Free sticker section title (CR-035)"
+ },
+ "sticker.washiDots": "Dotted washi tape",
+ "@sticker.washiDots": {
+  "description": "Sticker name for screen readers"
+ },
+ "sticker.washiStripes": "Striped washi tape",
+ "@sticker.washiStripes": {
+  "description": "Sticker name for screen readers"
+ },
+ "sticker.washiGrid": "Grid washi tape",
+ "@sticker.washiGrid": {
+  "description": "Sticker name for screen readers"
+ },
+ "sticker.washiFloral": "Floral washi tape",
+ "@sticker.washiFloral": {
+  "description": "Sticker name for screen readers"
+ },
+ "sticker.washiGold": "Gold foil washi tape",
+ "@sticker.washiGold": {
+  "description": "Sticker name for screen readers"
+ },
+ "sticker.paperTicket": "Train ticket",
+ "@sticker.paperTicket": {
+  "description": "Sticker name for screen readers"
+ },
+ "sticker.paperFlower": "Pressed flower",
+ "@sticker.paperFlower": {
+  "description": "Sticker name for screen readers"
+ },
+ "sticker.paperCoffee": "Coffee ring",
+ "@sticker.paperCoffee": {
+  "description": "Sticker name for screen readers"
  }
 }

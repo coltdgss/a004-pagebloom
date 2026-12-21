@@ -1,6 +1,7 @@
 // © 2026 G-SS CO.,LTD
 import 'package:material_ui/material_ui.dart';
 
+import 'desk_paper.dart';
 import 'diary_style.dart';
 
 /// A 40 × 48 preview of a diary style for the SCR-13 sheet (CR-035).
@@ -89,4 +90,32 @@ class _Thumb extends CustomPainter {
 
   @override
   bool shouldRepaint(_Thumb old) => old.style != style;
+}
+
+/// A 40 × 48 piece of the desk paper for the Writing desk sheet (CR-035).
+class WritingDeskThumb extends StatelessWidget {
+  const WritingDeskThumb({super.key, required this.desk});
+  final WritingDesk desk;
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: ClipRRect(
+      borderRadius: BorderRadius.circular(8),
+      child: SizedBox(
+        width: 40,
+        height: 48,
+        child: DecoratedBox(
+          position: DecorationPosition.foreground,
+          decoration: BoxDecoration(
+            border: Border.all(color: const Color(0x22000000)),
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: DeskPaper(
+            look: DeskLook.of(DiaryStyle.notebook, desk)!,
+            lampAt: const Offset(20, 18),
+          ),
+        ),
+      ),
+    ),
+  );
 }

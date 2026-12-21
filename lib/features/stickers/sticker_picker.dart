@@ -10,6 +10,7 @@ import '../../core/gss/stickers/sticker_shop.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../theme/brand.dart';
 import '../../theme/glyphs.dart';
+import '../styles/paper_stickers.dart';
 import '../templates/word_stickers.dart';
 
 final _art = {for (final s in characterStickers) s.id: s};
@@ -20,6 +21,9 @@ final _words = {for (final w in WordSticker.values) '$wordPrefix${w.id}': w};
 
 /// Art for a placed or listed sticker id; unknown ids draw nothing.
 Widget stickerArt(String id, {double size = 96}) {
+  if (PaperSticker.fromStickerId(id) case final p?) {
+    return PaperStickerView(p, size: size);
+  }
   final w = _words[id];
   if (w != null) {
     return SizedBox.square(
@@ -41,7 +45,13 @@ String packName(AppLocalizations l, String packId) => switch (packId) {
 
 /// Screen reader name of a sticker (Android check 13/12: every tile used to
 /// read only "Sticker").
-String stickerName(AppLocalizations l, String id) => switch (id) {
+String stickerName(AppLocalizations l, String id) =>
+    switch (PaperSticker.fromStickerId(id)) {
+      final p? => paperStickerName(l, p),
+      null => _namedSticker(l, id),
+    };
+
+String _namedSticker(AppLocalizations l, String id) => switch (id) {
   'goofy.toast' => l.stickerCharGoofyToast,
   'goofy.mochi' => l.stickerCharGoofyMochi,
   'goofy.bean' => l.stickerCharGoofyBean,
@@ -128,7 +138,9 @@ class _StickerPickerState extends State<StickerPicker> {
   }
 
   Future<void> _tap(String id) async {
-    if (id.startsWith(wordPrefix) || shop.wallet.owns(id)) {
+    if (id.startsWith(wordPrefix) ||
+        id.startsWith(paperPrefix) ||
+        shop.wallet.owns(id)) {
       Navigator.of(context).pop(id);
       return;
     }
@@ -417,6 +429,34 @@ class _StickerPickerState extends State<StickerPicker> {
                 },
               ),
             ],
+            // CR-035: free washi tape and paper bits, for every age band
+            // (diary3d/dan-sticker-va-bang-washi).
+            Padding(
+              padding: const EdgeInsets.only(top: 12, bottom: 6),
+              child: Text(l.stickerPaper, style: theme.textTheme.labelLarge),
+            ),
+            LayoutBuilder(
+              builder: (context, c) {
+                const gap = 8.0;
+                final cols = ((c.maxWidth + gap) / 104).floor().clamp(3, 6);
+                final side = (c.maxWidth - gap * (cols - 1)) / cols;
+                return Wrap(
+                  spacing: gap,
+                  runSpacing: gap,
+                  children: [
+                    for (final p in PaperSticker.values)
+                      _Tile(
+                        key: StickerPicker.tileKey(p.stickerId),
+                        id: p.stickerId,
+                        side: side,
+                        locked: false,
+                        label: paperStickerName(l, p),
+                        onTap: () => _tap(p.stickerId),
+                      ),
+                  ],
+                );
+              },
+            ),
             // CR-010: free Korean and Japanese words, for every age band.
             Padding(
               padding: const EdgeInsets.only(top: 12, bottom: 6),
