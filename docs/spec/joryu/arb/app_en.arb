@@ -2833,5 +2833,14 @@
     "type": "String"
    }
   }
+ },
+ "block.listStyleOf": "Block type: {name}. Change type, bullet icon or duplicate",
+ "@block.listStyleOf": {
+  "description": "CR-042 screen reader label of the small block-type dropdown under the active block",
+  "placeholders": {
+   "name": {
+    "type": "String"
+   }
+  }
  }
 }

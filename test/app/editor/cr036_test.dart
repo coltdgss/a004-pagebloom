@@ -27,9 +27,12 @@ bool _focused(WidgetTester tester, Finder field) => tester
     .focusNode
     .hasFocus;
 
+/// CR-042: block tools sit in one dropdown; open it, then tap the item.
 Future<void> _chip(WidgetTester tester, Key key) async {
-  await tester.ensureVisible(find.byKey(key));
+  await tester.ensureVisible(find.byKey(BlockList.listMenuKey));
   await tester.pump();
+  await tester.tap(find.byKey(BlockList.listMenuKey));
+  await tester.pumpAndSettle();
   await tester.tap(find.byKey(key));
 }
 
@@ -78,7 +81,7 @@ void main() {
       await tester.enterText(find.byKey(EditorScreen.textKey), 'Today');
       await tester.pump();
       expect(find.byKey(BlockList.helperKey('lead')), findsOneWidget);
-      expect(find.byKey(BlockList.duplicateKey), findsOneWidget);
+      expect(find.byKey(BlockList.listMenuKey), findsOneWidget);
 
       await _chip(tester, BlockList.toBulletsKey);
       await tester.pumpAndSettle();
@@ -178,8 +181,8 @@ void main() {
       await _chip(tester, BlockList.toChecklistKey);
       await tester.pumpAndSettle();
       expect(find.byKey(BlockList.checkKey(listId, 1)), findsOneWidget);
-      // The lit chip turns the list back into text, one line each.
-      await _chip(tester, BlockList.toChecklistKey);
+      // Text in the menu turns the list back into text, one line each.
+      await _chip(tester, BlockList.toTextKey);
       await tester.pumpAndSettle();
       final text = tester.widget<TextField>(
         find.byKey(BlockList.fieldKey(listId)),
