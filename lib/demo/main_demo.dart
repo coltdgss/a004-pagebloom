@@ -16,6 +16,7 @@ import '../features/spaces/space_unlocks.dart';
 import '../features/templates/themes.dart';
 import '../app/app.dart';
 import '../app/bootstrap.dart';
+import '../features/dictation/dictation.dart';
 import '../app/home.dart';
 import '../core/gss/adapters/noop_ports.dart';
 import '../core/gss/analytics.dart';
@@ -136,6 +137,9 @@ Future<void> _run() async {
     profile: profiles,
     photoTool: true,
   );
+  // CR-044 preview: a browser has no on-device recognizer, so Speak plays a
+  // sample sentence to show how the words arrive. The phone app listens.
+  s.dictation = _DemoDictation();
   await s.stickerWallet.load();
   await s.holdout.load();
   await s.removeAds.load();
@@ -369,4 +373,55 @@ Future<void> _seed(AppDatabase db) async {
     'First page in Pagebloom. Hello!',
     frame: 'sunshine',
   );
+}
+
+/// Preview only: types a sample sentence word by word, as the phone's
+/// recognizer would while someone speaks.
+class _DemoDictation implements DictationPort {
+  final _events = StreamController<DictationEvent>.broadcast();
+  Timer? _timer;
+  static const _words = [
+    'today',
+    'I',
+    'walked',
+    'by',
+    'the',
+    'lake',
+    'and',
+    'felt',
+    'calm',
+  ];
+
+  @override
+  Future<bool> available(String locale) async => true;
+
+  @override
+  Future<DictationStart> start(String locale) async {
+    var i = 0;
+    _timer?.cancel();
+    _timer = Timer.periodic(const Duration(milliseconds: 320), (t) {
+      i++;
+      _events.add(DictationLevel(i.isEven ? .7 : .35));
+      if (i <= _words.length) {
+        _events.add(DictationPartial(_words.take(i).join(' ')));
+      } else {
+        t.cancel();
+        _events.add(DictationFinal(_words.join(' ')));
+        _events.add(const DictationLevel(0));
+      }
+    });
+    return DictationStart.started;
+  }
+
+  @override
+  Future<void> stop() async {
+    _timer?.cancel();
+    _events.add(const DictationEnd());
+  }
+
+  @override
+  Future<void> cancel() async => _timer?.cancel();
+
+  @override
+  Stream<DictationEvent> get events => _events.stream;
 }

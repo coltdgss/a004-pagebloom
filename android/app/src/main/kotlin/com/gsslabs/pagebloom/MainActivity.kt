@@ -27,6 +27,8 @@ class MainActivity : FlutterFragmentActivity() {
                     result.notImplemented()
                 }
             }
+        // A004-CR-044: Speak to write, on-device recognizer only.
+        Dictation(this, flutterEngine.dartExecutor.binaryMessenger)
         // A004-CR-032: Spaces stop moving while the phone saves battery.
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.gsslabs.pagebloom/power")
             .setMethodCallHandler { call, result ->

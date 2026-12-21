@@ -12,6 +12,7 @@ import 'package:pagebloom/core/gss/privacy_policy.dart';
 import 'package:pagebloom/data/repos/entry_repository.dart';
 import 'package:pagebloom/features/editor/draft_store.dart';
 import 'package:pagebloom/features/editor/list_markers.dart';
+import 'package:pagebloom/features/dictation/dictation.dart';
 import 'package:pagebloom/features/editor/editor_screen.dart';
 import 'package:pagebloom/features/today/today_screen.dart';
 import 'package:pagebloom/features/photos/photo_service.dart';
@@ -40,6 +41,7 @@ class EditorHarness extends TodayHarness {
     EntryWriter? writer,
     List<EditorTool> tools = const [],
     VoiceService? voice,
+    DictationPort? dictation,
     PhotoService? photos,
     ScanPort? scanner,
     bool openVoice = false,
@@ -61,6 +63,7 @@ class EditorHarness extends TodayHarness {
     clock: clock ?? () => testNow,
     tools: tools,
     voice: voice,
+    dictation: dictation,
     photos: photos,
     scanner: scanner,
     openVoice: openVoice,
