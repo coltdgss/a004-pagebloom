@@ -424,4 +424,29 @@ class _DemoDictation implements DictationPort {
 
   @override
   Stream<DictationEvent> get events => _events.stream;
+
+  /// Preview: the first Speak shows the missing-pack offer (CR-045).
+  bool _hasPack = false;
+
+  @override
+  Future<SpeechPack> pack(String locale) async => (
+    state: _hasPack ? SpeechPackState.ready : SpeechPackState.missing,
+    name: 'English',
+  );
+
+  @override
+  Future<bool> download(String locale) async {
+    var p = 0;
+    Timer.periodic(const Duration(milliseconds: 250), (t) {
+      p += 10;
+      if (p < 100) {
+        _events.add(DictationPack(PackDownload.progress, p));
+      } else {
+        t.cancel();
+        _hasPack = true;
+        _events.add(const DictationPack(PackDownload.done));
+      }
+    });
+    return true;
+  }
 }
