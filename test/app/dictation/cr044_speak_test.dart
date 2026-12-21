@@ -13,9 +13,14 @@ import '../editor/editor_fakes.dart';
 import '../shell/shell_test.dart' show loadBrandFont;
 
 class FakeDictation implements DictationPort {
-  FakeDictation({this.ok = true, this.start0 = DictationStart.started});
+  FakeDictation({
+    this.ok = true,
+    this.start0 = DictationStart.started,
+    this.pack0 = SpeechPackState.ready,
+  });
   final bool ok;
   final DictationStart start0;
+  SpeechPackState pack0;
   final _events = StreamController<DictationEvent>.broadcast(sync: true);
   final calls = <String>[];
 
@@ -39,6 +44,14 @@ class FakeDictation implements DictationPort {
   Future<void> cancel() async => calls.add('cancel');
   @override
   Stream<DictationEvent> get events => _events.stream;
+  @override
+  Future<SpeechPack> pack(String locale) async =>
+      (state: pack0, name: 'English');
+  @override
+  Future<bool> download(String locale) async {
+    calls.add('download');
+    return true;
+  }
 }
 
 void main() {
@@ -46,7 +59,10 @@ void main() {
 
   group('insertDictated', () {
     test('capital at a sentence start, one space between words', () {
-      expect(insertDictated('', 0, 'went to the park').text, 'Went to the park');
+      expect(
+        insertDictated('', 0, 'went to the park').text,
+        'Went to the park',
+      );
       final r = insertDictated('Morning.', 8, 'coffee with Lan');
       expect(r.text, 'Morning. Coffee with Lan');
       expect(r.caret, r.text.length);
@@ -55,10 +71,7 @@ void main() {
     test('in the middle keeps a space after; "new line" breaks', () {
       expect(insertDictated('ab cd', 2, 'x').text, 'ab x cd');
       expect(insertDictated('Hi', 2, 'there new line ok').text, 'Hi there\nok');
-      expect(
-        insertDictated('', 0, 'one new paragraph two').text,
-        'One\n\ntwo',
-      );
+      expect(insertDictated('', 0, 'one new paragraph two').text, 'One\n\ntwo');
     });
   });
 
@@ -108,9 +121,7 @@ void main() {
     await h.finish(tester);
   });
 
-  testWidgets('mic denied: the bar says so and starts nothing', (
-    tester,
-  ) async {
+  testWidgets('mic denied: the bar says so and starts nothing', (tester) async {
     phone(tester);
     final h = EditorHarness();
     addTearDown(h.db.close);
@@ -118,7 +129,10 @@ void main() {
     await h.pumpEditor(tester, h.editor(dictation: d));
     await tester.tap(find.text('Speak'));
     await tester.pumpAndSettle();
-    expect(find.text('Allow the microphone to speak to write.'), findsOneWidget);
+    expect(
+      find.text('Allow the microphone to speak to write.'),
+      findsOneWidget,
+    );
     expect(find.byKey(SpeakBar.doneKey), findsNothing);
     await tester.tap(find.byKey(SpeakBar.closeKey));
     await tester.pumpAndSettle();

@@ -13220,7 +13220,7 @@
 - id: A004-ITEM-SCR06-40
   type: ITEM
   name: Speak to write
-  control: 'Speak tool (first capture tool, shown only when the phone has an on-device recognizer for its language): opens a bar under the page that starts listening at once; words of the phrase show faded, each finished phrase goes into the text at the caret (capital at a sentence start, "new line"/"new paragraph" become breaks); keeps listening across pauses until Done; Close drops the unfinished phrase. Mic ring follows the voice (static with reduced motion); the line "Heard on this phone only" stays visible'
+  control: 'Speak tool (first capture tool, shown only when the phone has an on-device recognizer for its language): opens a bar under the page that starts listening at once; words of the phrase show faded, each finished phrase goes into the text at the caret (capital at a sentence start, "new line"/"new paragraph" become breaks); keeps listening across pauses until Done; Close drops the unfinished phrase. Mic ring follows the voice (static with reduced motion); the line "Heard on this phone only" stays visible. CR-045: before listening it checks the phone''s pack for the language; missing → "Get the <language> voice pack once…" + Get pack (system download, % on Android 14+), scheduled → Check again, none → keyboard-mic hint; line "Downloaded by your phone, not by Pagebloom"'
   required: —
   format: text into TBL-01 entry.body (max 10,000 characters)
   default: closed
@@ -13233,7 +13233,8 @@
     W5: Audio and words stay on the device (RULE-07); the app never sends audio to a server, so Data safety does not change; RECORD_AUDIO already declared for voice notes (RULE-09 asks on first use)
     W8: 'UI/UX KB pattern bottom bar with live text, Mobile ✓, motion level 1 (ring), no ads on SCR-06 (RULE-04); screen stays on and a light haptic marks start/end'
     W10: No on-device model or Android 11 and older → no tool, the keyboard mic still works; mic denied → message + Open settings; recognizer error → Try again; leaving the app ends listening and keeps finished words
-    H5: AC in test/app/dictation/cr044_speak_test.dart; device check on the Owner's PC build (Remote Control)
+    W10b: 'CR-045 (Owner 09:46Z): language pack missing → offer the phone''s own download (checkRecognitionSupport / triggerModelDownload, Android 13+); Android 12 cannot check → listen as before; language error 12/13 → re-check and offer'
+    H5: AC in test/app/dictation/cr044_speak_test.dart and cr045_pack_test.dart; device check on the Owner's PC build (Remote Control)
   label: PROVISIONAL
   source: CR-044 2026-12-21 (A004-DEC-40)
   cr: A004-CR-044

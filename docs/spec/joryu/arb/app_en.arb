@@ -2902,5 +2902,70 @@
  "tip.speak": "Speak and your words appear on the page. Say \"new line\" for a break. Nothing leaves this phone.",
  "@tip.speak": {
   "description": "CR-044 one-time tip the first time Speak is used"
+ },
+ "speak.thisLanguage": "this language",
+ "@speak.thisLanguage": {
+  "description": "CR-045 stands in for {language} when the phone gives no language name"
+ },
+ "speak.packNeeded": "Get the {language} voice pack once. Then Speak works without internet.",
+ "@speak.packNeeded": {
+  "description": "CR-045 speak bar when the phone's on-device language pack is missing; language = English name from the phone, e.g. English; max 80 chars",
+  "placeholders": {
+   "language": {
+    "type": "String"
+   }
+  }
+ },
+ "speak.packGet": "Get pack",
+ "@speak.packGet": {
+  "description": "CR-045 speak bar button: ask the phone to download the language pack; max 12 chars"
+ },
+ "speak.packDownloading": "Getting the {language} pack… you can keep writing.",
+ "@speak.packDownloading": {
+  "description": "CR-045 speak bar while the phone downloads the language pack; max 64 chars",
+  "placeholders": {
+   "language": {
+    "type": "String"
+   }
+  }
+ },
+ "speak.packProgress": "{percent}% done",
+ "@speak.packProgress": {
+  "description": "CR-045 small line under the download message (Android 14+ reports progress)",
+  "placeholders": {
+   "percent": {
+    "type": "int"
+   }
+  }
+ },
+ "speak.packWaiting": "Your phone will finish the {language} pack soon, often on Wi-Fi.",
+ "@speak.packWaiting": {
+  "description": "CR-045 speak bar when the system scheduled the download for later; max 72 chars",
+  "placeholders": {
+   "language": {
+    "type": "String"
+   }
+  }
+ },
+ "speak.packCheck": "Check again",
+ "@speak.packCheck": {
+  "description": "CR-045 speak bar button: check whether the pack is ready now; max 14 chars"
+ },
+ "speak.packFailed": "Couldn't get the pack. Try again on Wi-Fi.",
+ "@speak.packFailed": {
+  "description": "CR-045 speak bar when the download failed; max 48 chars"
+ },
+ "speak.packUnsupported": "This phone has no {language} voice pack yet. Try the mic on your keyboard.",
+ "@speak.packUnsupported": {
+  "description": "CR-045 speak bar when the phone offers no on-device pack for the language; max 80 chars",
+  "placeholders": {
+   "language": {
+    "type": "String"
+   }
+  }
+ },
+ "speak.packBy": "Downloaded by your phone, not by Pagebloom",
+ "@speak.packBy": {
+  "description": "CR-045 small privacy line under the pack messages: the system speech service downloads it; max 44 chars"
  }
 }
