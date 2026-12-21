@@ -1,6 +1,8 @@
 // © 2026 G-SS CO.,LTD
 import 'package:material_ui/material_ui.dart';
 
+import 'swipe_back.dart';
+
 import '../data/repos/settings_repository.dart';
 import '../features/spaces/space_layer.dart';
 import '../features/templates/themes.dart';
@@ -42,10 +44,15 @@ class BackdropPageTransitions extends PageTransitionsBuilder {
     context,
     animation,
     secondaryAnimation,
-    SpaceLayer(
-      theme: theme,
-      quiet: route.settings.name == SpaceLayer.quietRoute,
-      child: child,
+    // CR-040: every screen after the first goes back with a swipe from the
+    // left edge.
+    EdgeSwipeBack(
+      route: route,
+      child: SpaceLayer(
+        theme: theme,
+        quiet: route.settings.name == SpaceLayer.quietRoute,
+        child: child,
+      ),
     ),
   );
 }
