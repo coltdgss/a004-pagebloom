@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:flutter/foundation.dart' show ValueListenable;
 
+import '../features/language/app_language.dart';
 import '../features/templates/themes.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../theme/app_theme.dart';
@@ -19,7 +20,11 @@ class PagebloomApp extends StatelessWidget {
     this.flavor = Flavor.dev,
     this.home,
     this.appearance,
+    this.language,
   });
+
+  /// CR-046 app language tag; null follows the phone.
+  final AppLanguageSetting? language;
 
   /// CR-010 theme; null keeps Classic (tests and the first frame).
   final ValueListenable<PagebloomTheme>? appearance;
@@ -33,15 +38,16 @@ class PagebloomApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final a = appearance;
-    if (a == null) return _app(PagebloomTheme.classic);
-    return ValueListenableBuilder(
-      valueListenable: a,
-      builder: (_, t, _) => _app(t),
+    final lang = language;
+    return ListenableBuilder(
+      listenable: Listenable.merge([a, lang]),
+      builder: (_, _) => _app(a?.value ?? PagebloomTheme.classic, lang?.locale),
     );
   }
 
-  Widget _app(PagebloomTheme t) {
+  Widget _app(PagebloomTheme t, Locale? locale) {
     return MaterialApp(
+      locale: locale,
       debugShowCheckedModeBanner: flavor == Flavor.dev,
       localizationsDelegates: const [
         AppLocalizations.delegate,
