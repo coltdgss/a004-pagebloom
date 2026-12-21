@@ -8,6 +8,7 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 
 import '../../theme/motion.dart';
+import '../../theme/swipe_back.dart';
 
 class PageTurnRoute<T> extends PageRouteBuilder<T> {
   PageTurnRoute({required WidgetBuilder builder, super.settings})
@@ -15,7 +16,12 @@ class PageTurnRoute<T> extends PageRouteBuilder<T> {
         transitionDuration: Motion.count,
         reverseTransitionDuration: Motion.fold,
         pageBuilder: (context, _, _) => builder(context),
-        transitionsBuilder: (context, anim, _, child) {
+        transitionsBuilder: (context, anim, _, page) {
+          // CR-040: the left-edge back swipe works here too.
+          final child = EdgeSwipeBack(
+            route: ModalRoute.of(context)!,
+            child: page,
+          );
           if (Motion.reduced(context)) return child;
           return AnimatedBuilder(
             animation: anim,
