@@ -106,11 +106,6 @@ class _MemoryMedia extends MediaStore {
   Future<void> deleteAll() async => _files.clear();
 }
 
-class _NoPhotos implements PhotoSource {
-  @override
-  Future<List<int>?> pick() async => null;
-}
-
 Future<void> main() async {
   // Android-only plugins answer "missing plugin" on the web; the preview
   // ignores those errors instead of stopping.
