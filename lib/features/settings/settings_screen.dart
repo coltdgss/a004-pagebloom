@@ -66,6 +66,7 @@ class SettingsScreen extends StatefulWidget {
     this.spaces,
     this.spacesPack,
     this.diaryStyle,
+    this.writingDesk,
     this.onOpenBackup,
     this.pickTime,
     this.removeAds,
@@ -129,6 +130,12 @@ class SettingsScreen extends StatefulWidget {
 
   /// CR-035 ITEM-SCR13-18: diary style. Null hides the row.
   final DiaryStyleSetting? diaryStyle;
+
+  /// CR-035 wave 2 ITEM-SCR13-19; null hides the row.
+  final WritingDeskSetting? writingDesk;
+  static const writingDeskRowKey = ValueKey('settings.writingDesk');
+  static ValueKey<String> writingDeskKey(String id) =>
+      ValueKey('settings.writingDesk.$id');
   static const diaryStyleRowKey = ValueKey('settings.diaryStyle');
   static ValueKey<String> diaryStyleKey(String id) =>
       ValueKey('settings.diaryStyle.$id');
@@ -435,28 +442,70 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final picked = await showModalBottomSheet<DiaryStyle>(
       context: context,
       showDragHandle: true,
+      // Four rows with previews: taller than the default sheet on 640 dp.
+      isScrollControlled: true,
       builder: (c) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
-              child: Text(
-                l10n.diaryStyleTitle,
-                style: Theme.of(c).textTheme.titleMedium
-                    ?.copyWith(fontWeight: FontWeight.w800),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+                child: Text(
+                  l10n.diaryStyleTitle,
+                  style: Theme.of(c).textTheme.titleMedium
+                      ?.copyWith(fontWeight: FontWeight.w800),
+                ),
               ),
-            ),
-            for (final st in DiaryStyle.values)
-              ListTile(
-                key: SettingsScreen.diaryStyleKey(st.id),
-                leading: DiaryStyleThumb(style: st),
-                title: Text(diaryStyleName(l10n, st)),
-                subtitle: Text(diaryStyleHint(l10n, st)),
-                selected: setting.value == st,
-                onTap: () => Navigator.of(c).pop(st),
+              for (final st in DiaryStyle.values)
+                ListTile(
+                  key: SettingsScreen.diaryStyleKey(st.id),
+                  leading: DiaryStyleThumb(style: st),
+                  title: Text(diaryStyleName(l10n, st)),
+                  subtitle: Text(diaryStyleHint(l10n, st)),
+                  selected: setting.value == st,
+                  onTap: () => Navigator.of(c).pop(st),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (picked != null) await setting.choose(widget.settings, picked);
+  }
+
+  /// CR-035 wave 2: Paper / Typewriter / Rainy window / Night lamp.
+  Future<void> _pickWritingDesk(WritingDeskSetting setting) async {
+    final l10n = AppLocalizations.of(context);
+    final picked = await showModalBottomSheet<WritingDesk>(
+      context: context,
+      showDragHandle: true,
+      // Four rows with previews: taller than the default sheet on 640 dp.
+      isScrollControlled: true,
+      builder: (c) => SafeArea(
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+                child: Text(
+                  l10n.writingDeskTitle,
+                  style: Theme.of(c).textTheme.titleMedium
+                      ?.copyWith(fontWeight: FontWeight.w800),
+                ),
               ),
-          ],
+              for (final d in WritingDesk.values)
+                ListTile(
+                  key: SettingsScreen.writingDeskKey(d.id),
+                  leading: WritingDeskThumb(desk: d),
+                  title: Text(writingDeskName(l10n, d)),
+                  subtitle: Text(writingDeskHint(l10n, d)),
+                  selected: setting.value == d,
+                  onTap: () => Navigator.of(c).pop(d),
+                ),
+            ],
+          ),
         ),
       ),
     );
@@ -626,6 +675,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     title: l10n.settingsDiaryStyle,
                     value: diaryStyleName(l10n, st),
                     onTap: () => _pickDiaryStyle(ds),
+                  ),
+                ),
+              // CR-035 ITEM-SCR13-19: where pages are written.
+              if (widget.writingDesk case final wd?)
+                ValueListenableBuilder(
+                  valueListenable: wd,
+                  builder: (context, d, _) => GssSettingsRow(
+                    key: SettingsScreen.writingDeskRowKey,
+                    title: l10n.settingsWritingDesk,
+                    value: writingDeskName(l10n, d),
+                    onTap: () => _pickWritingDesk(wd),
                   ),
                 ),
               // CR-032 ITEM-SCR13-15: how much the Space moves.

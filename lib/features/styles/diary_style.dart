@@ -60,3 +60,60 @@ class DiaryStyleSetting extends ValueNotifier<DiaryStyle> {
 
 /// The handwriting face used by the paper styles (Caveat, OFL, bundled).
 const handFont = 'PagebloomHand';
+
+/// The typewriter face for the Typewriter desk (Courier Prime, OFL, bundled).
+const typeFont = 'PagebloomType';
+
+/// Where the page is written (A004-CR-035 wave 2). SCR-13 Appearance >
+/// Writing desk, TBL-07 `diary.desk`. [paper] follows the diary style: ruled
+/// paper and a fountain pen for Notebook, a pressed flower under vellum for
+/// Keepsake, dot grid for Bullet. A frame or page colour picked on SCR-07
+/// always wins over the desk.
+enum WritingDesk {
+  /// Paper of the diary style (Classic: the plain page).
+  paper('paper'),
+
+  /// Typed letters on off-white paper (diary3d/go-nhat-ky-bang-may-danh-chu).
+  typewriter('typewriter'),
+
+  /// Words on a misted window at night (diary3d/viet-len-kinh-mo-ngay-mua).
+  rain('rain'),
+
+  /// A dark room and a warm lamp where you touch
+  /// (diary3d/den-ban-roi-trang-viet-dem, rebuilt for touch).
+  lamp('lamp');
+
+  const WritingDesk(this.id);
+  final String id;
+
+  static WritingDesk fromId(String? id) =>
+      values.firstWhere((s) => s.id == id, orElse: () => paper);
+}
+
+String writingDeskName(AppLocalizations l, WritingDesk d) => switch (d) {
+  WritingDesk.paper => l.writingDeskPaper,
+  WritingDesk.typewriter => l.writingDeskTypewriter,
+  WritingDesk.rain => l.writingDeskRain,
+  WritingDesk.lamp => l.writingDeskLamp,
+};
+
+String writingDeskHint(AppLocalizations l, WritingDesk d) => switch (d) {
+  WritingDesk.paper => l.writingDeskPaperHint,
+  WritingDesk.typewriter => l.writingDeskTypewriterHint,
+  WritingDesk.rain => l.writingDeskRainHint,
+  WritingDesk.lamp => l.writingDeskLampHint,
+};
+
+class WritingDeskSetting extends ValueNotifier<WritingDesk> {
+  WritingDeskSetting([super.value = WritingDesk.paper]);
+
+  static const key = 'diary.desk';
+
+  Future<void> load(SettingsRepository settings) async =>
+      value = WritingDesk.fromId(await settings.read(key));
+
+  Future<void> choose(SettingsRepository settings, WritingDesk d) async {
+    value = d;
+    await settings.write(key, d.id);
+  }
+}

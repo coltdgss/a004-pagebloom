@@ -165,6 +165,7 @@ class AppServices {
 
   /// CR-035 diary style (Classic, Notebook, Keepsake, Bullet).
   final DiaryStyleSetting diaryStyle = DiaryStyleSetting();
+  final WritingDeskSetting writingDesk = WritingDeskSetting();
   late final EntryReader entries = EntryReader(db);
   late final SettingsRepository settings = SettingsRepository(db);
   late final EntryWriter writer = EntryWriter(db);
@@ -266,6 +267,7 @@ class AppServices {
     await services.spaces.load();
     await SpaceScene.load(services.settings);
     await services.diaryStyle.load(services.settings);
+    await services.writingDesk.load(services.settings);
     return services;
   }
 }
