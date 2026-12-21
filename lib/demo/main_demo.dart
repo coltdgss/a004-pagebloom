@@ -139,6 +139,7 @@ Future<void> _run() async {
     analytics: analytics,
     privacy: privacy,
     profile: profiles,
+    photoTool: true,
   );
   await s.stickerWallet.load();
   await s.holdout.load();
@@ -172,7 +173,7 @@ Future<void> _run() async {
   );
   await _seed(db);
 
-  final photos = _NoPhotos();
+  final photos = SystemPhotoPicker(); // the browser file picker
   final biometrics = _NoBiometrics();
   final appearance = await Appearance.load(settings); // CR-010 themes
   runApp(

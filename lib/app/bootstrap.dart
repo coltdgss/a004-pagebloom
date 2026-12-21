@@ -99,7 +99,8 @@ class AppServices {
     this.profile, {
     required bool devAds,
   }) : adUnits = pagebloomAdUnits(dev: devAds),
-       capture = true;
+       capture = true,
+       photoTool = true;
 
   /// Builds the services from parts that are already open. Used by the
   /// browser preview (lib/demo), which has no SQLCipher or Android plugins.
@@ -109,6 +110,7 @@ class AppServices {
     required this.analytics,
     required this.privacy,
     required this.profile,
+    this.photoTool = false,
   }) : adUnits = const AdUnits({}), // the preview never requests ads
        capture = false; // no files, mic or camera in the browser
 
@@ -121,6 +123,10 @@ class AppServices {
 
   /// Voice, photo and scan tools (off in the browser preview).
   final bool capture;
+
+  /// Preview only: the Photo tool picks pictures from the browser and keeps
+  /// them in memory (CR-037).
+  final bool photoTool;
 
   /// IF-BILLING (T-025): Play Billing for Remove ads and sticker packs.
   final StorePort store = PlayStoreAdapter();
