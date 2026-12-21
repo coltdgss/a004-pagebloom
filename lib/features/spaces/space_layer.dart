@@ -79,6 +79,7 @@ class SpaceLayerState extends State<SpaceLayer>
     SpaceScene.saving,
     SpaceScene.typedAt,
     SpaceScene.mood,
+    SpaceScene.adsShown,
   ];
 
   @override
@@ -121,6 +122,7 @@ class SpaceLayerState extends State<SpaceLayer>
       SpaceScene.effects.value != SpaceEffects.off &&
       !_reduced &&
       !SpaceScene.saving.value &&
+      SpaceScene.adsShown.value == 0 &&
       !_typing &&
       (widget.preview ||
           SpaceScene.clock().difference(_touchedAt) < SpaceLayer.idle);
@@ -225,6 +227,7 @@ class SpaceLayerState extends State<SpaceLayer>
   Widget build(BuildContext context) {
     final t = widget.theme;
     final full = SpaceScene.effects.value == SpaceEffects.full && !_reduced;
+    final near = full && !widget.quiet && !widget.preview && _mayMove;
     Widget scenery = CustomPaint(painter: ThemeBackdropPainter(t));
     if (t.particles != ParticleKind.none) {
       scenery = Stack(
@@ -271,12 +274,33 @@ class SpaceLayerState extends State<SpaceLayer>
                         count: _count,
                         frame: _frame,
                         depth: full,
+                        near: near,
                       ),
                     ),
                   ),
                 ),
               ),
             widget.child,
+            // CR-034: a few big, blurred petals pass in front of the content.
+            // Only Blossom Garden, Full effects, never on the writing page.
+            if (t.particles == ParticleKind.petals && near)
+              IgnorePointer(
+                child: ExcludeSemantics(
+                  child: RepaintBoundary(
+                    child: CustomPaint(
+                      key: const ValueKey('space.particles.front'),
+                      painter: SpaceParticlesPainter(
+                        kind: t.particles,
+                        colors: t.sparks,
+                        count: _count,
+                        frame: _frame,
+                        near: true,
+                        front: true,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
           ],
         ),
       ),

@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/gss/ads/ad_service.dart';
 import '../../core/gss/ads/ad_slot.dart';
 import '../../l10n/gen/app_localizations.dart';
+import '../spaces/ad_calm.dart';
 
 class AdPlacements {
   AdPlacements(this.ads, this.pacing);
@@ -19,20 +20,27 @@ class AdPlacements {
   static const stickerUnit = 'A004_rewarded_sticker'; // AD-05
 
   /// AD-01: a native card between History rows (every HistoryScreen.adEvery).
-  Widget history(BuildContext context, int slot) => GssAdSlot(
+  /// Both feed ads hold the Space still while shown (AdCalm, CR-034).
+  Widget history(BuildContext context, int slot) => AdCalm(
     key: ValueKey('ad.history.$slot'),
-    service: ads,
-    unit: historyUnit,
-    format: GssAdFormat.native,
-    label: AppLocalizations.of(context).adLabel,
+    builder: (visible) => GssAdSlot(
+      service: ads,
+      unit: historyUnit,
+      format: GssAdFormat.native,
+      label: AppLocalizations.of(context).adLabel,
+      onVisible: visible,
+    ),
   );
 
   /// AD-02: one banner at the end of Stats (only once it has 3+ pages).
-  Widget stats(BuildContext context) => GssAdSlot(
-    service: ads,
-    unit: statsUnit,
-    format: GssAdFormat.banner,
-    label: AppLocalizations.of(context).adLabel,
+  Widget stats(BuildContext context) => AdCalm(
+    builder: (visible) => GssAdSlot(
+      service: ads,
+      unit: statsUnit,
+      format: GssAdFormat.banner,
+      label: AppLocalizations.of(context).adLabel,
+      onVisible: visible,
+    ),
   );
 
   /// AD-03: called only after a share finished (PageViewScreen.onShared), so
