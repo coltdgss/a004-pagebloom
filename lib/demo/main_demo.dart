@@ -32,6 +32,7 @@ import '../features/insights/streak.dart';
 import '../features/lock/lock_ports.dart';
 import '../features/profile/photo_source.dart';
 import '../features/profile/profile_service.dart';
+import '../features/styles/diary_style.dart';
 import '../theme/appearance.dart';
 
 /// No consent form on the web preview: treated as answered, no ads anyway.
@@ -122,6 +123,10 @@ Future<void> _run() async {
   await s.spacesPack.load();
   await s.spaces.load();
   await SpaceScene.load(settings);
+  // CR-035 preview: starts in the Notebook diary style; Settings >
+  // Appearance > Diary style switches between all four.
+  await settings.write(DiaryStyleSetting.key, DiaryStyle.notebook.id);
+  await s.diaryStyle.load(settings);
 
   // Onboarding done: adult, profile named, personal mode.
   if (await privacy.start()) await privacy.setBirthYear(2001);
