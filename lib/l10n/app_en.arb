@@ -3374,5 +3374,78 @@
   "@weekNext": {
     "description": "Tooltip (CR-039)",
     "x-spec-key": "week.next"
+  },
+  "jumpTitle": "Go to a date",
+  "@jumpTitle": {
+    "description": "CR-041 date jump sheet title (History, Calendar); max 28 chars",
+    "x-spec-key": "jump.title"
+  },
+  "jumpToday": "Today",
+  "@jumpToday": {
+    "description": "CR-041 date jump: shortcut to today; max 12 chars",
+    "x-spec-key": "jump.today"
+  },
+  "jumpWholeYear": "Show all of {year}",
+  "@jumpWholeYear": {
+    "description": "CR-041 button: show every page of the picked year; max 28 chars",
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "jump.wholeYear"
+  },
+  "jumpWholeMonth": "Show all of {month}",
+  "@jumpWholeMonth": {
+    "description": "CR-041 button: show every page of the picked month, e.g. 'March 2025'; max 32 chars",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "jump.wholeMonth"
+  },
+  "jumpDays": "{count, plural, =0{No pages} =1{1 day} other{{count} days}}",
+  "@jumpDays": {
+    "description": "CR-041 month tile: number of days with pages; max 10 chars",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "x-spec-key": "jump.days"
+  },
+  "jumpHint": "Highlighted months and days have pages.",
+  "@jumpHint": {
+    "description": "CR-041 date jump: small hint under the grids; max 48 chars",
+    "x-spec-key": "jump.hint"
+  },
+  "historyJump": "Go to a date",
+  "@historyJump": {
+    "description": "CR-041 tooltip of the date button next to History search",
+    "x-spec-key": "history.jump"
+  },
+  "historyClearDate": "Clear date",
+  "@historyClearDate": {
+    "description": "CR-041 tooltip/label to remove the date filter chip in History",
+    "x-spec-key": "history.clearDate"
+  },
+  "calendarPickMonth": "Pick month and year",
+  "@calendarPickMonth": {
+    "description": "CR-041 screen reader hint on the Calendar month title, which opens the date jump",
+    "x-spec-key": "calendar.pickMonth"
+  },
+  "jumpMonthLabel": "{month}, {days}",
+  "@jumpMonthLabel": {
+    "description": "CR-041 screen reader label of a month tile, e.g. 'Mar, 3 days'",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "jump.monthLabel"
   }
 }

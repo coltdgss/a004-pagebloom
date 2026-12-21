@@ -1,0 +1,6 @@
+A004-CR-041 date jump (year / month / day), checks 2026-12-21
+flutter analyze: No issues found
+flutter test test/app test/acceptance: 474/474 passed (history tests re-run after the ARB label fix: 10/10)
+arb_sync --check: in sync · scan_copy: 0/0/0 · check_strings: 0 findings
+gic_check: 0/0/0 · check_copyright: major 0, minor 2 (known, generated l10n)
+validate_db: 678 elements · critical 0 · major 0 · minor 8 (known)

@@ -2276,6 +2276,7 @@
   - A004-ITEM-SCR10-19
   - A004-ITEM-SCR10-20
   - A004-ITEM-SCR10-21
+  - A004-ITEM-SCR10-22
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -2302,6 +2303,7 @@
   - A004-ITEM-SCR11-02
   - A004-ITEM-SCR11-03
   - A004-ITEM-SCR11-04
+  - A004-ITEM-SCR11-05
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -13145,4 +13147,49 @@
   cr: A004-CR-010
   parents:
   - A004-SCR-07
+  children: []
+- id: A004-ITEM-SCR10-22
+  type: ITEM
+  name: Go to a date
+  control: 'Calendar button next to search opens a sheet: years in a row (first page year to this year), a 4x3 month grid with the number of days that have pages, then the days of the picked month (days with pages filled); a day, Show all of <month> or Show all of <year> filters the list; the filter shows as a chip with Clear; Today shortcut'
+  required: —
+  format: year | month | day (local dates)
+  default: no date filter
+  source_data: TBL-01 entry.local_date (REPO-ENTRY-R watchLiveDates, watchSearch from/to)
+  editable: tap
+  parent_fn: FN-09
+  doc: 40_screen-specs/SCR-10
+  rationale:
+    W1: Owner 2026-12-21T08:09Z comment on the preview - pick a year, month and day to find old pages easily
+    W3: All users, more useful as pages build up over years
+    W8: 'UI/UX KB picker pattern, Mobile ✓, no motion beyond the sheet; filter combines with search and tag'
+    W10: Future months and days cannot be picked; months without pages still open (empty result shows No match + Clear); tiles and days are at least 44 dp
+    H5: AC in test/app/history/cr041_date_jump_test.dart
+  label: PROVISIONAL
+  source: CR-041 2026-12-21 (A004-DEC-37)
+  cr: A004-CR-041
+  parents:
+  - A004-SCR-10
+  children: []
+- id: A004-ITEM-SCR11-05
+  type: ITEM
+  name: Month picker on the title
+  control: 'Tap the month title (with a down chevron) to open the same sheet without days: pick a year, then a month to jump there; Today returns to this month'
+  required: —
+  format: year + month
+  default: this month
+  source_data: TBL-01 entry.local_date (REPO-ENTRY-R liveDates)
+  editable: tap
+  parent_fn: FN-17
+  doc: 40_screen-specs/SCR-11
+  rationale:
+    W1: Owner 2026-12-21T08:09Z - jump to any year or month instead of pressing the arrows many times
+    W8: Same sheet as ITEM-SCR10-22; arrows and swipe stay
+    W10: No month after the current one
+    H5: AC in test/app/history/cr041_date_jump_test.dart
+  label: PROVISIONAL
+  source: CR-041 2026-12-21 (A004-DEC-37)
+  cr: A004-CR-041
+  parents:
+  - A004-SCR-11
   children: []
