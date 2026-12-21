@@ -18,6 +18,7 @@ import '../insights/mood.dart';
 import '../insights/streak.dart';
 import '../styles/diary_style.dart';
 import '../styles/review_views.dart';
+import '../styles/scrapbook_bits.dart';
 import 'stats.dart';
 
 /// SCR-12 Stats (FN-09): 7 / 30-day range, mood distribution, pages per week
@@ -185,6 +186,23 @@ class _StatsScreenState extends State<StatsScreen> {
                       child: MonthRing(
                         entries: snap.data ?? const [],
                         today: widget.clock(),
+                      ),
+                    ),
+                    // CR-039 (UI pack P-KQ6X).
+                    _Card(
+                      title: l10n.moodJarTitle,
+                      child: MoodJar(
+                        entries: snap.data ?? const [],
+                        today: widget.clock(),
+                        mode: widget.mode,
+                      ),
+                    ),
+                    _Card(
+                      title: l10n.receiptTitle,
+                      child: MonthReceipt(
+                        entries: snap.data ?? const [],
+                        today: widget.clock(),
+                        mode: widget.mode,
                       ),
                     ),
                   ],

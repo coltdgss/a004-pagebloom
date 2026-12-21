@@ -23,6 +23,7 @@ import '../../theme/glyphs.dart';
 import '../../theme/motion.dart';
 import '../insights/mood.dart';
 import 'diary_style.dart';
+import 'scrapbook_bits.dart';
 
 /// First line of a page, for small previews (never sent anywhere).
 String firstLine(EntryRow e) {
@@ -902,9 +903,15 @@ class HistoryPaperHeader extends StatefulWidget {
     super.key,
     required this.entries,
     required this.onOpenEntry,
+    this.bullet = false,
+    this.today,
   });
   final EntryReader entries;
   final void Function(String entryId) onOpenEntry;
+
+  /// CR-039: the Bullet style opens on this week's spread.
+  final bool bullet;
+  final DateTime? today;
 
   @override
   State<HistoryPaperHeader> createState() => _HistoryPaperHeaderState();
@@ -920,6 +927,18 @@ class _HistoryPaperHeaderState extends State<HistoryPaperHeader> {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
+      if (widget.bullet)
+        StreamBuilder<List<EntryRow>>(
+          stream: _live,
+          builder: (context, snap) => Padding(
+            padding: const EdgeInsets.only(bottom: 16),
+            child: WeekSpread(
+              entries: snap.data ?? const [],
+              today: widget.today ?? DateTime.now(),
+              onOpenEntry: widget.onOpenEntry,
+            ),
+          ),
+        ),
       StreamBuilder<List<EntryRow>>(
         stream: _live,
         builder: (context, snap) => Bookshelf(entries: snap.data ?? const []),

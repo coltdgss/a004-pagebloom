@@ -347,3 +347,13 @@
   impact: "sticker_tray.dart (new), sticker_layer.dart (onMove/onDrop), editor_screen.dart (tray, drop target), photo_grid.dart (polaroids), bootstrap.dart (followDiaryLooks), desk_paper.dart (holes), ARB 4 keys. Goldens: T-010 scr06_framed, CR-035 paper_bullet redrawn. No schema change, no permission change, no revenue change."
   size: M
   proposal: accept
+- id: A004-CR-039
+  title: "UI pack P-KQ6X in Pagebloom: date stamp, weather stickers, Bullet week spread, mood jar, month receipt"
+  requester: Owner (2026-12-21T07:34Z sent pack P-KQ6X; 07:43Z it is for Pagebloom)
+  status: approved
+  decided: A004-DEC-35
+  date: '2026-12-21'
+  content: "29 patterns read from the UI Gallery cards (Mobile flag, motion level): 7 already in Pagebloom, 6 added here (ITEM-SCR06-37/38, ITEM-SCR10-21, ITEM-SCR12-09/10; the ticket sticker existed), the paper map stays in wave 5, 15 not used (desktop cursor effects, continuous backgrounds over motion level 2, landing-only text effects, lantern tab bar next to ads; the consent box goes through gss_core and Google UMP). Analysis: /mnt/project-files/A004-journal/uiux/2026-12-21_A004_DES_ui-pack-P-KQ6X-fit_v1.md"
+  impact: "scrapbook_bits.dart (new), paper_stickers.dart (5 weather), sticker_tray.dart (order), editor_screen.dart (stamp), stats_screen.dart (2 cards), review_views.dart + history_screen.dart (week spread), ARB 25 keys. Goldens CR-035 editor_paper_* and stats_notebook redrawn. No schema, permission or revenue change."
+  size: M
+  proposal: accept

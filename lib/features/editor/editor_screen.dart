@@ -26,6 +26,7 @@ import '../scan/scan_port.dart';
 import '../stickers/sticker_picker.dart';
 import '../stickers/sticker_tray.dart';
 import '../styles/desk_paper.dart';
+import '../styles/scrapbook_bits.dart';
 import '../styles/diary_style.dart';
 import '../templates/frames.dart';
 import '../templates/template_catalog.dart';
@@ -2020,6 +2021,19 @@ class _EditorScreenState extends State<EditorScreen>
                                               stickerName(l10n, id),
                                         ),
                                       ),
+                                    // CR-039: the red date stamp on paper
+                                    // pages, bottom left, off the text.
+                                    if (_desk case DeskLook(
+                                      desk: WritingDesk.paper,
+                                      :final style,
+                                    ))
+                                      Positioned(
+                                        left: style == DiaryStyle.bullet
+                                            ? 30
+                                            : 16,
+                                        bottom: 14,
+                                        child: DateStamp(date: _createdAt),
+                                      ),
                                     // CR-035: the pressed flower (Keepsake)
                                     // and the fountain pen (Notebook) rest
                                     // at the end of the page, off the text.
@@ -2154,7 +2168,10 @@ class _EditorScreenState extends State<EditorScreen>
     if (i == null) {
       // CR-023: on a wide screen the lines stop at maxLine, centred.
       final side = math.max(20.0, (w - EditorScreen.maxLine) / 2);
-      return EdgeInsets.fromLTRB(side, 4, side, 24);
+      // CR-039: room at the end of a paper page for the date stamp, so it
+      // never sits on the last line, a photo or the Add photo row.
+      final stamp = _desk?.desk == WritingDesk.paper;
+      return EdgeInsets.fromLTRB(side, 4, side, stamp ? 96 : 24);
     }
     final h0 = w * 4 / 3;
     return EdgeInsets.fromLTRB(
