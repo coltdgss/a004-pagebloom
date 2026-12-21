@@ -11,6 +11,7 @@ import 'package:pagebloom/features/ads/frame_packs.dart';
 import 'package:pagebloom/core/gss/privacy_policy.dart';
 import 'package:pagebloom/data/repos/entry_repository.dart';
 import 'package:pagebloom/features/editor/draft_store.dart';
+import 'package:pagebloom/features/editor/list_markers.dart';
 import 'package:pagebloom/features/editor/editor_screen.dart';
 import 'package:pagebloom/features/today/today_screen.dart';
 import 'package:pagebloom/features/photos/photo_service.dart';
@@ -48,6 +49,8 @@ class EditorHarness extends TodayHarness {
     DateTime Function()? clock,
     ValueListenable<DiaryStyle>? style,
     ValueListenable<WritingDesk>? desk,
+    ValueListenable<ListMarker>? bullet,
+    ValueChanged<ListMarker>? onDefaultBullet,
   }) => EditorScreen(
     mode: mode,
     entryId: entryId,
@@ -66,6 +69,8 @@ class EditorHarness extends TodayHarness {
     showTips: showTips,
     style: style,
     desk: desk,
+    bullet: bullet,
+    onDefaultBullet: onDefaultBullet,
   );
 
   /// Pumps Today; + opens the editor on top, as in the app.

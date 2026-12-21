@@ -363,7 +363,15 @@ class _Token extends StatelessWidget {
       child: GestureDetector(
         onTap: onTap,
         child: Transform.rotate(
-          angle: (keepsake.entry.id.hashCode % 7 - 3) * .03,
+          // A steady tilt from the day and kind (ids are random).
+          angle:
+              ('${keepsake.entry.localDate}${keepsake.kind}'.codeUnits.fold(
+                        0,
+                        (a, c) => a * 31 + c,
+                      ) %
+                      7 -
+                  3) *
+              .03,
           child: Container(
             width: 84,
             padding: const EdgeInsets.fromLTRB(5, 5, 5, 4),

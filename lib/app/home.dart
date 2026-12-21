@@ -101,6 +101,9 @@ class PagebloomHome extends StatelessWidget {
           framePacks: services.framePacks,
           style: services.diaryStyle,
           desk: services.writingDesk,
+          bullet: services.bulletMarker,
+          onDefaultBullet: (m) =>
+              services.bulletMarker.choose(services.settings, m),
           onRemoveAds: services.removeAds.offered
               ? () => _removeAds(context)
               : null,
@@ -177,6 +180,9 @@ class PagebloomHome extends StatelessWidget {
           framePacks: services.framePacks,
           style: services.diaryStyle,
           desk: services.writingDesk,
+          bullet: services.bulletMarker,
+          onDefaultBullet: (m) =>
+              services.bulletMarker.choose(services.settings, m),
           onRemoveAds: services.removeAds.offered
               ? () => _removeAds(context)
               : null,

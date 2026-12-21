@@ -69,6 +69,41 @@ void main() {
     );
   });
 
+  testWidgets(
+    'CR-036: system Back on another tab goes to Today; Back on Today may '
+    'leave the app',
+    (tester) async {
+      await pumpShell(tester);
+      await tester.tap(find.text('History'));
+      await tester.pumpAndSettle();
+      int tab() => tester
+          .widget<NavigationBar>(find.byType(NavigationBar))
+          .selectedIndex;
+      expect(tab(), AppTab.history.index);
+      final scope = tester.widget<PopScope>(
+        find
+            .descendant(
+              of: find.byType(AppShell),
+              matching: find.byWidgetPredicate((w) => w is PopScope),
+            )
+            .first,
+      );
+      expect(scope.canPop, isFalse);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(tab(), AppTab.today.index);
+      final today = tester.widget<PopScope>(
+        find
+            .descendant(
+              of: find.byType(AppShell),
+              matching: find.byWidgetPredicate((w) => w is PopScope),
+            )
+            .first,
+      );
+      expect(today.canPop, isTrue);
+    },
+  );
+
   for (final b in Brightness.values) {
     testWidgets('200% font scale at 360x640, ${b.name}: no overflow', (
       tester,

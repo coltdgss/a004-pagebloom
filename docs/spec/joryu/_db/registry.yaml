@@ -2114,6 +2114,8 @@
   - A004-ITEM-SCR06-28
   - A004-ITEM-SCR06-29
   - A004-ITEM-SCR06-30
+  - A004-ITEM-SCR06-31
+  - A004-ITEM-SCR06-32
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -5249,10 +5251,11 @@
     W3: All users
     W6: Bottom
     W8: Labels always shown (UI-1.5 64 dp)
-    W10: Areas unreachable
-    H5: Tab switches per session
+    W10: Areas unreachable. CR-036 (Owner 2026-12-21) - system Back on History, Stats or Settings returns to Today; only Back on Today leaves the app
+    H5: Tab switches per session; AC in test/app/shell/shell_test.dart (CR-036)
     W2: Today / History / Stats / Settings, glyph + label
     H1: —
+  cr: A004-CR-036
   parents:
   - A004-SCR-05
   children: []
@@ -12597,6 +12600,50 @@
   label: PROVISIONAL
   source: CR-035 wave 2 2026-12-21 (A004-DEC-31)
   cr: A004-CR-035
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR06-31
+  type: ITEM
+  name: Block helper row
+  control: 'under the active block only (CR-023 quiet page): chips + Duplicate, Bullets, Numbers, Checklist (48 dp targets, scrolls sideways). Duplicate puts a copy right below. A list chip turns a text or quote block into that list, one line per item; on the lead it starts a new list under it; the lit chip turns the list back into text. Enter adds a line; Enter on an empty last line leaves the list into a new text block'
+  required: —
+  format: block kinds bullets|numbers|checklist (TBL-01 blocks_json k, items i)
+  default: hidden until a block is touched
+  source_data: TBL-01 blocks_json
+  editable: tap
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Owner 2026-12-21 (preview comment) - every block offers duplicate with a + and friendly, professional list writing right on the writing screen
+    W8: 'UI/UX KB mobile-offline-ads, Mobile ✓: editor/khoi-noi-dung-keo-tha (blocks), cong-cu-noi-theo-lua-chon (tools next to the selection); data-theme clear, data-tone plum; motion level 0 (no animation)'
+    W10: Media and mood blocks show no helper; dividers and handwriting only Duplicate; 30 lines per list max; screen readers reach the row as a labelled group
+    H5: AC in test/app/editor/cr036_test.dart
+  label: PROVISIONAL
+  source: CR-036 2026-12-21 (A004-DEC-32)
+  cr: A004-CR-036
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR06-32
+  type: ITEM
+  name: Bullet icon picker
+  control: 'tap a bullet (or the Bullets chip on a list) → sheet Bullet style: 8 icons drawn in code (dot, heart, star, flower, cloud, sparkle, tick, arrow) as 64 dp tiles, and a switch Use for new lists too; a pick applies to this list, the switch also saves it as the default'
+  required: —
+  format: enum dot|heart|star|flower|cloud|sparkle|check|arrow; block field mk
+  default: dot
+  source_data: TBL-01 blocks_json mk; TBL-07 editor.bullet
+  editable: tap
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Owner 2026-12-21 - cute icons the user picks or sets as default, on the writing screen
+    W8: Own drawn icons (no icon font, no stock art); each icon keeps its soft colour; page view and share image show the same icon
+    W10: Unknown stored id → dot; a new list freezes the default it started with, so changing the default does not restyle old pages
+    H5: AC in test/app/editor/cr036_test.dart
+  label: PROVISIONAL
+  source: CR-036 2026-12-21 (A004-DEC-32)
+  cr: A004-CR-036
   parents:
   - A004-SCR-06
   children: []

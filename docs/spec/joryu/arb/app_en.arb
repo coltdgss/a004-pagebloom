@@ -2516,5 +2516,74 @@
     "type": "int"
    }
   }
+ },
+ "block.bullets": "Bullets",
+ "@block.bullets": {
+  "description": "Block kind and helper button: bullet list (CR-036)"
+ },
+ "block.numbers": "Numbers",
+ "@block.numbers": {
+  "description": "Block kind and helper button: numbered list (CR-036)"
+ },
+ "block.duplicate": "Duplicate",
+ "@block.duplicate": {
+  "description": "Helper button under the active block: copy it right below (CR-036)"
+ },
+ "block.helpers": "Block tools",
+ "@block.helpers": {
+  "description": "Screen reader name of the helper row under the active block (CR-036)"
+ },
+ "block.bulletStyle": "Bullet style",
+ "@block.bulletStyle": {
+  "description": "Button and sheet title: pick the bullet icon of this list (CR-036)"
+ },
+ "block.bulletDefault": "Use for new lists too",
+ "@block.bulletDefault": {
+  "description": "Switch in the bullet style sheet: the chosen icon becomes the default (CR-036)"
+ },
+ "block.bulletDefaultOn": "New lists will start with this icon.",
+ "@block.bulletDefaultOn": {
+  "description": "Snack bar after setting a default bullet icon (CR-036)"
+ },
+ "marker.dot": "Dot",
+ "@marker.dot": {
+  "description": "Bullet icon name (CR-036)"
+ },
+ "marker.heart": "Heart",
+ "@marker.heart": {
+  "description": "Bullet icon name (CR-036)"
+ },
+ "marker.star": "Star",
+ "@marker.star": {
+  "description": "Bullet icon name (CR-036)"
+ },
+ "marker.flower": "Flower",
+ "@marker.flower": {
+  "description": "Bullet icon name (CR-036)"
+ },
+ "marker.cloud": "Cloud",
+ "@marker.cloud": {
+  "description": "Bullet icon name (CR-036)"
+ },
+ "marker.sparkle": "Sparkle",
+ "@marker.sparkle": {
+  "description": "Bullet icon name (CR-036)"
+ },
+ "marker.check": "Tick",
+ "@marker.check": {
+  "description": "Bullet icon name (CR-036)"
+ },
+ "marker.arrow": "Arrow",
+ "@marker.arrow": {
+  "description": "Bullet icon name (CR-036)"
+ },
+ "block.bulletStyleOf": "Bullet style: {name}",
+ "@block.bulletStyleOf": {
+  "description": "Screen reader name of a bullet: opens the picker; name is the icon (CR-036)",
+  "placeholders": {
+   "name": {
+    "type": "String"
+   }
+  }
  }
 }
