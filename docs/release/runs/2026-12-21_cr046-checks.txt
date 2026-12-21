@@ -1,0 +1,10 @@
+A004-CR-046 app language picker: check run 2026-12-21 (container Linux, Flutter 3.50.3)
+- flutter analyze: no issues
+- flutter test test/app test/acceptance: 491/491 passed (new: test/app/settings/cr046_language_test.dart, 5 tests; goldens docs/screens/CR-046/)
+- arb_sync --check: in sync (11 languages)
+- check_strings lib: 0 findings (3 language endonyms marked "copy-ok: endonym")
+- gic_check: critical 0 · major 0 · minor 0
+- check_copyright: major 0 (minor: generated lib/l10n/gen files, not committed)
+- validate_db: critical 0 · major 0 · minor 8 (known); baseline verify: minor 3 (registry changed since J5, CR-046 approved)
+- scan_copy lib/l10n: 103 "critical" = FALSE POSITIVES. The vendored rule flags â ê ô ă as Vietnamese, but they are normal letters in Portuguese (66), French (22), Turkish (8), Spanish (7). English ARB: 0 critical. Fix proposed to skill thread GSS-11 (flag only letters unique to Vietnamese: ơ ư đ and the tone-marked vowels); tools/joryu is not edited here. Blocks merge of the draft ARBs into main until the skill fix is vendored.
+- Kotlin (MainActivity mail channel) not compiled: no Android SDK in the container.

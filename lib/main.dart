@@ -33,6 +33,7 @@ Future<void> main() async {
       child: PagebloomApp(
         flavor: currentFlavor(),
         appearance: appearance,
+        language: s.language,
         home: LockGate(
           lock: s.lock,
           biometrics: biometrics,

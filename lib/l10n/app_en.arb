@@ -3607,5 +3607,143 @@
   "@speakPackBy": {
     "description": "CR-045 small privacy line under the pack messages: the system speech service downloads it; max 44 chars",
     "x-spec-key": "speak.packBy"
+  },
+  "settingsGroupLanguage": "Language",
+  "@settingsGroupLanguage": {
+    "description": "CR-046 SCR-13 group title",
+    "x-spec-key": "settings.groupLanguage"
+  },
+  "settingsAppLanguage": "App language",
+  "@settingsAppLanguage": {
+    "description": "CR-046 SCR-13 row that opens the language list; max 24 chars",
+    "x-spec-key": "settings.appLanguage"
+  },
+  "languageTitle": "App language",
+  "@languageTitle": {
+    "description": "CR-046 language screen title",
+    "x-spec-key": "language.title"
+  },
+  "languageSearch": "Search languages",
+  "@languageSearch": {
+    "description": "CR-046 search field hint on the language screen",
+    "x-spec-key": "language.search"
+  },
+  "languagePhone": "Phone's language",
+  "@languagePhone": {
+    "description": "CR-046 first row: follow the phone's language (the default); also the row value in Settings",
+    "x-spec-key": "language.phone"
+  },
+  "languagePhoneHint": "Follows your phone's settings",
+  "@languagePhoneHint": {
+    "description": "CR-046 subtitle of the phone's-language row",
+    "x-spec-key": "language.phoneHint"
+  },
+  "languageReady": "Ready to use",
+  "@languageReady": {
+    "description": "CR-046 section header: translated languages",
+    "x-spec-key": "language.ready"
+  },
+  "languageDraft": "{language} · draft translation",
+  "@languageDraft": {
+    "description": "CR-046 subtitle of a translated language not yet reviewed (dev builds only); language = English name",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "language.draft"
+  },
+  "languageSoon": "Coming soon",
+  "@languageSoon": {
+    "description": "CR-046 section header: languages not translated yet",
+    "x-spec-key": "language.soon"
+  },
+  "languageSoonHint": "{language} · tap to ask for it",
+  "@languageSoonHint": {
+    "description": "CR-046 subtitle of a language not translated yet; language = English name",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "language.soonHint"
+  },
+  "languageNone": "No language matches.",
+  "@languageNone": {
+    "description": "CR-046 shown when the search finds nothing",
+    "x-spec-key": "language.none"
+  },
+  "languageOther": "Another language",
+  "@languageOther": {
+    "description": "CR-046 button at the bottom: ask G-SS Labs for a language not in the list; max 28 chars",
+    "x-spec-key": "language.other"
+  },
+  "languageOtherHint": "Tell us which language you'd like. We read every request.",
+  "@languageOtherHint": {
+    "description": "CR-046 text in the Another language sheet",
+    "x-spec-key": "language.otherHint"
+  },
+  "languageOtherField": "Language name",
+  "@languageOtherField": {
+    "description": "CR-046 field label in the Another language sheet",
+    "x-spec-key": "language.otherField"
+  },
+  "languageSend": "Write email",
+  "@languageSend": {
+    "description": "CR-046 button: opens the email app with the request filled in; max 16 chars",
+    "x-spec-key": "language.send"
+  },
+  "languageAskTitle": "Ask for {language}?",
+  "@languageAskTitle": {
+    "description": "CR-046 dialog title when tapping a Coming soon language; language = its own name",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "language.askTitle"
+  },
+  "languageAskBody": "Your email app opens with a short note to G-SS Labs. You check it and send it. Nothing from your diary is included.",
+  "@languageAskBody": {
+    "description": "CR-046 explains the request goes by the person's own email",
+    "x-spec-key": "language.askBody"
+  },
+  "languageMailSubject": "Pagebloom language request: {language}",
+  "@languageMailSubject": {
+    "description": "CR-046 email subject (the person can edit it)",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "language.mailSubject"
+  },
+  "languageMailBody": "Hi G-SS Labs,\n\nPlease add {language} to Pagebloom.\n\nApp version: {version}",
+  "@languageMailBody": {
+    "description": "CR-046 email body (the person can edit it); no diary content",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "language.mailBody"
+  },
+  "languageNoMail": "No email app found. Write to {address}.",
+  "@languageNoMail": {
+    "description": "CR-046 snackbar when the phone has no email app",
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "language.noMail"
+  },
+  "languageCopyAddress": "Copy",
+  "@languageCopyAddress": {
+    "description": "CR-046 snackbar action: copy the email address; max 10 chars",
+    "x-spec-key": "language.copyAddress"
   }
 }
