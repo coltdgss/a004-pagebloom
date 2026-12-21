@@ -3447,5 +3447,15 @@
       }
     },
     "x-spec-key": "jump.monthLabel"
+  },
+  "blockListStyleOf": "Block type: {name}. Change type, bullet icon or duplicate",
+  "@blockListStyleOf": {
+    "description": "CR-042 screen reader label of the small block-type dropdown under the active block",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "block.listStyleOf"
   }
 }

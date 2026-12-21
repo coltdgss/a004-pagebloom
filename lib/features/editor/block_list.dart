@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../data/page_blocks.dart';
 import '../../l10n/gen/app_localizations.dart';
+import '../../theme/brand.dart';
 import '../../theme/glyphs.dart';
 import '../ink/ink_canvas.dart';
 import 'list_markers.dart';
@@ -130,6 +131,9 @@ class BlockList extends StatefulWidget {
   static const toBulletsKey = ValueKey('block.to.bullets');
   static const toNumbersKey = ValueKey('block.to.numbers');
   static const toChecklistKey = ValueKey('block.to.checklist');
+  static const toTextKey = ValueKey('block.to.text');
+  static const listMenuKey = ValueKey('block.listMenu');
+  static const bulletStyleKey = ValueKey('block.bulletStyle');
   static const markerDefaultKey = ValueKey('block.marker.default');
 
   @override
@@ -469,75 +473,147 @@ class _BlockListState extends State<BlockList> {
   Widget _helpers(int i) {
     final b = widget.blocks[i];
     final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
     final textual =
         b.id == widget.leadId ||
         b.kind == BlockKind.text ||
         b.kind == BlockKind.quote ||
         b.isList;
     if (b.isMedia || b.kind == BlockKind.mood) return const SizedBox.shrink();
-    Widget chip(
-      Key key,
-      String label,
-      Widget icon,
-      VoidCallback onTap, {
-      bool on = false,
-    }) => Padding(
-      padding: const EdgeInsets.only(right: 6),
-      child: FilterChip(
-        key: key,
-        selected: on,
-        showCheckmark: false,
-        avatar: icon,
-        label: Text(label),
-        materialTapTargetSize: MaterialTapTargetSize.padded,
-        visualDensity: VisualDensity.compact,
-        onSelected: (_) => onTap(),
-      ),
-    );
-    final marker = ListMarker.fromId(_default.name);
-    return Semantics(
-      container: true,
-      label: l10n.blockHelpers,
-      child: SingleChildScrollView(
-        key: BlockList.helperKey(b.id),
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.only(top: 2, bottom: 6),
-        child: Row(
-          children: [
-            chip(
-              BlockList.duplicateKey,
-              l10n.blockDuplicate,
-              const GlyphIcon(GssGlyph.add, size: 18),
-              () => _duplicate(i),
+    final marker = b.kind == BlockKind.bullets
+        ? ListMarker.fromId(b.marker)
+        : ListMarker.fromId(_default.name);
+    Widget kindIcon(BlockKind k) => switch (k) {
+      BlockKind.bullets => MarkerIcon(marker, size: 16),
+      BlockKind.numbers => const _NumberGlyph(),
+      BlockKind.checklist => const _BoxGlyph(),
+      _ => const _LinesGlyph(),
+    };
+    String kindName(BlockKind k) => switch (k) {
+      BlockKind.bullets => l10n.blockBullets,
+      BlockKind.numbers => l10n.blockNumbers,
+      BlockKind.checklist => l10n.blockChecklist,
+      BlockKind.quote => l10n.blockQuote,
+      _ => l10n.blockText,
+    };
+    final current = b.id == widget.leadId ? BlockKind.text : b.kind;
+    MenuItemButton item(Key key, BlockKind k, VoidCallback onTap) =>
+        MenuItemButton(
+          key: key,
+          leadingIcon: SizedBox(width: 24, child: Center(child: kindIcon(k))),
+          style: MenuItemButton.styleFrom(
+            minimumSize: const Size(200, 48),
+            backgroundColor: k == current
+                ? scheme.secondaryContainer.withValues(alpha: .6)
+                : null,
+          ),
+          onPressed: onTap,
+          child: Text(kindName(k)),
+        );
+    // CR-042: one small dropdown instead of a row of chips. It shows what the
+    // block is now; the menu turns it into text or a list, picks the bullet
+    // icon and duplicates the block.
+    return Padding(
+      key: BlockList.helperKey(b.id),
+      padding: const EdgeInsets.only(top: 2, bottom: 4),
+      child: Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: MenuAnchor(
+          style: MenuStyle(
+            shape: WidgetStatePropertyAll(
+              RoundedRectangleBorder(
+                borderRadius: Brand.signature(16),
+                side: BorderSide(color: scheme.outlineVariant),
+              ),
             ),
-            if (textual) ...[
-              chip(
-                BlockList.toBulletsKey,
-                l10n.blockBullets,
-                MarkerIcon(
-                  b.kind == BlockKind.bullets
-                      ? ListMarker.fromId(b.marker)
-                      : marker,
-                  size: 16,
+            side: WidgetStatePropertyAll(
+              BorderSide(color: scheme.outlineVariant),
+            ),
+          ),
+          builder: (context, menu, _) => Semantics(
+            button: true,
+            label: l10n.blockListStyleOf(kindName(current)),
+            excludeSemantics: true,
+            child: InkWell(
+              key: BlockList.listMenuKey,
+              borderRadius: BorderRadius.circular(18),
+              onTap: () => menu.isOpen ? menu.close() : menu.open(),
+              child: Padding(
+                // 48 dp tall to tap, 32 dp to see.
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                // A pill, not a box around the block (CR-023 keeps blocks
+                // box-free), so it is drawn as a material shape.
+                child: Material(
+                  color: scheme.surfaceContainerHighest.withValues(alpha: .7),
+                  shape: const StadiumBorder(),
+                  child: SizedBox(
+                    height: 32,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 10),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          kindIcon(current),
+                          const SizedBox(width: 6),
+                          Text(
+                            kindName(current),
+                            style: theme.textTheme.labelLarge,
+                          ),
+                          const SizedBox(width: 2),
+                          const GlyphIcon(GssGlyph.chevronDown, size: 16),
+                        ],
+                      ),
+                    ),
+                  ),
                 ),
-                () => _toList(i, BlockKind.bullets),
-                on: b.kind == BlockKind.bullets,
               ),
-              chip(
-                BlockList.toNumbersKey,
-                l10n.blockNumbers,
-                const _NumberGlyph(),
-                () => _toList(i, BlockKind.numbers),
-                on: b.kind == BlockKind.numbers,
-              ),
-              chip(
-                BlockList.toChecklistKey,
-                l10n.blockChecklist,
-                const _BoxGlyph(),
-                () => _toList(i, BlockKind.checklist),
-                on: b.kind == BlockKind.checklist,
-              ),
+            ),
+          ),
+          menuChildren: [
+            if (textual) ...[
+              if (b.isList)
+                item(
+                  BlockList.toTextKey,
+                  BlockKind.text,
+                  () => _toList(i, b.kind),
+                ),
+              item(BlockList.toBulletsKey, BlockKind.bullets, () {
+                if (current != BlockKind.bullets) _toList(i, BlockKind.bullets);
+              }),
+              item(BlockList.toNumbersKey, BlockKind.numbers, () {
+                if (current != BlockKind.numbers) _toList(i, BlockKind.numbers);
+              }),
+              item(BlockList.toChecklistKey, BlockKind.checklist, () {
+                if (current != BlockKind.checklist) {
+                  _toList(i, BlockKind.checklist);
+                }
+              }),
+              if (b.kind == BlockKind.bullets)
+                MenuItemButton(
+                  key: BlockList.bulletStyleKey,
+                  leadingIcon: SizedBox(
+                    width: 24,
+                    child: Center(child: MarkerIcon(marker, size: 16)),
+                  ),
+                  style: MenuItemButton.styleFrom(
+                    minimumSize: const Size(200, 48),
+                  ),
+                  onPressed: () => _pickMarker(i),
+                  child: Text(l10n.blockBulletStyle),
+                ),
+              const Divider(height: 1),
             ],
+            MenuItemButton(
+              key: BlockList.duplicateKey,
+              leadingIcon: const SizedBox(
+                width: 24,
+                child: Center(child: GlyphIcon(GssGlyph.add, size: 18)),
+              ),
+              style: MenuItemButton.styleFrom(minimumSize: const Size(200, 48)),
+              onPressed: () => _duplicate(i),
+              child: Text(l10n.blockDuplicate),
+            ),
           ],
         ),
       ),
@@ -815,6 +891,29 @@ class _NumberGlyph extends StatelessWidget {
     style: Theme.of(context).textTheme.labelLarge
         ?.copyWith(fontWeight: FontWeight.w800),
   );
+}
+
+/// Three short lines for plain text in the list menu (CR-042).
+class _LinesGlyph extends StatelessWidget {
+  const _LinesGlyph();
+
+  @override
+  Widget build(BuildContext context) {
+    final c = Theme.of(context).colorScheme.onSurface;
+    Widget line(double w) => Padding(
+      padding: const EdgeInsets.symmetric(vertical: 1.6),
+      child: SizedBox(
+        width: w,
+        height: 1.8,
+        child: ColoredBox(color: c),
+      ),
+    );
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [line(14), line(14), line(9)],
+    );
+  }
 }
 
 /// A small rounded box for the Checklist chip.

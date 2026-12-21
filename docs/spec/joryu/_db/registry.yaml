@@ -12618,8 +12618,8 @@
   children: []
 - id: A004-ITEM-SCR06-31
   type: ITEM
-  name: Block helper row
-  control: 'under the active block only (CR-023 quiet page): chips + Duplicate, Bullets, Numbers, Checklist (48 dp targets, scrolls sideways). Duplicate puts a copy right below. A list chip turns a text or quote block into that list, one line per item; on the lead it starts a new list under it; the lit chip turns the list back into text. Enter adds a line; Enter on an empty last line leaves the list into a new text block'
+  name: Block type dropdown
+  control: 'under the active block only (CR-023 quiet page): CR-042 one small pill (32 dp seen, 48 dp to tap) showing the block type (Text, Bullets, Numbers, Checklist) with a down chevron; its menu lists Text (lists only), Bullets, Numbers, Checklist, Bullet style (bullets only) and Duplicate. Duplicate puts a copy right below. A list item turns a text or quote block into that list, one line per item; on the lead it starts a new list under it; Text turns the list back into text. Enter adds a line; Enter on an empty last line leaves the list into a new text block'
   required: —
   format: block kinds bullets|numbers|checklist (TBL-01 blocks_json k, items i)
   default: hidden until a block is touched
