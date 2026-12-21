@@ -1,5 +1,6 @@
 // © 2026 G-SS CO.,LTD
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:material_ui/material_ui.dart';
 
@@ -45,6 +46,8 @@ class SpaceParticlesPainter extends CustomPainter {
     required this.count,
     required this.frame,
     this.depth = true,
+    this.near = true,
+    this.front = false,
   }) : super(repaint: frame);
 
   final ParticleKind kind;
@@ -56,6 +59,13 @@ class SpaceParticlesPainter extends CustomPainter {
 
   /// Tilt and scroll move near particles more than far ones (3D feel).
   final bool depth;
+
+  /// Big out-of-focus particles close to the eyes (off on the writing page).
+  final bool near;
+
+  /// Paint only the near particles, as a layer above the screen's content
+  /// (petals drifting in front of the eyes). The layer behind leaves them out.
+  final bool front;
 
   static double _h(int i, int salt) {
     // Cheap stable hash to 0..1.
@@ -110,38 +120,108 @@ class SpaceParticlesPainter extends CustomPainter {
 
   double _wrap(double v, double span) => ((v % span) + span) % span;
 
+  /// A cherry petal, unit size (about 2 tall): narrow white base at the
+  /// bottom, wide top with the notch that makes it a sakura petal.
+  static final Path sakuraPetal = Path()
+    ..moveTo(0, 1)
+    ..cubicTo(.9, .55, .95, -.55, .34, -.92)
+    ..quadraticBezierTo(.13, -1.02, 0, -.72)
+    ..quadraticBezierTo(-.13, -1.02, -.34, -.92)
+    ..cubicTo(-.95, -.55, -.9, .55, 0, 1)
+    ..close();
+
+  static const _sakuraEdge = [
+    Color(0xFFFF8DB8),
+    Color(0xFFFFA3C6),
+    Color(0xFFF7709F),
+  ];
+
+  /// Paints for the front and the slightly darker back of a petal, built once
+  /// per frame in unit space so no petal allocates.
+  static List<Paint> _sakuraPaints(Color edge, {required bool back}) {
+    final tip = back ? Color.lerp(edge, const Color(0xFFD9467E), .22)! : edge;
+    return [
+      Paint()
+        ..shader = const LinearGradient(
+          begin: Alignment(0, 1),
+          end: Alignment(0, -1),
+          colors: [Color(0xFFFFFBFD), Color(0xFFFFE6EF), Color(0x00000000)],
+          stops: [0, .45, 1],
+        ).createShader(const Rect.fromLTRB(-1, -1, 1, 1)),
+      Paint()..color = tip,
+    ];
+  }
+
   void _petals(Canvas canvas, Size s) {
     final t = frame.t;
-    for (var i = 0; i < count; i++) {
-      final z = .35 + _h(i, 1) * .65;
-      final speed = (18 + 26 * z);
-      final y = _wrap(_h(i, 2) * s.height + t * speed, s.height + 40) - 20;
+    // Three depths: far petals small and soft, mid petals sharp, and when
+    // [near] a few big blurred petals drifting right in front of the eyes.
+    final nearN = near ? (count >= 30 ? 3 : (count >= 14 ? 2 : 0)) : 0;
+    final fronts = [for (final c in _sakuraEdge) _sakuraPaints(c, back: false)];
+    final backs = [for (final c in _sakuraEdge) _sakuraPaints(c, back: true)];
+    final vein = Paint()
+      ..color = const Color(0x66FFFFFF)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = .05;
+    final shade = Paint();
+    for (var i = front ? 0 : nearN; i < (front ? nearN : count); i++) {
+      final isNear = i < nearN;
+      final z = isNear ? 1.6 + _h(i, 1) * .5 : .25 + _h(i, 1) * .75;
+      final r = isNear ? 20 + 10 * _h(i, 7) : 3.6 + 6.8 * z;
+      final speed = isNear ? 58 + 20 * _h(i, 2) : 14 + 30 * z;
+      final span = s.height + r * 4;
+      final y = _wrap(_h(i, 2) * span + t * speed, span) - r * 2;
+      final sway = math.sin(t * (.55 + .4 * _h(i, 8)) + i * 1.7);
       final x =
           _wrap(
-            _h(i, 3) * s.width + t * speed * .45 + math.sin(t * .9 + i) * 18,
-            s.width + 40,
+            _h(i, 3) * s.width + t * speed * .32 + sway * (14 + 16 * z),
+            s.width + r * 4,
           ) -
-          20;
-      final p = _push(Offset(x, y) + _parallax(z));
-      final leaf = _h(i, 4) < .22;
-      final r = (leaf ? 5.5 : 4.5) * (.6 + z);
+          r * 2;
+      final p = isNear ? Offset(x, y) : _push(Offset(x, y) + _parallax(z));
+      // Tumble: the petal turns about its long axis (width goes through 0
+      // and shows its back) while it slowly spins in the screen plane.
+      final flip = math.cos(t * (1.1 + .9 * _h(i, 5)) + i * 2.3);
+      final pitch = .72 + .28 * math.cos(t * (.8 + .5 * _h(i, 9)) + i);
+      final k = i % _sakuraEdge.length;
+      final paints = flip >= 0 ? fronts[k] : backs[k];
+      final alpha = isNear ? .62 : .66 + .32 * math.min(1, z);
       canvas.save();
       canvas.translate(p.dx, p.dy);
-      canvas.rotate(t * (.6 + _h(i, 5)) + i);
-      // A spinning petal looks 3D when its width breathes.
-      canvas.scale(.45 + .55 * math.cos(t * 1.7 + i).abs(), 1);
-      final color = leaf
-          ? const Color(0xFF7CCB8E)
-          : Color.lerp(colors[0], Colors.white, _h(i, 6) * .6)!;
-      final petal = Path()
-        ..moveTo(0, -r)
-        ..quadraticBezierTo(r * .9, -r * .2, 0, r)
-        ..quadraticBezierTo(-r * .9, -r * .2, 0, -r)
-        ..close();
-      canvas.drawPath(
-        petal,
-        Paint()..color = color.withValues(alpha: .55 + z * .4),
-      );
+      canvas.rotate(sway * .9 + t * (.25 + .35 * _h(i, 6)) + i);
+      final sx = r * math.max(.12, flip.abs()), sy = r * pitch;
+      canvas.scale(sx, sy);
+      if (isNear) {
+        // Out of focus, right in front of the eyes: a blurred layer. At most
+        // three of these, so the cost stays small.
+        canvas.saveLayer(
+          const Rect.fromLTRB(-1.8, -1.8, 1.8, 1.8),
+          Paint()
+            ..color = Color.fromRGBO(0, 0, 0, alpha)
+            // The layer is in petal units, so divide by the scale to blur
+            // about 2 screen pixels whichever way the petal is turned.
+            ..imageFilter = ui.ImageFilter.blur(
+              sigmaX: 2.2 / sx,
+              sigmaY: 2.2 / sy,
+            ),
+        );
+      } else {
+        canvas.save();
+      }
+      final a = isNear ? 1.0 : alpha;
+      // Paint alpha also fades the gradient shader, so no layer is needed.
+      paints[1].color = paints[1].color.withValues(alpha: a);
+      paints[0].color = Color.fromRGBO(0, 0, 0, a);
+      if (!isNear && z > .55) {
+        shade.color = Color.fromRGBO(184, 87, 126, .16 * a);
+        canvas.drawPath(sakuraPetal.shift(const Offset(.1, .12)), shade);
+      }
+      canvas.drawPath(sakuraPetal, paints[1]);
+      canvas.drawPath(sakuraPetal, paints[0]);
+      if (!isNear && z > .5) {
+        canvas.drawLine(const Offset(0, .9), const Offset(0, -.6), vein);
+      }
+      canvas.restore();
       canvas.restore();
     }
   }
@@ -539,6 +619,11 @@ class SpaceParticlesPainter extends CustomPainter {
           paint,
         );
       case ParticleKind.petals:
+        canvas.save();
+        canvas.scale(r, r);
+        canvas.drawPath(sakuraPetal, paint);
+        canvas.drawPath(sakuraPetal, _sakuraPaints(color, back: false)[0]);
+        canvas.restore();
       case ParticleKind.none:
         canvas.drawPath(
           Path()
@@ -557,5 +642,7 @@ class SpaceParticlesPainter extends CustomPainter {
       old.kind != kind ||
       old.count != count ||
       old.frame != frame ||
-      old.depth != depth;
+      old.depth != depth ||
+      old.near != near ||
+      old.front != front;
 }

@@ -1,5 +1,6 @@
 // © 2026 G-SS CO.,LTD
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -75,6 +76,19 @@ abstract final class SpaceScene {
   /// still while the person writes (CR-029 calm page).
   static final typedAt = ValueNotifier<DateTime?>(null);
 
+  /// How many ads are on the visible screen now. While one is, every scene
+  /// holds still: no continuous motion next to an ad (A004-CR-034, UI/UX KB
+  /// rule for mobile-offline-ads), so nothing invites a mistaken tap.
+  static final adsShown = ValueNotifier<int>(0);
+
+  /// An ad came into view ([on]) or left it. Applied after the current frame
+  /// so a slot that disposes while the tree is locked never rebuilds a layer.
+  static void adVisible(bool on) {
+    scheduleMicrotask(() {
+      adsShown.value = math.max(0, adsShown.value + (on ? 1 : -1));
+    });
+  }
+
   static TiltPort tiltPort = SensorTilt();
   static PowerPort power = SystemPower();
   static DateTime Function() clock = DateTime.now;
@@ -128,6 +142,7 @@ abstract final class SpaceScene {
     mood.value = null;
     saving.value = false;
     typedAt.value = null;
+    adsShown.value = 0;
     clock = DateTime.now;
   }
 }

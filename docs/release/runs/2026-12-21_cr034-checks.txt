@@ -1,0 +1,7 @@
+A004-CR-034 checks, 2026-12-21 (Claude Linux container)
+flutter analyze: No issues found
+flutter test test/app test/acceptance: all green after regenerating the Blossom Garden goldens (CR-010 themes, scr13_themes, scr13_futuristic; CR-032 spaces_still, scr13_spaces_locked; T-024 scr07_locked, scr16_unlock); new test/app/cr034_sakura_test.dart 3/3
+arb_sync --check: in sync · scan_copy: 0/0/0 · check_strings: 0 · gic_check: 0/0/0
+check_copyright: major 0, minor 2 (pre-existing) · validate_db: 656, 0/0/8 · baseline verify: major 0
+check_ac_evidence: 0/0/0
+Android build of main b9ad064 on the Owner PC (Remote Control): analyze clean, dev debug APK built, Spaces move on emulator gss_pixel_api36; moon behind greeting fixed here.
