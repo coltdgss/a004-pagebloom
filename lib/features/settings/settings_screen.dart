@@ -8,6 +8,8 @@ import '../../core/gss/billing/ad_free.dart';
 
 import '../../theme/appearance.dart';
 import '../templates/themes.dart';
+import '../styles/diary_style.dart';
+import '../styles/style_thumb.dart';
 import '../spaces/space_picker.dart';
 import '../spaces/space_scene.dart';
 import '../spaces/space_unlocks.dart';
@@ -63,6 +65,7 @@ class SettingsScreen extends StatefulWidget {
     this.appearance,
     this.spaces,
     this.spacesPack,
+    this.diaryStyle,
     this.onOpenBackup,
     this.pickTime,
     this.removeAds,
@@ -123,6 +126,12 @@ class SettingsScreen extends StatefulWidget {
   static const tiltRowKey = ValueKey('settings.tilt');
   static ValueKey<String> effectsKey(String id) =>
       ValueKey('settings.effects.$id');
+
+  /// CR-035 ITEM-SCR13-18: diary style. Null hides the row.
+  final DiaryStyleSetting? diaryStyle;
+  static const diaryStyleRowKey = ValueKey('settings.diaryStyle');
+  static ValueKey<String> diaryStyleKey(String id) =>
+      ValueKey('settings.diaryStyle.$id');
 
   /// The time picker; tests inject one. Default: the Material dial.
   final Future<TimeOfDay?> Function(BuildContext context, TimeOfDay initial)?
@@ -420,6 +429,40 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
   }
 
+  /// CR-035: Classic / Notebook / Keepsake / Bullet, each with a small preview.
+  Future<void> _pickDiaryStyle(DiaryStyleSetting setting) async {
+    final l10n = AppLocalizations.of(context);
+    final picked = await showModalBottomSheet<DiaryStyle>(
+      context: context,
+      showDragHandle: true,
+      builder: (c) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+              child: Text(
+                l10n.diaryStyleTitle,
+                style: Theme.of(c).textTheme.titleMedium
+                    ?.copyWith(fontWeight: FontWeight.w800),
+              ),
+            ),
+            for (final st in DiaryStyle.values)
+              ListTile(
+                key: SettingsScreen.diaryStyleKey(st.id),
+                leading: DiaryStyleThumb(style: st),
+                title: Text(diaryStyleName(l10n, st)),
+                subtitle: Text(diaryStyleHint(l10n, st)),
+                selected: setting.value == st,
+                onTap: () => Navigator.of(c).pop(st),
+              ),
+          ],
+        ),
+      ),
+    );
+    if (picked != null) await setting.choose(widget.settings, picked);
+  }
+
   /// CR-032: Full / Light / Off.
   Future<void> _pickEffects() async {
     final l10n = AppLocalizations.of(context);
@@ -574,6 +617,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   onTap: () => _pickTheme(a),
                 ),
               ),
+              // CR-035 ITEM-SCR13-18: how Today and pages look.
+              if (widget.diaryStyle case final ds?)
+                ValueListenableBuilder(
+                  valueListenable: ds,
+                  builder: (context, st, _) => GssSettingsRow(
+                    key: SettingsScreen.diaryStyleRowKey,
+                    title: l10n.settingsDiaryStyle,
+                    value: diaryStyleName(l10n, st),
+                    onTap: () => _pickDiaryStyle(ds),
+                  ),
+                ),
               // CR-032 ITEM-SCR13-15: how much the Space moves.
               ValueListenableBuilder(
                 valueListenable: SpaceScene.effects,
