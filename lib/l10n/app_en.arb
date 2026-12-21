@@ -3482,5 +3482,55 @@
   "@photoBackToGridAction": {
     "description": "CR-043 tooltip of the Remove button on a free photo's frame (it returns to the collage)",
     "x-spec-key": "photo.backToGridAction"
+  },
+  "speakTool": "Speak",
+  "@speakTool": {
+    "description": "CR-044 editor tool: speak and the words are written on the page; max 10 chars",
+    "x-spec-key": "speak.tool"
+  },
+  "speakListening": "Listening… speak freely",
+  "@speakListening": {
+    "description": "CR-044 speak bar while no words yet; max 32 chars",
+    "x-spec-key": "speak.listening"
+  },
+  "speakStop": "Done",
+  "@speakStop": {
+    "description": "CR-044 speak bar: stop listening and keep the words; max 10 chars",
+    "x-spec-key": "speak.stop"
+  },
+  "speakClose": "Close",
+  "@speakClose": {
+    "description": "CR-044 speak bar close tooltip (drops unfinished words)",
+    "x-spec-key": "speak.close"
+  },
+  "speakOnDevice": "Heard on this phone only",
+  "@speakOnDevice": {
+    "description": "CR-044 speak bar privacy line: recognition runs on the device; max 32 chars",
+    "x-spec-key": "speak.onDevice"
+  },
+  "speakMicDenied": "Allow the microphone to speak to write.",
+  "@speakMicDenied": {
+    "description": "CR-044 speak bar when the mic permission is denied; max 48 chars",
+    "x-spec-key": "speak.micDenied"
+  },
+  "speakUnavailable": "Speak isn't ready on this phone. Try the mic on your keyboard.",
+  "@speakUnavailable": {
+    "description": "CR-044 speak bar when on-device recognition cannot start; max 70 chars",
+    "x-spec-key": "speak.unavailable"
+  },
+  "speakError": "Didn't catch that.",
+  "@speakError": {
+    "description": "CR-044 speak bar after a recognition error; max 28 chars",
+    "x-spec-key": "speak.error"
+  },
+  "speakRetry": "Try again",
+  "@speakRetry": {
+    "description": "CR-044 speak bar retry button; max 12 chars",
+    "x-spec-key": "speak.retry"
+  },
+  "tipSpeak": "Speak and your words appear on the page. Say \"new line\" for a break. Nothing leaves this phone.",
+  "@tipSpeak": {
+    "description": "CR-044 one-time tip the first time Speak is used",
+    "x-spec-key": "tip.speak"
   }
 }

@@ -20,6 +20,8 @@ import '../insights/streak.dart';
 import '../insights/feature_use.dart';
 import '../insights/mood.dart';
 import '../ink/page_pen_layer.dart';
+import '../dictation/dictation.dart';
+import '../dictation/speak_bar.dart';
 import '../photos/free_photo.dart';
 import '../photos/photo_grid.dart';
 import '../photos/photo_service.dart';
@@ -65,6 +67,7 @@ class EditorScreen extends StatefulWidget {
     this.initialDate,
     this.tools = const [],
     this.voice,
+    this.dictation,
     this.photos,
     this.scanner,
     this.openVoice = false,
@@ -98,6 +101,10 @@ class EditorScreen extends StatefulWidget {
   /// Voice notes (T-012); null hides the Voice tool.
   final VoiceService? voice;
 
+  /// CR-044 Speak to write (on-device only); null, or not available on this
+  /// phone, hides the Speak tool.
+  final DictationPort? dictation;
+
   /// Photos in the page (T-011); null hides the Photo tool.
   final PhotoService? photos;
 
@@ -109,6 +116,7 @@ class EditorScreen extends StatefulWidget {
   static const photoReplaceKey = ValueKey('editor.photo.replace');
   static const photoRemoveKey = ValueKey('editor.photo.remove');
   static const photoFreeKey = ValueKey('editor.photo.free');
+  static const speakBarKey = ValueKey('editor.speak');
 
   /// FN-24 Voice note shortcut: open the recorder panel at start.
   final bool openVoice;
@@ -366,6 +374,14 @@ class _EditorScreenState extends State<EditorScreen>
   final Map<String, DraftPhoto> _pendingPhotos = {};
   final Set<String> _scanIds = {}; // media ids of scanned paper pages
   late bool _voiceOpen = widget.openVoice && widget.voice != null;
+
+  /// CR-044: on-device speech works here, and the speak bar is open.
+  bool _speakOk = false;
+  bool _speakOpen = false;
+
+  /// The language people speak is the phone's, not the app's (English).
+  String get _speakLocale =>
+      WidgetsBinding.instance.platformDispatcher.locale.toLanguageTag();
   String? _playing;
 
   // CR-016 blocks. The lead text block is edited through [_text]; media blocks
@@ -636,6 +652,9 @@ class _EditorScreenState extends State<EditorScreen>
     super.initState();
     _lastText = _text.text;
     _text.addListener(_onText);
+    widget.dictation?.available(_speakLocale).then((ok) {
+      if (mounted && ok) setState(() => _speakOk = true);
+    });
     _title.addListener(() {
       if (_title.text == _lastTitle) return;
       _lastTitle = _title.text;
@@ -1162,6 +1181,33 @@ class _EditorScreenState extends State<EditorScreen>
     _pendingPhotos.clear();
   }
 
+  /// CR-044: the speak bar replaces the keyboard and other panels.
+  void _openSpeak() {
+    FocusScope.of(context).unfocus();
+    setState(() {
+      _speakOpen = true;
+      _voiceOpen = false;
+      _trayOpen = false;
+    });
+  }
+
+  /// A finished spoken phrase goes in at the caret (or at the end).
+  void _speakPhrase(String phrase) {
+    final v = _text.value;
+    final at = v.selection.isValid ? v.selection.extentOffset : v.text.length;
+    final r = insertDictated(v.text, at, phrase);
+    var text = r.text;
+    var caret = r.caret;
+    if (text.length > EditorScreen.maxChars) {
+      text = text.substring(0, EditorScreen.maxChars);
+      caret = caret.clamp(0, text.length);
+    }
+    _text.value = TextEditingValue(
+      text: text,
+      selection: TextSelection.collapsed(offset: caret),
+    );
+  }
+
   void _openVoice() {
     FocusScope.of(context).unfocus(); // the panel replaces the keyboard
     setState(() => _voiceOpen = true);
@@ -1619,6 +1665,11 @@ class _EditorScreenState extends State<EditorScreen>
     final tools = [
       // T-011: capture tools first; with more than five, the rest sit
       // behind More so each slot keeps a readable label at 360 dp.
+      if (_speakOk)
+        EditorTool((l) => l.speakTool, GssGlyph.speak, () {
+          _tipOnce('speak', (l) => l.tipSpeak);
+          _openSpeak();
+        }),
       if (widget.voice != null)
         EditorTool((l) => l.editorVoice, GssGlyph.mic, () {
           _tipOnce('voice', (l) => l.tipVoice);
@@ -2181,7 +2232,16 @@ class _EditorScreenState extends State<EditorScreen>
                     ),
                   ),
                 ),
-              if (_voiceOpen && widget.voice != null)
+              if (_speakOpen && widget.dictation != null)
+                SpeakBar(
+                  key: EditorScreen.speakBarKey,
+                  port: widget.dictation!,
+                  locale: _speakLocale,
+                  mic: widget.voice?.mic,
+                  onPhrase: _speakPhrase,
+                  onClose: () => setState(() => _speakOpen = false),
+                )
+              else if (_voiceOpen && widget.voice != null)
                 VoicePanel(
                   service: widget.voice!,
                   onClip: _addClip,
