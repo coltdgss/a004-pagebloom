@@ -169,9 +169,30 @@ class _DeskPainter extends CustomPainter {
         canvas.drawRect(r, Paint()..color = const Color(0xFFFFFDF7));
         final dot = Paint()..color = const Color(0x40594A66);
         for (var y = 20.0; y < s.height; y += 20) {
-          for (var x = 14.0; x < s.width; x += 20) {
+          for (var x = 34.0; x < s.width; x += 20) {
             canvas.drawCircle(Offset(x, y), 1.1, dot);
           }
+        }
+        // CR-038: punched holes of a spiral-bound pad down the left edge,
+        // each with a loop of wire going round the edge of the page.
+        final hole = Paint()..color = const Color(0xFF3B3430);
+        final wire = Paint()
+          ..color = const Color(0xFF8E8C96)
+          ..style = PaintingStyle.stroke
+          ..strokeCap = StrokeCap.round
+          ..strokeWidth = 2.4;
+        final shine = Paint()
+          ..color = const Color(0xCCFFFFFF)
+          ..style = PaintingStyle.stroke
+          ..strokeCap = StrokeCap.round
+          ..strokeWidth = .8;
+        for (var y = 22.0; y < s.height; y += 28) {
+          canvas.drawCircle(Offset(10, y), 3.6, hole);
+          final loop = Path()
+            ..moveTo(10, y)
+            ..quadraticBezierTo(4, y - 10, -2, y - 6);
+          canvas.drawPath(loop, wire);
+          canvas.drawPath(loop.shift(const Offset(-.4, -.6)), shine);
         }
       case DiaryStyle.classic:
         break;

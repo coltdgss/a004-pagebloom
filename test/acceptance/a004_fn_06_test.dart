@@ -4,6 +4,7 @@ import 'dart:ui' show Tristate;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:pagebloom/features/stickers/sticker_tray.dart';
 import 'package:pagebloom/core/gss/screens/unlock_sheet.dart';
 import 'package:pagebloom/features/editor/editor_screen.dart';
 import 'package:pagebloom/features/stickers/sticker_picker.dart';
@@ -87,6 +88,9 @@ void main() {
       await tester.tap(find.byKey(TemplatePicker.closeKey));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Stickers'));
+      await tester.pumpAndSettle();
+      // CR-038: the tool opens the tray; All opens the full sheet.
+      await tester.tap(find.byKey(StickerTray.allKey));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(StickerPicker.tileKey('grump.sheet')));
       await tester.pumpAndSettle();

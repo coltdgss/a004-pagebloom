@@ -24,6 +24,7 @@ import '../photos/photo_grid.dart';
 import '../photos/photo_service.dart';
 import '../scan/scan_port.dart';
 import '../stickers/sticker_picker.dart';
+import '../stickers/sticker_tray.dart';
 import '../styles/desk_paper.dart';
 import '../styles/diary_style.dart';
 import '../templates/frames.dart';
@@ -230,6 +231,13 @@ class _EditorScreenState extends State<EditorScreen>
   // CR-029: the top bar and the bottom toolbar fold and open on their own.
   bool _top = true;
   bool _bottom = true;
+
+  /// CR-038 sticker tray under the page.
+  bool _trayOpen = false;
+  bool _trayDragging = false;
+  bool _trayHot = false;
+  final _trayKey = GlobalKey();
+  final _stickerAreaKey = GlobalKey();
   bool _focus = false;
 
   /// CR-028: which writing prompt of the time-of-day set shows (ITEM-SCR06-22).
@@ -438,11 +446,51 @@ class _EditorScreenState extends State<EditorScreen>
   String? get _stickerJson =>
       _stickers.isEmpty ? null : StickerPlacement.encode(_stickers);
 
+  /// CR-038: the Stickers tool opens the tray under the page; its All
+  /// button opens the full sheet.
+  void _openTray() => setState(() {
+    _trayOpen = true;
+    _voiceOpen = false;
+  });
+
   Future<void> _addSticker() async {
     final shop = widget.stickers;
     if (shop == null) return;
     final id = await showStickerPicker(context, shop);
     if (!mounted || id == null) return;
+    _placeSticker(id);
+  }
+
+  /// CR-038: a sticker dragged from the tray lands where it was let go.
+  void _dropSticker(String id, Offset global) {
+    final box =
+        _stickerAreaKey.currentContext?.findRenderObject() as RenderBox?;
+    final w = box?.size.width ?? 0;
+    if (box == null || w <= 0) return _placeSticker(id);
+    final at = box.globalToLocal(global);
+    setState(() {
+      _stickers = [
+        ..._stickers,
+        StickerPlacement(
+          id: 's${_newBlockId()}',
+          stickerId: id,
+          x: at.dx / w,
+          y: at.dy / w,
+        ),
+      ];
+      _dirty = true;
+    });
+  }
+
+  /// CR-038: is [global] over the open tray?
+  bool _overTray(Offset global) {
+    if (!_trayOpen) return false;
+    final box = _trayKey.currentContext?.findRenderObject() as RenderBox?;
+    if (box == null || !box.hasSize) return false;
+    return (box.localToGlobal(Offset.zero) & box.size).contains(global);
+  }
+
+  void _placeSticker(String id) {
     // New stickers land just below the words, toward the right, a little
     // apart from the last one: never over the text or the mood and date
     // (Android check 13/12). The page grows to fit and scrolls to show it.
@@ -1529,7 +1577,7 @@ class _EditorScreenState extends State<EditorScreen>
       if (widget.stickers != null)
         EditorTool((l) => l.stickerTool, GssGlyph.sticker, () {
           _tipOnce('stickers', (l) => l.tipStickers);
-          _addSticker();
+          _openTray();
         }),
       EditorTool((l) => l.blockAdd, GssGlyph.add, _addBlock),
       if (widget.photos != null && widget.scanner != null)
@@ -1914,6 +1962,22 @@ class _EditorScreenState extends State<EditorScreen>
                                         ],
                                       ),
                                     ),
+                                    // CR-038: while a tray sticker is
+                                    // dragged the whole page takes the drop.
+                                    Positioned.fill(
+                                      child: DragTarget<String>(
+                                        onAcceptWithDetails: (d) =>
+                                            _dropSticker(d.data, d.offset),
+                                        builder: (context, _, _) => SizedBox(
+                                          key: _stickerAreaKey,
+                                          child: _trayDragging
+                                              ? const ColoredBox(
+                                                  color: Colors.transparent,
+                                                )
+                                              : null,
+                                        ),
+                                      ),
+                                    ),
                                     if (_stickers.isNotEmpty)
                                       Positioned.fill(
                                         child: StickerLayer(
@@ -1923,6 +1987,35 @@ class _EditorScreenState extends State<EditorScreen>
                                           onChanged: _onStickers,
                                           removeLabel: l10n.stickerRemoveHint,
                                           flipLabel: l10n.stickerFlip,
+                                          onMove: (_, g) {
+                                            final hot = _overTray(g);
+                                            if (hot != _trayHot) {
+                                              setState(() => _trayHot = hot);
+                                            }
+                                          },
+                                          onDrop: (id, g) {
+                                            final away = _overTray(g);
+                                            if (_trayHot) {
+                                              setState(() => _trayHot = false);
+                                            }
+                                            if (!away) return false;
+                                            setState(() {
+                                              _stickers = [
+                                                for (final x in _stickers)
+                                                  if (x.id != id) x,
+                                              ];
+                                              _dirty = true;
+                                            });
+                                            ScaffoldMessenger.of(context)
+                                                .showSnackBar(
+                                                  SnackBar(
+                                                    content: Text(
+                                                      l10n.stickerPutAway,
+                                                    ),
+                                                  ),
+                                                );
+                                            return true;
+                                          },
                                           labelOf: (id) =>
                                               stickerName(l10n, id),
                                         ),
@@ -2022,6 +2115,16 @@ class _EditorScreenState extends State<EditorScreen>
                     _pan = Offset.zero;
                   }),
                   onDone: _leavePen,
+                )
+              else if (_trayOpen && widget.stickers != null)
+                StickerTray(
+                  key: _trayKey,
+                  shop: widget.stickers!,
+                  hot: _trayHot,
+                  onAdd: _placeSticker,
+                  onAll: _addSticker,
+                  onClose: () => setState(() => _trayOpen = false),
+                  onDragging: (on) => setState(() => _trayDragging = on),
                 )
               else if (tools.isNotEmpty) ...[
                 _Fold(

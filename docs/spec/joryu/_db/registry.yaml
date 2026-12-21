@@ -2118,6 +2118,8 @@
   - A004-ITEM-SCR06-32
   - A004-ITEM-SCR06-33
   - A004-ITEM-SCR06-34
+  - A004-ITEM-SCR06-35
+  - A004-ITEM-SCR06-36
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -12690,6 +12692,50 @@
   label: PROVISIONAL
   source: CR-037 2026-12-21 (A004-DEC-33)
   cr: A004-CR-037
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR06-35
+  type: ITEM
+  name: Sticker tray
+  control: 'Stickers tool opens a tray docked under the page: All (full sticker sheet: packs, unlocks, words), owned stickers then free washi and paper bits in a row that scrolls sideways, close button. Drag a tile up onto the page → it lands where the finger lets go; tap a tile → added below the words. Drag a placed sticker over the tray → "Let go to put it away" → it is removed (snack bar Sticker put away)'
+  required: —
+  format: sticker_json (same placements)
+  default: closed
+  source_data: TBL-01 sticker_json
+  editable: tap, drag
+  parent_fn: FN-06
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Owner 2026-12-21T07:05Z sent a spiral-pad screenshot (tray under the page, drag up, drop back to put away) and asked if Pagebloom has it
+    W8: 'UI/UX KB mobile-offline-ads, Mobile ✓: diary3d/dan-sticker-va-bang-washi (tray + drag up, drop back to put away); data-theme clear; motion level 1 (lift only), nothing moves on its own'
+    W10: Tap works for people who cannot drag; locked stickers stay in All with their unlock choices; the tray closes with the bottom bar; a drop outside the page does nothing
+    H5: AC in test/app/editor/cr038_test.dart
+  label: PROVISIONAL
+  source: CR-038 2026-12-21 (A004-DEC-34)
+  cr: A004-CR-038
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR06-36
+  type: ITEM
+  name: Polaroid photos
+  control: 'in the paper diary styles (Notebook, Keepsake, Bullet) photos show as white polaroid cards, tilted ±2–3° in turn, with a strip of washi tape and the photo label in hand writing under the picture; one photo at 62% width, more go two per row. Classic keeps the photo grid'
+  required: —
+  format: view only (no data change)
+  default: follows diary.style
+  source_data: TBL-07 diary.style
+  editable: —
+  parent_fn: FN-04
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Owner 2026-12-21T07:05Z screenshot (taped polaroid with caption)
+    W8: 'UI/UX KB diary3d/anh-polaroid-dan-washi idea, Mobile ✓; still image, no motion'
+    W10: Missing photo shows the empty slot inside the card; tap still opens replace/remove in the editor. Bullet paper also gets spiral holes with wire loops down the left edge (drawn, no image)
+    H5: AC in test/app/editor/cr038_test.dart
+  label: PROVISIONAL
+  source: CR-038 2026-12-21 (A004-DEC-34)
+  cr: A004-CR-038
   parents:
   - A004-SCR-06
   children: []

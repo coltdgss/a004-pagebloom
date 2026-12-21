@@ -3188,5 +3188,25 @@
   "@photoExplainLater": {
     "description": "Card button: close without picking (CR-037)",
     "x-spec-key": "photo.explain.later"
+  },
+  "stickerTrayAll": "All",
+  "@stickerTrayAll": {
+    "description": "First tile of the sticker tray: opens every sticker (CR-038)",
+    "x-spec-key": "sticker.tray.all"
+  },
+  "stickerTrayClose": "Close sticker tray",
+  "@stickerTrayClose": {
+    "description": "Tooltip of the tray close button (CR-038)",
+    "x-spec-key": "sticker.tray.close"
+  },
+  "stickerTrayPutAway": "Let go to put it away",
+  "@stickerTrayPutAway": {
+    "description": "Shown on the tray while a placed sticker is over it (CR-038)",
+    "x-spec-key": "sticker.tray.putAway"
+  },
+  "stickerPutAway": "Sticker put away",
+  "@stickerPutAway": {
+    "description": "Snack bar after a sticker is dropped back on the tray (CR-038)",
+    "x-spec-key": "sticker.putAway"
   }
 }

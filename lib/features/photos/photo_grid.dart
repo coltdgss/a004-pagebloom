@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/gen/app_localizations.dart';
+import '../styles/diary_style.dart' show handFont;
 
 /// ITEM-SCR06-09 photo slots: up to six photos laid out as one collage whose
 /// shape follows the count (1 wide, 2 side by side, 3 one big and two small,
@@ -29,6 +30,13 @@ class PhotoGrid extends StatelessWidget {
   final void Function(int index)? onTap;
 
   static const gap = 6.0;
+
+  /// CR-038: in the paper diary styles (Notebook, Keepsake, Bullet) photos
+  /// are polaroids taped to the page. Set from the diary style at start and
+  /// on every change (bootstrap); false in tests unless a test sets it.
+  static final polaroids = ValueNotifier(false);
+
+  static ValueKey<String> polaroidKey(int i) => ValueKey('photo.polaroid.$i');
   static ValueKey<String> slotKey(int i) => ValueKey('photo.slot.$i');
 
   /// Rows of slot indexes and the height of each row as a share of the width.
@@ -58,6 +66,53 @@ class PhotoGrid extends StatelessWidget {
   Widget build(BuildContext context) {
     final n = photos.length;
     if (n == 0) return const SizedBox.shrink();
+    return ValueListenableBuilder(
+      valueListenable: polaroids,
+      builder: (context, taped, _) =>
+          taped ? _polaroids(context) : _grid(context),
+    );
+  }
+
+  /// Polaroids two to a row (one alone sits larger), tilted a little each
+  /// way, a strip of washi tape across the top; a caption is hand-lettered.
+  Widget _polaroids(BuildContext context) {
+    final n = photos.length;
+    return LayoutBuilder(
+      builder: (context, c) {
+        final w = c.maxWidth;
+        final card = n == 1 ? w * .62 : (w - 24) / 2;
+        return Wrap(
+          alignment: WrapAlignment.center,
+          spacing: 16,
+          runSpacing: 22,
+          children: [
+            for (var i = 0; i < n; i++)
+              Padding(
+                padding: const EdgeInsets.only(top: 10),
+                child: Transform.rotate(
+                  key: polaroidKey(i),
+                  angle: (i.isEven ? -1 : 1) * (0.035 + (i % 3) * .012),
+                  child: SizedBox(
+                    width: card,
+                    child: _Polaroid(
+                      caption: i < captions.length ? captions[i] : null,
+                      tape: i % 3,
+                      child: AspectRatio(
+                        aspectRatio: 1,
+                        child: _slot(context, i, round: false),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _grid(BuildContext context) {
+    final n = photos.length;
     return LayoutBuilder(
       builder: (context, c) {
         final w = c.maxWidth;
@@ -110,12 +165,12 @@ class PhotoGrid extends StatelessWidget {
     );
   }
 
-  Widget _slot(BuildContext context, int i) {
+  Widget _slot(BuildContext context, int i, {bool round = true}) {
     final l10n = AppLocalizations.of(context);
     final scheme = Theme.of(context).colorScheme;
     final bytes = photos[i];
     final picture = ClipRRect(
-      borderRadius: BorderRadius.circular(10),
+      borderRadius: BorderRadius.circular(round ? 10 : 2),
       child: bytes == null
           ? ColoredBox(color: scheme.surfaceContainerHighest)
           : Image.memory(
@@ -125,7 +180,7 @@ class PhotoGrid extends StatelessWidget {
               excludeFromSemantics: true,
             ),
     );
-    final caption = i < captions.length ? captions[i] : null;
+    final caption = round && i < captions.length ? captions[i] : null;
     final label = caption == null
         ? l10n.photoLabel(i + 1, photos.length)
         : '${l10n.photoLabel(i + 1, photos.length)}, $caption';
@@ -180,4 +235,100 @@ class PhotoGrid extends StatelessWidget {
       ),
     );
   }
+}
+
+/// A white instant-photo frame with a washi strip on top (CR-038).
+class _Polaroid extends StatelessWidget {
+  const _Polaroid({required this.child, this.caption, this.tape = 0});
+
+  final Widget child;
+  final String? caption;
+  final int tape;
+
+  static const _tapes = [
+    Color(0xCCF4B6C8),
+    Color(0xCC9CC9E8),
+    Color(0xCCF2D27A),
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final text = caption;
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        Container(
+          padding: EdgeInsets.fromLTRB(8, 8, 8, text == null ? 22 : 6),
+          decoration: BoxDecoration(
+            color: const Color(0xFFFFFEFA),
+            borderRadius: BorderRadius.circular(3),
+            boxShadow: const [
+              BoxShadow(
+                color: Color(0x33000000),
+                blurRadius: 8,
+                offset: Offset(1, 4),
+              ),
+            ],
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              child,
+              if (text != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: 6),
+                  child: Text(
+                    text,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontFamily: handFont,
+                      fontSize: 16,
+                      color: Color(0xFF3B3355),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+        Positioned(
+          top: -9,
+          left: 0,
+          right: 0,
+          child: Center(
+            child: Transform.rotate(
+              angle: tape.isEven ? -.06 : .05,
+              child: Container(
+                width: 64,
+                height: 18,
+                decoration: BoxDecoration(
+                  color: _tapes[tape % _tapes.length],
+                  borderRadius: BorderRadius.circular(1),
+                ),
+                child: CustomPaint(painter: _TapeStripes()),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _TapeStripes extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final p = Paint()
+      ..color = const Color(0x33FFFFFF)
+      ..strokeWidth = 4;
+    canvas.save();
+    canvas.clipRect(Offset.zero & size);
+    for (var x = -size.height; x < size.width; x += 10) {
+      canvas.drawLine(Offset(x, size.height), Offset(x + size.height, 0), p);
+    }
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_TapeStripes old) => false;
 }
