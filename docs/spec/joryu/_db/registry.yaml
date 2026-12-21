@@ -2116,6 +2116,8 @@
   - A004-ITEM-SCR06-30
   - A004-ITEM-SCR06-31
   - A004-ITEM-SCR06-32
+  - A004-ITEM-SCR06-33
+  - A004-ITEM-SCR06-34
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -12644,6 +12646,50 @@
   label: PROVISIONAL
   source: CR-036 2026-12-21 (A004-DEC-32)
   cr: A004-CR-036
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR06-33
+  type: ITEM
+  name: Sticker select frame
+  control: 'every placed sticker casts a soft shadow (farther while lifted). Tap a sticker → frame + corner handle (44 dp) that scales and turns it with one finger or a mouse (soft snap to 15° within 4°), and a bar above with Flip and Remove. Tap outside or the sticker again → frame goes. Two-finger pinch/twist and long-press remove still work'
+  required: —
+  format: sticker_json f (flipped, true only)
+  default: not flipped
+  source_data: TBL-01 sticker_json
+  editable: tap, drag
+  parent_fn: FN-06
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Owner 2026-12-21 (preview comment) - stickers need drop shadows and free zoom, rotate and flip
+    W8: 'UI/UX KB mobile-offline-ads, Mobile ✓: diary3d/dan-sticker-va-bang-washi (lift + shadow), editor/khung-chon-co-tay-nam (one-finger handle, works without multi-touch); data-theme clear; motion level 1'
+    W10: Page view and share image show the same shadow and flip; old pages read as not flipped; screen readers select with a tap and remove with the long-press action
+    H5: AC in test/app/editor/cr037_test.dart
+  label: PROVISIONAL
+  source: CR-037 2026-12-21 (A004-DEC-33)
+  cr: A004-CR-037
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR06-34
+  type: ITEM
+  name: Photo card before the first pick
+  control: 'bottom sheet once, before the first Photo pick: photo glyph, title Add photos to this page, 3 lines (only the photos you tap; made smaller and locked on this phone; up to 6 per page), Choose photos / Not now'
+  required: —
+  format: TBL-07 photos.explained = 1 after Choose photos
+  default: not seen
+  source_data: TBL-07 photos.explained
+  editable: tap
+  parent_fn: FN-04
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Owner 2026-12-21 asked for a consent screen before reaching device photos
+    W8: 'The system Photo Picker (Android) and PHPicker (iOS) share only the chosen photos, so no library permission is asked (Play photo and video permissions policy). The card explains this instead of a permission dialog. UI/UX KB onboarding/xin-quyen-co-giai-thich, Mobile ✓, data-theme clear'
+    W10: Not now picks nothing and asks again next time; shown with the first-use tips only
+    H5: AC in test/app/editor/cr037_test.dart
+  label: PROVISIONAL
+  source: CR-037 2026-12-21 (A004-DEC-33)
+  cr: A004-CR-037
   parents:
   - A004-SCR-06
   children: []

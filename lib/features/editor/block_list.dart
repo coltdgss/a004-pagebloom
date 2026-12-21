@@ -1,5 +1,4 @@
 // © 2026 G-SS CO.,LTD
-import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -835,7 +834,3 @@ class _BoxGlyph extends StatelessWidget {
     ),
   );
 }
-
-/// Smallest angle helper for sticker rotation snapping (shared with the layer).
-double snapAngle(double a, {double step = math.pi / 12}) =>
-    (a / step).round() * step;

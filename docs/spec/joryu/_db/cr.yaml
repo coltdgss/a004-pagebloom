@@ -327,3 +327,13 @@
   impact: "page_blocks.dart (kinds bullets, numbers; field mk; plainText), block_list.dart (helper row, list rows, picker, focus nodes), new list_markers.dart (ListMarker, MarkerIcon, BulletMarkerSetting), editor_screen.dart, home.dart, bootstrap.dart, page_render.dart, template_catalog.dart, app_shell.dart (PopScope), ARB 15 keys. Old app versions read the new kinds as empty text blocks (decode keeps unknown kinds as text) but the body text keeps the lines. No schema change (blocks_json is JSON), no revenue change. 7 editor goldens redrawn with the helper row."
   size: M
   proposal: accept
+- id: A004-CR-037
+  title: "Sticker shadow, select frame (scale, turn, flip, remove) and a photo card before the first pick"
+  requester: Owner (2026-12-21T06:29Z and 06:30Z comments on the web preview)
+  status: approved
+  decided: A004-DEC-33
+  date: '2026-12-21'
+  content: "Stickers cast a soft shadow everywhere (Editor, Page view, share image). A tap selects a sticker: a frame with a corner handle scales and turns it with one finger or a mouse, and Flip and Remove buttons sit above it (ITEM-SCR06-33). Flip is stored in sticker_json (f). Photos: the Android Photo Picker and iOS PHPicker give the app only the chosen photos, so no library permission is asked; a one-time card before the first pick explains it (ITEM-SCR06-34, TBL-07 photos.explained). The web preview gets photo picking from the device."
+  impact: "page_blocks.dart (StickerPlacement.flipped), sticker_layer.dart (PlacedSticker, selection overlay, snapAngle moved here), page_render.dart, editor_screen.dart (photo card), ARB 7 keys. No schema change, no permission change, no revenue change."
+  size: M
+  proposal: accept

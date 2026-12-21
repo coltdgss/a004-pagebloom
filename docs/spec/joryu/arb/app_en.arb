@@ -2585,5 +2585,33 @@
     "type": "String"
    }
   }
+ },
+ "sticker.flip": "Flip sticker",
+ "@sticker.flip": {
+  "description": "Button above a selected sticker: mirror it left to right (CR-037)"
+ },
+ "photo.explain.title": "Add photos to this page",
+ "@photo.explain.title": {
+  "description": "Title of the one-time card before the first photo pick (CR-037)"
+ },
+ "photo.explain.pick": "You choose the photos. Pagebloom only gets the ones you tap, not your whole gallery.",
+ "@photo.explain.pick": {
+  "description": "Card line: the system picker shares only chosen photos (CR-037)"
+ },
+ "photo.explain.lock": "Photos are made smaller and locked on this phone with your diary.",
+ "@photo.explain.lock": {
+  "description": "Card line: photos compressed and encrypted on device (CR-037)"
+ },
+ "photo.explain.limit": "Up to 6 photos on a page.",
+ "@photo.explain.limit": {
+  "description": "Card line: photo limit per page (CR-037)"
+ },
+ "photo.explain.go": "Choose photos",
+ "@photo.explain.go": {
+  "description": "Card button: open the system photo picker (CR-037)"
+ },
+ "photo.explain.later": "Not now",
+ "@photo.explain.later": {
+  "description": "Card button: close without picking (CR-037)"
  }
 }
