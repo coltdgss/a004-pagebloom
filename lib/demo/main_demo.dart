@@ -5,6 +5,7 @@
 // camera) left out. Every reload starts again from the sample pages.
 import 'dart:async';
 import 'dart:io' show Directory;
+import 'dart:typed_data';
 
 import 'package:drift/wasm.dart';
 import 'package:material_ui/material_ui.dart';
@@ -72,6 +73,39 @@ class _NoBiometrics implements BiometricPort {
   }) async => false;
 }
 
+/// CR-037 preview: photos picked from this computer or phone stay in memory
+/// (the web has no app folder); a reload forgets them.
+class _MemoryMedia extends MediaStore {
+  _MemoryMedia() : super(Directory('/preview'), List.filled(32, 7));
+
+  final _files = <String, Uint8List>{};
+  var _n = 0;
+
+  @override
+  Future<String> put(List<int> bytes) async {
+    final name = 'mem-${_n++}.bin';
+    _files[name] = Uint8List.fromList(bytes);
+    return name;
+  }
+
+  @override
+  Future<Uint8List> read(String name) async =>
+      _files[name] ?? (throw MediaCorruptException(name));
+
+  @override
+  Future<bool> exists(String name) async => _files.containsKey(name);
+
+  @override
+  Future<void> delete(Iterable<String> names) async {
+    for (final n in names) {
+      _files.remove(n);
+    }
+  }
+
+  @override
+  Future<void> deleteAll() async => _files.clear();
+}
+
 class _NoPhotos implements PhotoSource {
   @override
   Future<List<int>?> pick() async => null;
@@ -88,7 +122,7 @@ Future<void> _run() async {
   final sqlite = await WasmSqlite3.loadFromUrl(Uri.parse('sqlite3.wasm'));
   sqlite.registerVirtualFileSystem(InMemoryFileSystem(), makeDefault: true);
   final db = AppDatabase(WasmDatabase.inMemory(sqlite));
-  final media = MediaStore(Directory('/preview'), List.filled(32, 7));
+  final media = _MemoryMedia();
   final analytics = GssAnalytics(NoopAnalyticsPort());
   final settings = SettingsRepository(db);
   final privacy = PrivacyService(
