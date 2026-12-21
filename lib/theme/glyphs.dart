@@ -37,6 +37,7 @@ enum GssGlyph {
   redo,
   photo,
   scan,
+  calendar,
 }
 
 class GlyphIcon extends StatelessWidget {
@@ -230,6 +231,22 @@ class _GlyphPainter extends CustomPainter {
           ..lineTo(19, 17);
         canvas.drawPath(hill, stroke);
         canvas.drawCircle(const Offset(16, 9), 1.6, stroke);
+      case GssGlyph.calendar: // a month page with two rings and dated dots
+        final page = sig(const Rect.fromLTWH(3.5, 5, 17, 15.5), 4);
+        if (filled) canvas.drawRRect(page, fill);
+        canvas.drawRRect(page, stroke);
+        canvas.drawLine(const Offset(3.5, 10), const Offset(20.5, 10), stroke);
+        canvas.drawLine(const Offset(8, 3), const Offset(8, 7), stroke);
+        canvas.drawLine(const Offset(16, 3), const Offset(16, 7), stroke);
+        final dot = Paint()..color = color;
+        for (final (x, y) in const [
+          (8.0, 14.0),
+          (12.0, 14.0),
+          (16.0, 14.0),
+          (8.0, 17.5),
+        ]) {
+          canvas.drawCircle(Offset(x, y), 1.1, dot);
+        }
       case GssGlyph.scan: // a page inside four scan corners
         for (final (cx, cy, sx, sy) in const [
           (3.0, 3.0, 1.0, 1.0),

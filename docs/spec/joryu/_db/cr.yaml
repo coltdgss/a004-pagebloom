@@ -367,3 +367,13 @@
   impact: "lib/theme/swipe_back.dart (new), app_theme.dart, appearance.dart, page_turn.dart, app_shell.dart. Goldens T-009 scr06_new_light(_200) redrawn (caret phase only). No schema, permission or revenue change."
   size: S
   proposal: accept
+- id: A004-CR-041
+  title: "Pick a year, month and day to find old pages"
+  requester: Owner (2026-12-21T08:09Z comment on the web preview)
+  status: approved
+  decided: A004-DEC-37
+  date: '2026-12-21'
+  content: "Date jump sheet (lib/features/history/date_jump.dart): years, a month grid with days-with-pages counts, then days. History: calendar button next to search filters the list to a year, month or day, shown as a clearable chip (ITEM-SCR10-22). Calendar: tap the month title to jump to any year and month (ITEM-SCR11-05). New glyph GssGlyph.calendar."
+  impact: "EntryReader.watchSearch gains from/to; history_screen.dart, calendar_screen.dart, glyphs.dart. Goldens T-015 scr10_*, T-016 scr11_*, CR-035 history_notebook, CR-039 history_week redrawn (new button / title chevron). No schema, permission or revenue change."
+  size: S
+  proposal: accept

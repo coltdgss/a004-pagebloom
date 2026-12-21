@@ -123,8 +123,14 @@ class EntryReader {
     String query = '',
     String? tag,
     int limit = 30,
+    String? from,
+    String? to,
   }) {
     final q = _db.select(_db.entries)..where((e) => e.deletedAt.isNull());
+    // CR-041 date jump: local dates in from..to (yyyy-MM-dd, inclusive).
+    if (from != null && to != null) {
+      q.where((e) => e.localDate.isBetweenValues(from, to));
+    }
     final text = query.trim();
     if (text.length >= 2) {
       final like = '%${_escapeLike(text)}%';

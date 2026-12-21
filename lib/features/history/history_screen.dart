@@ -18,6 +18,7 @@ import '../entries/entry_card.dart';
 import '../insights/feature_use.dart';
 import '../insights/streak.dart';
 import '../tree/tree_view.dart';
+import 'date_jump.dart';
 
 /// History views on the SCR-10 segment (CR-020 adds Tree).
 enum HistoryView { list, calendar, tree }
@@ -72,6 +73,8 @@ class HistoryScreen extends StatefulWidget {
   static const retryKey = ValueKey('history.retry');
   static const loadingKey = ValueKey('history.loading');
   static const segmentKey = ValueKey('history.segment');
+  static const jumpKey = ValueKey('history.jump');
+  static const rangeKey = ValueKey('history.range');
 
   /// Settings key that remembers the last History view (list or tree).
   static const viewSetting = 'history.view';
@@ -92,6 +95,8 @@ class _HistoryScreenState extends State<HistoryScreen> {
   Timer? _debounce;
   String _query = '';
   String? _tag;
+  DateJump? _range;
+  List<String> _dates = const [];
   late int _limit = widget.pageSize;
   late Stream<List<EntryRow>> _results;
   late final Stream<List<String>> _topTags = widget.entries.watchTopTags();
@@ -160,8 +165,29 @@ class _HistoryScreenState extends State<HistoryScreen> {
       query: _query,
       tag: _tag,
       limit: _limit,
+      from: _range?.from,
+      to: _range?.to,
     );
   }
+
+  /// CR-041: pick a year, month or day and show only those pages.
+  Future<void> _jump() async {
+    final picked = await showDateJump(
+      context,
+      dates: _dates,
+      today: widget.clock(),
+      initial: _range,
+    );
+    if (picked == null || !mounted) return;
+    _setRange(picked);
+  }
+
+  void _setRange(DateJump? r) => setState(() {
+    _range = r;
+    _limit = widget.pageSize;
+    _subscribe();
+    if (_scroll.hasClients) _scroll.jumpTo(0);
+  });
 
   /// EVT-SCR10-01 with a 300 ms debounce; filtering starts at 2 characters.
   void _onSearch(String text) {
@@ -183,6 +209,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
     setState(() {
       _query = '';
       _tag = null;
+      _range = null;
       _limit = widget.pageSize;
       _subscribe();
     });
@@ -219,7 +246,8 @@ class _HistoryScreenState extends State<HistoryScreen> {
         child: StreamBuilder<List<String>>(
           stream: _anyPage,
           builder: (context, any) {
-            final hasPages = (any.data ?? const []).isNotEmpty;
+            _dates = any.data ?? const [];
+            final hasPages = _dates.isNotEmpty;
             return CustomScrollView(
               controller: _scroll,
               slivers: [
@@ -270,30 +298,73 @@ class _HistoryScreenState extends State<HistoryScreen> {
                   SliverPadding(
                     padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
                     sliver: SliverToBoxAdapter(
-                      child: TextField(
-                        key: HistoryScreen.searchKey,
-                        controller: _search,
-                        onChanged: _onSearch,
-                        textInputAction: TextInputAction.search,
-                        decoration: InputDecoration(
-                          hintText: l10n.historySearch,
-                          filled: true,
-                          constraints: const BoxConstraints(minHeight: 48),
-                          border: OutlineInputBorder(
-                            borderRadius: Brand.signature(16),
-                            borderSide: BorderSide.none,
-                          ),
-                          suffixIcon: _search.text.isEmpty
-                              ? null
-                              : IconButton(
-                                  tooltip: l10n.historyClearSearch,
-                                  onPressed: _clearSearch,
-                                  icon: const GlyphIcon(GssGlyph.close),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: TextField(
+                              key: HistoryScreen.searchKey,
+                              controller: _search,
+                              onChanged: _onSearch,
+                              textInputAction: TextInputAction.search,
+                              decoration: InputDecoration(
+                                hintText: l10n.historySearch,
+                                filled: true,
+                                constraints: const BoxConstraints(
+                                  minHeight: 48,
                                 ),
-                        ),
+                                border: OutlineInputBorder(
+                                  borderRadius: Brand.signature(16),
+                                  borderSide: BorderSide.none,
+                                ),
+                                suffixIcon: _search.text.isEmpty
+                                    ? null
+                                    : IconButton(
+                                        tooltip: l10n.historyClearSearch,
+                                        onPressed: _clearSearch,
+                                        icon: const GlyphIcon(GssGlyph.close),
+                                      ),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          IconButton.filledTonal(
+                            key: HistoryScreen.jumpKey,
+                            tooltip: l10n.historyJump,
+                            constraints: const BoxConstraints(
+                              minWidth: 48,
+                              minHeight: 48,
+                            ),
+                            onPressed: _jump,
+                            icon: const GlyphIcon(GssGlyph.calendar),
+                          ),
+                        ],
                       ),
                     ),
                   ),
+                  if (_range != null)
+                    SliverPadding(
+                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+                      sliver: SliverToBoxAdapter(
+                        child: Align(
+                          alignment: AlignmentDirectional.centerStart,
+                          child: InputChip(
+                            key: HistoryScreen.rangeKey,
+                            label: Text(
+                              _range!.label(
+                                Localizations.localeOf(context).toLanguageTag(),
+                              ),
+                            ),
+                            onPressed: _jump,
+                            onDeleted: () => _setRange(null),
+                            deleteButtonTooltipMessage: l10n.historyClearDate,
+                            deleteIcon: const GlyphIcon(
+                              GssGlyph.close,
+                              size: 18,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
                   SliverToBoxAdapter(
                     child: StreamBuilder<List<String>>(
                       stream: _topTags,
