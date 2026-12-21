@@ -26,6 +26,7 @@ import '../scan/scan_port.dart';
 import '../stickers/sticker_picker.dart';
 import '../stickers/sticker_tray.dart';
 import '../styles/desk_paper.dart';
+import '../styles/scrapbook_bits.dart';
 import '../styles/diary_style.dart';
 import '../templates/frames.dart';
 import '../templates/template_catalog.dart';
@@ -2019,6 +2020,19 @@ class _EditorScreenState extends State<EditorScreen>
                                           labelOf: (id) =>
                                               stickerName(l10n, id),
                                         ),
+                                      ),
+                                    // CR-039: the red date stamp on paper
+                                    // pages, bottom left, off the text.
+                                    if (_desk case DeskLook(
+                                      desk: WritingDesk.paper,
+                                      :final style,
+                                    ))
+                                      Positioned(
+                                        left: style == DiaryStyle.bullet
+                                            ? 30
+                                            : 16,
+                                        bottom: 14,
+                                        child: DateStamp(date: _createdAt),
                                       ),
                                     // CR-035: the pressed flower (Keepsake)
                                     // and the fountain pen (Notebook) rest

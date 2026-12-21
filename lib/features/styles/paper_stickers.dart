@@ -19,7 +19,14 @@ enum PaperSticker {
   washiGold('washi_gold'),
   ticket('ticket'),
   flower('flower'),
-  coffee('coffee');
+  coffee('coffee'),
+  // CR-039 (cards/the-thoi-tiet, phone version): the day's weather, picked by
+  // the user. Still drawings, no network.
+  sunny('sunny'),
+  cloudy('cloudy'),
+  rainy('rainy'),
+  snowy('snowy'),
+  windy('windy');
 
   const PaperSticker(this.id);
   final String id;
@@ -36,6 +43,8 @@ enum PaperSticker {
   }
 
   bool get isWashi => index <= washiGold.index;
+
+  bool get isWeather => index >= sunny.index;
 }
 
 String paperStickerName(AppLocalizations l, PaperSticker p) => switch (p) {
@@ -47,6 +56,11 @@ String paperStickerName(AppLocalizations l, PaperSticker p) => switch (p) {
   PaperSticker.ticket => l.stickerPaperTicket,
   PaperSticker.flower => l.stickerPaperFlower,
   PaperSticker.coffee => l.stickerPaperCoffee,
+  PaperSticker.sunny => l.stickerWeatherSunny,
+  PaperSticker.cloudy => l.stickerWeatherCloudy,
+  PaperSticker.rainy => l.stickerWeatherRainy,
+  PaperSticker.snowy => l.stickerWeatherSnowy,
+  PaperSticker.windy => l.stickerWeatherWindy,
 };
 
 class PaperStickerView extends StatelessWidget {
@@ -71,6 +85,8 @@ class _PaperPainter extends CustomPainter {
       _washi(canvas, s);
     } else if (p == PaperSticker.ticket) {
       _ticket(canvas, s);
+    } else if (p.isWeather) {
+      _weather(canvas, s);
     } else if (p == PaperSticker.flower) {
       _flower(canvas, s);
     } else {
@@ -247,6 +263,90 @@ class _PaperPainter extends CustomPainter {
         ..strokeWidth = s.width * .02
         ..color = const Color(0x77835A35),
     );
+  }
+
+  /// A round paper chip with the weather drawn in soft ink.
+  void _weather(Canvas canvas, Size s) {
+    final c = Offset(s.width / 2, s.height / 2);
+    final r = s.width * .36;
+    final chip = Path()..addOval(Rect.fromCircle(center: c, radius: r));
+    canvas.drawShadow(chip, Colors.black, 2, false);
+    canvas.drawPath(chip, Paint()..color = const Color(0xFFFFFBF2));
+    canvas.drawCircle(
+      c,
+      r - 3,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1
+        ..color = const Color(0x33594A66),
+    );
+    final u = r / 10;
+    final sun = Paint()..color = const Color(0xFFF2B33D);
+    final cloud = Paint()..color = const Color(0xFFB9C6D6);
+    final ink = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round
+      ..strokeWidth = u * .9;
+    void drawCloud(Offset o, double k) {
+      for (final (dx, dy, rr) in const [
+        (-3.0, 1.0, 3.0),
+        (0.5, -1.0, 4.0),
+        (4.0, 1.2, 2.8),
+      ]) {
+        canvas.drawCircle(o + Offset(dx, dy) * u * k, rr * u * k, cloud);
+      }
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromLTRB(o.dx - 6 * u * k, o.dy, o.dx + 6.5 * u * k,
+              o.dy + 4 * u * k),
+          Radius.circular(2 * u * k),
+        ),
+        cloud,
+      );
+    }
+
+    switch (p) {
+      case PaperSticker.sunny:
+        canvas.drawCircle(c, 3.6 * u, sun);
+        ink.color = sun.color;
+        for (var k = 0; k < 8; k++) {
+          final a = k * math.pi / 4;
+          final d = Offset(math.cos(a), math.sin(a));
+          canvas.drawLine(c + d * 5 * u, c + d * 7 * u, ink);
+        }
+      case PaperSticker.cloudy:
+        canvas.drawCircle(c + Offset(2.5 * u, -2.5 * u), 3 * u, sun);
+        drawCloud(c + Offset(-.5 * u, .5 * u), 1);
+      case PaperSticker.rainy:
+        drawCloud(c + Offset(0, -2.5 * u), 1);
+        ink.color = const Color(0xFF5BA7CF);
+        for (final x in const [-3.5, 0.0, 3.5]) {
+          canvas.drawLine(
+            c + Offset(x * u, 3.2 * u),
+            c + Offset((x - 1) * u, 6 * u),
+            ink,
+          );
+        }
+      case PaperSticker.snowy:
+        drawCloud(c + Offset(0, -2.5 * u), 1);
+        final flake = Paint()..color = const Color(0xFF8FB8DE);
+        for (final (x, y) in const [(-3.5, 4.5), (0.0, 6.0), (3.5, 4.5)]) {
+          canvas.drawCircle(c + Offset(x * u, y * u), u * .9, flake);
+        }
+      default:
+        ink.color = const Color(0xFF7DA7B8);
+        for (final (y, w) in const [(-3.0, 6.0), (0.0, 8.0), (3.0, 5.0)]) {
+          final path = Path()
+            ..moveTo(c.dx - 6 * u, c.dy + y * u)
+            ..lineTo(c.dx + (w - 6) * u, c.dy + y * u)
+            ..arcToPoint(
+              Offset(c.dx + (w - 6) * u, c.dy + (y - 3) * u),
+              radius: Radius.circular(1.5 * u),
+              clockwise: false,
+            );
+          canvas.drawPath(path, ink);
+        }
+    }
   }
 
   @override

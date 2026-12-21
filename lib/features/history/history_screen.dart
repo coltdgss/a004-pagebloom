@@ -261,6 +261,8 @@ class _HistoryScreenState extends State<HistoryScreen> {
                       child: HistoryPaperHeader(
                         entries: widget.entries,
                         onOpenEntry: widget.onOpenEntry,
+                        bullet: widget.style?.value == DiaryStyle.bullet,
+                        today: widget.clock(),
                       ),
                     ),
                   ),

@@ -2120,6 +2120,8 @@
   - A004-ITEM-SCR06-34
   - A004-ITEM-SCR06-35
   - A004-ITEM-SCR06-36
+  - A004-ITEM-SCR06-37
+  - A004-ITEM-SCR06-38
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -2271,6 +2273,7 @@
   - A004-ITEM-SCR10-18
   - A004-ITEM-SCR10-19
   - A004-ITEM-SCR10-20
+  - A004-ITEM-SCR10-21
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -2328,6 +2331,8 @@
   - A004-ITEM-SCR12-06
   - A004-ITEM-SCR12-07
   - A004-ITEM-SCR12-08
+  - A004-ITEM-SCR12-09
+  - A004-ITEM-SCR12-10
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -12738,6 +12743,116 @@
   cr: A004-CR-038
   parents:
   - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR06-37
+  type: ITEM
+  name: Date stamp
+  control: 'red ink rubber stamp (month, day, year) at the bottom left of a paper page (Notebook, Keepsake, Bullet on the Paper desk), tilted, faint double print; presses down once (280 ms) when shown or when the date changes'
+  required: —
+  format: view only (entry date)
+  default: page date
+  source_data: TBL-01 created_at
+  editable: —
+  parent_fn: FN-06
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Owner 2026-12-21T07:43Z - UI pack P-KQ6X is for Pagebloom; analyse and bring in what fits
+    W8: 'UI/UX KB diary3d/dong-dau-ngay-thang, Mobile ✓, motion level 2 once, off with reduced motion; data-theme clear'
+    W10: Not on frames, page colours, Work mode or the other desks; screen readers hear Date stamp and the date
+    H5: AC in test/app/cr039_ui_pack_test.dart
+  label: PROVISIONAL
+  source: CR-039 2026-12-21 (A004-DEC-35)
+  cr: A004-CR-039
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR06-38
+  type: ITEM
+  name: Weather stickers
+  control: 'five free paper stickers (Sunny, Cloudy, Rainy, Snowy, Windy) first among the paper bits in the sticker tray and sheet; round paper chip, still drawing'
+  required: —
+  format: sticker_json paper.<sunny|cloudy|rainy|snowy|windy>
+  default: —
+  source_data: TBL-01 sticker_json
+  editable: tap, drag
+  parent_fn: FN-06
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Owner 2026-12-21T07:43Z - UI pack P-KQ6X is for Pagebloom; analyse and bring in what fits
+    W8: 'UI/UX KB cards/the-thoi-tiet (Mobile ✓, v3) rebuilt still: the person picks the weather, no network, no location, no motion'
+    W10: Same rules as other stickers (move, scale, flip, put away)
+    H5: AC in test/app/cr039_ui_pack_test.dart
+  label: PROVISIONAL
+  source: CR-039 2026-12-21 (A004-DEC-35)
+  cr: A004-CR-039
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR10-21
+  type: ITEM
+  name: Week spread
+  control: 'Bullet style only, above the bookshelf: this week as an open dot-grid notebook, Mon–Thu left, Fri–Sun right; each day lists up to 3 pages as a line with a mood dot, a tap opens the page; arrows go back a week and forward to this week'
+  required: —
+  format: view only
+  default: this week (Monday first)
+  source_data: TBL-01 entry
+  editable: tap
+  parent_fn: FN-09
+  doc: 40_screen-specs/SCR-10
+  rationale:
+    W1: Owner 2026-12-21T07:43Z - UI pack P-KQ6X is for Pagebloom; analyse and bring in what fits
+    W8: 'UI/UX KB diary3d/trang-tuan-kieu-bullet-journal, Mobile ✓, static (no motion); data-theme clear'
+    W10: Empty day shows a dot; next arrow disabled on this week; each line is at least 44 dp tall
+    H5: AC in test/app/cr039_ui_pack_test.dart
+  label: PROVISIONAL
+  source: CR-039 2026-12-21 (A004-DEC-35)
+  cr: A004-CR-039
+  parents:
+  - A004-SCR-10
+  children: []
+- id: A004-ITEM-SCR12-09
+  type: ITEM
+  name: Mood jar
+  control: 'paper styles: glass jar with one marble per page this month in its mood colour, count, most common mood word, hint; a tap shakes the jar once (700 ms)'
+  required: —
+  format: view only
+  default: this month
+  source_data: TBL-01 entry.mood
+  editable: tap
+  parent_fn: FN-09
+  doc: 40_screen-specs/SCR-12
+  rationale:
+    W1: Owner 2026-12-21T07:43Z - UI pack P-KQ6X is for Pagebloom; analyse and bring in what fits
+    W8: 'UI/UX KB diary3d/lo-tam-trang-bang-bi-thuy-tinh, Mobile ✓, motion level 2 only on tap, none with reduced motion; RULE-01 mood word shown beside the colour'
+    W10: Up to 45 marbles drawn; screen reader label gives the count
+    H5: AC in test/app/cr039_ui_pack_test.dart
+  label: PROVISIONAL
+  source: CR-039 2026-12-21 (A004-DEC-35)
+  cr: A004-CR-039
+  parents:
+  - A004-SCR-12
+  children: []
+- id: A004-ITEM-SCR12-10
+  type: ITEM
+  name: Month receipt
+  control: 'paper styles: the month printed as a till receipt (typewriter face): pages, days written, words, longest page, best run of days, most felt mood, thank-you line; slides out of the printer slot once (650 ms)'
+  required: —
+  format: view only
+  default: this month
+  source_data: TBL-01 entry
+  editable: —
+  parent_fn: FN-09
+  doc: 40_screen-specs/SCR-12
+  rationale:
+    W1: Owner 2026-12-21T07:43Z - UI pack P-KQ6X is for Pagebloom; analyse and bring in what fits
+    W8: 'UI/UX KB pay/bien-lai-in-ra, Mobile ✓, motion level 2 once; a summary only, never a purchase or price (no money impact)'
+    W10: Word counts are computed on the phone and never leave it (RULE-07); screen reader label gives month, pages, words
+    H5: AC in test/app/cr039_ui_pack_test.dart
+  label: PROVISIONAL
+  source: CR-039 2026-12-21 (A004-DEC-35)
+  cr: A004-CR-039
+  parents:
+  - A004-SCR-12
   children: []
 - id: A004-ITEM-SCR13-19
   type: ITEM
