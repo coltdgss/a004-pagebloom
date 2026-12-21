@@ -347,10 +347,12 @@ void main() {
       ),
     );
     final sticker = tester.getRect(
-      find.descendant(
-        of: find.byType(PageRender),
-        matching: find.byType(CharacterStickerView),
-      ),
+      find
+          .descendant(
+            of: find.byType(PageRender),
+            matching: find.byType(CharacterStickerView),
+          )
+          .last, // CR-037: the first copy is the sticker's shadow
     );
     expect(sticker.top, greaterThanOrEqualTo(date.bottom));
     final words = tester.getRect(
