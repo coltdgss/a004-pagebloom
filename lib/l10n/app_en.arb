@@ -3153,5 +3153,40 @@
       }
     },
     "x-spec-key": "block.bulletStyleOf"
+  },
+  "stickerFlip": "Flip sticker",
+  "@stickerFlip": {
+    "description": "Button above a selected sticker: mirror it left to right (CR-037)",
+    "x-spec-key": "sticker.flip"
+  },
+  "photoExplainTitle": "Add photos to this page",
+  "@photoExplainTitle": {
+    "description": "Title of the one-time card before the first photo pick (CR-037)",
+    "x-spec-key": "photo.explain.title"
+  },
+  "photoExplainPick": "You choose the photos. Pagebloom only gets the ones you tap, not your whole gallery.",
+  "@photoExplainPick": {
+    "description": "Card line: the system picker shares only chosen photos (CR-037)",
+    "x-spec-key": "photo.explain.pick"
+  },
+  "photoExplainLock": "Photos are made smaller and locked on this phone with your diary.",
+  "@photoExplainLock": {
+    "description": "Card line: photos compressed and encrypted on device (CR-037)",
+    "x-spec-key": "photo.explain.lock"
+  },
+  "photoExplainLimit": "Up to 6 photos on a page.",
+  "@photoExplainLimit": {
+    "description": "Card line: photo limit per page (CR-037)",
+    "x-spec-key": "photo.explain.limit"
+  },
+  "photoExplainGo": "Choose photos",
+  "@photoExplainGo": {
+    "description": "Card button: open the system photo picker (CR-037)",
+    "x-spec-key": "photo.explain.go"
+  },
+  "photoExplainLater": "Not now",
+  "@photoExplainLater": {
+    "description": "Card button: close without picking (CR-037)",
+    "x-spec-key": "photo.explain.later"
   }
 }

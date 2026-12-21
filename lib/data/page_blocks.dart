@@ -266,6 +266,7 @@ class StickerPlacement {
     this.y = 0.2,
     this.scale = 1,
     this.rotation = 0,
+    this.flipped = false,
   });
 
   static const minScale = 0.5;
@@ -286,11 +287,15 @@ class StickerPlacement {
   /// Radians.
   final double rotation;
 
+  /// CR-037: mirrored left to right.
+  final bool flipped;
+
   StickerPlacement copyWith({
     double? x,
     double? y,
     double? scale,
     double? rotation,
+    bool? flipped,
   }) => StickerPlacement(
     id: id,
     stickerId: stickerId,
@@ -298,6 +303,7 @@ class StickerPlacement {
     y: (y ?? this.y).clamp(0.0, maxY),
     scale: (scale ?? this.scale).clamp(minScale, maxScale),
     rotation: (rotation ?? this.rotation) % (2 * math.pi),
+    flipped: flipped ?? this.flipped,
   );
 
   Map<String, Object?> toJson() => {
@@ -307,6 +313,7 @@ class StickerPlacement {
     'yw': y,
     'z': scale,
     'r': rotation,
+    if (flipped) 'f': true,
   };
 
   static StickerPlacement fromJson(Map<String, Object?> j) => StickerPlacement(
@@ -318,6 +325,7 @@ class StickerPlacement {
         ((j['y'] as num?)?.toDouble() ?? 0.15) * legacyPageRatio,
     scale: (j['z'] as num?)?.toDouble() ?? 1,
     rotation: (j['r'] as num?)?.toDouble() ?? 0,
+    flipped: j['f'] == true,
   );
 
   /// Stored in `entry.sticker_json` (TBL-01, existing column).

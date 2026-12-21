@@ -167,6 +167,9 @@ class EditorScreen extends StatefulWidget {
 
   /// TBL-07 key: tools whose first-use tip was shown (CR-028).
   static const hintsKey = 'hints.seen';
+  static const photosExplainedKey = 'photos.explained';
+  static const photosExplainKey = ValueKey('editor.photosExplain');
+  static const photosExplainGoKey = ValueKey('editor.photosExplain.go');
 
   /// CR-028 ITEM-SCR06-23: reason chips write ordinary #tags.
   static final List<String Function(AppLocalizations)> reasons = [
@@ -726,6 +729,7 @@ class _EditorScreenState extends State<EditorScreen>
       messenger.showSnackBar(SnackBar(content: Text(l10n.msgE03)));
       return;
     }
+    if (!await _photosExplained() || !mounted) return;
     final pick = await photos.pick(room);
     if (!mounted) {
       await photos.discard([for (final p in pick.photos) p.fileName]);
@@ -751,6 +755,82 @@ class _EditorScreenState extends State<EditorScreen>
     } else if (pick.overLimit) {
       messenger.showSnackBar(SnackBar(content: Text(l10n.msgE03)));
     }
+  }
+
+  /// CR-037 (ITEM-SCR06-34): before the first photo pick, one short card says
+  /// what happens. The system picker hands over only the photos the person
+  /// taps, so the app asks for no photo library permission (Android Photo
+  /// Picker, iOS PHPicker). Shown once (TBL-07 photos.explained), with the
+  /// first-use tips.
+  Future<bool> _photosExplained() async {
+    if (!widget.showTips) return true;
+    final settings = widget.drafts.settings;
+    if (await settings.read(EditorScreen.photosExplainedKey) != null) {
+      return true;
+    }
+    if (!mounted) return false;
+    final l10n = AppLocalizations.of(context);
+    final go = await showModalBottomSheet<bool>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (c) => SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(24, 0, 24, 16),
+          child: Column(
+            key: EditorScreen.photosExplainKey,
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const GlyphIcon(GssGlyph.photo, size: 32),
+              const SizedBox(height: 12),
+              Text(
+                l10n.photoExplainTitle,
+                style: Theme.of(c).textTheme.titleLarge,
+              ),
+              const SizedBox(height: 12),
+              for (final line in [
+                l10n.photoExplainPick,
+                l10n.photoExplainLock,
+                l10n.photoExplainLimit,
+              ])
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Padding(
+                        padding: EdgeInsets.only(top: 3, right: 10),
+                        child: MarkerIcon(ListMarker.check, size: 16),
+                      ),
+                      Expanded(child: Text(line)),
+                    ],
+                  ),
+                ),
+              const SizedBox(height: 12),
+              SizedBox(
+                width: double.infinity,
+                child: FilledButton(
+                  key: EditorScreen.photosExplainGoKey,
+                  onPressed: () => Navigator.pop(c, true),
+                  child: Text(l10n.photoExplainGo),
+                ),
+              ),
+              SizedBox(
+                width: double.infinity,
+                child: TextButton(
+                  onPressed: () => Navigator.pop(c, false),
+                  child: Text(l10n.photoExplainLater),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (go != true) return false;
+    await settings.write(EditorScreen.photosExplainedKey, '1');
+    return true;
   }
 
   void _keepPhoto(NewPagePhoto p, {String kind = 'photo'}) {
@@ -1842,6 +1922,7 @@ class _EditorScreenState extends State<EditorScreen>
                                           builder: (id) => stickerArt(id),
                                           onChanged: _onStickers,
                                           removeLabel: l10n.stickerRemoveHint,
+                                          flipLabel: l10n.stickerFlip,
                                           labelOf: (id) =>
                                               stickerName(l10n, id),
                                         ),

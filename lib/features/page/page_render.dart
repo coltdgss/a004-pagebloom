@@ -13,6 +13,7 @@ import '../../l10n/gen/app_localizations.dart';
 import '../../theme/brand.dart';
 import '../../theme/glyphs.dart';
 import '../editor/list_markers.dart';
+import '../editor/sticker_layer.dart' show PlacedSticker;
 import '../ink/ink_canvas.dart';
 import '../ink/page_pen_layer.dart' show PageInkPainter;
 import '../insights/mood.dart';
@@ -272,7 +273,10 @@ class PageRender extends StatelessWidget {
                   height: 96 * s.scale,
                   child: Transform.rotate(
                     angle: s.rotation,
-                    child: stickerArt(s.stickerId),
+                    child: PlacedSticker(
+                      flipped: s.flipped,
+                      child: stickerArt(s.stickerId),
+                    ),
                   ),
                 ),
             ],
