@@ -158,7 +158,11 @@ class _PageThumb extends StatelessWidget {
     if (e.mode == 'work') return null;
     final frame = frameById(e.frameId);
     final colour = colourById(e.colour)?.color;
-    final stickers = StickerPlacement.decode(e.stickerJson);
+    // CR-043: a free photo is not a sticker; the thumb shows stickers only.
+    final stickers = [
+      for (final s in StickerPlacement.decode(e.stickerJson))
+        if (!s.stickerId.startsWith('photo:')) s,
+    ];
     if (frame == null && colour == null && stickers.isEmpty) return null;
     return _PageThumb(
       frame,

@@ -3457,5 +3457,30 @@
       }
     },
     "x-spec-key": "block.listStyleOf"
+  },
+  "photoFree": "Move freely on the page",
+  "@photoFree": {
+    "description": "CR-043 photo sheet: take the photo out of the collage so it can be moved, turned and resized like a sticker; max 32 chars",
+    "x-spec-key": "photo.free"
+  },
+  "photoFreeHint": "Drag to move. Use the corner to turn and resize.",
+  "@photoFreeHint": {
+    "description": "CR-043 snackbar after a photo is placed freely; max 60 chars",
+    "x-spec-key": "photo.freeHint"
+  },
+  "photoBackToGrid": "Photo back in the collage",
+  "@photoBackToGrid": {
+    "description": "CR-043 snackbar when a free photo is put back (Remove on its frame or dropped on the tray); max 32 chars",
+    "x-spec-key": "photo.backToGrid"
+  },
+  "photoFreeLabel": "Photo on the page",
+  "@photoFreeLabel": {
+    "description": "CR-043 screen reader name of a free photo on the page",
+    "x-spec-key": "photo.freeLabel"
+  },
+  "photoBackToGridAction": "Put back in the collage",
+  "@photoBackToGridAction": {
+    "description": "CR-043 tooltip of the Remove button on a free photo's frame (it returns to the collage)",
+    "x-spec-key": "photo.backToGridAction"
   }
 }
