@@ -163,6 +163,7 @@ Future<void> _run() async {
   await s.diaryStyle.load(settings);
   await s.writingDesk.load(settings);
   await s.bulletMarker.load(settings);
+  await s.language.load(settings); // CR-046
   s.followDiaryLooks();
 
   // Onboarding done: adult, profile named, personal mode.
@@ -178,6 +179,7 @@ Future<void> _run() async {
   runApp(
     PagebloomApp(
       appearance: appearance,
+      language: s.language,
       home: PagebloomHome(
         services: s,
         appearance: appearance,
