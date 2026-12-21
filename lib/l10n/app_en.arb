@@ -2933,5 +2933,140 @@
   "@stickerPaperCoffee": {
     "description": "Sticker name for screen readers",
     "x-spec-key": "sticker.paperCoffee"
+  },
+  "reviewShelfTitle": "Your diaries",
+  "@reviewShelfTitle": {
+    "description": "History bookshelf title (CR-035 wave 3)",
+    "x-spec-key": "review.shelfTitle"
+  },
+  "reviewBookLabel": "{year} diary, {count, plural, =1{1 page} other{{count} pages}}",
+  "@reviewBookLabel": {
+    "description": "Screen reader label of a year book",
+    "placeholders": {
+      "year": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    },
+    "x-spec-key": "review.bookLabel"
+  },
+  "reviewYearSummary": "{year}: {pages, plural, =1{1 page} other{{pages} pages}} on {days, plural, =1{1 day} other{{days} days}}, mostly {mood}",
+  "@reviewYearSummary": {
+    "description": "Summary under the bookshelf",
+    "placeholders": {
+      "year": {
+        "type": "String"
+      },
+      "pages": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      },
+      "mood": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "review.yearSummary"
+  },
+  "reviewDrawerTitle": "Keepsake drawer",
+  "@reviewDrawerTitle": {
+    "description": "History drawer of photos and voice notes (CR-035)",
+    "x-spec-key": "review.drawerTitle"
+  },
+  "reviewDrawerEmpty": "Photos, scans and voice notes you keep will wait here.",
+  "@reviewDrawerEmpty": {
+    "description": "Empty keepsake drawer",
+    "x-spec-key": "review.drawerEmpty"
+  },
+  "reviewKeepVoice": "Voice note, {date}",
+  "@reviewKeepVoice": {
+    "description": "Screen reader label of a voice keepsake",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "review.keepVoice"
+  },
+  "reviewKeepPhoto": "Photo, {date}",
+  "@reviewKeepPhoto": {
+    "description": "Screen reader label of a photo keepsake",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "review.keepPhoto"
+  },
+  "reviewHillMood": "{day}: {mood}",
+  "@reviewHillMood": {
+    "description": "Paper hills: picked day and its mood",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "mood": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "review.hillMood"
+  },
+  "reviewHillNone": "{day}: no page",
+  "@reviewHillNone": {
+    "description": "Paper hills: picked day without a page",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "review.hillNone"
+  },
+  "reviewHillsTitle": "Your week in paper hills",
+  "@reviewHillsTitle": {
+    "description": "Stats card title (CR-035)",
+    "x-spec-key": "review.hillsTitle"
+  },
+  "reviewBlocksTitle": "Mood blocks this month",
+  "@reviewBlocksTitle": {
+    "description": "Stats card title (CR-035)",
+    "x-spec-key": "review.blocksTitle"
+  },
+  "reviewBlocksLabel": "{count, plural, =1{1 day} other{{count} days}} with a page this month",
+  "@reviewBlocksLabel": {
+    "description": "Screen reader label of the mood blocks",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "x-spec-key": "review.blocksLabel"
+  },
+  "reviewBlocksHint": "Tap a day to lift it.",
+  "@reviewBlocksHint": {
+    "description": "Mood blocks hint",
+    "x-spec-key": "review.blocksHint"
+  },
+  "reviewBlocksEmpty": "No page that day.",
+  "@reviewBlocksEmpty": {
+    "description": "Mood blocks: picked day without a page",
+    "x-spec-key": "review.blocksEmpty"
+  },
+  "reviewRingTitle": "Your year, month by month",
+  "@reviewRingTitle": {
+    "description": "Stats card title (CR-035)",
+    "x-spec-key": "review.ringTitle"
+  },
+  "reviewMonthPages": "{count, plural, =0{No pages} =1{1 page} other{{count} pages}}",
+  "@reviewMonthPages": {
+    "description": "Month ring page count",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "x-spec-key": "review.monthPages"
   }
 }

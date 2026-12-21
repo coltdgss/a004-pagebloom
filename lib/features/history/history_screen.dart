@@ -1,8 +1,11 @@
 // © 2026 G-SS CO.,LTD
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:material_ui/material_ui.dart';
 
+import '../styles/diary_style.dart';
+import '../styles/review_views.dart';
 import '../../core/gss/analytics.dart';
 import '../../data/db/app_database.dart';
 import '../../data/repos/branch_repository.dart';
@@ -33,6 +36,7 @@ class HistoryScreen extends StatefulWidget {
     this.onCalendar,
     this.branches,
     this.adSlot,
+    this.style,
     this.clock = DateTime.now,
     this.pageSize = 30,
   });
@@ -56,6 +60,9 @@ class HistoryScreen extends StatefulWidget {
   final Widget Function(BuildContext context, int slot)? adSlot;
   final DateTime Function() clock;
   final int pageSize;
+
+  /// CR-035 wave 3: paper styles show the bookshelf and keepsake drawer.
+  final ValueListenable<DiaryStyle>? style;
 
   static const searchKey = ValueKey('history.search');
   static const clearKey = ValueKey('history.clear');
@@ -91,9 +98,12 @@ class _HistoryScreenState extends State<HistoryScreen> {
   late final Stream<List<String>> _anyPage = widget.entries.watchLiveDates();
   HistoryView _view = HistoryView.list;
 
+  void _restyle() => setState(() {});
+
   @override
   void initState() {
     super.initState();
+    widget.style?.addListener(_restyle);
     _subscribe();
     _scroll.addListener(_maybeLoadMore);
     if (widget.branches != null) _restoreView();
@@ -107,6 +117,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
 
   @override
   void dispose() {
+    widget.style?.removeListener(_restyle);
     _debounce?.cancel();
     _search.dispose();
     _scroll.dispose();
@@ -237,6 +248,19 @@ class _HistoryScreenState extends State<HistoryScreen> {
                         ],
                         selected: {_view},
                         onSelectionChanged: (s) => _onSegment(s.first),
+                      ),
+                    ),
+                  ),
+                if (hasPages &&
+                    _view == HistoryView.list &&
+                    (widget.style?.value ?? DiaryStyle.classic) !=
+                        DiaryStyle.classic)
+                  SliverPadding(
+                    padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
+                    sliver: SliverToBoxAdapter(
+                      child: HistoryPaperHeader(
+                        entries: widget.entries,
+                        onOpenEntry: widget.onOpenEntry,
                       ),
                     ),
                   ),
