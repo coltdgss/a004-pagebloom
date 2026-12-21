@@ -127,6 +127,7 @@ Future<void> _run() async {
   // Appearance > Diary style switches between all four.
   await settings.write(DiaryStyleSetting.key, DiaryStyle.notebook.id);
   await s.diaryStyle.load(settings);
+  await s.writingDesk.load(settings);
 
   // Onboarding done: adult, profile named, personal mode.
   if (await privacy.start()) await privacy.setBirthYear(2001);
