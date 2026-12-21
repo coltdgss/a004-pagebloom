@@ -2,6 +2,7 @@
 // A004-FN-25: sticker collection and unlocks (CR-017, CR-018, A004-T-032).
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:pagebloom/features/stickers/sticker_tray.dart';
 import 'package:pagebloom/core/gss/ports.dart';
 import 'package:pagebloom/core/gss/stickers/sticker_shop.dart';
 import 'package:pagebloom/features/editor/editor_screen.dart';
@@ -30,9 +31,15 @@ void main() {
       await tester.tap(find.byKey(EditorScreen.moodKey(3)));
       await tester.tap(find.text('Stickers'));
       await tester.pumpAndSettle();
+      // CR-038: the tool opens the tray; All opens the full sheet.
+      await tester.tap(find.byKey(StickerTray.allKey));
+      await tester.pumpAndSettle();
       expect(find.text('6 of 24 collected'), findsOneWidget);
       expect(
-        find.bySemanticsLabel('Toast'),
+        find.descendant(
+          of: find.byType(StickerPicker),
+          matching: find.bySemanticsLabel('Toast'),
+        ),
         findsOneWidget,
       ); // free starter, named
       expect(find.bySemanticsLabel(RegExp(r', locked$')), findsNWidgets(18));

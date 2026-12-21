@@ -337,3 +337,13 @@
   impact: "page_blocks.dart (StickerPlacement.flipped), sticker_layer.dart (PlacedSticker, selection overlay, snapAngle moved here), page_render.dart, editor_screen.dart (photo card), ARB 7 keys. No schema change, no permission change, no revenue change."
   size: M
   proposal: accept
+- id: A004-CR-038
+  title: "Scrapbook page: sticker tray under the page, polaroid photos, spiral holes on Bullet paper"
+  requester: Owner (2026-12-21T07:05Z screenshot in the thread)
+  status: approved
+  decided: A004-DEC-34
+  date: '2026-12-21'
+  content: "Stickers tool opens a tray under the page; drag a sticker up to place it where it is let go, tap to add, drag a placed sticker back onto the tray to put it away (ITEM-SCR06-35). Paper diary styles show photos as taped polaroids with a hand-written label (ITEM-SCR06-36). Bullet paper gets spiral-bound holes with wire loops."
+  impact: "sticker_tray.dart (new), sticker_layer.dart (onMove/onDrop), editor_screen.dart (tray, drop target), photo_grid.dart (polaroids), bootstrap.dart (followDiaryLooks), desk_paper.dart (holes), ARB 4 keys. Goldens: T-010 scr06_framed, CR-035 paper_bullet redrawn. No schema change, no permission change, no revenue change."
+  size: M
+  proposal: accept
