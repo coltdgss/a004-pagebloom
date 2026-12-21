@@ -6,5 +6,5 @@ A004-CR-046 app language picker: check run 2026-12-21 (container Linux, Flutter 
 - gic_check: critical 0 · major 0 · minor 0
 - check_copyright: major 0 (minor: generated lib/l10n/gen files, not committed)
 - validate_db: critical 0 · major 0 · minor 8 (known); baseline verify: minor 3 (registry changed since J5, CR-046 approved)
-- scan_copy lib/l10n: 103 "critical" = FALSE POSITIVES. The vendored rule flags â ê ô ă as Vietnamese, but they are normal letters in Portuguese (66), French (22), Turkish (8), Spanish (7). English ARB: 0 critical. Fix proposed to skill thread GSS-11 (flag only letters unique to Vietnamese: ơ ư đ and the tone-marked vowels); tools/joryu is not edited here. Blocks merge of the draft ARBs into main until the skill fix is vendored.
+- scan_copy lib/l10n: critical 0 after a hotfix to the vendored tools/joryu/scan_copy.py ahead of skill 4.35 (thread GSS-11): Vietnamese = only letters unique to Vietnamese (â ê ô ă are normal in pt/fr/ro/tr; was 103 false positives), and TODO/FIXME/XXX matched upper case only (es/pt "todo" = "all"; was 10 false positives). See tools/joryu/VERSION.
 - Kotlin (MainActivity mail channel) not compiled: no Android SDK in the container.
