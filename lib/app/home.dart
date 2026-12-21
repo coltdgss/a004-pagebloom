@@ -287,6 +287,7 @@ class PagebloomHome extends StatelessWidget {
             ),
             AppTab.history: HistoryScreen(
               entries: services.entries,
+              style: services.diaryStyle,
               settings: services.settings,
               analytics: services.analytics,
               onOpenEntry: (id) => _openPage(context, id),
@@ -302,6 +303,7 @@ class PagebloomHome extends StatelessWidget {
             ),
             AppTab.stats: StatsScreen(
               entries: services.entries,
+              style: services.diaryStyle,
               settings: services.settings,
               analytics: services.analytics,
               mode: profile.mainMode,

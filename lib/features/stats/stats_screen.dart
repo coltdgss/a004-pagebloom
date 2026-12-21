@@ -2,6 +2,7 @@
 import 'dart:async';
 
 import 'package:intl/intl.dart';
+import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/gss/analytics.dart';
@@ -15,6 +16,8 @@ import '../../theme/odometer.dart';
 import '../insights/feature_use.dart';
 import '../insights/mood.dart';
 import '../insights/streak.dart';
+import '../styles/diary_style.dart';
+import '../styles/review_views.dart';
 import 'stats.dart';
 
 /// SCR-12 Stats (FN-09): 7 / 30-day range, mood distribution, pages per week
@@ -30,6 +33,7 @@ class StatsScreen extends StatefulWidget {
     this.adSlot,
     this.insights,
     this.onWrite,
+    this.style,
     this.clock = DateTime.now,
   });
 
@@ -48,6 +52,9 @@ class StatsScreen extends StatefulWidget {
 
   /// CR-030 empty state: one line and one button that opens a new page.
   final VoidCallback? onWrite;
+
+  /// CR-035 wave 3: paper styles add the hills, blocks and month ring.
+  final ValueListenable<DiaryStyle>? style;
   final DateTime Function() clock;
 
   static const rangeKey = ValueKey('stats.range');
@@ -67,9 +74,12 @@ class _StatsScreenState extends State<StatsScreen> {
   late final Stream<List<EntryRow>> _live = widget.entries.watchLive();
   int _range = 7;
 
+  void _restyle() => setState(() {});
+
   @override
   void initState() {
     super.initState();
+    widget.style?.addListener(_restyle);
     unawaited(
       logFeatureUseOncePerDay(
         widget.settings,
@@ -78,6 +88,12 @@ class _StatsScreenState extends State<StatsScreen> {
         localDateKey(widget.clock()),
       ),
     );
+  }
+
+  @override
+  void dispose() {
+    widget.style?.removeListener(_restyle);
+    super.dispose();
   }
 
   @override
@@ -148,6 +164,30 @@ class _StatsScreenState extends State<StatsScreen> {
                     ),
                   )
                 else ...[
+                  if ((widget.style?.value ?? DiaryStyle.classic) !=
+                      DiaryStyle.classic) ...[
+                    _Card(
+                      title: l10n.reviewHillsTitle,
+                      child: PaperHills(
+                        entries: snap.data ?? const [],
+                        today: widget.clock(),
+                      ),
+                    ),
+                    _Card(
+                      title: l10n.reviewBlocksTitle,
+                      child: MoodBlocks(
+                        entries: snap.data ?? const [],
+                        today: widget.clock(),
+                      ),
+                    ),
+                    _Card(
+                      title: l10n.reviewRingTitle,
+                      child: MonthRing(
+                        entries: snap.data ?? const [],
+                        today: widget.clock(),
+                      ),
+                    ),
+                  ],
                   _Card(
                     key: StatsScreen.moodsKey,
                     title: l10n.statsMoods,

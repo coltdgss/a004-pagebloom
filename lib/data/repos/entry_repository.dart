@@ -79,6 +79,30 @@ class EntryReader {
             ..orderBy([(e) => OrderingTerm.desc(e.createdAt)]))
           .watch();
 
+  /// CR-035 keepsake drawer: the newest photos, scans and voice notes of
+  /// live pages, one row per media item, watched.
+  Stream<List<({EntryRow entry, String kind})>> watchKept({int limit = 12}) {
+    final q =
+        _db.select(_db.mediaItems).join([
+            innerJoin(
+              _db.entries,
+              _db.entries.id.equalsExp(_db.mediaItems.entryId),
+            ),
+          ])
+          ..where(_db.entries.deletedAt.isNull())
+          ..orderBy([OrderingTerm.desc(_db.entries.createdAt)])
+          ..limit(limit);
+    return q.watch().map(
+      (rows) => [
+        for (final r in rows)
+          (
+            entry: r.readTable(_db.entries),
+            kind: r.readTable(_db.mediaItems).kind,
+          ),
+      ],
+    );
+  }
+
   /// Live entries of one local day, newest first, watched.
   Stream<List<EntryRow>> watchByLocalDate(String localDate) =>
       (_db.select(_db.entries)
