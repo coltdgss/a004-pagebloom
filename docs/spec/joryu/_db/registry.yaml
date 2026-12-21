@@ -2391,6 +2391,7 @@
   - A004-ITEM-SCR13-17
   - A004-ITEM-SCR13-18
   - A004-ITEM-SCR13-19
+  - A004-ITEM-SCR13-20
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -13240,4 +13241,27 @@
   cr: A004-CR-044
   parents:
   - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR13-20
+  type: ITEM
+  name: App language
+  control: 'Language group row (value = chosen language''s own name or "Phone''s language"); full screen with search, Phone''s language, Ready list, Coming soon list (tap = email request), Another language button (sheet, name field, Write email)'
+  required: —
+  format: BCP 47 tag from the 50-language list, or empty = follow the phone
+  default: empty (phone's language)
+  source_data: TBL-07 app.language
+  editable: tap
+  parent_fn: FN-13
+  doc: 40_screen-specs/SCR-13
+  rationale:
+    W1: Owner 2026-12-21 - pick among the 50 most used languages and ask the publisher for more
+    W3: All users
+    W8: 'Email app (ACTION_SENDTO) instead of a server form: local-first, no new data flow'
+    W10: No email app → address shown with Copy; unknown stored tag → phone language; RTL for Arabic
+    H5: AC in test/app/settings/cr046_language_test.dart; AI drafts dev-only until native review
+  label: PROVISIONAL
+  source: CR-046 2026-12-21 (A004-DEC-42)
+  cr: A004-CR-046
+  parents:
+  - A004-SCR-13
   children: []

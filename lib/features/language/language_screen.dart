@@ -109,64 +109,12 @@ class _LanguageScreenState extends State<LanguageScreen> {
   }
 
   Future<void> _other() async {
-    final l10n = AppLocalizations.of(context);
-    final field = TextEditingController();
     final name = await showModalBottomSheet<String>(
       context: context,
       isScrollControlled: true,
       showDragHandle: true,
-      builder: (c) => Padding(
-        padding: EdgeInsets.fromLTRB(
-          20,
-          0,
-          20,
-          16 + MediaQuery.viewInsetsOf(c).bottom,
-        ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              l10n.languageOther,
-              style: Theme.of(c).textTheme.titleMedium
-                  ?.copyWith(fontWeight: FontWeight.w800),
-            ),
-            const SizedBox(height: 4),
-            Text(l10n.languageOtherHint),
-            const SizedBox(height: 12),
-            TextField(
-              key: LanguageScreen.otherFieldKey,
-              controller: field,
-              autofocus: true,
-              maxLength: 40,
-              textInputAction: TextInputAction.send,
-              decoration: InputDecoration(
-                labelText: l10n.languageOtherField,
-                border: const OutlineInputBorder(),
-              ),
-              onSubmitted: (v) => Navigator.of(c).pop(v),
-            ),
-            const SizedBox(height: 8),
-            Align(
-              alignment: AlignmentDirectional.centerEnd,
-              child: FilledButton(
-                key: LanguageScreen.sendKey,
-                style: FilledButton.styleFrom(
-                  minimumSize: const Size(64, 48),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: Brand.signature(16),
-                  ),
-                ),
-                onPressed: () => Navigator.of(c).pop(field.text),
-                child: Text(l10n.languageSend),
-              ),
-            ),
-            Text(l10n.languageAskBody, style: Theme.of(c).textTheme.labelSmall),
-          ],
-        ),
-      ),
+      builder: (_) => const _OtherSheet(),
     );
-    field.dispose();
     final n = name?.trim() ?? '';
     if (n.isNotEmpty) await _ask(n);
   }
@@ -268,6 +216,82 @@ class _LanguageScreenState extends State<LanguageScreen> {
               label: Text(l10n.languageOther),
             ),
           ),
+        ],
+      ),
+    );
+  }
+}
+
+/// "Another language": the person types the language's name. The sheet owns
+/// its text controller so it lives until the sheet has closed.
+class _OtherSheet extends StatefulWidget {
+  const _OtherSheet();
+
+  @override
+  State<_OtherSheet> createState() => _OtherSheetState();
+}
+
+class _OtherSheetState extends State<_OtherSheet> {
+  final _field = TextEditingController();
+
+  @override
+  void dispose() {
+    _field.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    return Padding(
+      padding: EdgeInsets.fromLTRB(
+        20,
+        0,
+        20,
+        16 + MediaQuery.viewInsetsOf(context).bottom,
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            l10n.languageOther,
+            style: theme.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(l10n.languageOtherHint),
+          const SizedBox(height: 12),
+          TextField(
+            key: LanguageScreen.otherFieldKey,
+            controller: _field,
+            autofocus: true,
+            maxLength: 40,
+            textInputAction: TextInputAction.send,
+            decoration: InputDecoration(
+              labelText: l10n.languageOtherField,
+              border: const OutlineInputBorder(),
+            ),
+            onSubmitted: (v) => Navigator.of(context).pop(v),
+          ),
+          const SizedBox(height: 8),
+          Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: FilledButton(
+              key: LanguageScreen.sendKey,
+              style: FilledButton.styleFrom(
+                minimumSize: const Size(64, 48),
+                shape: RoundedRectangleBorder(
+                  borderRadius: Brand.signature(16),
+                ),
+              ),
+              onPressed: () => Navigator.of(context).pop(_field.text),
+              child: Text(l10n.languageSend),
+            ),
+          ),
+          Text(l10n.languageAskBody, style: theme.textTheme.labelSmall),
         ],
       ),
     );

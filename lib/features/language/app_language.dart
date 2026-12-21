@@ -38,7 +38,12 @@ class AppLanguage {
 const appLanguages = <AppLanguage>[
   AppLanguage('en', 'English', 'English'),
   AppLanguage('es', 'Español', 'Spanish'),
-  AppLanguage('pt-BR', 'Português (Brasil)', 'Portuguese (Brazil)', 'pt'),
+  AppLanguage(
+    'pt-BR',
+    'Português (Brasil)', // copy-ok: endonym
+    'Portuguese (Brazil)',
+    'pt',
+  ),
   AppLanguage('fr', 'Français', 'French'),
   AppLanguage('de', 'Deutsch', 'German'),
   AppLanguage('it', 'Italiano', 'Italian'),
@@ -63,7 +68,7 @@ const appLanguages = <AppLanguage>[
   AppLanguage('cs', 'Čeština', 'Czech'),
   AppLanguage('sk', 'Slovenčina', 'Slovak'),
   AppLanguage('hu', 'Magyar', 'Hungarian'),
-  AppLanguage('ro', 'Română', 'Romanian'),
+  AppLanguage('ro', 'Română', 'Romanian'), // copy-ok: endonym
   AppLanguage('bg', 'Български', 'Bulgarian'),
   AppLanguage('el', 'Ελληνικά', 'Greek'),
   AppLanguage('uk', 'Українська', 'Ukrainian'),
@@ -85,7 +90,11 @@ const appLanguages = <AppLanguage>[
   AppLanguage('lt', 'Lietuvių', 'Lithuanian'),
   AppLanguage('lv', 'Latviešu', 'Latvian'),
   AppLanguage('et', 'Eesti', 'Estonian'),
-  AppLanguage('pt-PT', 'Português (Portugal)', 'Portuguese (Portugal)'),
+  AppLanguage(
+    'pt-PT',
+    'Português (Portugal)', // copy-ok: endonym
+    'Portuguese (Portugal)',
+  ),
 ];
 
 /// Languages whose translation a native speaker has checked. Only these show

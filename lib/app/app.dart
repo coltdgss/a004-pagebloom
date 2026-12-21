@@ -1,6 +1,4 @@
 // © 2026 G-SS CO.,LTD
-import 'package:flutter_localizations/flutter_localizations.dart'
-    show GlobalWidgetsLocalizations;
 import 'package:material_ui/material_ui.dart';
 
 import 'package:flutter/foundation.dart' show ValueListenable;
@@ -49,11 +47,8 @@ class PagebloomApp extends StatelessWidget {
     return MaterialApp(
       locale: locale,
       debugShowCheckedModeBanner: flavor == Flavor.dev,
-      localizationsDelegates: const [
-        AppLocalizations.delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ],
+      // CR-046: the plural list adds Cupertino, which other locales need.
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       theme: AppTheme.of(t, Brightness.light),
       darkTheme: AppTheme.of(t, Brightness.dark),
