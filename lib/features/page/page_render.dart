@@ -12,6 +12,7 @@ import '../../data/repos/entry_repository.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../theme/brand.dart';
 import '../../theme/glyphs.dart';
+import '../editor/list_markers.dart';
 import '../ink/ink_canvas.dart';
 import '../ink/page_pen_layer.dart' show PageInkPainter;
 import '../insights/mood.dart';
@@ -420,6 +421,41 @@ class PageRender extends StatelessWidget {
                     ),
                   ),
                 ),
+              ],
+            ),
+          );
+        }
+        yield const SizedBox(height: 6);
+      case BlockKind.bullets:
+      case BlockKind.numbers:
+        // CR-036: bullet icons and numbers as the writer chose them.
+        final lines = [
+          for (final i in b.items)
+            if (i.text.trim().isNotEmpty) i.text.trim(),
+        ];
+        if (lines.isEmpty) return;
+        final marker = ListMarker.fromId(b.marker);
+        for (final (n, t) in lines.indexed) {
+          yield Padding(
+            padding: const EdgeInsets.only(bottom: 6),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(
+                  width: 32,
+                  child: b.kind == BlockKind.bullets
+                      ? Padding(
+                          padding: const EdgeInsets.only(top: 3),
+                          child: MarkerIcon(marker, size: 18),
+                        )
+                      : Text(
+                          '${n + 1}.',
+                          style: text.bodyLarge?.copyWith(
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                ),
+                Expanded(child: Text(t, style: text.bodyLarge)),
               ],
             ),
           );

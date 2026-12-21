@@ -17,6 +17,12 @@ enum BlockKind {
   divider,
   heading,
   ink,
+
+  /// CR-036 bullet list: lines in [PageBlock.items], icon in [PageBlock.marker].
+  bullets,
+
+  /// CR-036 numbered list: lines in [PageBlock.items].
+  numbers,
 }
 
 /// One checklist line.
@@ -48,6 +54,7 @@ class PageBlock {
     this.mediaId,
     this.items = const [],
     this.strokes = const [],
+    this.marker,
   });
 
   final String id;
@@ -65,6 +72,16 @@ class PageBlock {
   /// Handwriting strokes (CR-019).
   final List<InkStroke> strokes;
 
+  /// CR-036 bullet icon id (dot, heart, star, flower, cloud, sparkle, check,
+  /// arrow); null = the user's default.
+  final String? marker;
+
+  /// Blocks whose lines live in [items].
+  bool get isList =>
+      kind == BlockKind.checklist ||
+      kind == BlockKind.bullets ||
+      kind == BlockKind.numbers;
+
   bool get isMedia => kind == BlockKind.photo || kind == BlockKind.voice;
 
   PageBlock copyWith({
@@ -72,9 +89,13 @@ class PageBlock {
     String? mediaId,
     List<CheckItem>? items,
     List<InkStroke>? strokes,
+    String? marker,
+    BlockKind? kind,
+    String? id,
   }) => PageBlock(
-    id: id,
-    kind: kind,
+    id: id ?? this.id,
+    kind: kind ?? this.kind,
+    marker: marker ?? this.marker,
     text: text ?? this.text,
     mediaId: mediaId ?? this.mediaId,
     items: items ?? this.items,
@@ -88,6 +109,7 @@ class PageBlock {
     if (mediaId != null) 'm': mediaId,
     if (items.isNotEmpty) 'i': [for (final i in items) i.toJson()],
     if (strokes.isNotEmpty) 's': [for (final s in strokes) s.toJson()],
+    if (marker != null) 'mk': marker,
   };
 
   /// Unknown kinds from a newer app version are kept as empty text blocks
@@ -99,6 +121,7 @@ class PageBlock {
       kind: kind ?? BlockKind.text,
       text: j['t'] as String? ?? '',
       mediaId: j['m'] as String?,
+      marker: j['mk'] as String?,
       items: [
         for (final i in (j['i'] as List<Object?>? ?? const []))
           CheckItem.fromJson((i as Map).cast<String, Object?>()),
@@ -195,6 +218,20 @@ abstract final class PageBlocks {
               if (i.text.trim().isNotEmpty) i.text.trim(),
           ];
           if (lines.isNotEmpty) parts.add(lines.join('\n'));
+        case BlockKind.bullets:
+        case BlockKind.numbers:
+          final lines = [
+            for (final i in b.items)
+              if (i.text.trim().isNotEmpty) i.text.trim(),
+          ];
+          if (lines.isNotEmpty) {
+            parts.add(
+              [
+                for (final (n, t) in lines.indexed)
+                  b.kind == BlockKind.numbers ? '${n + 1}. $t' : '• $t',
+              ].join('\n'),
+            );
+          }
         case BlockKind.photo:
         case BlockKind.voice:
         case BlockKind.mood:

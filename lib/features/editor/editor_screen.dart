@@ -32,6 +32,7 @@ import '../templates/template_picker.dart';
 import '../voice/voice_panel.dart';
 import '../voice/voice_service.dart';
 import 'block_list.dart';
+import 'list_markers.dart';
 import 'pen_bar.dart';
 import 'draft_store.dart';
 import 'past_date_picker.dart';
@@ -69,6 +70,8 @@ class EditorScreen extends StatefulWidget {
     this.framePacks,
     this.style,
     this.desk,
+    this.bullet,
+    this.onDefaultBullet,
     this.onRemoveAds,
     this.clock = DateTime.now,
     this.showTips = false,
@@ -120,6 +123,10 @@ class EditorScreen extends StatefulWidget {
   /// paper (ruled, vellum, dot grid, typewriter, rain, lamp). Null = plain.
   final ValueListenable<DiaryStyle>? style;
   final ValueListenable<WritingDesk>? desk;
+
+  /// CR-036: the default bullet icon, and where a new default is saved.
+  final ValueListenable<ListMarker>? bullet;
+  final ValueChanged<ListMarker>? onDefaultBullet;
 
   /// Opens Remove ads (T-025) from an unlock offer.
   final VoidCallback? onRemoveAds;
@@ -528,7 +535,15 @@ class _EditorScreenState extends State<EditorScreen>
         PageBlock(
           id: _newBlockId(),
           kind: kind,
-          items: kind == BlockKind.checklist ? const [CheckItem('')] : const [],
+          items:
+              kind == BlockKind.checklist ||
+                  kind == BlockKind.bullets ||
+                  kind == BlockKind.numbers
+              ? const [CheckItem('')]
+              : const [],
+          marker: kind == BlockKind.bullets
+              ? (widget.bullet?.value ?? ListMarker.dot).name
+              : null,
         ),
       ];
       _dirty = true;
@@ -1715,6 +1730,11 @@ class _EditorScreenState extends State<EditorScreen>
                                             leadId: _leadId,
                                             enabled: _loaded,
                                             onChanged: _onBlocks,
+                                            leadText: () => _text.text,
+                                            newId: _newBlockId,
+                                            marker: widget.bullet,
+                                            onDefaultMarker:
+                                                widget.onDefaultBullet,
                                             // CR-023: words sit straight on the page,
                                             // with no box around them.
                                             leadField: Padding(

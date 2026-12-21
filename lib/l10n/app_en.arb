@@ -3068,5 +3068,90 @@
       }
     },
     "x-spec-key": "review.monthPages"
+  },
+  "blockBullets": "Bullets",
+  "@blockBullets": {
+    "description": "Block kind and helper button: bullet list (CR-036)",
+    "x-spec-key": "block.bullets"
+  },
+  "blockNumbers": "Numbers",
+  "@blockNumbers": {
+    "description": "Block kind and helper button: numbered list (CR-036)",
+    "x-spec-key": "block.numbers"
+  },
+  "blockDuplicate": "Duplicate",
+  "@blockDuplicate": {
+    "description": "Helper button under the active block: copy it right below (CR-036)",
+    "x-spec-key": "block.duplicate"
+  },
+  "blockHelpers": "Block tools",
+  "@blockHelpers": {
+    "description": "Screen reader name of the helper row under the active block (CR-036)",
+    "x-spec-key": "block.helpers"
+  },
+  "blockBulletStyle": "Bullet style",
+  "@blockBulletStyle": {
+    "description": "Button and sheet title: pick the bullet icon of this list (CR-036)",
+    "x-spec-key": "block.bulletStyle"
+  },
+  "blockBulletDefault": "Use for new lists too",
+  "@blockBulletDefault": {
+    "description": "Switch in the bullet style sheet: the chosen icon becomes the default (CR-036)",
+    "x-spec-key": "block.bulletDefault"
+  },
+  "blockBulletDefaultOn": "New lists will start with this icon.",
+  "@blockBulletDefaultOn": {
+    "description": "Snack bar after setting a default bullet icon (CR-036)",
+    "x-spec-key": "block.bulletDefaultOn"
+  },
+  "markerDot": "Dot",
+  "@markerDot": {
+    "description": "Bullet icon name (CR-036)",
+    "x-spec-key": "marker.dot"
+  },
+  "markerHeart": "Heart",
+  "@markerHeart": {
+    "description": "Bullet icon name (CR-036)",
+    "x-spec-key": "marker.heart"
+  },
+  "markerStar": "Star",
+  "@markerStar": {
+    "description": "Bullet icon name (CR-036)",
+    "x-spec-key": "marker.star"
+  },
+  "markerFlower": "Flower",
+  "@markerFlower": {
+    "description": "Bullet icon name (CR-036)",
+    "x-spec-key": "marker.flower"
+  },
+  "markerCloud": "Cloud",
+  "@markerCloud": {
+    "description": "Bullet icon name (CR-036)",
+    "x-spec-key": "marker.cloud"
+  },
+  "markerSparkle": "Sparkle",
+  "@markerSparkle": {
+    "description": "Bullet icon name (CR-036)",
+    "x-spec-key": "marker.sparkle"
+  },
+  "markerCheck": "Tick",
+  "@markerCheck": {
+    "description": "Bullet icon name (CR-036)",
+    "x-spec-key": "marker.check"
+  },
+  "markerArrow": "Arrow",
+  "@markerArrow": {
+    "description": "Bullet icon name (CR-036)",
+    "x-spec-key": "marker.arrow"
+  },
+  "blockBulletStyleOf": "Bullet style: {name}",
+  "@blockBulletStyleOf": {
+    "description": "Screen reader name of a bullet: opens the picker; name is the icon (CR-036)",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "block.bulletStyleOf"
   }
 }

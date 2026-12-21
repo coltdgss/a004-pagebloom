@@ -1,0 +1,9 @@
+# A004-CR-036 checks, 2026-12-21 (container Linux, Flutter 3.50.3)
+flutter analyze: No issues found
+flutter test test/app test/acceptance: 458/458 passed
+arb_sync --check: in sync · scan_copy lib/l10n: 0/0/0 · check_strings lib: 0 findings
+gic_check: 0/0/0 · check_copyright: major 0, minor 2 (generated l10n, pre-existing)
+validate_db: critical 0 · major 0 · minor 8 (pre-existing)
+Goldens new: docs/screens/CR-036/scr06_bullets.png, scr06_numbers.png, scr09_lists.png
+Goldens redrawn (helper row under the active block): T-009 scr06_new_light/editing_dark/error_light, T-010 scr06_framed/work_meeting, T-011 scr06_photos, T-031 scr06_blocks, T-033 scr06_ink, CR-023 scr06_notebook/scr06_pen, CR-029 scr06_quiet, CR-035 editor_* (6)
+Flaky fix: CR-035 history_notebook keepsake tilt came from random entry ids; now from day + kind, and watchKept orders ties.
