@@ -2629,5 +2629,146 @@
  "sticker.putAway": "Sticker put away",
  "@sticker.putAway": {
   "description": "Snack bar after a sticker is dropped back on the tray (CR-038)"
+ },
+ "sticker.weather.sunny": "Sunny",
+ "@sticker.weather.sunny": {
+  "description": "Weather sticker name (CR-039)"
+ },
+ "sticker.weather.cloudy": "Cloudy",
+ "@sticker.weather.cloudy": {
+  "description": "Weather sticker name (CR-039)"
+ },
+ "sticker.weather.rainy": "Rainy",
+ "@sticker.weather.rainy": {
+  "description": "Weather sticker name (CR-039)"
+ },
+ "sticker.weather.snowy": "Snowy",
+ "@sticker.weather.snowy": {
+  "description": "Weather sticker name (CR-039)"
+ },
+ "sticker.weather.windy": "Windy",
+ "@sticker.weather.windy": {
+  "description": "Weather sticker name (CR-039)"
+ },
+ "stamp.label": "Date stamp: {date}",
+ "@stamp.label": {
+  "description": "Screen reader label of the red date stamp on the page (CR-039)",
+  "placeholders": {
+   "date": {
+    "type": "String"
+   }
+  }
+ },
+ "moodJar.label": "Mood jar, {count, plural, =1{1 marble} other{{count} marbles}}. Tap to shake",
+ "@moodJar.label": {
+  "description": "Screen reader label of the mood jar (CR-039)",
+  "placeholders": {
+   "count": {
+    "type": "int"
+   }
+  }
+ },
+ "moodJar.count": "{count, plural, =0{No marbles yet this month} =1{1 marble this month} other{{count} marbles this month}}",
+ "@moodJar.count": {
+  "description": "Under the mood jar: one marble per page this month (CR-039)",
+  "placeholders": {
+   "count": {
+    "type": "int"
+   }
+  }
+ },
+ "moodJar.most": "Most often: {mood}",
+ "@moodJar.most": {
+  "description": "Most common mood of the month in the jar (CR-039)",
+  "placeholders": {
+   "mood": {
+    "type": "String"
+   }
+  }
+ },
+ "moodJar.hint": "One marble for every page. Tap the jar to shake it.",
+ "@moodJar.hint": {
+  "description": "Hint under the mood jar (CR-039)"
+ },
+ "moodJar.title": "Mood jar",
+ "@moodJar.title": {
+  "description": "Stats card title (CR-039)"
+ },
+ "receipt.title": "Month receipt",
+ "@receipt.title": {
+  "description": "Stats card title: the month as a till receipt, a summary only (CR-039)"
+ },
+ "receipt.header": "PAGEBLOOM · {month}",
+ "@receipt.header": {
+  "description": "Top line of the month receipt (CR-039)",
+  "placeholders": {
+   "month": {
+    "type": "String"
+   }
+  }
+ },
+ "receipt.pages": "Pages",
+ "@receipt.pages": {
+  "description": "Receipt line (CR-039)"
+ },
+ "receipt.days": "Days written",
+ "@receipt.days": {
+  "description": "Receipt line (CR-039)"
+ },
+ "receipt.words": "Words",
+ "@receipt.words": {
+  "description": "Receipt line (CR-039)"
+ },
+ "receipt.longest": "Longest page (words)",
+ "@receipt.longest": {
+  "description": "Receipt line (CR-039)"
+ },
+ "receipt.streak": "Best run of days",
+ "@receipt.streak": {
+  "description": "Receipt line (CR-039)"
+ },
+ "receipt.mood": "Most felt",
+ "@receipt.mood": {
+  "description": "Receipt line: most common mood (CR-039)"
+ },
+ "receipt.thanks": "Thank you for writing",
+ "@receipt.thanks": {
+  "description": "Bottom line of the month receipt (CR-039)"
+ },
+ "receipt.label": "Month receipt for {month}: {pages, plural, =1{1 page} other{{pages} pages}}, {words} words",
+ "@receipt.label": {
+  "description": "Screen reader label of the month receipt (CR-039)",
+  "placeholders": {
+   "month": {
+    "type": "String"
+   },
+   "pages": {
+    "type": "int"
+   },
+   "words": {
+    "type": "int"
+   }
+  }
+ },
+ "week.title": "This week",
+ "@week.title": {
+  "description": "History card title for the Bullet week spread (CR-039)"
+ },
+ "week.of": "Week of {date}",
+ "@week.of": {
+  "description": "Title above the week spread (CR-039)",
+  "placeholders": {
+   "date": {
+    "type": "String"
+   }
+  }
+ },
+ "week.back": "Previous week",
+ "@week.back": {
+  "description": "Tooltip (CR-039)"
+ },
+ "week.next": "Next week",
+ "@week.next": {
+  "description": "Tooltip (CR-039)"
  }
 }

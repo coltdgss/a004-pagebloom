@@ -48,7 +48,10 @@ class StickerTray extends StatelessWidget {
     for (final p in shop.catalog.packs)
       for (final id in p.stickerIds)
         if (shop.wallet.owns(id)) id,
-    for (final p in PaperSticker.values) p.stickerId,
+    for (final p in PaperSticker.values)
+      if (p.isWeather) p.stickerId,
+    for (final p in PaperSticker.values)
+      if (!p.isWeather) p.stickerId,
   ];
 
   @override
