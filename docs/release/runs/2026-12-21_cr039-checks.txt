@@ -1,6 +1,6 @@
 # A004-CR-039 checks, 2026-12-21 (container Linux, Flutter 3.50.3)
 flutter analyze: No issues found
-flutter test test/app test/acceptance: 468/468 (CR-035 editor_paper_* and stats_notebook goldens redrawn for the date stamp and the new Stats cards)
+flutter test test/app test/acceptance: 468/468 after the stamp spacing fix (CR-035 editor_paper_* and stats_notebook goldens redrawn for the date stamp and the new Stats cards)
 arb_sync --check: in sync
 scan_copy lib/l10n: critical 0 major 0 minor 0
 check_strings lib: findings 0
