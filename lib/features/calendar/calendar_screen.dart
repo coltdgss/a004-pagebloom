@@ -14,6 +14,7 @@ import '../../theme/glyphs.dart';
 import '../entries/entry_card.dart';
 import '../insights/feature_use.dart';
 import '../insights/mood.dart';
+import '../history/date_jump.dart';
 import '../insights/streak.dart';
 
 /// The pages of one local day as the calendar sees them (RULE-03).
@@ -66,6 +67,7 @@ class CalendarScreen extends StatefulWidget {
   static const nextKey = ValueKey('calendar.next');
   static const legendKey = ValueKey('calendar.legend');
   static const writeKey = ValueKey('calendar.write');
+  static const titleKey = ValueKey('calendar.title');
   static ValueKey<String> dayKey(String date) => ValueKey('calendar.day.$date');
 
   @override
@@ -123,6 +125,24 @@ class _CalendarScreenState extends State<CalendarScreen> {
     if (months > 0 && _isCurrentMonth) return;
     setState(() {
       _month = DateTime(_month.year, _month.month + months);
+      _pages = _watch();
+    });
+  }
+
+  /// CR-041: tap the month title to pick any year and month.
+  Future<void> _pickMonth() async {
+    final dates = await widget.entries.liveDates();
+    if (!mounted) return;
+    final picked = await showDateJump(
+      context,
+      dates: dates,
+      today: widget.clock(),
+      initial: DateJump(_month.year, _month.month),
+      pickDay: false,
+    );
+    if (picked == null || !mounted) return;
+    setState(() {
+      _month = DateTime(picked.year, picked.month ?? 1);
       _pages = _watch();
     });
   }
@@ -243,11 +263,30 @@ class _CalendarScreenState extends State<CalendarScreen> {
                     child: Semantics(
                       header: true,
                       liveRegion: true,
-                      child: Text(
-                        DateFormat.yMMMM(locale).format(_month),
-                        textAlign: TextAlign.center,
-                        style: theme.textTheme.titleLarge?.copyWith(
-                          fontWeight: FontWeight.w800,
+                      hint: l10n.calendarPickMonth,
+                      child: TextButton(
+                        key: CalendarScreen.titleKey,
+                        onPressed: _pickMonth,
+                        style: TextButton.styleFrom(
+                          minimumSize: const Size(48, 48),
+                          foregroundColor: theme.colorScheme.onSurface,
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Flexible(
+                              child: Text(
+                                DateFormat.yMMMM(locale).format(_month),
+                                textAlign: TextAlign.center,
+                                overflow: TextOverflow.ellipsis,
+                                style: theme.textTheme.titleLarge?.copyWith(
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 4),
+                            const GlyphIcon(GssGlyph.chevronDown, size: 20),
+                          ],
                         ),
                       ),
                     ),
