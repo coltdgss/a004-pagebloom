@@ -67,6 +67,10 @@ flutter:
     - family: PagebloomJP      # Mochiy Pop One subset, OFL 1.1, CR-010
       fonts:
         - asset: assets/fonts/MochiyPopOne-subset.ttf
+    - family: PagebloomHand    # Caveat SemiBold, OFL 1.1, CR-035 diary styles
+      fonts:
+        - asset: assets/fonts/Caveat-SemiBold.ttf
+          weight: 600
 
 # NFR-SEC-02 / ADR-0002: package:sqlite3 bundles the SQLCipher build instead of plain SQLite.
 hooks:

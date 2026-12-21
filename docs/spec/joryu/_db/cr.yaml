@@ -306,3 +306,13 @@
   size: S
   proposal: accept
 
+- id: A004-CR-035
+  title: "Diary styles: Classic, Notebook, Keepsake, Bullet, chosen in Settings"
+  requester: Owner (2026-12-21T05:23Z, via the coordinator)
+  status: approved
+  decided: A004-DEC-31
+  date: '2026-12-21'
+  content: "Pagebloom carries all three diary3d directions shown to the Owner (G Notebook, H Keepsake, I Bullet) next to the current look (Classic), and the user picks one in Settings > Appearance > Diary style (ITEM-SCR13-18, TBL-07 diary.style, default classic). Wave 1: Today gets a style hero (ITEM-SCR05-12). Waves 2–3 (writing page paper per style, History shelf by year, Stats 12-month ring) follow under this CR. New features that need new data (letter to next year, habit grid) are not in this CR and go to the Owner first. Hand lettering uses Caveat SemiBold (OFL, bundled, ASSETS.md). UI/UX KB patterns (mobile-offline-ads, Mobile ✓): diary3d/tu-trang-tri-bia-so, lo-tam-trang-bang-bi-thuy-tinh, lac-polaroid-cho-anh-hien-hinh, dong-dau-ngay-thang, trang-tuan-kieu-bullet-journal; tokens data-theme clear, data-tone plum or sunset. Motion level 1–2, none next to ads (Today has no ads)."
+  impact: "new lib/features/styles/ (diary_style.dart, today_hero.dart, style_thumb.dart), today_screen.dart (style param), settings_screen.dart (row + sheet), bootstrap.dart and home.dart (DiaryStyleSetting), ARB 17 keys, font asset PagebloomHand, goldens CR-035 new. Classic goldens unchanged. No schema change, no revenue change."
+  size: M
+  proposal: accept

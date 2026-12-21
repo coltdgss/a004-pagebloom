@@ -271,6 +271,7 @@ class PagebloomHome extends StatelessWidget {
                 onUsed: _logInsightUse,
                 changes: services.entries.watchLiveDates(),
               ),
+              style: services.diaryStyle,
             ),
             AppTab.history: HistoryScreen(
               entries: services.entries,
@@ -320,6 +321,7 @@ class PagebloomHome extends StatelessWidget {
               appearance: appearance,
               spaces: services.spaces,
               spacesPack: services.spacesPack,
+              diaryStyle: services.diaryStyle,
               removeAds: services.removeAds,
               onRemoveAds: () => _removeAds(context),
               onRestored: services.stickers.restore,
