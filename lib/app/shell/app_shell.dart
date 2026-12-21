@@ -41,35 +41,43 @@ class _AppShellState extends State<AppShell> {
       AppTab.stats: GssGlyph.stats,
       AppTab.settings: GssGlyph.settings,
     };
-    return Scaffold(
-      body: SafeArea(
-        bottom: false,
-        child: IndexedStack(
-          index: _tab.index,
-          children: [
-            for (final t in AppTab.values)
-              KeyedSubtree(
-                key: ValueKey(t),
-                // Hidden tabs stay alive but stop animating (CR-034).
-                child: TickerMode(
-                  enabled: t == _tab,
-                  child: widget.pages[t] ?? const SizedBox.expand(),
+    // CR-036 (Owner 21/12): system Back on History, Stats or Settings goes
+    // to Today first; only Back on Today leaves the app.
+    return PopScope(
+      canPop: _tab == AppTab.today,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) setState(() => _tab = AppTab.today);
+      },
+      child: Scaffold(
+        body: SafeArea(
+          bottom: false,
+          child: IndexedStack(
+            index: _tab.index,
+            children: [
+              for (final t in AppTab.values)
+                KeyedSubtree(
+                  key: ValueKey(t),
+                  // Hidden tabs stay alive but stop animating (CR-034).
+                  child: TickerMode(
+                    enabled: t == _tab,
+                    child: widget.pages[t] ?? const SizedBox.expand(),
+                  ),
                 ),
+            ],
+          ),
+        ),
+        bottomNavigationBar: NavigationBar(
+          selectedIndex: _tab.index,
+          onDestinationSelected: (i) => setState(() => _tab = AppTab.values[i]),
+          destinations: [
+            for (final t in AppTab.values)
+              NavigationDestination(
+                icon: GlyphIcon(glyphs[t]!),
+                selectedIcon: GlyphIcon(glyphs[t]!, filled: true),
+                label: labels[t]!,
               ),
           ],
         ),
-      ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _tab.index,
-        onDestinationSelected: (i) => setState(() => _tab = AppTab.values[i]),
-        destinations: [
-          for (final t in AppTab.values)
-            NavigationDestination(
-              icon: GlyphIcon(glyphs[t]!),
-              selectedIcon: GlyphIcon(glyphs[t]!, filled: true),
-              label: labels[t]!,
-            ),
-        ],
       ),
     );
   }

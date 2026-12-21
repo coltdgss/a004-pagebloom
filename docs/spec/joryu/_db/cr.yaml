@@ -317,3 +317,13 @@
   size: L
   proposal: accept
   waves: "Owner 2026-12-21T05:40Z: bring all 25 diary3d designs into Pagebloom (gallery ⚠/✗ ones rebuilt for touch, motion ≤ 2); 05:41Z card: add habits, letter to next year and a paper map with typed place names (no GPS). Wave 2 (writing page): ITEM-SCR06-29 desk paper, ITEM-SCR06-30 page turn + sticker lift + free washi stickers, ITEM-SCR13-19 Writing desk (TBL-07 diary.desk), font PagebloomType = Courier Prime OFL. Wave 3 (review): ITEM-SCR10-20 bookshelf + keepsake drawer, ITEM-SCR12-08 paper hills, mood blocks, month ring; reader watchKept. Wave 4 other places, wave 5 new data (schema change)."
+- id: A004-CR-036
+  title: "Block helper row (duplicate, bullets, numbers, checklist), cute bullet icons, Back to Today"
+  requester: Owner (2026-12-21T06:27Z comment on the web preview; 06:34Z Back to Today agreed in the thread)
+  status: approved
+  decided: A004-DEC-32
+  date: '2026-12-21'
+  content: "The active block on the writing page shows a helper row under it: + Duplicate, Bullets, Numbers, Checklist (ITEM-SCR06-31). New block kinds bullets and numbers keep their lines in items; a bullet list has an icon (mk) from 8 drawn icons, picked by tapping the bullet, with a switch to make it the default for new lists (ITEM-SCR06-32, TBL-07 editor.bullet). Enter adds a line, Enter on an empty last line leaves the list. Page view and plain text (search, share text) show • and 1. 2. 3. Also: system Back on History, Stats or Settings returns to Today first (ITEM-SCR05-08)."
+  impact: "page_blocks.dart (kinds bullets, numbers; field mk; plainText), block_list.dart (helper row, list rows, picker, focus nodes), new list_markers.dart (ListMarker, MarkerIcon, BulletMarkerSetting), editor_screen.dart, home.dart, bootstrap.dart, page_render.dart, template_catalog.dart, app_shell.dart (PopScope), ARB 15 keys. Old app versions read the new kinds as empty text blocks (decode keeps unknown kinds as text) but the body text keeps the lines. No schema change (blocks_json is JSON), no revenue change. 7 editor goldens redrawn with the helper row."
+  size: M
+  proposal: accept

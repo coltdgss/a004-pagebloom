@@ -30,6 +30,7 @@ import '../data/repos/entitlement_repository.dart';
 import '../data/repos/entry_repository.dart';
 import '../data/repos/profile_repository.dart';
 import '../data/repos/settings_repository.dart';
+import '../features/editor/list_markers.dart';
 import '../features/ads/ad_placements.dart';
 import '../features/styles/diary_style.dart';
 import '../features/ads/frame_packs.dart';
@@ -182,6 +183,9 @@ class AppServices {
   /// CR-035 diary style (Classic, Notebook, Keepsake, Bullet).
   final DiaryStyleSetting diaryStyle = DiaryStyleSetting();
   final WritingDeskSetting writingDesk = WritingDeskSetting();
+
+  /// CR-036 default bullet icon (TBL-07 editor.bullet).
+  final BulletMarkerSetting bulletMarker = BulletMarkerSetting();
   late final EntryReader entries = EntryReader(db);
   late final SettingsRepository settings = SettingsRepository(db);
   late final EntryWriter writer = EntryWriter(db);
@@ -284,6 +288,7 @@ class AppServices {
     await SpaceScene.load(services.settings);
     await services.diaryStyle.load(services.settings);
     await services.writingDesk.load(services.settings);
+    await services.bulletMarker.load(services.settings);
     return services;
   }
 }

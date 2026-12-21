@@ -90,7 +90,12 @@ class EntryReader {
             ),
           ])
           ..where(_db.entries.deletedAt.isNull())
-          ..orderBy([OrderingTerm.desc(_db.entries.createdAt)])
+          // Ties (one page, several keepsakes) keep a steady order.
+          ..orderBy([
+            OrderingTerm.desc(_db.entries.createdAt),
+            OrderingTerm.desc(_db.mediaItems.kind),
+            OrderingTerm.asc(_db.mediaItems.id),
+          ])
           ..limit(limit);
     return q.watch().map(
       (rows) => [
