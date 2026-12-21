@@ -2,6 +2,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pagebloom/features/settings/settings_screen.dart';
+import 'package:pagebloom/features/spaces/space_scene.dart';
 import 'package:pagebloom/features/templates/themes.dart';
 import 'package:pagebloom/theme/appearance.dart';
 
@@ -17,6 +18,10 @@ void main() {
   testWidgets('Appearance > Space: pick Neon City (was Futuristic), it applies at once and '
       'is kept', (tester) async {
     phone(tester);
+    // The previews tint by the hour: a fixed clock keeps the golden stable
+    // whatever time the suite runs.
+    SpaceScene.clock = () => DateTime(2026, 12, 12, 10);
+    addTearDown(SpaceScene.reset);
     final h = SettingsHarness();
     addTearDown(h.db.close);
     final a = await tester.runAsync(() => Appearance.load(h.settings));

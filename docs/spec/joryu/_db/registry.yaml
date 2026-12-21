@@ -2112,6 +2112,8 @@
   - A004-ITEM-SCR06-26
   - A004-ITEM-SCR06-27
   - A004-ITEM-SCR06-28
+  - A004-ITEM-SCR06-29
+  - A004-ITEM-SCR06-30
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -2369,6 +2371,7 @@
   - A004-ITEM-SCR13-16
   - A004-ITEM-SCR13-17
   - A004-ITEM-SCR13-18
+  - A004-ITEM-SCR13-19
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -12549,6 +12552,72 @@
   cr: A004-CR-029
   parents:
   - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR06-29
+  type: ITEM
+  name: Desk paper
+  control: 'behind a personal page with no frame and no page colour: Notebook ruled cream paper with margin and a fountain pen that dips as you write; Keepsake warm paper with a pressed flower under tracing paper (tap lifts it); Bullet dot grid; Typewriter off-white paper, Courier Prime, light key click; Rainy window misted glass at night, up to 12 drops that hold still while typing; Night lamp dark room, warm glow where the finger last touched'
+  required: —
+  format: —
+  default: plain page (Classic on Paper)
+  source_data: TBL-07 diary.style, diary.desk
+  editable: from SCR-13; a frame or colour on SCR-07 wins
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: 'Owner 2026-12-21: bring every diary3d design into Pagebloom; the page should feel like the chosen diary'
+    W3: Writers, all ages (no revenue tie)
+    W8: 'UI/UX KB diary3d: viet-nhat-ky-bang-but-may, trang-hoa-ep-duoi-giay-can, trang-tuan-kieu-bullet-journal, go-nhat-ky-bang-may-danh-chu, viet-len-kinh-mo-ngay-mua (⚠ level 3 in gallery, here level 2: 12 drops, still while typing), den-ban-roi-trang-viet-dem (✗ mouse in gallery, here last touch). Tokens data-theme clear (paper) or night (rain, lamp), data-tone plum'
+    W10: Ink contrast ≥ 4.5:1 per desk; reduced motion and Effects Off stop the rain
+    H5: AC in test/app/cr035_wave2_test.dart; goldens docs/screens/CR-035/editor_*.png
+  label: PROVISIONAL
+  source: CR-035 wave 2 2026-12-21 (A004-DEC-31)
+  cr: A004-CR-035
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR06-30
+  type: ITEM
+  name: Page turn and sticker lift
+  control: 'Notebook style: opening a page turns a sheet on its left hinge with a sweeping shadow (420 ms). Every style: a sticker under the finger lifts 10 % with a far soft shadow and settles when let go. Free Washi and paper section in the sticker sheet: 5 washi tapes, train ticket, pressed flower, coffee ring'
+  required: —
+  format: sticker id paper.<id>
+  default: —
+  source_data: TBL-01 sticker_json
+  editable: drag
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Scrapbook feel without paid assets
+    W8: 'UI/UX KB diary3d: lat-trang-cong-co-bong-do (one turn on open, level 2), dan-sticker-va-bang-washi (lift on drag, level 1). Drawn in code'
+    W10: Reduced motion shows the page at once and no scale
+    H5: AC in test/app/cr035_wave2_test.dart
+  label: PROVISIONAL
+  source: CR-035 wave 2 2026-12-21 (A004-DEC-31)
+  cr: A004-CR-035
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR13-19
+  type: ITEM
+  name: Writing desk
+  control: 'row in Appearance under Diary style; bottom sheet with Paper, Typewriter, Rainy window, Night lamp, each with a drawn preview and a one-line hint'
+  required: —
+  format: enum paper|typewriter|rain|lamp
+  default: paper
+  source_data: TBL-07 diary.desk
+  editable: tap
+  parent_fn: FN-13
+  doc: 40_screen-specs/SCR-13
+  rationale:
+    W1: Owner 2026-12-21 - every design selectable in Settings
+    W10: Unknown stored id → Paper; sheet scrolls on 640 dp phones
+    H5: AC in test/app/cr035_wave2_test.dart
+  label: PROVISIONAL
+  source: CR-035 wave 2 2026-12-21 (A004-DEC-31)
+  cr: A004-CR-035
+  parents:
+  - A004-SCR-13
   children: []
 - id: A004-ITEM-SCR13-14
   type: ITEM

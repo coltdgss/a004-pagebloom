@@ -71,6 +71,9 @@ flutter:
       fonts:
         - asset: assets/fonts/Caveat-SemiBold.ttf
           weight: 600
+    - family: PagebloomType    # Courier Prime, OFL 1.1, CR-035 typewriter desk
+      fonts:
+        - asset: assets/fonts/CourierPrime-Regular.ttf
 
 # NFR-SEC-02 / ADR-0002: package:sqlite3 bundles the SQLCipher build instead of plain SQLite.
 hooks:

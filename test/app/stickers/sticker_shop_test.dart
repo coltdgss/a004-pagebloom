@@ -235,6 +235,9 @@ void main() {
       await tester.scrollUntilVisible(find.text('Words'), 200);
       final tile = find.byKey(StickerPicker.tileKey('word.saranghae'));
       await tester.scrollUntilVisible(tile, 200);
+      // CR-035: the Washi and paper section sits above the words.
+      await tester.ensureVisible(tile);
+      await tester.pumpAndSettle();
       expect(find.bySemanticsLabel('Love you, in Korean'), findsOneWidget);
       await tester.tap(tile);
       await tester.pumpAndSettle();

@@ -28,6 +28,8 @@ import '../features/spaces/space_layer.dart';
 import '../features/spaces/space_scene.dart';
 import '../features/shortcuts/app_shortcuts.dart';
 import '../features/stats/stats_screen.dart';
+import '../features/styles/diary_style.dart';
+import '../features/styles/page_turn.dart';
 import '../features/today/today_screen.dart';
 import '../features/widget/widget_launch.dart';
 import '../features/trash/trash_screen.dart';
@@ -81,8 +83,7 @@ class PagebloomHome extends StatelessWidget {
     bool voice = false,
   }) async {
     final id = await Navigator.of(context).push<String>(
-      MaterialPageRoute(
-        settings: const RouteSettings(name: SpaceLayer.quietRoute),
+      _editorRoute(
         builder: (_) => EditorScreen(
           showTips: true,
           mode: mode,
@@ -98,6 +99,8 @@ class PagebloomHome extends StatelessWidget {
           onSaveError: services.review.saveFailed,
           stickers: services.stickers,
           framePacks: services.framePacks,
+          style: services.diaryStyle,
+          desk: services.writingDesk,
           onRemoveAds: services.removeAds.offered
               ? () => _removeAds(context)
               : null,
@@ -157,8 +160,7 @@ class PagebloomHome extends StatelessWidget {
   /// EVT-SCR09-03 → SCR-06 on the saved page.
   Future<void> _editPage(BuildContext context, String id) async {
     await Navigator.of(context).push<String>(
-      MaterialPageRoute(
-        settings: const RouteSettings(name: SpaceLayer.quietRoute),
+      _editorRoute(
         builder: (_) => EditorScreen(
           showTips: true,
           mode: 'personal', // replaced by the page's own mode on load
@@ -173,6 +175,8 @@ class PagebloomHome extends StatelessWidget {
           onSaveError: services.review.saveFailed,
           stickers: services.stickers,
           framePacks: services.framePacks,
+          style: services.diaryStyle,
+          desk: services.writingDesk,
           onRemoveAds: services.removeAds.offered
               ? () => _removeAds(context)
               : null,
@@ -180,6 +184,14 @@ class PagebloomHome extends StatelessWidget {
       ),
     );
     await services.homeWidget.sync();
+  }
+
+  /// CR-035: the Notebook style turns a sheet to open a page.
+  PageRoute<String> _editorRoute({required WidgetBuilder builder}) {
+    const settings = RouteSettings(name: SpaceLayer.quietRoute);
+    return services.diaryStyle.value == DiaryStyle.notebook
+        ? PageTurnRoute<String>(builder: builder, settings: settings)
+        : MaterialPageRoute<String>(builder: builder, settings: settings);
   }
 
   /// EVT-SCR10-03 → SCR-11; completes with the view picked there.
@@ -322,6 +334,7 @@ class PagebloomHome extends StatelessWidget {
               spaces: services.spaces,
               spacesPack: services.spacesPack,
               diaryStyle: services.diaryStyle,
+              writingDesk: services.writingDesk,
               removeAds: services.removeAds,
               onRemoveAds: () => _removeAds(context),
               onRestored: services.stickers.restore,

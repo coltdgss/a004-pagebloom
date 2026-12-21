@@ -2,6 +2,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -23,6 +24,8 @@ import '../photos/photo_grid.dart';
 import '../photos/photo_service.dart';
 import '../scan/scan_port.dart';
 import '../stickers/sticker_picker.dart';
+import '../styles/desk_paper.dart';
+import '../styles/diary_style.dart';
 import '../templates/frames.dart';
 import '../templates/template_catalog.dart';
 import '../templates/template_picker.dart';
@@ -64,6 +67,8 @@ class EditorScreen extends StatefulWidget {
     this.onSaveError,
     this.stickers,
     this.framePacks,
+    this.style,
+    this.desk,
     this.onRemoveAds,
     this.clock = DateTime.now,
     this.showTips = false,
@@ -110,6 +115,11 @@ class EditorScreen extends StatefulWidget {
   /// Extra frame packs and their rewarded unlock (T-024, AD-04); null hides
   /// the pack frames.
   final FramePacks? framePacks;
+
+  /// CR-035: diary style and writing desk give a plain personal page its
+  /// paper (ruled, vellum, dot grid, typewriter, rain, lamp). Null = plain.
+  final ValueListenable<DiaryStyle>? style;
+  final ValueListenable<WritingDesk>? desk;
 
   /// Opens Remove ads (T-025) from an unlock offer.
   final VoidCallback? onRemoveAds;
@@ -1083,6 +1093,10 @@ class _EditorScreenState extends State<EditorScreen>
   void _onText() {
     final changed = _lastText != _text.text;
     _lastText = _text.text;
+    // CR-035 Typewriter desk: a light key click for each change.
+    if (changed && _desk?.desk == WritingDesk.typewriter) {
+      HapticFeedback.selectionClick();
+    }
     if (changed) SpaceScene.poke(); // CR-032: the Space holds still
 
     final parsed = parseTags(_text.text);
@@ -1579,10 +1593,15 @@ class _EditorScreenState extends State<EditorScreen>
               Expanded(
                 // CR-029: a touch in the page means the user starts working.
                 child: Listener(
-                  onPointerDown: (_) => _startWorking(),
+                  onPointerDown: (e) {
+                    _startWorking();
+                    _moveLamp(e.localPosition);
+                  },
+                  onPointerMove: (e) => _moveLamp(e.localPosition),
                   child: _Inked(
                     ink: _pageInk,
-                    frame: _frame,
+                    frame: _ruleFrame,
+                    fontFamily: _desk?.fontFamily,
                     // CR-022: background, blocks and stickers scroll as one
                     // page, so a sticker stays where it was put.
                     child: LayoutBuilder(
@@ -1726,7 +1745,12 @@ class _EditorScreenState extends State<EditorScreen>
                                                   ),
                                                 ],
                                                 style: ruledStyle(
-                                                  theme.textTheme.bodyLarge,
+                                                  theme.textTheme.bodyLarge
+                                                      ?.copyWith(
+                                                        fontFamily:
+                                                            _desk?.fontFamily,
+                                                        color: _desk?.ink,
+                                                      ),
                                                   _ruleGap,
                                                 ),
                                                 decoration: InputDecoration(
@@ -1738,6 +1762,14 @@ class _EditorScreenState extends State<EditorScreen>
                                                       _ruleGap == null
                                                       ? null
                                                       : EdgeInsets.zero,
+                                                  hintStyle: _desk == null
+                                                      ? null
+                                                      : TextStyle(
+                                                          color: _desk!.ink
+                                                              .withValues(
+                                                                alpha: .55,
+                                                              ),
+                                                        ),
                                                   hintText:
                                                       widget.entryId == null
                                                       ? _prompt(l10n)
@@ -1793,6 +1825,27 @@ class _EditorScreenState extends State<EditorScreen>
                                           labelOf: (id) =>
                                               stickerName(l10n, id),
                                         ),
+                                      ),
+                                    // CR-035: the pressed flower (Keepsake)
+                                    // and the fountain pen (Notebook) rest
+                                    // at the end of the page, off the text.
+                                    if (_desk case DeskLook(
+                                      desk: WritingDesk.paper,
+                                      style: DiaryStyle.keepsake,
+                                    ))
+                                      const Positioned(
+                                        right: 12,
+                                        bottom: 12,
+                                        child: VellumFlower(),
+                                      ),
+                                    if (_desk case DeskLook(
+                                      desk: WritingDesk.paper,
+                                      style: DiaryStyle.notebook,
+                                    ))
+                                      const Positioned(
+                                        right: 22,
+                                        bottom: 14,
+                                        child: IgnorePointer(child: PenNib()),
                                       ),
                                     if (_pen.isNotEmpty || _penMode)
                                       Positioned.fill(
@@ -1910,14 +1963,37 @@ class _EditorScreenState extends State<EditorScreen>
 
   /// Rule gap of a ruled frame at the page's width, or null.
   double? get _ruleGap =>
-      _view.width <= 0 ? null : _frame?.ruleGap(_view.width);
+      _view.width <= 0 ? null : _ruleFrame?.ruleGap(_view.width);
+
+  /// Ruled frames, or the ruled paper of the desk (CR-035).
+  FrameFamily? get _ruleFrame =>
+      _frame ?? (_desk?.ruled == true ? FrameFamily.notebook : null);
+
+  /// CR-035: the desk paper of a personal page with no frame and no colour.
+  DeskLook? get _desk {
+    if (_mode == 'work' || _frame != null) return null;
+    if (colourById(_look.colour) != null) return null;
+    return DeskLook.of(
+      widget.style?.value ?? DiaryStyle.classic,
+      widget.desk?.value ?? WritingDesk.paper,
+    );
+  }
+
+  /// Night lamp: last touch on the page, in page coordinates.
+  Offset? _lampAt;
+
+  void _moveLamp(Offset local) {
+    if (_desk?.desk != WritingDesk.lamp) return;
+    final y = _scroll.hasClients ? _scroll.offset : 0.0;
+    setState(() => _lampAt = local + Offset(0, y));
+  }
 
   FrameFamily? get _frame => _mode == 'work' ? null : frameById(_look.frameId);
 
   /// Text colour with ≥ 4.5:1 contrast on the chosen page (null = theme).
   Color? get _pageInk {
     if (_mode == 'work') return null;
-    return colourById(_look.colour)?.onColor ?? _frame?.onColor;
+    return colourById(_look.colour)?.onColor ?? _frame?.onColor ?? _desk?.ink;
   }
 
   /// Personal pages: the frame family painted behind the page, in the chosen
@@ -1932,6 +2008,7 @@ class _EditorScreenState extends State<EditorScreen>
       );
     }
     if (colour != null) return ColoredBox(color: colour.color);
+    if (_desk case final d?) return DeskPaper(look: d, lampAt: _lampAt);
     return null;
   }
 
@@ -2178,8 +2255,16 @@ class _Toolbar extends StatelessWidget {
 
 /// Block text on a coloured or framed page uses the page's ink colour.
 class _Inked extends StatelessWidget {
-  const _Inked({required this.ink, required this.child, this.frame});
+  const _Inked({
+    required this.ink,
+    required this.child,
+    this.frame,
+    this.fontFamily,
+  });
   final Color? ink;
+
+  /// CR-035 Typewriter desk face.
+  final String? fontFamily;
   final Widget child;
 
   /// Ruled frames: body text lines match the rule gap at this width.
@@ -2197,6 +2282,7 @@ class _Inked extends StatelessWidget {
     var text = c == null
         ? theme.textTheme
         : theme.textTheme.apply(bodyColor: c, displayColor: c);
+    if (fontFamily case final f?) text = text.apply(fontFamily: f);
     if (ruleGap != null) {
       text = text.copyWith(bodyLarge: ruledStyle(text.bodyLarge, ruleGap));
     }

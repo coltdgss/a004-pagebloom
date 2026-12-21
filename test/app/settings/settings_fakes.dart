@@ -1,5 +1,6 @@
 // © 2026 G-SS CO.,LTD
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pagebloom/features/styles/diary_style.dart';
 import 'package:pagebloom/core/gss/billing/ad_free.dart';
 import 'package:pagebloom/theme/appearance.dart';
 import 'package:pagebloom/features/spaces/space_unlocks.dart';
@@ -68,6 +69,8 @@ class SettingsHarness extends LockHarness {
     Future<void> Function()? onRestored,
     SpaceUnlocks? spaces,
     AdFreeEntitlement? spacesPack,
+    DiaryStyleSetting? diaryStyle,
+    WritingDeskSetting? writingDesk,
   }) async {
     await privacy.start();
     await tester.pumpWidget(
@@ -98,6 +101,8 @@ class SettingsHarness extends LockHarness {
                 appearance: appearance,
                 spaces: spaces,
                 spacesPack: spacesPack,
+                diaryStyle: diaryStyle,
+                writingDesk: writingDesk,
                 removeAds: removeAds,
                 onRemoveAds: onRemoveAds,
                 onRestored: onRestored,

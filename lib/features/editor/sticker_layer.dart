@@ -2,7 +2,12 @@
 import 'dart:async';
 
 import 'package:flutter/gestures.dart';
+
+import 'dart:ui' show ImageFilter;
+
 import 'package:material_ui/material_ui.dart';
+
+import '../../theme/motion.dart';
 
 import '../../data/page_blocks.dart';
 import 'block_list.dart' show snapAngle;
@@ -47,6 +52,10 @@ class StickerLayer extends StatefulWidget {
 
 class _StickerLayerState extends State<StickerLayer> {
   StickerPlacement? _start;
+
+  /// CR-035 (diary3d/dan-sticker-va-bang-washi): the sticker under the finger
+  /// lifts off the page, larger with a far shadow; it settles when let go.
+  String? _lifted;
   Offset _focal = Offset.zero;
   Timer? _hold;
 
@@ -101,11 +110,13 @@ class _StickerLayerState extends State<StickerLayer> {
                             r
                               ..onStart = (d) {
                                 _start = s;
+                                setState(() => _lifted = s.id);
                                 _focal = d.focalPoint;
                                 _cancelHold();
                                 _hold = Timer(StickerLayer.removeDelay, () {
                                   _hold = null;
                                   _start = null;
+                                  _lifted = null;
                                   _remove(s.id);
                                 });
                               }
@@ -132,12 +143,47 @@ class _StickerLayerState extends State<StickerLayer> {
                               ..onEnd = (_) {
                                 _cancelHold();
                                 _start = null;
+                                setState(() => _lifted = null);
                               };
                           }),
                     },
-                    child: Transform.rotate(
-                      angle: s.rotation,
-                      child: FittedBox(child: widget.builder(s.stickerId)),
+                    child: AnimatedScale(
+                      scale: _lifted == s.id ? 1.1 : 1,
+                      duration: Motion.of(context, Motion.quick),
+                      child: Transform.rotate(
+                        angle: s.rotation,
+                        child: Stack(
+                          clipBehavior: Clip.none,
+                          children: [
+                            if (_lifted == s.id)
+                              Positioned.fill(
+                                child: Transform.translate(
+                                  offset: const Offset(4, 9),
+                                  child: ImageFiltered(
+                                    imageFilter: ImageFilter.blur(
+                                      sigmaX: 5,
+                                      sigmaY: 5,
+                                    ),
+                                    child: ColorFiltered(
+                                      colorFilter: const ColorFilter.mode(
+                                        Color(0x40000000),
+                                        BlendMode.srcIn,
+                                      ),
+                                      child: FittedBox(
+                                        child: widget.builder(s.stickerId),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            Positioned.fill(
+                              child: FittedBox(
+                                child: widget.builder(s.stickerId),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
                   ),
                 ),
