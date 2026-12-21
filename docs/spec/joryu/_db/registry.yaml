@@ -2044,6 +2044,8 @@
   - A004-ITEM-SCR05-10
   - A004-ITEM-SCR05-11
   - A004-ITEM-SCR05-12
+  - A004-ITEM-SCR05-13
+  - A004-ITEM-SCR05-14
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -12853,6 +12855,50 @@
   cr: A004-CR-039
   parents:
   - A004-SCR-12
+  children: []
+- id: A004-ITEM-SCR05-13
+  type: ITEM
+  name: Tab flick
+  control: 'on Today, History, Stats and Settings a quick flick left goes to the next tab, right to the previous one (≥ 600 px/s, mostly sideways); the tab bar shows the change'
+  required: —
+  format: gesture
+  default: on
+  source_data: —
+  editable: swipe
+  parent_fn: P-017
+  doc: 40_screen-specs/SCR-05
+  rationale:
+    W1: Owner 2026-12-21T08:13Z - some screens lack a way back; swipe left/right to move between screens or leave, as phones do
+    W8: 'Same order as the tab bar; motion level 1 (no animation of its own); sideways lists, the 12-month ring, chip rows and the sticker tray keep their own swipes (the deeper gesture wins)'
+    W10: Slow drags and vertical scrolls never change tab; no flick past the first or last tab
+    H5: AC in test/app/cr040_swipe_test.dart
+  label: PROVISIONAL
+  source: CR-040 2026-12-21 (A004-DEC-36)
+  cr: A004-CR-040
+  parents:
+  - A004-SCR-05
+  children: []
+- id: A004-ITEM-SCR05-14
+  type: ITEM
+  name: Edge swipe back
+  control: 'every screen after the first (page, page view, profile, settings pages, share, legal): drag from the 24 dp left strip, the screen follows the finger with a growing back arrow; let go past a third of the width or flick to go back'
+  required: —
+  format: gesture
+  default: on
+  source_data: —
+  editable: swipe
+  parent_fn: P-017
+  doc: 40_screen-specs/SCR-05
+  rationale:
+    W1: Owner 2026-12-21T08:13Z - some screens lack a way back; swipe left/right to move between screens or leave, as phones do
+    W8: 'Goes through maybePop like system Back, so PopScope rules hold: unsaved words ask first (MSG-W-02), pen mode ends first, History/Stats/Settings Back to Today (ITEM-SCR05-08). Android system back gesture and the on-screen Back/Close stay'
+    W10: Not on the first screen; a short drag springs back; mirrored for right-to-left languages; reduced motion skips the spring
+    H5: AC in test/app/cr040_swipe_test.dart
+  label: PROVISIONAL
+  source: CR-040 2026-12-21 (A004-DEC-36)
+  cr: A004-CR-040
+  parents:
+  - A004-SCR-05
   children: []
 - id: A004-ITEM-SCR13-19
   type: ITEM

@@ -1,6 +1,8 @@
 // © 2026 G-SS CO.,LTD
 import 'package:material_ui/material_ui.dart';
 
+import 'swipe_back.dart';
+
 import '../features/templates/themes.dart';
 import 'appearance.dart';
 import 'brand.dart';
@@ -60,6 +62,17 @@ abstract final class AppTheme {
         );
     final shape = RoundedRectangleBorder(borderRadius: Brand.signature(12));
     return ThemeData(
+      // CR-040: the left-edge back swipe on every screen (Classic too).
+      pageTransitionsTheme: const PageTransitionsTheme(
+        builders: {
+          TargetPlatform.android: SwipeBackTransitions(),
+          TargetPlatform.iOS: SwipeBackTransitions(),
+          TargetPlatform.fuchsia: SwipeBackTransitions(),
+          TargetPlatform.linux: SwipeBackTransitions(),
+          TargetPlatform.macOS: SwipeBackTransitions(),
+          TargetPlatform.windows: SwipeBackTransitions(),
+        },
+      ),
       // Back/close buttons draw GSS Glyphs; no icon font ships (UI-1.1).
       actionIconTheme: ActionIconThemeData(
         backButtonIconBuilder: (_) => const GlyphIcon(GssGlyph.back),

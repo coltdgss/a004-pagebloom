@@ -357,3 +357,13 @@
   impact: "scrapbook_bits.dart (new), paper_stickers.dart (5 weather), sticker_tray.dart (order), editor_screen.dart (stamp), stats_screen.dart (2 cards), review_views.dart + history_screen.dart (week spread), ARB 25 keys. Goldens CR-035 editor_paper_* and stats_notebook redrawn. No schema, permission or revenue change."
   size: M
   proposal: accept
+- id: A004-CR-040
+  title: "Swipe from the left edge to go back on every screen; flick between tabs"
+  requester: Owner (2026-12-21T08:13Z thread)
+  status: approved
+  decided: A004-DEC-36
+  date: '2026-12-21'
+  content: "EdgeSwipeBack on every pushed screen (theme page transitions and the Notebook page turn): drag from the left edge, past a third or a flick goes back through maybePop. TabSwipe on the shell: a quick flick moves to the next or previous tab (ITEM-SCR05-13/14). On-screen Back and Close stay."
+  impact: "lib/theme/swipe_back.dart (new), app_theme.dart, appearance.dart, page_turn.dart, app_shell.dart. Goldens T-009 scr06_new_light(_200) redrawn (caret phase only). No schema, permission or revenue change."
+  size: S
+  proposal: accept

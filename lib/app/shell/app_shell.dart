@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/gen/app_localizations.dart';
 import '../../theme/glyphs.dart';
+import '../../theme/swipe_back.dart';
 
 /// Tabs (P-017): Today / History / Stats / Settings. Tab screens arrive in later tasks
 /// (T-008 Today, History, Stats, Settings); until then each tab is an empty page.
@@ -51,19 +52,28 @@ class _AppShellState extends State<AppShell> {
       child: Scaffold(
         body: SafeArea(
           bottom: false,
-          child: IndexedStack(
-            index: _tab.index,
-            children: [
-              for (final t in AppTab.values)
-                KeyedSubtree(
-                  key: ValueKey(t),
-                  // Hidden tabs stay alive but stop animating (CR-034).
-                  child: TickerMode(
-                    enabled: t == _tab,
-                    child: widget.pages[t] ?? const SizedBox.expand(),
+          // CR-040: a quick flick left or right moves between tabs.
+          child: TabSwipe(
+            onNext: _tab.index < AppTab.values.length - 1
+                ? () => setState(() => _tab = AppTab.values[_tab.index + 1])
+                : null,
+            onPrevious: _tab.index > 0
+                ? () => setState(() => _tab = AppTab.values[_tab.index - 1])
+                : null,
+            child: IndexedStack(
+              index: _tab.index,
+              children: [
+                for (final t in AppTab.values)
+                  KeyedSubtree(
+                    key: ValueKey(t),
+                    // Hidden tabs stay alive but stop animating (CR-034).
+                    child: TickerMode(
+                      enabled: t == _tab,
+                      child: widget.pages[t] ?? const SizedBox.expand(),
+                    ),
                   ),
-                ),
-            ],
+              ],
+            ),
           ),
         ),
         bottomNavigationBar: NavigationBar(
