@@ -2397,5 +2397,124 @@
  "sticker.paperCoffee": "Coffee ring",
  "@sticker.paperCoffee": {
   "description": "Sticker name for screen readers"
+ },
+ "review.shelfTitle": "Your diaries",
+ "@review.shelfTitle": {
+  "description": "History bookshelf title (CR-035 wave 3)"
+ },
+ "review.bookLabel": "{year} diary, {count, plural, =1{1 page} other{{count} pages}}",
+ "@review.bookLabel": {
+  "description": "Screen reader label of a year book",
+  "placeholders": {
+   "year": {
+    "type": "String"
+   },
+   "count": {
+    "type": "int"
+   }
+  }
+ },
+ "review.yearSummary": "{year}: {pages, plural, =1{1 page} other{{pages} pages}} on {days, plural, =1{1 day} other{{days} days}}, mostly {mood}",
+ "@review.yearSummary": {
+  "description": "Summary under the bookshelf",
+  "placeholders": {
+   "year": {
+    "type": "String"
+   },
+   "pages": {
+    "type": "int"
+   },
+   "days": {
+    "type": "int"
+   },
+   "mood": {
+    "type": "String"
+   }
+  }
+ },
+ "review.drawerTitle": "Keepsake drawer",
+ "@review.drawerTitle": {
+  "description": "History drawer of photos and voice notes (CR-035)"
+ },
+ "review.drawerEmpty": "Photos, scans and voice notes you keep will wait here.",
+ "@review.drawerEmpty": {
+  "description": "Empty keepsake drawer"
+ },
+ "review.keepVoice": "Voice note, {date}",
+ "@review.keepVoice": {
+  "description": "Screen reader label of a voice keepsake",
+  "placeholders": {
+   "date": {
+    "type": "String"
+   }
+  }
+ },
+ "review.keepPhoto": "Photo, {date}",
+ "@review.keepPhoto": {
+  "description": "Screen reader label of a photo keepsake",
+  "placeholders": {
+   "date": {
+    "type": "String"
+   }
+  }
+ },
+ "review.hillMood": "{day}: {mood}",
+ "@review.hillMood": {
+  "description": "Paper hills: picked day and its mood",
+  "placeholders": {
+   "day": {
+    "type": "String"
+   },
+   "mood": {
+    "type": "String"
+   }
+  }
+ },
+ "review.hillNone": "{day}: no page",
+ "@review.hillNone": {
+  "description": "Paper hills: picked day without a page",
+  "placeholders": {
+   "day": {
+    "type": "String"
+   }
+  }
+ },
+ "review.hillsTitle": "Your week in paper hills",
+ "@review.hillsTitle": {
+  "description": "Stats card title (CR-035)"
+ },
+ "review.blocksTitle": "Mood blocks this month",
+ "@review.blocksTitle": {
+  "description": "Stats card title (CR-035)"
+ },
+ "review.blocksLabel": "{count, plural, =1{1 day} other{{count} days}} with a page this month",
+ "@review.blocksLabel": {
+  "description": "Screen reader label of the mood blocks",
+  "placeholders": {
+   "count": {
+    "type": "int"
+   }
+  }
+ },
+ "review.blocksHint": "Tap a day to lift it.",
+ "@review.blocksHint": {
+  "description": "Mood blocks hint"
+ },
+ "review.blocksEmpty": "No page that day.",
+ "@review.blocksEmpty": {
+  "description": "Mood blocks: picked day without a page"
+ },
+ "review.ringTitle": "Your year, month by month",
+ "@review.ringTitle": {
+  "description": "Stats card title (CR-035)"
+ },
+ "review.monthPages": "{count, plural, =0{No pages} =1{1 page} other{{count} pages}}",
+ "@review.monthPages": {
+  "description": "Month ring page count",
+  "placeholders": {
+   "count": {
+    "type": "int"
+   }
+  }
  }
 }

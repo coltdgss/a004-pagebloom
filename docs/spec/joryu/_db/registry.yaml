@@ -2264,6 +2264,7 @@
   - A004-ITEM-SCR10-17
   - A004-ITEM-SCR10-18
   - A004-ITEM-SCR10-19
+  - A004-ITEM-SCR10-20
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -2320,6 +2321,7 @@
   - A004-ITEM-SCR12-05
   - A004-ITEM-SCR12-06
   - A004-ITEM-SCR12-07
+  - A004-ITEM-SCR12-08
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -12618,6 +12620,50 @@
   cr: A004-CR-035
   parents:
   - A004-SCR-13
+  children: []
+- id: A004-ITEM-SCR10-20
+  type: ITEM
+  name: Bookshelf and keepsake drawer
+  control: 'above search in the list view, in paper diary styles: one leather book per year (tap slides it out, summary line: pages, days, most common mood); a wooden drawer (tap opens) with the last 6 photos, scans and voice notes as small polaroids and cassettes, a tap opens that page'
+  required: —
+  format: —
+  default: hidden in Classic
+  source_data: TBL-01 entries, TBL-02 media_item (local, read only)
+  editable: tap
+  parent_fn: FN-09
+  doc: 40_screen-specs/SCR-10
+  rationale:
+    W1: 'Owner 2026-12-21: bring every diary3d design into Pagebloom; years and kept things make the diary worth coming back to'
+    W8: 'UI/UX KB diary3d: ke-sach-nhat-ky-qua-cac-nam, ngan-keo-ky-vat. Motion only on tap (level 1–2), so it is safe on History, which has the AD-01 native ad (A004-CR-034 rule). Tokens data-theme clear, data-tone plum'
+    W10: No media → drawer says where kept things will wait
+    H5: AC in test/app/cr035_wave3_test.dart; golden history_notebook.png
+  label: PROVISIONAL
+  source: CR-035 wave 3 2026-12-21 (A004-DEC-31)
+  cr: A004-CR-035
+  parents:
+  - A004-SCR-10
+  children: []
+- id: A004-ITEM-SCR12-08
+  type: ITEM
+  name: Paper hills, mood blocks, month ring
+  control: 'above the classic cards, in paper diary styles: the last 7 days as layered paper hills (tap a day: its mood); this month as isometric mood blocks (tap lifts a day and shows its first line); the 12 months as pages on a drum, swipe snaps to one month (pages and a mood colour strip)'
+  required: —
+  format: —
+  default: hidden in Classic
+  source_data: TBL-01 entries (local, read only)
+  editable: tap, swipe
+  parent_fn: FN-09
+  doc: 40_screen-specs/SCR-12
+  rationale:
+    W1: Mood over time in shapes that feel like a paper diary
+    W8: 'UI/UX KB diary3d: bieu-do-tuan-bang-nui-giay-cat (✗ mouse in gallery → tap), lich-tam-trang-3d (⚠ heavy 3D in gallery → one fixed isometric view), vong-12-thang-xoay-tron. No continuous motion; Stats has the AD-02 banner'
+    W10: Day without a page → low grey ridge or flat tile
+    H5: AC in test/app/cr035_wave3_test.dart; golden stats_notebook.png
+  label: PROVISIONAL
+  source: CR-035 wave 3 2026-12-21 (A004-DEC-31)
+  cr: A004-CR-035
+  parents:
+  - A004-SCR-12
   children: []
 - id: A004-ITEM-SCR13-14
   type: ITEM
