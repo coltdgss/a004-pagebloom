@@ -328,26 +328,8 @@ class ThemeBackdropPainter extends CustomPainter {
 
   void _fairyland(Canvas canvas, Size s) {
     final w = s.width, h = s.height;
-    // Crescent moon.
-    final mc = Offset(w * .16, h * .09);
-    final moon = Path.combine(
-      PathOperation.difference,
-      Path()..addOval(Rect.fromCircle(center: mc, radius: w * .075)),
-      Path()..addOval(
-        Rect.fromCircle(
-          center: mc + Offset(w * .035, -w * .02),
-          radius: w * .065,
-        ),
-      ),
-    );
-    canvas.drawCircle(
-      mc,
-      w * .13,
-      Paint()
-        ..color = const Color(0xFFFFF2B3).withValues(alpha: .6)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 14),
-    );
-    canvas.drawPath(moon, Paint()..color = const Color(0xFFFFE08A));
+    // CR-034: no moon any more; it sat behind the greeting and the status
+    // bar. The cherry branch now carries the top of the scene.
     // Sparkles.
     final r = math.Random(11);
     for (final o in _scatter(s, 22, 3, .75)) {
@@ -412,29 +394,94 @@ class ThemeBackdropPainter extends CustomPainter {
     mushroom(Offset(w * .12, h * .965), w * .11, const Color(0xFFF0517E));
     mushroom(Offset(w * .22, h * .975), w * .07, const Color(0xFFB065E8));
     mushroom(Offset(w * .88, h * .955), w * .09, const Color(0xFFF08C29));
-    // Fairy-light vine across the top.
-    final vine = Path()
-      ..moveTo(w * .3, 0)
-      ..quadraticBezierTo(w * .55, h * .06, w * .95, h * .015);
-    canvas.drawPath(
-      vine,
-      Paint()
-        ..color = const Color(0xFF5BC79A)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.6,
-    );
-    for (final metric in vine.computeMetrics()) {
-      for (var d = 12.0; d < metric.length; d += 22) {
-        final t = metric.getTangentForOffset(d)!;
-        canvas.drawCircle(
-          t.position + const Offset(0, 4),
-          3,
-          Paint()
-            ..color = const Color(0xFFFFE08A)
-            ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 1.5),
-        );
+    // CR-034: a flowering cherry branch reaching in from the top right; the
+    // falling petals of the Space come from it.
+    _cherryBranch(canvas, s);
+  }
+
+  void _cherryBranch(Canvas canvas, Size s) {
+    final w = s.width, h = s.height;
+    final bark = Paint()
+      ..color = const Color(0xFF6B4250)
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round;
+    final main = Path()
+      ..moveTo(w * 1.02, h * .02)
+      ..cubicTo(w * .86, h * .03, w * .74, h * .09, w * .52, h * .1);
+    final twigs = [
+      Path()
+        ..moveTo(w * .8, h * .055)
+        ..quadraticBezierTo(w * .74, h * .13, w * .66, h * .16),
+      Path()
+        ..moveTo(w * .66, h * .09)
+        ..quadraticBezierTo(w * .6, h * .05, w * .54, h * .035),
+      Path()
+        ..moveTo(w * .93, h * .03)
+        ..quadraticBezierTo(w * .9, h * .1, w * .84, h * .13),
+    ];
+    canvas.drawPath(main, bark..strokeWidth = w * .016);
+    for (final t in twigs) {
+      canvas.drawPath(t, bark..strokeWidth = w * .008);
+    }
+    // Blossoms: five notched petals, white heart, a few buds.
+    final r = math.Random(34);
+    final spots = <Offset>[];
+    for (final p in [main, ...twigs]) {
+      for (final m in p.computeMetrics()) {
+        for (var d = m.length * .18; d < m.length; d += w * .05) {
+          spots.add(m.getTangentForOffset(d)!.position);
+        }
+        spots.add(m.getTangentForOffset(m.length)!.position);
       }
     }
+    for (final c in spots) {
+      final size = w * (.022 + r.nextDouble() * .014);
+      final at =
+          c + Offset((r.nextDouble() - .5) * 8, (r.nextDouble() - .2) * 8);
+      if (r.nextDouble() < .2) {
+        canvas.drawCircle(
+          at,
+          size * .45,
+          Paint()..color = const Color(0xFFEF7FA8),
+        );
+        continue;
+      }
+      _blossom(canvas, at, size, r.nextDouble() * math.pi);
+    }
+  }
+
+  static void _blossom(Canvas canvas, Offset c, double size, double turn) {
+    canvas.save();
+    canvas.translate(c.dx, c.dy);
+    canvas.rotate(turn);
+    final fill = Paint()
+      ..shader = const RadialGradient(
+        colors: [Color(0xFFFFF7FA), Color(0xFFFFC2D8), Color(0xFFFF8DB8)],
+        stops: [0, .4, 1],
+      ).createShader(Rect.fromCircle(center: Offset.zero, radius: size));
+    for (var k = 0; k < 5; k++) {
+      canvas.save();
+      canvas.rotate(k * math.pi * 2 / 5);
+      canvas.translate(0, -size * .5);
+      canvas.scale(size * .5, size * .5);
+      canvas.drawPath(SpaceParticlesPainter.sakuraPetal, fill);
+      canvas.restore();
+    }
+    canvas.drawCircle(
+      Offset.zero,
+      size * .18,
+      Paint()..color = const Color(0xFFFFF4C2),
+    );
+    final stamen = Paint()..color = const Color(0xFFE0558A);
+    for (var k = 0; k < 5; k++) {
+      final a = k * math.pi * 2 / 5 + .6;
+      canvas.drawCircle(
+        Offset(math.cos(a), math.sin(a)) * size * .3,
+        size * .05,
+        stamen,
+      );
+    }
+    canvas.restore();
   }
 
   void _kpop(Canvas canvas, Size s) {

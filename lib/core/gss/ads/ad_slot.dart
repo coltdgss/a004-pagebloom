@@ -12,6 +12,7 @@ class GssAdSlot extends StatefulWidget {
     required this.unit,
     required this.format,
     required this.label,
+    this.onVisible,
   });
 
   final AdService service;
@@ -20,6 +21,10 @@ class GssAdSlot extends StatefulWidget {
 
   /// The app's localised "Ad" label (RULE-06), shown above every ad.
   final String label;
+
+  /// Told true when an ad is drawn and false when it goes (no fill, consent
+  /// withdrawn, slot removed). Apps use it to keep motion away from ads.
+  final ValueChanged<bool>? onVisible;
 
   static const labelKey = ValueKey('gss.ad.label');
 
@@ -43,6 +48,7 @@ class _GssAdSlotState extends State<GssAdSlot> {
         return;
       }
       setState(() => _ad = ad);
+      if (ad != null) widget.onVisible?.call(true);
     });
   }
 
@@ -56,11 +62,13 @@ class _GssAdSlotState extends State<GssAdSlot> {
     if (widget.service.allowed(widget.unit) != null || _ad == null) return;
     _ad!.dispose();
     setState(() => _ad = null);
+    widget.onVisible?.call(false);
   }
 
   @override
   void dispose() {
     widget.service.changes?.removeListener(_recheck);
+    if (_ad != null) widget.onVisible?.call(false);
     _ad?.dispose();
     super.dispose();
   }

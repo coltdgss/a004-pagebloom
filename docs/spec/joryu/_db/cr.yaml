@@ -295,3 +295,14 @@
   size: L
   proposal: accept
   waves: "S1 frame of Spaces, picker with live previews, Effects, 3 free Spaces; S2 Ocean, Firefly, Candy, mood pace, tilt; S3 Neon City, K-pop Stage, unlocks and pack. Owner chose to build S1 to S3 in one go."
+- id: A004-CR-034
+  title: "Sakura petals in Blossom Garden; no continuous motion next to ads"
+  requester: Owner (2026-12-21 07:12 local, thread message; Owner rule 2026-12-21 07:13 local on the UI/UX Knowledge Base, via the coordinator)
+  status: approved
+  decided: A004-DEC-30
+  date: '2026-12-21'
+  content: "Blossom Garden petals are redrawn after a Canva reference sheet (Canva media MAHeUEtj-Ss in folder A004 02_design, inspiration only, redrawn in code): the notched sakura petal, white base fading to pink edge, a faint vein and soft shade, and a 3D tumble that turns the petal edge-on and shows its slightly darker back. Three depths: far petals small and soft, mid petals sharp, and with Effects Full (never on the writing page, never in picker previews) two or three large out-of-focus petals drift in a layer above the content, 0.62 opacity, 2 px blur, touch passes through. The young leaves are gone. A flowering cherry branch reaches in from the top right of the scenery; the crescent moon is removed because the Android check (2026-12-21, Owner PC) showed it behind the greeting and the status bar. Owner rule from the UI/UX Knowledge Base (00 INDEX, app type mobile-offline-ads): motion at most level 2, no continuous motion next to an ad. So every Space holds still while an ad is visible on the front tab (AD-01 History native, AD-02 Stats banner): GssAdSlot reports when its ad is drawn or goes (onVisible), the app wraps each slot in AdCalm, and hidden tabs in AppShell run with TickerMode off so their ads do not count. Traceability: UI/UX KB patterns w26-bg/bay-qua-bau-troi-sao (idea for the slow ambient drift, motion 2, Mobile ✓); level 3 stays only for the CR-031 save burst (reward moment on Today, a screen without ads); hero/cay-anh-dao-neon was looked at and not used (⚠ heavy, landing only). Tokens: data-theme clear, data-tone plum for Blossom Garden."
+  impact: "lib/features/spaces/particles.dart (petals, near layer), space_layer.dart (front layer, adsShown), space_scene.dart (adsShown, adVisible), new ad_calm.dart, lib/core/gss/ads/ad_slot.dart (onVisible, generic, no app import), lib/features/ads/ad_placements.dart, lib/app/shell/app_shell.dart (TickerMode per tab), lib/features/templates/themes.dart (Fairyland scenery: branch, no moon), goldens CR-034 new, CR-032 and CR-010 Blossom Garden goldens regenerated. No new text, no data, no revenue change."
+  size: S
+  proposal: accept
+

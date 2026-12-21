@@ -50,7 +50,11 @@ class _AppShellState extends State<AppShell> {
             for (final t in AppTab.values)
               KeyedSubtree(
                 key: ValueKey(t),
-                child: widget.pages[t] ?? const SizedBox.expand(),
+                // Hidden tabs stay alive but stop animating (CR-034).
+                child: TickerMode(
+                  enabled: t == _tab,
+                  child: widget.pages[t] ?? const SizedBox.expand(),
+                ),
               ),
           ],
         ),
