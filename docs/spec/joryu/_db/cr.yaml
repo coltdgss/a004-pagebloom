@@ -377,3 +377,23 @@
   impact: "EntryReader.watchSearch gains from/to; history_screen.dart, calendar_screen.dart, glyphs.dart. Goldens T-015 scr10_*, T-016 scr11_*, CR-035 history_notebook, CR-039 history_week redrawn (new button / title chevron). No schema, permission or revenue change."
   size: S
   proposal: accept
+- id: A004-CR-042
+  title: "Block tools in one small dropdown instead of a row of chips"
+  requester: Owner (2026-12-21T08:42Z thread, screenshot of the list chips)
+  status: approved
+  decided: A004-DEC-38
+  date: '2026-12-21'
+  content: "ITEM-SCR06-31 becomes a pill showing the block type with a menu (Text, Bullets, Numbers, Checklist, Bullet style, Duplicate). Saves a full chip row under the active block; nothing is cut off on narrow phones."
+  impact: "lib/features/editor/block_list.dart; test/app/editor/cr036_test.dart opens the menu first; editor goldens redrawn (T-009, T-010, T-011, T-031, T-033, CR-023, CR-029, CR-035, CR-036, CR-038, acceptance FN-05/06/26). No schema change."
+  size: S
+  proposal: accept
+- id: A004-CR-043
+  title: "Photos move, turn and scale like stickers"
+  requester: Owner (2026-12-21T08:44Z thread)
+  status: approved
+  decided: A004-DEC-39
+  date: '2026-12-21'
+  content: "Move freely on the page takes a photo out of the collage into the sticker layer as placement photo:<media id> (ITEM-SCR06-39). Remove puts it back in the collage. Page view draws it in place; collage leaves it out."
+  impact: "lib/features/photos/free_photo.dart (new), editor_screen.dart, page_render.dart, entry_card.dart. Uses entry.sticker_json; no schema, permission or revenue change."
+  size: S
+  proposal: accept

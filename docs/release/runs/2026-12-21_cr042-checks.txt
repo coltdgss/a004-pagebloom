@@ -1,0 +1,6 @@
+A004-CR-042 block type dropdown, checks 2026-12-21
+flutter analyze: No issues found
+flutter test test/app test/acceptance: 474/475 then the 1 new golden (CR-042 scr06_list_menu, 0.03% after the pill became a Material shape) redrawn and re-run: passed
+arb_sync --check: in sync · scan_copy: 0/0/0 · check_strings: 0 findings
+gic_check: 0/0/0 · check_copyright: major 0, minor 2 (known, generated l10n)
+validate_db: 678 elements · critical 0 · major 0 · minor 8 (known)
