@@ -163,6 +163,7 @@ Future<void> _run() async {
   await s.diaryStyle.load(settings);
   await s.writingDesk.load(settings);
   await s.bulletMarker.load(settings);
+  s.followDiaryLooks();
 
   // Onboarding done: adult, profile named, personal mode.
   if (await privacy.start()) await privacy.setBirthYear(2001);
