@@ -1,0 +1,6 @@
+A004-CR-043 photos placed freely (move, turn, scale like stickers), checks 2026-12-21
+flutter analyze: No issues found (after removing one unneeded test import; that test file re-run: 3/3)
+flutter test test/app test/acceptance: 478/478 passed
+arb_sync --check: in sync · scan_copy: 0/0/0 · check_strings: 0 findings
+gic_check: 0/0/0 · check_copyright: major 0, minor 2 (known, generated l10n)
+validate_db: 679 elements · critical 0 · major 0 · minor 8 (known)

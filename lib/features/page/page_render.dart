@@ -14,6 +14,7 @@ import '../../theme/brand.dart';
 import '../../theme/glyphs.dart';
 import '../editor/list_markers.dart';
 import '../editor/sticker_layer.dart' show PlacedSticker;
+import '../photos/free_photo.dart';
 import '../ink/ink_canvas.dart';
 import '../ink/page_pen_layer.dart' show PageInkPainter;
 import '../insights/mood.dart';
@@ -275,7 +276,10 @@ class PageRender extends StatelessWidget {
                     angle: s.rotation,
                     child: PlacedSticker(
                       flipped: s.flipped,
-                      child: stickerArt(s.stickerId),
+                      child: switch (freePhotoMedia(s.stickerId)) {
+                        final m? => FreePhotoView(bytes: data.photos[m]),
+                        null => stickerArt(s.stickerId),
+                      },
                     ),
                   ),
                 ),
@@ -341,9 +345,12 @@ class PageRender extends StatelessWidget {
         MaterialLocalizations.of(context)
             .formatShortMonthDay(data.entry.createdAt.toLocal()),
       );
+      // CR-043: photos placed freely on the page are drawn with the
+      // stickers, not in the collage.
+      final free = freePhotoIds(data.stickers.map((s) => s.stickerId));
       while (i < blocks.length && blocks[i].kind == BlockKind.photo) {
         final id = blocks[i].mediaId;
-        final bytes = data.photos[id];
+        final bytes = free.contains(id) ? null : data.photos[id];
         if (bytes != null) {
           run.add(bytes);
           captions.add(data.scans.contains(id) ? scanTag : null);

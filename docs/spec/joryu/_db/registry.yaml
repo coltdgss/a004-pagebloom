@@ -2124,6 +2124,7 @@
   - A004-ITEM-SCR06-36
   - A004-ITEM-SCR06-37
   - A004-ITEM-SCR06-38
+  - A004-ITEM-SCR06-39
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -13192,4 +13193,26 @@
   cr: A004-CR-041
   parents:
   - A004-SCR-11
+  children: []
+- id: A004-ITEM-SCR06-39
+  type: ITEM
+  name: Photo placed freely
+  control: 'Photo sheet (tap a collage photo) adds Move freely on the page: the photo leaves the collage and sits on the page as a white print, in the sticker layer: drag to move, tap for the frame, the corner handle scales and turns it, Flip mirrors it; Remove (or dropping it on the sticker tray) puts it back in the collage, the photo itself is kept'
+  required: —
+  format: TBL-01 entry.sticker_json placement with s = photo:<media id> (no schema change)
+  default: photos in the collage
+  source_data: TBL-02 media_item (decrypted in memory only)
+  editable: drag, handle, tap
+  parent_fn: FN-02
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Owner 2026-12-21T08:44Z - photos should move, turn and scale like stickers
+    W8: 'Reuses the CR-037 sticker frame (UI/UX KB diary3d/dan-sticker-va-bang-washi, Mobile ✓, motion ≤2); lands in the middle of the screen'
+    W10: Removing the photo from the page also removes its placement; Page view and share draw it in the same spot; the Today/History thumb skips it
+    H5: AC in test/app/photos/cr043_free_photo_test.dart
+  label: PROVISIONAL
+  source: CR-043 2026-12-21 (A004-DEC-39)
+  cr: A004-CR-043
+  parents:
+  - A004-SCR-06
   children: []

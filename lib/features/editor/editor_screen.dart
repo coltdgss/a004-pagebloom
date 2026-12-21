@@ -20,6 +20,7 @@ import '../insights/streak.dart';
 import '../insights/feature_use.dart';
 import '../insights/mood.dart';
 import '../ink/page_pen_layer.dart';
+import '../photos/free_photo.dart';
 import '../photos/photo_grid.dart';
 import '../photos/photo_service.dart';
 import '../scan/scan_port.dart';
@@ -107,6 +108,7 @@ class EditorScreen extends StatefulWidget {
   static const photoRoomKey = ValueKey('editor.photoRoom');
   static const photoReplaceKey = ValueKey('editor.photo.replace');
   static const photoRemoveKey = ValueKey('editor.photo.remove');
+  static const photoFreeKey = ValueKey('editor.photo.free');
 
   /// FN-24 Voice note shortcut: open the recorder panel at start.
   final bool openVoice;
@@ -532,10 +534,22 @@ class _EditorScreenState extends State<EditorScreen>
     });
   }
 
-  void _onStickers(List<StickerPlacement> next) => setState(() {
-    _stickers = next;
-    _dirty = true;
-  });
+  void _onStickers(List<StickerPlacement> next) {
+    final before = freePhotoIds(_stickers.map((s) => s.stickerId));
+    final after = freePhotoIds(next.map((s) => s.stickerId));
+    setState(() {
+      _stickers = next;
+      _dirty = true;
+    });
+    // CR-043: Remove on a free photo's frame puts it back in the collage.
+    if (after.length < before.length) {
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(content: Text(AppLocalizations.of(context).photoBackToGrid)),
+        );
+    }
+  }
 
   String _newBlockId() =>
       'b${widget.clock().microsecondsSinceEpoch.toRadixString(36)}${_seq++}';
@@ -766,6 +780,47 @@ class _EditorScreenState extends State<EditorScreen>
       if (b.kind == BlockKind.photo) b,
   ];
 
+  /// CR-043: photos still in the collage (not placed freely).
+  List<PageBlock> get _gridPhotos {
+    final free = freePhotoIds(_stickers.map((s) => s.stickerId));
+    return [
+      for (final b in _photoBlocks)
+        if (!free.contains(b.mediaId)) b,
+    ];
+  }
+
+  /// CR-043: takes a photo out of the collage onto the page, where it moves,
+  /// turns and scales like a sticker.
+  void _freePhoto(PageBlock block) {
+    // It lands in the middle of what is on screen now.
+    final w = _view.width;
+    final top = _scroll.hasClients ? _scroll.offset : 0.0;
+    final y = w <= 0 ? 0.6 : (top + _view.height * .42) / w;
+    setState(() {
+      _stickers = [
+        ..._stickers,
+        StickerPlacement(
+          id: 's${_newBlockId()}',
+          stickerId: '$freePhotoPrefix${block.mediaId}',
+          x: 0.5,
+          y: y,
+          scale: 1.8,
+          rotation: -0.05,
+        ),
+      ];
+      _dirty = true;
+    });
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(AppLocalizations.of(context).photoFreeHint)),
+    );
+  }
+
+  /// Drops the free placement of photo [mediaId], if any.
+  void _unfreePhoto(String mediaId) => _stickers = [
+    for (final s in _stickers)
+      if (s.stickerId != '$freePhotoPrefix$mediaId') s,
+  ];
+
   /// EVT-SCR06-04 Photo: fills the free slots, at most six (MSG-E-03).
   Future<void> _addPhotos() async {
     final photos = widget.photos;
@@ -965,7 +1020,7 @@ class _EditorScreenState extends State<EditorScreen>
 
   /// ITEM-SCR06-09 tap or long press: replace or remove that photo.
   Future<void> _editPhoto(int index) async {
-    final blocks = _photoBlocks;
+    final blocks = _gridPhotos;
     if (index >= blocks.length) return;
     final block = blocks[index];
     final l10n = AppLocalizations.of(context);
@@ -983,6 +1038,12 @@ class _EditorScreenState extends State<EditorScreen>
               onTap: () => Navigator.pop(c, 'replace'),
             ),
             ListTile(
+              key: EditorScreen.photoFreeKey,
+              leading: const GlyphIcon(GssGlyph.sticker),
+              title: Text(l10n.photoFree),
+              onTap: () => Navigator.pop(c, 'free'),
+            ),
+            ListTile(
               key: EditorScreen.photoRemoveKey,
               leading: const GlyphIcon(GssGlyph.trash),
               title: Text(l10n.photoRemove),
@@ -993,8 +1054,10 @@ class _EditorScreenState extends State<EditorScreen>
       ),
     );
     if (!mounted || choice == null) return;
+    if (choice == 'free') return _freePhoto(block);
     if (choice == 'remove') {
       setState(() {
+        _unfreePhoto(block.mediaId!);
         _dropPhoto(block.mediaId!);
         _mediaBlocks = [
           for (final m in _mediaBlocks)
@@ -1035,27 +1098,30 @@ class _EditorScreenState extends State<EditorScreen>
   /// ITEM-SCR06-09: the photo collage, then how many more fit and Add photo.
   List<Widget> _photoSection(AppLocalizations l10n, ThemeData theme) {
     if (widget.photos == null) return const [];
-    final blocks = _photoBlocks;
-    if (blocks.isEmpty) return const [];
-    final room = PhotoService.maxPerPage - blocks.length;
+    final all = _photoBlocks;
+    if (all.isEmpty) return const [];
+    final room = PhotoService.maxPerPage - all.length;
+    // CR-043: photos placed freely on the page leave the collage.
+    final blocks = _gridPhotos;
     return [
-      Padding(
-        padding: const EdgeInsets.only(top: 12),
-        child: PhotoGrid(
-          key: EditorScreen.photosKey,
-          photos: [for (final b in blocks) _photoBytes[b.mediaId]],
-          captions: [
-            for (final b in blocks)
-              _scanIds.contains(b.mediaId)
-                  ? l10n.scanTag(
-                      MaterialLocalizations.of(context)
-                          .formatShortMonthDay(_createdAt),
-                    )
-                  : null,
-          ],
-          onTap: _loaded ? _editPhoto : null,
+      if (blocks.isNotEmpty)
+        Padding(
+          padding: const EdgeInsets.only(top: 12),
+          child: PhotoGrid(
+            key: EditorScreen.photosKey,
+            photos: [for (final b in blocks) _photoBytes[b.mediaId]],
+            captions: [
+              for (final b in blocks)
+                _scanIds.contains(b.mediaId)
+                    ? l10n.scanTag(
+                        MaterialLocalizations.of(context)
+                            .formatShortMonthDay(_createdAt),
+                      )
+                    : null,
+            ],
+            onTap: _loaded ? _editPhoto : null,
+          ),
         ),
-      ),
       Padding(
         padding: const EdgeInsets.only(top: 4),
         child: Row(
@@ -1984,7 +2050,13 @@ class _EditorScreenState extends State<EditorScreen>
                                         child: StickerLayer(
                                           key: EditorScreen.stickerLayerKey,
                                           stickers: _stickers,
-                                          builder: (id) => stickerArt(id),
+                                          builder: (id) =>
+                                              switch (freePhotoMedia(id)) {
+                                                final m? => FreePhotoView(
+                                                  bytes: _photoBytes[m],
+                                                ),
+                                                null => stickerArt(id),
+                                              },
                                           onChanged: _onStickers,
                                           removeLabel: l10n.stickerRemoveHint,
                                           flipLabel: l10n.stickerFlip,
@@ -2000,6 +2072,11 @@ class _EditorScreenState extends State<EditorScreen>
                                               setState(() => _trayHot = false);
                                             }
                                             if (!away) return false;
+                                            final photo = _stickers.any(
+                                              (x) =>
+                                                  x.id == id &&
+                                                  isFreePhoto(x.stickerId),
+                                            );
                                             setState(() {
                                               _stickers = [
                                                 for (final x in _stickers)
@@ -2011,14 +2088,17 @@ class _EditorScreenState extends State<EditorScreen>
                                                 .showSnackBar(
                                                   SnackBar(
                                                     content: Text(
-                                                      l10n.stickerPutAway,
+                                                      photo
+                                                          ? l10n.photoBackToGrid
+                                                          : l10n.stickerPutAway,
                                                     ),
                                                   ),
                                                 );
                                             return true;
                                           },
-                                          labelOf: (id) =>
-                                              stickerName(l10n, id),
+                                          labelOf: (id) => isFreePhoto(id)
+                                              ? l10n.photoFreeLabel
+                                              : stickerName(l10n, id),
                                         ),
                                       ),
                                     // CR-039: the red date stamp on paper
