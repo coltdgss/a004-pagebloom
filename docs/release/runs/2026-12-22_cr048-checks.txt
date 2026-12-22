@@ -1,6 +1,6 @@
 A004-CR-048 interface style: check run 2026-12-22 (container Linux, Flutter 3.50.3)
 - flutter analyze: No issues found
-- flutter test test/app test/acceptance: 501/501 passed (5 new in test/app/settings/cr048_ui_kit_test.dart)
+- flutter test test/app test/acceptance: 501/501 passed (5 in test/app/settings/cr048_ui_kit_test.dart; rev 2 autosave screen, A004-DEC-45)
 - arb_sync --check: in sync (11 languages, 47 new keys)
 - scan_copy lib/l10n: critical 0, major 0, minor 640 (unchanged)
 - check_strings lib: 0 findings

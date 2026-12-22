@@ -709,7 +709,6 @@
   "uiKitTabBar": "Barra de abas",
   "uiKitNavStandard": "Embaixo",
   "uiKitNavFloating": "Flutuante",
-  "uiKitApply": "Aplicar",
   "uiKitReset": "Redefinir",
   "uiKitSaved": "Estilo da interface salvo",
   "uiKitSampleTitle": "Domingo na janela",
@@ -717,5 +716,8 @@
   "uiKitSampleCalm": "Calma",
   "uiKitSampleCozy": "Aconchego",
   "uiKitSampleWrite": "Escrever uma página",
-  "uiKitSampleLater": "Depois"
+  "uiKitSampleLater": "Depois",
+  "uiKitUndo": "Desfazer",
+  "uiKitParts": "Cada parte",
+  "uiKitAutoSave": "As mudanças são salvas ao tocar."
 }

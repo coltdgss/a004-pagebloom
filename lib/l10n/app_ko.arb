@@ -709,7 +709,6 @@
   "uiKitTabBar": "탭 바",
   "uiKitNavStandard": "아래 고정",
   "uiKitNavFloating": "떠 있는",
-  "uiKitApply": "적용",
   "uiKitReset": "초기화",
   "uiKitSaved": "인터페이스 스타일을 저장했어요",
   "uiKitSampleTitle": "창가의 일요일",
@@ -717,5 +716,8 @@
   "uiKitSampleCalm": "차분",
   "uiKitSampleCozy": "아늑",
   "uiKitSampleWrite": "페이지 쓰기",
-  "uiKitSampleLater": "나중에"
+  "uiKitSampleLater": "나중에",
+  "uiKitUndo": "실행 취소",
+  "uiKitParts": "부분별",
+  "uiKitAutoSave": "누르는 즉시 저장돼요."
 }

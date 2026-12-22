@@ -709,7 +709,6 @@
   "uiKitTabBar": "Tab-Leiste",
   "uiKitNavStandard": "Unten",
   "uiKitNavFloating": "Schwebend",
-  "uiKitApply": "Übernehmen",
   "uiKitReset": "Zurücksetzen",
   "uiKitSaved": "Oberflächenstil gespeichert",
   "uiKitSampleTitle": "Sonntag am Fenster",
@@ -717,5 +716,8 @@
   "uiKitSampleCalm": "Ruhig",
   "uiKitSampleCozy": "Gemütlich",
   "uiKitSampleWrite": "Seite schreiben",
-  "uiKitSampleLater": "Später"
+  "uiKitSampleLater": "Später",
+  "uiKitUndo": "Rückgängig",
+  "uiKitParts": "Einzelne Teile",
+  "uiKitAutoSave": "Änderungen werden beim Tippen gespeichert."
 }

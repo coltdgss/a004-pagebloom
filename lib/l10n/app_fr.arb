@@ -709,7 +709,6 @@
   "uiKitTabBar": "Barre d'onglets",
   "uiKitNavStandard": "En bas",
   "uiKitNavFloating": "Flottante",
-  "uiKitApply": "Appliquer",
   "uiKitReset": "Réinitialiser",
   "uiKitSaved": "Style de l'interface enregistré",
   "uiKitSampleTitle": "Dimanche à la fenêtre",
@@ -717,5 +716,8 @@
   "uiKitSampleCalm": "Calme",
   "uiKitSampleCozy": "Cosy",
   "uiKitSampleWrite": "Écrire une page",
-  "uiKitSampleLater": "Plus tard"
+  "uiKitSampleLater": "Plus tard",
+  "uiKitUndo": "Annuler",
+  "uiKitParts": "Chaque élément",
+  "uiKitAutoSave": "Les changements sont enregistrés dès que vous touchez."
 }

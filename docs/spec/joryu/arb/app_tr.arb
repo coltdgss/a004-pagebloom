@@ -709,7 +709,6 @@
  "uiKit.tabBar": "Sekme çubuğu",
  "uiKit.nav.standard": "Altta",
  "uiKit.nav.floating": "Yüzen",
- "uiKit.apply": "Uygula",
  "uiKit.reset": "Sıfırla",
  "uiKit.saved": "Arayüz stili kaydedildi",
  "uiKit.sample.title": "Pencere kenarında pazar",
@@ -717,5 +716,8 @@
  "uiKit.sample.calm": "Sakin",
  "uiKit.sample.cozy": "Sıcacık",
  "uiKit.sample.write": "Sayfa yaz",
- "uiKit.sample.later": "Sonra"
+ "uiKit.sample.later": "Sonra",
+ "uiKit.undo": "Geri al",
+ "uiKit.parts": "Her parça",
+ "uiKit.autoSave": "Değişiklikler dokunduğunuzda kaydedilir."
 }

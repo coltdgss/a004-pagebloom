@@ -709,7 +709,6 @@
  "uiKit.tabBar": "탭 바",
  "uiKit.nav.standard": "아래 고정",
  "uiKit.nav.floating": "떠 있는",
- "uiKit.apply": "적용",
  "uiKit.reset": "초기화",
  "uiKit.saved": "인터페이스 스타일을 저장했어요",
  "uiKit.sample.title": "창가의 일요일",
@@ -717,5 +716,8 @@
  "uiKit.sample.calm": "차분",
  "uiKit.sample.cozy": "아늑",
  "uiKit.sample.write": "페이지 쓰기",
- "uiKit.sample.later": "나중에"
+ "uiKit.sample.later": "나중에",
+ "uiKit.undo": "실행 취소",
+ "uiKit.parts": "부분별",
+ "uiKit.autoSave": "누르는 즉시 저장돼요."
 }

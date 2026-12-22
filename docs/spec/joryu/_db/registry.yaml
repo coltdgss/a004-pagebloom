@@ -13271,7 +13271,7 @@
 - id: A004-ITEM-SCR13-21
   type: ITEM
   name: Interface style
-  control: 'Appearance group row (value = set name or Custom); full screen with a live preview on top, Ready-made sets row (6 tiles drawn in their own style), choice chips for Buttons, Frames, Headings, Spacing, Tab bar; Reset in the app bar; Apply at the bottom'
+  control: 'Appearance group row (value = set name or Custom); full screen (KB forms/cai-dat-tu-luu, pick P-UNB0): live preview card on top, Ready-made sets row (6 tiles drawn in their own style), a rounded card with one row per part (name, current value, sliding pill of choices with drawn samples); every tap saves with a toast + Undo; Reset in the app bar'
   required: —
   format: 'p=<set>;b=<button>;f=<frame>;t=<font>;d=<density>;n=<nav>'
   default: Modern (the look before CR-048)
@@ -13284,10 +13284,10 @@
     W1: Owner 2026-12-22 - choose the look of each part, modern or vintage, with a preview in Settings
     W3: All users, free (style is not sold)
     W8: Colours stay with the Space, the kit only changes shapes, frames, headings, spacing and the tab bar, so 6 sets x 9 Spaces all work
-    W10: Unknown or broken stored value → Modern part by part; Back without Apply keeps the saved style; compact keeps 48 dp targets
+    W10: Unknown or broken stored value → Modern part by part; a wrong tap is one Undo away; compact keeps 48 dp targets
     H5: AC in test/app/settings/cr048_ui_kit_test.dart; goldens docs/screens/CR-048/
   label: PROVISIONAL
-  source: CR-048 2026-12-22 (A004-DEC-44)
+  source: CR-048 2026-12-22 (A004-DEC-44, A004-DEC-45)
   cr: A004-CR-048
   parents:
   - A004-SCR-13

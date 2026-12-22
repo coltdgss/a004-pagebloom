@@ -709,7 +709,6 @@
   "uiKitTabBar": "Barra de pestañas",
   "uiKitNavStandard": "Abajo",
   "uiKitNavFloating": "Flotante",
-  "uiKitApply": "Aplicar",
   "uiKitReset": "Restablecer",
   "uiKitSaved": "Estilo de interfaz guardado",
   "uiKitSampleTitle": "Domingo junto a la ventana",
@@ -717,5 +716,8 @@
   "uiKitSampleCalm": "Calma",
   "uiKitSampleCozy": "Acogedor",
   "uiKitSampleWrite": "Escribir una página",
-  "uiKitSampleLater": "Luego"
+  "uiKitSampleLater": "Luego",
+  "uiKitUndo": "Deshacer",
+  "uiKitParts": "Cada parte",
+  "uiKitAutoSave": "Los cambios se guardan al tocar."
 }

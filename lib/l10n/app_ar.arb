@@ -709,7 +709,6 @@
   "uiKitTabBar": "شريط التبويب",
   "uiKitNavStandard": "في الأسفل",
   "uiKitNavFloating": "عائم",
-  "uiKitApply": "تطبيق",
   "uiKitReset": "إعادة ضبط",
   "uiKitSaved": "تم حفظ نمط الواجهة",
   "uiKitSampleTitle": "الأحد قرب النافذة",
@@ -717,5 +716,8 @@
   "uiKitSampleCalm": "هادئ",
   "uiKitSampleCozy": "دافئ",
   "uiKitSampleWrite": "اكتب صفحة",
-  "uiKitSampleLater": "لاحقًا"
+  "uiKitSampleLater": "لاحقًا",
+  "uiKitUndo": "تراجع",
+  "uiKitParts": "كل جزء",
+  "uiKitAutoSave": "تُحفظ التغييرات عند النقر."
 }

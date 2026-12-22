@@ -31,6 +31,7 @@ void main() {
     await loadBrandFont();
     await loadFont('PagebloomSerif', 'Fraunces-SemiBold.ttf');
     await loadFont('PagebloomType', 'CourierPrime-Regular.ttf');
+    await loadFont('PagebloomHand', 'Caveat-SemiBold.ttf');
   });
 
   test('A004-CR-048: every set and part survives save and load; bad values '
@@ -134,45 +135,6 @@ void main() {
     ),
   ).cardTheme.shape;
 
-  testWidgets('ITEM-SCR13-21: picking a set redraws the preview at once; '
-      'Apply saves it and the whole app follows', (tester) async {
-    final (h, kit) = await open(tester);
-    expect(find.byKey(UiKitScreen.previewKey), findsOneWidget);
-    for (final p in UiKit.presets.keys) {
-      expect(find.byKey(UiKitScreen.presetKey(p)), findsOneWidget);
-    }
-    expect(
-      tester.widget<FilledButton>(find.byKey(UiKitScreen.applyKey)).onPressed,
-      isNull,
-    );
-    await tester.ensureVisible(
-      find.byKey(UiKitScreen.presetKey(KitPreset.retro)),
-    );
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(UiKitScreen.presetKey(KitPreset.retro)));
-    await tester.pumpAndSettle();
-    expect(previewCard(tester), isA<RetroBorder>());
-    // Nothing is saved before Apply.
-    expect(kit.value, UiKit.modern);
-    await expectLater(
-      find.byType(MaterialApp),
-      matchesGoldenFile('../../../docs/screens/CR-048/scr13_ui_kit_retro.png'),
-    );
-    await tester.tap(find.byKey(UiKitScreen.applyKey));
-    await tester.pumpAndSettle();
-    expect(kit.value, UiKit.presets[KitPreset.retro]);
-    final stored = await tester.runAsync(
-      () => h.settings.read(UiKitSetting.key),
-    );
-    expect(UiKit.decode(stored), UiKit.presets[KitPreset.retro]);
-    // Back on Settings, which now uses the retro theme.
-    expect(find.text('Saved'), findsNothing);
-    expect(find.text('Retro'), findsOneWidget);
-    final ctx = tester.element(find.byKey(SettingsScreen.uiKitRowKey));
-    expect(KitLook.of(ctx), UiKit.presets[KitPreset.retro]);
-    await finish(tester);
-  });
-
   final list = find
       .descendant(
         of: find.byKey(UiKitScreen.listKey),
@@ -180,52 +142,69 @@ void main() {
       )
       .first;
 
-  testWidgets('ITEM-SCR13-21: changing one part makes a Custom style; Back '
-      'leaves the saved style; Reset returns to Modern', (tester) async {
+  testWidgets('ITEM-SCR13-21: a tap saves at once (no Save button), shows '
+      'a toast, and the whole app follows; Undo puts it back', (tester) async {
+    final (h, kit) = await open(tester);
+    expect(find.byKey(UiKitScreen.previewKey), findsOneWidget);
+    for (final p in UiKit.presets.keys) {
+      expect(find.byKey(UiKitScreen.presetKey(p)), findsOneWidget);
+    }
+    await tester.ensureVisible(
+      find.byKey(UiKitScreen.presetKey(KitPreset.retro)),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(UiKitScreen.presetKey(KitPreset.retro)));
+    await tester.pumpAndSettle();
+    expect(kit.value, UiKit.presets[KitPreset.retro]);
+    final stored = await tester.runAsync(
+      () => h.settings.read(UiKitSetting.key),
+    );
+    expect(UiKit.decode(stored), UiKit.presets[KitPreset.retro]);
+    expect(find.text('Interface style saved'), findsOneWidget);
+    await tester.drag(list, const Offset(0, 2000));
+    await tester.pumpAndSettle();
+    expect(previewCard(tester), isA<RetroBorder>());
+    // The screen itself already wears the new style.
+    expect(
+      KitLook.of(tester.element(find.byKey(UiKitScreen.previewKey))),
+      UiKit.presets[KitPreset.retro],
+    );
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('../../../docs/screens/CR-048/scr13_ui_kit_retro.png'),
+    );
+    await tester.tap(find.byKey(UiKitScreen.undoKey));
+    await tester.pumpAndSettle();
+    expect(kit.value, UiKit.modern);
+    await finish(tester);
+  });
+
+  testWidgets('ITEM-SCR13-21: changing one part makes a Custom style and '
+      'keeps the others; Reset returns to Modern', (tester) async {
     final (_, kit) = await open(tester);
     await tester.ensureVisible(
       find.byKey(UiKitScreen.presetKey(KitPreset.vintage)),
     );
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(UiKitScreen.presetKey(KitPreset.vintage)));
     await tester.pumpAndSettle();
     final pill = find.byKey(UiKitScreen.partKey(KitButton.pill));
     await tester.scrollUntilVisible(pill, 80, scrollable: list);
+    await tester.pumpAndSettle();
     await tester.tap(pill);
     await tester.pumpAndSettle();
-    expect(tester.widget<ChoiceChip>(pill).selected, isTrue);
-    // The paper frame of Vintage stays; only the buttons changed.
-    expect(
-      tester
-          .widget<ChoiceChip>(find.byKey(UiKitScreen.partKey(KitFrame.paper)))
-          .selected,
-      isTrue,
-    );
+    expect(kit.value.preset, KitPreset.custom);
+    expect(kit.value.button, KitButton.pill);
+    // The paper frame and serif headings of Vintage stay.
+    expect(kit.value.frame, KitFrame.paper);
+    expect(kit.value.font, KitFont.serif);
+    await tester.pump(const Duration(seconds: 4)); // toast gone
+    await tester.pumpAndSettle();
     await expectLater(
       find.byType(MaterialApp),
       matchesGoldenFile('../../../docs/screens/CR-048/scr13_ui_kit_custom.png'),
     );
     await tester.tap(find.byKey(UiKitScreen.resetKey));
-    await tester.pumpAndSettle();
-    expect(
-      tester
-          .widget<ChoiceChip>(
-            find.byKey(UiKitScreen.partKey(KitButton.rounded)),
-          )
-          .selected,
-      isTrue,
-    );
-    await tester.scrollUntilVisible(
-      find.byKey(UiKitScreen.presetKey(KitPreset.modern)),
-      -80,
-      scrollable: list,
-    );
-    await tester.ensureVisible(
-      find.byKey(UiKitScreen.presetKey(KitPreset.neon)),
-    );
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(UiKitScreen.presetKey(KitPreset.neon)));
-    await tester.pumpAndSettle();
-    await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
     expect(kit.value, UiKit.modern);
     await finish(tester);

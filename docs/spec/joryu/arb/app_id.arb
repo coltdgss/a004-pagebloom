@@ -709,7 +709,6 @@
  "uiKit.tabBar": "Bilah tab",
  "uiKit.nav.standard": "Di bawah",
  "uiKit.nav.floating": "Mengambang",
- "uiKit.apply": "Terapkan",
  "uiKit.reset": "Atur ulang",
  "uiKit.saved": "Gaya antarmuka disimpan",
  "uiKit.sample.title": "Minggu di dekat jendela",
@@ -717,5 +716,8 @@
  "uiKit.sample.calm": "Tenang",
  "uiKit.sample.cozy": "Nyaman",
  "uiKit.sample.write": "Tulis halaman",
- "uiKit.sample.later": "Nanti"
+ "uiKit.sample.later": "Nanti",
+ "uiKit.undo": "Urungkan",
+ "uiKit.parts": "Tiap bagian",
+ "uiKit.autoSave": "Perubahan tersimpan saat Anda mengetuk."
 }

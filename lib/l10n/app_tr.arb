@@ -709,7 +709,6 @@
   "uiKitTabBar": "Sekme çubuğu",
   "uiKitNavStandard": "Altta",
   "uiKitNavFloating": "Yüzen",
-  "uiKitApply": "Uygula",
   "uiKitReset": "Sıfırla",
   "uiKitSaved": "Arayüz stili kaydedildi",
   "uiKitSampleTitle": "Pencere kenarında pazar",
@@ -717,5 +716,8 @@
   "uiKitSampleCalm": "Sakin",
   "uiKitSampleCozy": "Sıcacık",
   "uiKitSampleWrite": "Sayfa yaz",
-  "uiKitSampleLater": "Sonra"
+  "uiKitSampleLater": "Sonra",
+  "uiKitUndo": "Geri al",
+  "uiKitParts": "Her parça",
+  "uiKitAutoSave": "Değişiklikler dokunduğunuzda kaydedilir."
 }

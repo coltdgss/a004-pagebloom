@@ -709,7 +709,6 @@
  "uiKit.tabBar": "Barra delle schede",
  "uiKit.nav.standard": "In basso",
  "uiKit.nav.floating": "Fluttuante",
- "uiKit.apply": "Applica",
  "uiKit.reset": "Ripristina",
  "uiKit.saved": "Stile interfaccia salvato",
  "uiKit.sample.title": "Domenica alla finestra",
@@ -717,5 +716,8 @@
  "uiKit.sample.calm": "Calma",
  "uiKit.sample.cozy": "Accogliente",
  "uiKit.sample.write": "Scrivi una pagina",
- "uiKit.sample.later": "Più tardi"
+ "uiKit.sample.later": "Più tardi",
+ "uiKit.undo": "Annulla",
+ "uiKit.parts": "Ogni parte",
+ "uiKit.autoSave": "Le modifiche si salvano al tocco."
 }
