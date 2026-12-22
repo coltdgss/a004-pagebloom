@@ -41,6 +41,8 @@ import '../profile/profile_service.dart';
 import '../reminder/notification_ports.dart';
 import '../insights/insights_service.dart';
 import '../reminder/reminder_service.dart';
+import '../../theme/ui_kit.dart';
+import 'ui_kit_screen.dart';
 
 /// SCR-13 Settings (STD-SCR-04@1 with the deviations in the spec): profile card,
 /// Privacy (App lock, Privacy options), Accessibility (Mood symbols), Data (Trash),
@@ -70,8 +72,10 @@ class SettingsScreen extends StatefulWidget {
     this.diaryStyle,
     this.writingDesk,
     this.language,
+    this.uiKit,
     this.mail = const SystemMail(),
     this.draftLanguages = false,
+    this.zonesOpen = false,
     this.onOpenBackup,
     this.pickTime,
     this.removeAds,
@@ -141,10 +145,21 @@ class SettingsScreen extends StatefulWidget {
 
   /// CR-046 app language; null hides the Language group (tests).
   final AppLanguageSetting? language;
+
+  /// CR-048 interface style; null hides its row (tests).
+  final UiKitSetting? uiKit;
+  static const uiKitRowKey = ValueKey('settings.uiKit');
+
+  /// CR-049: header of a folding zone (language, privacy, appearance,
+  /// accessibility, habits, data, purchases, about).
+  static ValueKey<String> zoneKey(String id) => ValueKey('settings.zone.$id');
   final MailPort mail;
 
   /// Dev builds: also offer draft (unreviewed) translations.
   final bool draftLanguages;
+
+  /// CR-049: zones start closed. Tests of the rows inside can open them all.
+  final bool zonesOpen;
   static const languageRowKey = ValueKey('settings.language');
   static const writingDeskRowKey = ValueKey('settings.writingDesk');
   static ValueKey<String> writingDeskKey(String id) =>
@@ -192,6 +207,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
   bool _insightsOn = true;
   String? _lastBackup;
   bool _busy = false;
+
+  /// CR-049 (Owner 22/12): one zone open at a time; all closed on entry.
+  String? _open;
+
+  bool _zoneOpen(String id) => widget.zonesOpen || _open == id;
+
+  void _expandZone(String id, bool open) {
+    if (widget.zonesOpen) return;
+    if (open) {
+      setState(() => _open = id);
+    } else if (_open == id) {
+      setState(() => _open = null);
+    }
+  }
 
   @override
   void initState() {
@@ -628,73 +657,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
           ),
         ),
-        // CR-046 ITEM-SCR13-20: app language.
-        if (widget.language case final lang?)
-          GssSettingsGroup(
-            title: l10n.settingsGroupLanguage,
-            children: [
-              ValueListenableBuilder(
-                valueListenable: lang,
-                builder: (context, tag, _) => GssSettingsRow(
-                  key: SettingsScreen.languageRowKey,
-                  title: l10n.settingsAppLanguage,
-                  value: languageByTag(tag)?.native ?? l10n.languagePhone,
-                  onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => LanguageScreen(
-                        setting: lang,
-                        settings: widget.settings,
-                        mail: widget.mail,
-                        version: widget.version,
-                        showDrafts: widget.draftLanguages,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        GssSettingsGroup(
-          title: l10n.settingsGroupPrivacy,
-          children: [
-            GssSwitchRow(
-              key: SettingsScreen.lockKey,
-              title: l10n.settingsAppLock,
-              value: _lockOn,
-              onChanged: _toggleLock,
-            ),
-            GssSettingsRow(
-              key: SettingsScreen.privacyOptionsKey,
-              title: l10n.settingsPrivacyOptions,
-              onTap: _privacyOptions,
-            ),
-            if (widget.insights != null)
-              GssSwitchRow(
-                key: SettingsScreen.insightsKey,
-                title: l10n.settingsInsights,
-                subtitle: l10n.settingsInsightsSub,
-                value: _insightsOn,
-                onChanged: (on) async {
-                  setState(() => _insightsOn = on);
-                  await widget.insights!.setEnabled(on);
-                },
-              ),
-            // ITEM-SCR13-12 (RULE-12, AC FN07-05): on by default.
-            GssSwitchRow(
-              key: SettingsScreen.imageDetailsKey,
-              title: l10n.settingsImageDetails,
-              subtitle: l10n.settingsImageDetailsSub,
-              value: _imageDetails,
-              onChanged: (on) async {
-                setState(() => _imageDetails = on);
-                await ExportSettings(widget.settings).setMetadata(on);
-              },
-            ),
-          ],
-        ),
+        // CR-049: Appearance is the first zone; every look setting lives here.
         if (widget.appearance case final a?)
           GssSettingsGroup(
             title: l10n.settingsGroupAppearance,
+            expanded: _zoneOpen('appearance'),
+            onExpand: (v) => _expandZone('appearance', v),
+            headerKey: SettingsScreen.zoneKey('appearance'),
             children: [
               ValueListenableBuilder(
                 valueListenable: a,
@@ -705,6 +674,25 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   onTap: () => _pickTheme(a),
                 ),
               ),
+              // CR-048 ITEM-SCR13-21: buttons, frames, headings, tab bar.
+              if (widget.uiKit case final kit?)
+                ValueListenableBuilder(
+                  valueListenable: kit,
+                  builder: (context, k, _) => GssSettingsRow(
+                    key: SettingsScreen.uiKitRowKey,
+                    title: l10n.settingsUiKit,
+                    value: kitPresetName(l10n, k.preset),
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => UiKitScreen(
+                          setting: kit,
+                          settings: widget.settings,
+                          space: a.value,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
               // CR-035 ITEM-SCR13-18: how Today and pages look.
               if (widget.diaryStyle case final ds?)
                 ValueListenableBuilder(
@@ -749,8 +737,81 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ),
             ],
           ),
+        // CR-046 ITEM-SCR13-20: app language.
+        if (widget.language case final lang?)
+          GssSettingsGroup(
+            title: l10n.settingsGroupLanguage,
+            expanded: _zoneOpen('language'),
+            onExpand: (v) => _expandZone('language', v),
+            headerKey: SettingsScreen.zoneKey('language'),
+            children: [
+              ValueListenableBuilder(
+                valueListenable: lang,
+                builder: (context, tag, _) => GssSettingsRow(
+                  key: SettingsScreen.languageRowKey,
+                  title: l10n.settingsAppLanguage,
+                  value: languageByTag(tag)?.native ?? l10n.languagePhone,
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => LanguageScreen(
+                        setting: lang,
+                        settings: widget.settings,
+                        mail: widget.mail,
+                        version: widget.version,
+                        showDrafts: widget.draftLanguages,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        GssSettingsGroup(
+          title: l10n.settingsGroupPrivacy,
+          expanded: _zoneOpen('privacy'),
+          onExpand: (v) => _expandZone('privacy', v),
+          headerKey: SettingsScreen.zoneKey('privacy'),
+          children: [
+            GssSwitchRow(
+              key: SettingsScreen.lockKey,
+              title: l10n.settingsAppLock,
+              value: _lockOn,
+              onChanged: _toggleLock,
+            ),
+            GssSettingsRow(
+              key: SettingsScreen.privacyOptionsKey,
+              title: l10n.settingsPrivacyOptions,
+              onTap: _privacyOptions,
+            ),
+            if (widget.insights != null)
+              GssSwitchRow(
+                key: SettingsScreen.insightsKey,
+                title: l10n.settingsInsights,
+                subtitle: l10n.settingsInsightsSub,
+                value: _insightsOn,
+                onChanged: (on) async {
+                  setState(() => _insightsOn = on);
+                  await widget.insights!.setEnabled(on);
+                },
+              ),
+            // ITEM-SCR13-12 (RULE-12, AC FN07-05): on by default.
+            GssSwitchRow(
+              key: SettingsScreen.imageDetailsKey,
+              title: l10n.settingsImageDetails,
+              subtitle: l10n.settingsImageDetailsSub,
+              value: _imageDetails,
+              onChanged: (on) async {
+                setState(() => _imageDetails = on);
+                await ExportSettings(widget.settings).setMetadata(on);
+              },
+            ),
+          ],
+        ),
         GssSettingsGroup(
           title: l10n.settingsGroupAccessibility,
+          expanded: _zoneOpen('accessibility'),
+          onExpand: (v) => _expandZone('accessibility', v),
+          headerKey: SettingsScreen.zoneKey('accessibility'),
           children: [
             GssSwitchRow(
               key: SettingsScreen.moodSymbolsRowKey,
@@ -763,6 +824,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
         if (widget.reminder != null)
           GssSettingsGroup(
             title: l10n.settingsGroupHabits,
+            expanded: _zoneOpen('habits'),
+            onExpand: (v) => _expandZone('habits', v),
+            headerKey: SettingsScreen.zoneKey('habits'),
             children: [
               GssSwitchRow(
                 key: SettingsScreen.reminderKey,
@@ -780,6 +844,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
         GssSettingsGroup(
           title: l10n.settingsGroupData,
+          expanded: _zoneOpen('data'),
+          onExpand: (v) => _expandZone('data', v),
+          headerKey: SettingsScreen.zoneKey('data'),
           children: [
             if (widget.onOpenBackup != null)
               GssSettingsRow(
@@ -813,6 +880,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
             listenable: ent,
             builder: (context, _) => GssSettingsGroup(
               title: l10n.settingsGroupPurchases,
+              expanded: _zoneOpen('purchases'),
+              onExpand: (v) => _expandZone('purchases', v),
+              headerKey: SettingsScreen.zoneKey('purchases'),
               children: [
                 if (ent.owned)
                   GssSettingsRow(
@@ -835,6 +905,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
         GssSettingsGroup(
           title: l10n.settingsGroupAbout,
+          expanded: _zoneOpen('about'),
+          onExpand: (v) => _expandZone('about', v),
+          headerKey: SettingsScreen.zoneKey('about'),
           children: [
             GssSettingsRow(
               key: SettingsScreen.legalKey,

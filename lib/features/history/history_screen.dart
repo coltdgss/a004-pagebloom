@@ -14,6 +14,7 @@ import '../../data/repos/settings_repository.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../theme/brand.dart';
 import '../../theme/glyphs.dart';
+import '../../theme/page_skeleton.dart';
 import '../entries/entry_card.dart';
 import '../insights/feature_use.dart';
 import '../insights/streak.dart';
@@ -408,7 +409,9 @@ class _HistoryScreenState extends State<HistoryScreen> {
                     onAction: () => setState(_subscribe),
                   )
                 else if (!any.hasData)
-                  const SliverToBoxAdapter(child: _Skeleton())
+                  const SliverToBoxAdapter(
+                    child: PageSkeleton(key: HistoryScreen.loadingKey),
+                  )
                 else if (!hasPages)
                   _EmptyState(onNewPage: widget.onNewPage)
                 else if (_view == HistoryView.tree)
@@ -430,7 +433,9 @@ class _HistoryScreenState extends State<HistoryScreen> {
                         );
                       }
                       if (!snap.hasData) {
-                        return const SliverToBoxAdapter(child: _Skeleton());
+                        return const SliverToBoxAdapter(
+                          child: PageSkeleton(key: HistoryScreen.loadingKey),
+                        );
                       }
                       final rows = snap.data!;
                       _shown = rows.length;
@@ -494,9 +499,12 @@ class _DayList extends StatelessWidget {
         );
       }
       items.add(
-        Padding(
-          padding: const EdgeInsets.only(bottom: 12),
-          child: EntryCard(entry: e, onTap: () => onOpen(e.id)),
+        RevealIn(
+          index: i,
+          child: Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: EntryCard(entry: e, onTap: () => onOpen(e.id)),
+          ),
         ),
       );
       if (adSlot != null && (i + 1) % HistoryScreen.adEvery == 0) {
@@ -605,30 +613,4 @@ class _Message extends StatelessWidget {
       ),
     ),
   );
-}
-
-class _Skeleton extends StatelessWidget {
-  const _Skeleton();
-
-  @override
-  Widget build(BuildContext context) {
-    final c = Theme.of(context).colorScheme.surfaceContainerHigh;
-    return Padding(
-      key: HistoryScreen.loadingKey,
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
-      child: Column(
-        children: [
-          for (var i = 0; i < 3; i++)
-            Container(
-              height: 88,
-              margin: const EdgeInsets.only(bottom: 12),
-              decoration: BoxDecoration(
-                color: c,
-                borderRadius: Brand.signature(16),
-              ),
-            ),
-        ],
-      ),
-    );
-  }
 }

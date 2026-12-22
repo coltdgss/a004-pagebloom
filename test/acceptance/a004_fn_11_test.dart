@@ -48,6 +48,7 @@ void main() {
       await h.service.skipWelcome();
       await h.pumpReminder(tester);
       await tester.scrollUntilVisible(find.text('Daily reminder'), 100);
+      await tester.pump(); // lay out after the jump
       await tester.tap(find.text('Daily reminder'));
       await tester.pumpAndSettle();
       expect(

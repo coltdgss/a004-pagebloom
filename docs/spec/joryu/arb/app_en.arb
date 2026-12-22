@@ -3124,5 +3124,205 @@
  "crop.portrait": "Tall 3:4",
  "@crop.portrait": {
   "description": "CR-047 frame shape 3:4; max 12 chars"
+ },
+ "settings.uiKit": "Interface style",
+ "@settings.uiKit": {
+  "description": "CR-048 Appearance row; max 28 chars"
+ },
+ "uiKit.title": "Interface style",
+ "@uiKit.title": {
+  "description": "CR-048 screen title; max 24 chars"
+ },
+ "uiKit.preview": "Preview",
+ "@uiKit.preview": {
+  "description": "CR-048 label over the live preview"
+ },
+ "uiKit.note": "Colours come from your Space. Here you choose shapes, frames and type.",
+ "@uiKit.note": {
+  "description": "CR-048 hint under the preview"
+ },
+ "uiKit.sets": "Ready-made sets",
+ "@uiKit.sets": {
+  "description": "CR-048 section: ready-made sets"
+ },
+ "uiKit.set.modern": "Modern",
+ "@uiKit.set.modern": {
+  "description": "CR-048 preset name; max 14 chars"
+ },
+ "uiKit.set.glass": "Glass",
+ "@uiKit.set.glass": {
+  "description": "CR-048 preset name; max 14 chars"
+ },
+ "uiKit.set.soft": "Soft",
+ "@uiKit.set.soft": {
+  "description": "CR-048 preset name; max 14 chars"
+ },
+ "uiKit.set.vintage": "Vintage",
+ "@uiKit.set.vintage": {
+  "description": "CR-048 preset name; max 14 chars"
+ },
+ "uiKit.set.retro": "Retro",
+ "@uiKit.set.retro": {
+  "description": "CR-048 preset name; max 14 chars"
+ },
+ "uiKit.set.neon": "Neon",
+ "@uiKit.set.neon": {
+  "description": "CR-048 preset name; max 14 chars"
+ },
+ "uiKit.set.custom": "Custom",
+ "@uiKit.set.custom": {
+  "description": "CR-048 preset name; max 14 chars"
+ },
+ "uiKit.buttons": "Buttons",
+ "@uiKit.buttons": {
+  "description": "CR-048 section"
+ },
+ "uiKit.button.rounded": "Rounded",
+ "@uiKit.button.rounded": {
+  "description": "CR-048 button shape; max 14 chars"
+ },
+ "uiKit.button.pill": "Pill",
+ "@uiKit.button.pill": {
+  "description": "CR-048 button shape; max 14 chars"
+ },
+ "uiKit.button.sharp": "Sharp",
+ "@uiKit.button.sharp": {
+  "description": "CR-048 button shape; max 14 chars"
+ },
+ "uiKit.button.soft": "Puffy",
+ "@uiKit.button.soft": {
+  "description": "CR-048 button shape; max 14 chars"
+ },
+ "uiKit.button.outline": "Outline",
+ "@uiKit.button.outline": {
+  "description": "CR-048 button shape; max 14 chars"
+ },
+ "uiKit.button.retro": "Retro",
+ "@uiKit.button.retro": {
+  "description": "CR-048 button shape; max 14 chars"
+ },
+ "uiKit.frames": "Frames",
+ "@uiKit.frames": {
+  "description": "CR-048 section: card frames"
+ },
+ "uiKit.frame.line": "Line",
+ "@uiKit.frame.line": {
+  "description": "CR-048 frame style; max 14 chars"
+ },
+ "uiKit.frame.shadow": "Shadow",
+ "@uiKit.frame.shadow": {
+  "description": "CR-048 frame style; max 14 chars"
+ },
+ "uiKit.frame.glass": "Glass",
+ "@uiKit.frame.glass": {
+  "description": "CR-048 frame style; max 14 chars"
+ },
+ "uiKit.frame.paper": "Paper",
+ "@uiKit.frame.paper": {
+  "description": "CR-048 frame style; max 14 chars"
+ },
+ "uiKit.frame.retro": "Retro",
+ "@uiKit.frame.retro": {
+  "description": "CR-048 frame style; max 14 chars"
+ },
+ "uiKit.frame.glow": "Glow",
+ "@uiKit.frame.glow": {
+  "description": "CR-048 frame style; max 14 chars"
+ },
+ "uiKit.frame.flat": "Flat",
+ "@uiKit.frame.flat": {
+  "description": "CR-048 frame style; max 14 chars"
+ },
+ "uiKit.headings": "Headings",
+ "@uiKit.headings": {
+  "description": "CR-048 section: heading font"
+ },
+ "uiKit.font.sans": "Clean",
+ "@uiKit.font.sans": {
+  "description": "CR-048 heading font; max 18 chars"
+ },
+ "uiKit.font.serif": "Serif",
+ "@uiKit.font.serif": {
+  "description": "CR-048 heading font; max 18 chars"
+ },
+ "uiKit.font.hand": "Handwritten",
+ "@uiKit.font.hand": {
+  "description": "CR-048 heading font; max 18 chars"
+ },
+ "uiKit.font.mono": "Typewriter",
+ "@uiKit.font.mono": {
+  "description": "CR-048 heading font; max 18 chars"
+ },
+ "uiKit.spacing": "Spacing",
+ "@uiKit.spacing": {
+  "description": "CR-048 section"
+ },
+ "uiKit.density.comfortable": "Roomy",
+ "@uiKit.density.comfortable": {
+  "description": "CR-048 spacing; max 14 chars"
+ },
+ "uiKit.density.compact": "Compact",
+ "@uiKit.density.compact": {
+  "description": "CR-048 spacing; max 14 chars"
+ },
+ "uiKit.tabBar": "Tab bar",
+ "@uiKit.tabBar": {
+  "description": "CR-048 section"
+ },
+ "uiKit.nav.standard": "Along the bottom",
+ "@uiKit.nav.standard": {
+  "description": "CR-048 tab bar style; max 18 chars"
+ },
+ "uiKit.nav.floating": "Floating",
+ "@uiKit.nav.floating": {
+  "description": "CR-048 tab bar style; max 18 chars"
+ },
+ "uiKit.reset": "Reset",
+ "@uiKit.reset": {
+  "description": "CR-048 back to Modern; max 16 chars"
+ },
+ "uiKit.saved": "Interface style saved",
+ "@uiKit.saved": {
+  "description": "CR-048 snackbar"
+ },
+ "uiKit.sample.title": "Sunday by the window",
+ "@uiKit.sample.title": {
+  "description": "CR-048 preview sample heading"
+ },
+ "uiKit.sample.body": "Rain on the glass, warm tea and a page to fill.",
+ "@uiKit.sample.body": {
+  "description": "CR-048 preview sample text"
+ },
+ "uiKit.sample.calm": "Calm",
+ "@uiKit.sample.calm": {
+  "description": "CR-048 preview chip"
+ },
+ "uiKit.sample.cozy": "Cozy",
+ "@uiKit.sample.cozy": {
+  "description": "CR-048 preview chip"
+ },
+ "uiKit.sample.write": "Write a page",
+ "@uiKit.sample.write": {
+  "description": "CR-048 preview button"
+ },
+ "uiKit.sample.later": "Later",
+ "@uiKit.sample.later": {
+  "description": "CR-048 preview button"
+ },
+ "uiKit.undo": "Undo",
+ "@uiKit.undo": {
+  "description": "CR-048 toast action; max 12 chars"
+ },
+ "uiKit.parts": "Each part",
+ "@uiKit.parts": {
+  "description": "CR-048 section: each part"
+ },
+ "uiKit.autoSave": "Changes save as you tap.",
+ "@uiKit.autoSave": {
+  "description": "CR-048 hint: changes save at once"
+ },
+ "uiKit.nav.notched": "Notched",
+ "@uiKit.nav.notched": {
+  "description": "CR-048 tab bar style; max 18 chars"
  }
 }

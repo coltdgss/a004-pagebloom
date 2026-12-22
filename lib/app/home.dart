@@ -351,6 +351,7 @@ class PagebloomHome extends StatelessWidget {
               diaryStyle: services.diaryStyle,
               writingDesk: services.writingDesk,
               language: services.language,
+              uiKit: services.uiKit,
               mail: const SystemMail(),
               draftLanguages: currentFlavor() == Flavor.dev,
               removeAds: services.removeAds,

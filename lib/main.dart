@@ -35,6 +35,7 @@ Future<void> main() async {
         flavor: currentFlavor(),
         appearance: appearance,
         language: s.language,
+        kit: s.uiKit,
         home: LockGate(
           lock: s.lock,
           biometrics: biometrics,

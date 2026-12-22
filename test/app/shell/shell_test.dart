@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:pagebloom/theme/bubble_nav.dart';
 import 'package:pagebloom/app/app.dart';
 import 'package:pagebloom/app/shell/app_shell.dart';
 import 'package:pagebloom/theme/brand.dart';
@@ -38,35 +39,37 @@ void main() {
     tester,
   ) async {
     await pumpShell(tester);
+    // CR-048 rev 4: every tab carries its name for screen readers; the
+    // chosen one also shows it beside the icon.
     for (final label in ['Today', 'History', 'Stats', 'Settings']) {
-      expect(find.text(label), findsOneWidget);
+      expect(find.bySemanticsLabel(label), findsOneWidget);
     }
-    final bar = tester.widget<NavigationBar>(find.byType(NavigationBar));
-    expect(bar.selectedIndex, AppTab.today.index);
+    expect(find.text('Today'), findsOneWidget);
+    expect(find.text('Stats'), findsNothing);
+    final bar = tester.widget<BubbleNav>(find.byType(BubbleNav));
+    expect(bar.selected, AppTab.today.index);
   });
 
   testWidgets('tab bar is 64 dp and every tab target is at least 48 dp', (
     tester,
   ) async {
     await pumpShell(tester);
-    expect(
-      tester.getSize(find.byType(NavigationBar)).height,
-      Brand.tabBarHeight,
-    );
-    for (final d in tester.widgetList(find.byType(NavigationDestination))) {
-      final size = tester.getSize(find.byWidget(d));
+    expect(tester.getSize(find.byType(BubbleNav)).height, Brand.tabBarHeight);
+    for (var i = 0; i < AppTab.values.length; i++) {
+      final size = tester.getSize(find.byKey(BubbleNav.tabKey(i)));
       expect(size.height >= 48 && size.width >= 48, isTrue);
     }
   });
 
   testWidgets('tapping a tab selects it', (tester) async {
     await pumpShell(tester);
-    await tester.tap(find.text('Stats'));
+    await tester.tap(find.byKey(BubbleNav.tabKey(AppTab.stats.index)));
     await tester.pumpAndSettle();
     expect(
-      tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
+      tester.widget<BubbleNav>(find.byType(BubbleNav)).selected,
       AppTab.stats.index,
     );
+    expect(find.text('Stats'), findsOneWidget);
   });
 
   testWidgets(
@@ -74,11 +77,9 @@ void main() {
     'leave the app',
     (tester) async {
       await pumpShell(tester);
-      await tester.tap(find.text('History'));
+      await tester.tap(find.byKey(BubbleNav.tabKey(AppTab.history.index)));
       await tester.pumpAndSettle();
-      int tab() => tester
-          .widget<NavigationBar>(find.byType(NavigationBar))
-          .selectedIndex;
+      int tab() => tester.widget<BubbleNav>(find.byType(BubbleNav)).selected;
       expect(tab(), AppTab.history.index);
       final scope = tester.widget<PopScope>(
         find

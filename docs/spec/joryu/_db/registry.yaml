@@ -2393,6 +2393,8 @@
   - A004-ITEM-SCR13-18
   - A004-ITEM-SCR13-19
   - A004-ITEM-SCR13-20
+  - A004-ITEM-SCR13-21
+  - A004-ITEM-SCR13-22
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -13264,6 +13266,52 @@
   label: PROVISIONAL
   source: CR-046 2026-12-21 (A004-DEC-42)
   cr: A004-CR-046
+  parents:
+  - A004-SCR-13
+  children: []
+- id: A004-ITEM-SCR13-21
+  type: ITEM
+  name: Interface style
+  control: 'Appearance group row (value = set name or Custom); full screen (KB forms/cai-dat-tu-luu, pick P-UNB0): live preview card on top, Ready-made sets row (6 tiles drawn in their own style), a rounded card with one row per part (name, current value, sliding pill of choices with drawn samples); every tap saves with a toast + Undo; Reset in the app bar'
+  required: —
+  format: 'p=<set>;b=<button>;f=<frame>;t=<font>;d=<density>;n=<nav>'
+  default: Modern (the look before CR-048)
+  source_data: TBL-07 ui.kit
+  editable: tap
+  parent_fn: FN-13
+  doc: 40_screen-specs/SCR-13
+  ui_kb: 'Phẳng hiện đại; Kính mờ (cards/the-nhieu-lop); Clay/mềm (dash/claymorphism-pastel); Skeuo (dash/skeuo-giay-va-da); Pixel/retro (buttons/cong-tac-ngay-dem-pixel); Neon (w26-blocks/the-neon-vien-xoay, without the moving border); nav/tab-di-dong-co-nut-noi for the floating bar. Mobile ✓ only, motion 0; rev 3 nav/thanh-tab-co-khuyet (Notched tab bar, motion 2), buttons/cong-tac-co-gian-nhu-thach (all Settings switches), states/khung-xuong-khi-tai (Today and History loading)'
+  rationale:
+    W1: Owner 2026-12-22 - choose the look of each part, modern or vintage, with a preview in Settings
+    W3: All users, free (style is not sold)
+    W8: Colours stay with the Space, the kit only changes shapes, frames, headings, spacing and the tab bar, so 6 sets x 9 Spaces all work
+    W10: Unknown or broken stored value → Modern part by part; a wrong tap is one Undo away; compact keeps 48 dp targets
+    H5: AC in test/app/settings/cr048_ui_kit_test.dart; goldens docs/screens/CR-048/
+  label: PROVISIONAL
+  source: CR-048 2026-12-22 (A004-DEC-44, A004-DEC-45, A004-DEC-46)
+  cr: A004-CR-048
+  parents:
+  - A004-SCR-13
+  children: []
+- id: A004-ITEM-SCR13-22
+  type: ITEM
+  name: Settings zones
+  control: 'Every Settings group is a folding zone (gss_core GssSettingsGroup expanded/onExpand): header card with name + chevron; all closed on entry; a tap opens one and closes the others; a tap on the open header or anywhere outside it closes it (not while a dialog or another screen is on top). Appearance is the first zone and holds every look setting (Space, Interface style, Diary style, Writing desk, Effects, Tilt)'
+  required: —
+  format: —
+  default: all closed
+  source_data: none (not saved)
+  editable: tap
+  parent_fn: FN-13
+  doc: 40_screen-specs/SCR-13
+  rationale:
+    W1: Owner 2026-12-22 15:03Z - look settings in one zone, other kinds in their own zones, closed by default, open on tap, close on a tap elsewhere
+    W3: All users
+    W10: Opening a row's dialog does not fold its zone; TalkBack reads each header as a button with expanded or collapsed
+    H5: AC in test/app/settings/cr049_zones_test.dart; goldens docs/screens/CR-049/
+  label: PROVISIONAL
+  source: CR-049 2026-12-22 (A004-DEC-48)
+  cr: A004-CR-049
   parents:
   - A004-SCR-13
   children: []

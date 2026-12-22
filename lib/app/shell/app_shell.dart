@@ -4,6 +4,9 @@ import 'package:material_ui/material_ui.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../theme/glyphs.dart';
 import '../../theme/swipe_back.dart';
+import '../../theme/bubble_nav.dart';
+import '../../theme/notched_nav.dart';
+import '../../theme/ui_kit.dart';
 
 /// Tabs (P-017): Today / History / Stats / Settings. Tab screens arrive in later tasks
 /// (T-008 Today, History, Stats, Settings); until then each tab is an empty page.
@@ -76,18 +79,47 @@ class _AppShellState extends State<AppShell> {
             ),
           ),
         ),
-        bottomNavigationBar: NavigationBar(
-          selectedIndex: _tab.index,
-          onDestinationSelected: (i) => setState(() => _tab = AppTab.values[i]),
-          destinations: [
-            for (final t in AppTab.values)
-              NavigationDestination(
-                icon: GlyphIcon(glyphs[t]!),
-                selectedIcon: GlyphIcon(glyphs[t]!, filled: true),
-                label: labels[t]!,
+        bottomNavigationBar: KitLook.of(context).nav == KitNav.notched
+            ? SafeArea(
+                top: false,
+                child: NotchedNav(
+                  selected: _tab.index,
+                  onSelect: (i) => setState(() => _tab = AppTab.values[i]),
+                  items: [
+                    for (final t in AppTab.values)
+                      (glyph: glyphs[t]!, label: labels[t]!),
+                  ],
+                ),
+              )
+            : _nav(
+                context,
+                BubbleNav(
+                  background: Colors.transparent,
+                  selected: _tab.index,
+                  onSelect: (i) => setState(() => _tab = AppTab.values[i]),
+                  items: [
+                    for (final t in AppTab.values)
+                      (glyph: glyphs[t]!, label: labels[t]!),
+                  ],
+                ),
               ),
-          ],
-        ),
+      ),
+    );
+  }
+
+  /// CR-048: the Interface style can float the tab bar as a pill.
+  Widget _nav(BuildContext context, Widget bar) {
+    if (KitLook.of(context).nav != KitNav.floating) {
+      return Material(
+        color: Theme.of(context).colorScheme.surfaceContainer,
+        child: SafeArea(top: false, child: bar),
+      );
+    }
+    return SafeArea(
+      top: false,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+        child: FloatingNav(child: bar),
       ),
     );
   }
