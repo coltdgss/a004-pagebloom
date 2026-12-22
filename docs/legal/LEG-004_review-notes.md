@@ -20,7 +20,7 @@ Status: **DRAFT for the Owner and a lawyer.** The AI never marks legal texts CON
 | 8 | Legal bases (GDPR) | — | Lawyer |
 | 9 | Retention "shortest standard period" for analytics | — | Owner sets GA4 retention to 2 months |
 | 10 | Governing law Vietnam + local consumer law | — | Lawyer (consider each market) |
-| 11 | Contact email info@wtemple.app | memory: Play contact | Owner may prefer privacy@ / support@ aliases |
+| 11 | Contact email info@wtemple.app | Play Console 2026-12-22: verified developer email (public) and contact email | Same address in the app (language requests, CR-046) |
 | 12 | Company name and address | D-U-N-S profile | — |
 
 ## Open questions for the lawyer

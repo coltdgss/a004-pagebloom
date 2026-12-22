@@ -25,6 +25,8 @@ import '../../data/db/app_database.dart';
 import '../../data/repos/entry_repository.dart';
 import '../../data/repos/profile_repository.dart';
 import '../../data/repos/settings_repository.dart';
+import '../language/app_language.dart';
+import '../language/language_screen.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../theme/brand.dart';
 import '../insights/feature_use.dart';
@@ -67,6 +69,9 @@ class SettingsScreen extends StatefulWidget {
     this.spacesPack,
     this.diaryStyle,
     this.writingDesk,
+    this.language,
+    this.mail = const SystemMail(),
+    this.draftLanguages = false,
     this.onOpenBackup,
     this.pickTime,
     this.removeAds,
@@ -133,6 +138,14 @@ class SettingsScreen extends StatefulWidget {
 
   /// CR-035 wave 2 ITEM-SCR13-19; null hides the row.
   final WritingDeskSetting? writingDesk;
+
+  /// CR-046 app language; null hides the Language group (tests).
+  final AppLanguageSetting? language;
+  final MailPort mail;
+
+  /// Dev builds: also offer draft (unreviewed) translations.
+  final bool draftLanguages;
+  static const languageRowKey = ValueKey('settings.language');
   static const writingDeskRowKey = ValueKey('settings.writingDesk');
   static ValueKey<String> writingDeskKey(String id) =>
       ValueKey('settings.writingDesk.$id');
@@ -615,6 +628,32 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
           ),
         ),
+        // CR-046 ITEM-SCR13-20: app language.
+        if (widget.language case final lang?)
+          GssSettingsGroup(
+            title: l10n.settingsGroupLanguage,
+            children: [
+              ValueListenableBuilder(
+                valueListenable: lang,
+                builder: (context, tag, _) => GssSettingsRow(
+                  key: SettingsScreen.languageRowKey,
+                  title: l10n.settingsAppLanguage,
+                  value: languageByTag(tag)?.native ?? l10n.languagePhone,
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => LanguageScreen(
+                        setting: lang,
+                        settings: widget.settings,
+                        mail: widget.mail,
+                        version: widget.version,
+                        showDrafts: widget.draftLanguages,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
         GssSettingsGroup(
           title: l10n.settingsGroupPrivacy,
           children: [

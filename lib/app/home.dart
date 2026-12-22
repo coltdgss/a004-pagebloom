@@ -18,6 +18,7 @@ import '../features/history/history_screen.dart';
 import '../features/insights/feature_use.dart';
 import '../features/insights/insight_view.dart';
 import '../features/insights/streak.dart';
+import '../features/language/app_language.dart';
 import '../features/lock/lock_ports.dart';
 import '../features/profile/photo_source.dart';
 import '../features/purchase/remove_ads.dart';
@@ -345,6 +346,9 @@ class PagebloomHome extends StatelessWidget {
               spacesPack: services.spacesPack,
               diaryStyle: services.diaryStyle,
               writingDesk: services.writingDesk,
+              language: services.language,
+              mail: const SystemMail(),
+              draftLanguages: currentFlavor() == Flavor.dev,
               removeAds: services.removeAds,
               onRemoveAds: () => _removeAds(context),
               onRestored: services.stickers.restore,
