@@ -50,6 +50,7 @@ Top bar: Close, date/time, Save · Mood row · Canvas (layout/frame with text, s
 | ITEM-SCR06-19 | Mood chip | one chip: colour dot + mood word + chevron, hint "Change mood" | no | picked mood | — | entry.mood | replaces the five mood chips once a mood is picked; tap reopens them (CR-023) |
 | ITEM-SCR06-20 | Pen bar | colours, widths, Delete, zoom chip; tools Pen, Highlighter, Eraser, Select, Done | no | tools | Pen | editor state | replaces the tools in pen mode; Undo/Redo in the top bar (CR-023 B) |
 | ITEM-SCR06-21 | Page pen layer | draw, erase, lasso on the whole page; 2 fingers pan and zoom 1x..3x | no | strokes in page widths | empty | entry.blocks_json key p | drawn in Page view and export too (CR-023 B) |
+| ITEM-SCR06-42 | Pen colours and shape snap | colour button → grid of 16 named colours (pen and highlighter each keep theirs); hold still 0.5 s at the end of a line → line, arrow, curve, circle, oval, square, rectangle, rounded box, triangle, star, heart or tick | — | pen.colour, ink.pen.*, pen.shape.* | ink / yellow | page pen strokes | yes |
 
 ## 3a. Element rationale (§0.0)
 | Element | Parent | W1 Purpose | W3 User | W6 Moment | W8 Why this form | W10 Without it | H5 Measure |
@@ -174,3 +175,4 @@ None
 | 0.5 | 2026-12-13 | CR-023 phase A: no block boxes, mood chip (ITEM-SCR06-19), tools fold on scroll, Focus mode (ITEM-SCR06-18), 680 dp lines |
 | 0.6 | 2026-12-13 | CR-023 phase B: Pen tool, pen bar (ITEM-SCR06-20), page pen layer (ITEM-SCR06-21) stored in blocks_json |
 | 0.7 | 2026-12-13 | Android check fixes: tools also fold on a scroll that starts at the top (every user drag update is read); Notebook frame rules start at the text top with the text line height equal to the rule gap (Editor and Page view) |
+| 0.8 | 2026-12-22 | CR-050: 16 pen colours and draw-and-hold shapes (ITEM-SCR06-42) |

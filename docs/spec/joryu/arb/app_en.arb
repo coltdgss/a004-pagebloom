@@ -3324,5 +3324,127 @@
  "uiKit.nav.notched": "Notched",
  "@uiKit.nav.notched": {
   "description": "CR-048 tab bar style; max 18 chars"
+ },
+ "ink.pen.red": "Red",
+ "@ink.pen.red": {
+  "description": "SCR-06 pen colour name; max 10 chars (CR-050)"
+ },
+ "ink.pen.coral": "Coral",
+ "@ink.pen.coral": {
+  "description": "SCR-06 pen colour name; max 10 chars (CR-050)"
+ },
+ "ink.pen.orange": "Orange",
+ "@ink.pen.orange": {
+  "description": "SCR-06 pen colour name; max 10 chars (CR-050)"
+ },
+ "ink.pen.yellow": "Yellow",
+ "@ink.pen.yellow": {
+  "description": "SCR-06 pen colour name; max 10 chars (CR-050)"
+ },
+ "ink.pen.lime": "Lime",
+ "@ink.pen.lime": {
+  "description": "SCR-06 pen colour name; max 10 chars (CR-050)"
+ },
+ "ink.pen.green": "Green",
+ "@ink.pen.green": {
+  "description": "SCR-06 pen colour name; max 10 chars (CR-050)"
+ },
+ "ink.pen.teal": "Teal",
+ "@ink.pen.teal": {
+  "description": "SCR-06 pen colour name; max 10 chars (CR-050)"
+ },
+ "ink.pen.sky": "Sky",
+ "@ink.pen.sky": {
+  "description": "SCR-06 pen colour name; max 10 chars (CR-050)"
+ },
+ "ink.pen.navy": "Navy",
+ "@ink.pen.navy": {
+  "description": "SCR-06 pen colour name; max 10 chars (CR-050)"
+ },
+ "ink.pen.lavender": "Lavender",
+ "@ink.pen.lavender": {
+  "description": "SCR-06 pen colour name; max 10 chars (CR-050)"
+ },
+ "ink.pen.brown": "Brown",
+ "@ink.pen.brown": {
+  "description": "SCR-06 pen colour name; max 10 chars (CR-050)"
+ },
+ "ink.pen.grey": "Grey",
+ "@ink.pen.grey": {
+  "description": "SCR-06 pen colour name; max 10 chars (CR-050)"
+ },
+ "pen.colour": "Colour",
+ "@pen.colour": {
+  "description": "SCR-06 pen bar button that opens the colour grid; max 10 chars (CR-050)"
+ },
+ "pen.shape.line": "Line",
+ "@pen.shape.line": {
+  "description": "SCR-06 pen shape name, read aloud when a stroke snaps; max 14 chars (CR-050)"
+ },
+ "pen.shape.arrow": "Arrow",
+ "@pen.shape.arrow": {
+  "description": "SCR-06 pen shape name, read aloud when a stroke snaps; max 14 chars (CR-050)"
+ },
+ "pen.shape.curve": "Curve",
+ "@pen.shape.curve": {
+  "description": "SCR-06 pen shape name, read aloud when a stroke snaps; max 14 chars (CR-050)"
+ },
+ "pen.shape.circle": "Circle",
+ "@pen.shape.circle": {
+  "description": "SCR-06 pen shape name, read aloud when a stroke snaps; max 14 chars (CR-050)"
+ },
+ "pen.shape.ellipse": "Oval",
+ "@pen.shape.ellipse": {
+  "description": "SCR-06 pen shape name, read aloud when a stroke snaps; max 14 chars (CR-050)"
+ },
+ "pen.shape.square": "Square",
+ "@pen.shape.square": {
+  "description": "SCR-06 pen shape name, read aloud when a stroke snaps; max 14 chars (CR-050)"
+ },
+ "pen.shape.rectangle": "Rectangle",
+ "@pen.shape.rectangle": {
+  "description": "SCR-06 pen shape name, read aloud when a stroke snaps; max 14 chars (CR-050)"
+ },
+ "pen.shape.rounded": "Rounded box",
+ "@pen.shape.rounded": {
+  "description": "SCR-06 pen shape name, read aloud when a stroke snaps; max 14 chars (CR-050)"
+ },
+ "pen.shape.triangle": "Triangle",
+ "@pen.shape.triangle": {
+  "description": "SCR-06 pen shape name, read aloud when a stroke snaps; max 14 chars (CR-050)"
+ },
+ "pen.shape.star": "Star",
+ "@pen.shape.star": {
+  "description": "SCR-06 pen shape name, read aloud when a stroke snaps; max 14 chars (CR-050)"
+ },
+ "pen.shape.heart": "Heart",
+ "@pen.shape.heart": {
+  "description": "SCR-06 pen shape name, read aloud when a stroke snaps; max 14 chars (CR-050)"
+ },
+ "pen.shape.check": "Tick",
+ "@pen.shape.check": {
+  "description": "SCR-06 pen shape name, read aloud when a stroke snaps; max 14 chars (CR-050)"
+ },
+ "pen.shape.made": "Shape: {name}",
+ "@pen.shape.made": {
+  "description": "SCR-06 screen reader announcement after a stroke snaps to a shape (CR-050)",
+  "placeholders": {
+   "name": {
+    "type": "String"
+   }
+  }
+ },
+ "pen.shape.hint": "Hold still at the end of a line to make it a neat shape",
+ "@pen.shape.hint": {
+  "description": "SCR-06 pen colour sheet: one-line hint about hold-to-snap; max 70 chars (CR-050)"
+ },
+ "pen.colourNow": "Colour: {name}",
+ "@pen.colourNow": {
+  "description": "SCR-06 colour button label for screen readers: current colour name (CR-050)",
+  "placeholders": {
+   "name": {
+    "type": "String"
+   }
+  }
  }
 }

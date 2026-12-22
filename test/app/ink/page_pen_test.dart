@@ -2,6 +2,7 @@
 // A004-CR-023 phase B: page pen layer (pen, highlighter, erasers, lasso,
 // Undo/Redo, two-finger zoom), storage next to the blocks, Page view.
 import 'dart:convert';
+import 'dart:math' as math;
 import 'dart:ui' show Offset, PointerDeviceKind;
 
 import 'package:flutter_test/flutter_test.dart';
@@ -11,6 +12,7 @@ import 'package:pagebloom/data/page_blocks.dart';
 import 'package:pagebloom/features/editor/editor_screen.dart';
 import 'package:pagebloom/features/editor/pen_bar.dart';
 import 'package:pagebloom/features/ink/page_ink_ops.dart';
+import 'package:pagebloom/features/ink/ink_palette.dart';
 import 'package:pagebloom/features/ink/page_pen_layer.dart';
 import 'package:pagebloom/features/page/page_render.dart';
 
@@ -304,6 +306,93 @@ void main() {
       expect(find.byKey(EditorScreen.toolbarKey), findsOneWidget);
       expect(strokes(tester), hasLength(1));
       await h.finish(tester);
+    });
+
+    testWidgets('A004-CR-050 ITEM-SCR06-40: 16 colours in one grid; the pen '
+        'and the highlighter keep their own colour', (tester) async {
+      await open(tester);
+      await tester.tap(find.byKey(PenBar.colourKey));
+      await tester.pumpAndSettle();
+      for (final p in InkPen.values) {
+        expect(find.byKey(InkPalette.swatchKey(p)), findsOneWidget);
+      }
+      await expectLater(
+        find.byType(InkPalette),
+        matchesGoldenFile('../../../docs/screens/CR-050/scr06_pen_colours.png'),
+      );
+      await tester.tap(find.byKey(InkPalette.swatchKey(InkPen.teal)));
+      await tester.pumpAndSettle();
+      await drawLine(tester, 300);
+      expect(strokes(tester).last.pen, InkPen.teal);
+
+      await tester.tap(find.byKey(PenBar.toolKey('highlighter')));
+      await tester.pump();
+      await tester.tap(find.byKey(PenBar.colourKey));
+      await tester.pumpAndSettle();
+      // The highlighter starts yellow, not the pen's teal.
+      final yellow = tester.widget<InkSwatch>(
+        find.descendant(
+          of: find.byKey(InkPalette.swatchKey(InkPen.yellow)),
+          matching: find.byType(InkSwatch),
+        ),
+      );
+      expect(yellow.selected, isTrue);
+      await tester.tap(find.byKey(InkPalette.swatchKey(InkPen.lavender)));
+      await tester.pumpAndSettle();
+      await drawLine(tester, 360);
+      expect(strokes(tester).last.pen, InkPen.lavender);
+      expect(strokes(tester).last.tool, InkTool.highlighter);
+
+      await tester.tap(find.byKey(PenBar.toolKey('pen')));
+      await tester.pump();
+      await drawLine(tester, 420);
+      expect(strokes(tester).last.pen, InkPen.teal);
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('A004-CR-050 ITEM-SCR06-40: hold still at the end and a rough '
+        'circle becomes a neat one; without the hold it stays as drawn', (
+      tester,
+    ) async {
+      await open(tester);
+      const c = Offset(180, 330);
+      final path = [
+        for (var i = 1; i <= 40; i++)
+          c +
+              Offset.fromDirection(
+                -math.pi / 2 + i * 2 * math.pi / 40,
+                60 + (i % 3) * 2.0,
+              ),
+      ];
+      // No hold: the line is kept as drawn.
+      await drag(tester, c + const Offset(0, -60), path);
+      final raw = strokes(tester).last;
+      expect(raw.points.length, path.length + 1);
+
+      // Hold: wait at the end before lifting.
+      final g = await tester.startGesture(c + const Offset(0, -60));
+      for (final p in path) {
+        await g.moveTo(p);
+        await tester.pump();
+      }
+      await tester.pump(penHoldTime + const Duration(milliseconds: 50));
+      await g.up();
+      await tester.pump();
+      final neat = strokes(tester).last;
+      expect(strokes(tester), hasLength(2));
+      final w = tester.getSize(find.byType(PagePenLayer)).width;
+      final centre = Offset(
+        neat.points.map((p) => p.x).reduce((a, b) => a + b) /
+            neat.points.length,
+        neat.points.map((p) => p.y).reduce((a, b) => a + b) /
+            neat.points.length,
+      );
+      final r = [
+        for (final p in neat.points) (Offset(p.x, p.y) - centre).distance * w,
+      ];
+      final spread = r.reduce(math.max) - r.reduce(math.min);
+      expect(spread, lessThan(2.5), reason: 'all points on one circle');
+      await tester.pumpWidget(const SizedBox());
     });
 
     testWidgets('pen bar at 200% font: no overflow, Done in view', (

@@ -2127,6 +2127,7 @@
   - A004-ITEM-SCR06-39
   - A004-ITEM-SCR06-40
   - A004-ITEM-SCR06-41
+  - A004-ITEM-SCR06-42
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -13358,6 +13359,28 @@
   label: PROVISIONAL
   source: CR-047 2026-12-22 (A004-DEC-43)
   cr: A004-CR-047
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR06-42
+  type: ITEM
+  name: Pen colours and shape snap
+  control: 'Pen bar colour button (current colour in a rainbow ring) opens a grid of 16 named colours (ink, violet, blue, pink, red, coral, orange, yellow, lime, green, teal, sky, navy, lavender, brown, grey; 48 dp targets); the pen and the highlighter keep their own colour (highlighter starts yellow). Page pen: draw, then hold still 0.5 s (within 4 dp) and the line becomes a neat shape (line, arrow, curve, circle, oval, square, rectangle, rounded box, triangle, star, heart, tick); a haptic tick and a screen reader line name it; anything else stays as drawn; Undo removes the shape like any stroke'
+  required: —
+  format: stroke colour stored by index (c), indexes 4..15 added at the end
+  default: ink for the pen, yellow for the highlighter
+  source_data: page pen layer strokes (blocks pen JSON)
+  editable: tap, draw and hold
+  parent_fn: FN-26
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Owner comments 2026-12-22 on the preview - 10 to 20 colours for each pen and highlighter; 10 to 20 common shapes made by drawing and holding
+    W3: All users, free
+    W10: Old pages keep their 4 colours (same indexes); a scribble or a word never snaps (only a 0.5 s hold tries); recognition runs on the phone, nothing is sent
+    H5: AC in test/app/ink/cr050_shape_snap_test.dart and test/app/ink/page_pen_test.dart; goldens docs/screens/CR-050/
+  label: PROVISIONAL
+  source: CR-050 2026-12-22 (A004-DEC-49)
+  cr: A004-CR-050
   parents:
   - A004-SCR-06
   children: []

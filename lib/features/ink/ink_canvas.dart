@@ -9,6 +9,7 @@ import '../../data/ink.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../theme/brand.dart';
 import '../../theme/glyphs.dart';
+import 'ink_palette.dart';
 
 /// Block height = width × this.
 const inkAspect = 0.75;
@@ -18,6 +19,38 @@ Color inkColour(InkPen pen, Color ink) => switch (pen) {
   InkPen.violet => Brand.violet,
   InkPen.blue => Brand.blue,
   InkPen.pink => Brand.magenta,
+  InkPen.red => const Color(0xFFE5484D),
+  InkPen.coral => const Color(0xFFFF7A59),
+  InkPen.orange => const Color(0xFFF5820B),
+  InkPen.yellow => const Color(0xFFF2C200),
+  InkPen.lime => const Color(0xFF84C21A),
+  InkPen.green => const Color(0xFF1F9D63),
+  InkPen.teal => const Color(0xFF0FA3A3),
+  InkPen.sky => const Color(0xFF38A9F0),
+  InkPen.navy => const Color(0xFF1E3A8A),
+  InkPen.lavender => const Color(0xFFB48CF2),
+  InkPen.brown => const Color(0xFF8B5E3C),
+  InkPen.grey => const Color(0xFF6B7280),
+};
+
+/// CR-050: every colour's name, for labels and screen readers.
+String inkPenName(AppLocalizations l, InkPen p) => switch (p) {
+  InkPen.ink => l.inkPenInk,
+  InkPen.violet => l.inkPenViolet,
+  InkPen.blue => l.inkPenBlue,
+  InkPen.pink => l.inkPenPink,
+  InkPen.red => l.inkPenRed,
+  InkPen.coral => l.inkPenCoral,
+  InkPen.orange => l.inkPenOrange,
+  InkPen.yellow => l.inkPenYellow,
+  InkPen.lime => l.inkPenLime,
+  InkPen.green => l.inkPenGreen,
+  InkPen.teal => l.inkPenTeal,
+  InkPen.sky => l.inkPenSky,
+  InkPen.navy => l.inkPenNavy,
+  InkPen.lavender => l.inkPenLavender,
+  InkPen.brown => l.inkPenBrown,
+  InkPen.grey => l.inkPenGrey,
 };
 
 double inkWidth(InkWidth w) => switch (w) {
@@ -134,7 +167,7 @@ class InkCanvas extends StatefulWidget {
   static int pictureBuilds = 0;
   static const undoKey = ValueKey('ink.undo');
   static const clearKey = ValueKey('ink.clear');
-  static ValueKey<String> penKey(InkPen p) => ValueKey('ink.pen.${p.name}');
+  static const colourKey = ValueKey('ink.colour');
   static ValueKey<String> widthKey(InkWidth w) =>
       ValueKey('ink.width.${w.name}');
 
@@ -260,12 +293,6 @@ class _InkCanvasState extends State<InkCanvas> {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final ink = theme.textTheme.bodyLarge?.color ?? Brand.navy;
-    final penNames = {
-      InkPen.ink: l10n.inkPenInk,
-      InkPen.violet: l10n.inkPenViolet,
-      InkPen.blue: l10n.inkPenBlue,
-      InkPen.pink: l10n.inkPenPink,
-    };
     final widthNames = {
       InkWidth.thin: l10n.inkThin,
       InkWidth.medium: l10n.inkMedium,
@@ -343,35 +370,30 @@ class _InkCanvasState extends State<InkCanvas> {
                   : null,
               icon: const GlyphIcon(GssGlyph.trash),
             ),
-            for (final p in InkPen.values)
-              Semantics(
-                button: true,
-                selected: _pen == p,
-                label: penNames[p],
-                excludeSemantics: true,
-                child: InkResponse(
-                  key: InkCanvas.penKey(p),
-                  onTap: () => setState(() => _pen = p),
-                  radius: 24,
-                  child: SizedBox.square(
-                    dimension: 48,
-                    child: Center(
-                      child: Container(
-                        width: 22,
-                        height: 22,
-                        decoration: BoxDecoration(
-                          color: inkColour(p, ink),
-                          shape: BoxShape.circle,
-                          border: Border.all(
-                            color: _pen == p ? Brand.violet : Brand.line,
-                            width: _pen == p ? 3 : 1,
-                          ),
-                        ),
-                      ),
-                    ),
+            // CR-050: one button opens all 16 colours.
+            Semantics(
+              button: true,
+              label: l10n.penColourNow(inkPenName(l10n, _pen)),
+              excludeSemantics: true,
+              child: InkResponse(
+                key: InkCanvas.colourKey,
+                onTap: () async {
+                  final p = await showInkPalette(
+                    context,
+                    current: _pen,
+                    ink: ink,
+                  );
+                  if (p != null && mounted) setState(() => _pen = p);
+                },
+                radius: 24,
+                child: SizedBox.square(
+                  dimension: 48,
+                  child: Center(
+                    child: InkColourDot(pen: _pen, ink: ink),
                   ),
                 ),
               ),
+            ),
             for (final w in InkWidth.values)
               Semantics(
                 button: true,

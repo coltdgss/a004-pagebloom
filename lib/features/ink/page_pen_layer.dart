@@ -3,21 +3,45 @@
 // stroke and area eraser, lasso move and resize). Positions are in page
 // widths, like stickers, so the drawing stays on its spot when the page
 // scrolls, and Page view and export draw it the same way.
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/gestures.dart';
+import 'package:flutter/semantics.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/ink.dart';
+import '../../l10n/gen/app_localizations.dart';
 import '../../theme/brand.dart';
 import 'ink_canvas.dart' show paintStroke;
 import 'page_ink_ops.dart';
+import 'shape_snap.dart';
 
 /// What a one-finger (or stylus) touch does in pen mode.
 enum PenTool { pen, highlighter, eraseStroke, eraseArea, lasso }
 
 /// Eraser radius in dp; turned into page widths at the page's width.
 const penEraserDp = 14.0;
+
+/// CR-050: hold the pen this still (dp) for this long and the line snaps.
+const penHoldDp = 4.0;
+const penHoldTime = Duration(milliseconds: 500);
+
+String inkShapeName(AppLocalizations l, InkShape s) => switch (s) {
+  InkShape.line => l.penShapeLine,
+  InkShape.arrow => l.penShapeArrow,
+  InkShape.curve => l.penShapeCurve,
+  InkShape.circle => l.penShapeCircle,
+  InkShape.ellipse => l.penShapeEllipse,
+  InkShape.square => l.penShapeSquare,
+  InkShape.rectangle => l.penShapeRectangle,
+  InkShape.rounded => l.penShapeRounded,
+  InkShape.triangle => l.penShapeTriangle,
+  InkShape.star => l.penShapeStar,
+  InkShape.heart => l.penShapeHeart,
+  InkShape.check => l.penShapeCheck,
+};
 
 /// Paints page-layer strokes: x × w, y × w.
 class PageInkPainter extends CustomPainter {
@@ -148,6 +172,11 @@ class _PagePenLayerState extends State<PagePenLayer> {
   Offset _start = Offset.zero;
   Rect? _startBox;
 
+  // CR-050 hold-to-snap.
+  Timer? _hold;
+  Offset _holdAt = Offset.zero;
+  bool _snapped = false;
+
   // Two-finger state.
   Offset? _lastFocal;
   double? _lastSpan;
@@ -173,7 +202,49 @@ class _PagePenLayerState extends State<PagePenLayer> {
     );
   }
 
+  @override
+  void dispose() {
+    _hold?.cancel();
+    super.dispose();
+  }
+
+  void _armHold(Offset local) {
+    _holdAt = local;
+    _hold?.cancel();
+    _hold = Timer(penHoldTime, _snap);
+  }
+
+  void _snap() {
+    if (!mounted || _drag != _Drag.draw || _snapped || _live.length < 5) {
+      return;
+    }
+    final fit = snapShape([for (final p in _live) Offset(p.x, p.y)]);
+    if (fit == null) return;
+    final t0 = _live.first.t, t1 = _live.last.t;
+    final n = fit.points.length;
+    setState(() {
+      _snapped = true;
+      _live = [
+        for (var i = 0; i < n; i++)
+          InkPoint(
+            fit.points[i].dx.clamp(0.0, 1.0),
+            math.max(0, fit.points[i].dy),
+            p: .6,
+            t: t0 + ((t1 - t0) * i / math.max(1, n - 1)).round(),
+          ),
+      ];
+    });
+    HapticFeedback.selectionClick();
+    final l10n = AppLocalizations.of(context);
+    SemanticsService.sendAnnouncement(
+      View.of(context),
+      l10n.penShapeMade(inkShapeName(l10n, fit.shape)),
+      Directionality.of(context),
+    );
+  }
+
   void _cancelOne() {
+    _hold?.cancel();
     setState(() {
       _owner = null;
       _drag = _Drag.none;
@@ -222,6 +293,8 @@ class _PagePenLayerState extends State<PagePenLayer> {
           ..reset()
           ..start();
         _drag = _Drag.draw;
+        _snapped = false;
+        _armHold(e.localPosition);
         setState(() => _live = [_point(e)]);
       case PenTool.eraseStroke:
       case PenTool.eraseArea:
@@ -269,6 +342,11 @@ class _PagePenLayerState extends State<PagePenLayer> {
     final u = _unit(e.localPosition);
     switch (_drag) {
       case _Drag.draw:
+        // Once snapped, the shape stays until the pen lifts.
+        if (_snapped) return;
+        if ((e.localPosition - _holdAt).distance > penHoldDp) {
+          _armHold(e.localPosition);
+        }
         setState(() => _live = [..._live, _point(e)]);
       case _Drag.erase:
         _erase(e.localPosition);
