@@ -181,6 +181,6 @@ class SystemMail implements MailPort {
   }
 }
 
-/// The one user-facing address: the support email on Google Play (Owner,
-/// 2026-12-22), also in Privacy and Terms.
-const supportEmail = 'support@wtemple.app';
+/// The one user-facing address: the verified developer email on Google Play
+/// (checked 2026-12-22), also in Privacy and Terms.
+const supportEmail = 'info@wtemple.app';
