@@ -22,6 +22,8 @@ import 'package:pagebloom/features/voice/voice_service.dart';
 import '../gss/fakes.dart';
 import '../today/today_fakes.dart';
 
+import 'package:pagebloom/features/photos/photo_crop.dart';
+
 /// Today + Editor wired like the app, analytics allowed (adult, consent given).
 class EditorHarness extends TodayHarness {
   final port = FakeAnalytics();
@@ -44,6 +46,7 @@ class EditorHarness extends TodayHarness {
     DictationPort? dictation,
     PhotoService? photos,
     ScanPort? scanner,
+    PhotoCropper? cropper,
     bool openVoice = false,
     StickerShop? stickers,
     FramePacks? framePacks,
@@ -66,6 +69,7 @@ class EditorHarness extends TodayHarness {
     dictation: dictation,
     photos: photos,
     scanner: scanner,
+    cropper: cropper,
     openVoice: openVoice,
     stickers: stickers,
     framePacks: framePacks,

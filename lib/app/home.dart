@@ -39,6 +39,7 @@ import 'bootstrap.dart';
 import 'flavor.dart';
 import 'restart.dart';
 import 'shell/app_shell.dart';
+import '../features/photos/photo_crop.dart';
 
 /// The tab shell with its screens wired to the app services.
 class PagebloomHome extends StatelessWidget {
@@ -70,6 +71,7 @@ class PagebloomHome extends StatelessWidget {
           service: services.profile,
           photos: photos,
           initial: current,
+          cropper: showPhotoCrop,
         ),
       ),
     );
@@ -98,6 +100,7 @@ class PagebloomHome extends StatelessWidget {
           dictation: services.dictation,
           photos: services.photoTool ? services.photos : null,
           scanner: services.capture ? services.scanner : null,
+          cropper: showPhotoCrop,
           onSaveError: services.review.saveFailed,
           stickers: services.stickers,
           framePacks: services.framePacks,
@@ -178,6 +181,7 @@ class PagebloomHome extends StatelessWidget {
           dictation: services.dictation,
           photos: services.photoTool ? services.photos : null,
           scanner: services.capture ? services.scanner : null,
+          cropper: showPhotoCrop,
           onSaveError: services.review.saveFailed,
           stickers: services.stickers,
           framePacks: services.framePacks,

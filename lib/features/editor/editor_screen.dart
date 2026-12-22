@@ -43,6 +43,7 @@ import 'draft_store.dart';
 import 'past_date_picker.dart';
 import 'sticker_layer.dart';
 import 'tags.dart';
+import '../photos/photo_crop.dart';
 
 /// A capture tool on the editor toolbar (ITEM-SCR06-08). Tools arrive with their
 /// tasks (Voice T-012, Photo T-011, Scan T-013, Layout/Frames T-010); a tool
@@ -70,6 +71,7 @@ class EditorScreen extends StatefulWidget {
     this.dictation,
     this.photos,
     this.scanner,
+    this.cropper,
     this.openVoice = false,
     this.onSaveError,
     this.stickers,
@@ -111,11 +113,15 @@ class EditorScreen extends StatefulWidget {
   /// Paper page scan (T-013); shown with [photos] only.
   final ScanPort? scanner;
 
+  /// CR-047: crop a photo (one just picked, or from its sheet).
+  final PhotoCropper? cropper;
+
   static const photosKey = ValueKey('editor.photos');
   static const photoRoomKey = ValueKey('editor.photoRoom');
   static const photoReplaceKey = ValueKey('editor.photo.replace');
   static const photoRemoveKey = ValueKey('editor.photo.remove');
   static const photoFreeKey = ValueKey('editor.photo.free');
+  static const photoCropKey = ValueKey('editor.photo.crop');
   static const speakBarKey = ValueKey('editor.speak');
 
   /// FN-24 Voice note shortcut: open the recorder panel at start.
@@ -866,6 +872,9 @@ class _EditorScreenState extends State<EditorScreen>
         _dirty = true;
       });
       _saveDraft();
+      // CR-047: one new photo opens the crop at once; with several, each
+      // photo's sheet has Crop photo.
+      if (pick.photos.length == 1) await _cropPhoto(pick.photos.single.id);
       logFeatureUseOncePerDay(
         widget.drafts.settings,
         widget.analytics,
@@ -1037,6 +1046,39 @@ class _EditorScreenState extends State<EditorScreen>
     _scanIds.remove(id);
   }
 
+  /// CR-047 ITEM-SCR06-41: keep only part of photo [mediaId]. The cut is
+  /// stored as a new photo in its place; cancelling changes nothing.
+  Future<void> _cropPhoto(String mediaId) async {
+    final crop = widget.cropper;
+    final photos = widget.photos;
+    final bytes = _photoBytes[mediaId];
+    if (crop == null || photos == null || bytes == null || !mounted) return;
+    final cut = await crop(context, bytes, CropKind.page);
+    if (cut == null || !mounted) return;
+    final p = await photos.store(cut);
+    if (!mounted) {
+      if (p != null) await photos.discard([p.fileName]);
+      return;
+    }
+    if (p == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(AppLocalizations.of(context).msgE13)),
+      );
+      return;
+    }
+    final wasScan = _scanIds.contains(mediaId);
+    setState(() {
+      _dropPhoto(mediaId);
+      _keepPhoto(p, kind: wasScan ? 'scan' : 'photo');
+      _mediaBlocks = [
+        for (final (i, m) in _mediaBlocks)
+          m.mediaId == mediaId ? (i, m.copyWith(mediaId: p.id)) : (i, m),
+      ];
+      _dirty = true;
+    });
+    _saveDraft();
+  }
+
   /// ITEM-SCR06-09 tap or long press: replace or remove that photo.
   Future<void> _editPhoto(int index) async {
     final blocks = _gridPhotos;
@@ -1056,6 +1098,13 @@ class _EditorScreenState extends State<EditorScreen>
               title: Text(l10n.photoReplace),
               onTap: () => Navigator.pop(c, 'replace'),
             ),
+            if (widget.cropper != null && _photoBytes[block.mediaId] != null)
+              ListTile(
+                key: EditorScreen.photoCropKey,
+                leading: const GlyphIcon(GssGlyph.crop),
+                title: Text(l10n.photoCrop),
+                onTap: () => Navigator.pop(c, 'crop'),
+              ),
             ListTile(
               key: EditorScreen.photoFreeKey,
               leading: const GlyphIcon(GssGlyph.sticker),
@@ -1074,6 +1123,7 @@ class _EditorScreenState extends State<EditorScreen>
     );
     if (!mounted || choice == null) return;
     if (choice == 'free') return _freePhoto(block);
+    if (choice == 'crop') return _cropPhoto(block.mediaId!);
     if (choice == 'remove') {
       setState(() {
         _unfreePhoto(block.mediaId!);

@@ -13,6 +13,7 @@ import 'features/onboarding/entry_gate.dart';
 import 'features/profile/photo_source.dart';
 import 'features/profile/profile_gate.dart';
 import 'theme/appearance.dart';
+import 'features/photos/photo_crop.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -43,6 +44,7 @@ Future<void> main() async {
             child: ProfileGate(
               service: s.profile,
               photos: photos,
+              cropper: showPhotoCrop,
               builder: (_, p) => PagebloomHome(
                 services: s,
                 profile: p,

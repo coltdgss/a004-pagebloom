@@ -660,5 +660,15 @@
   "languageMailSubject": "Pagebloom 언어 요청: {language}",
   "languageMailBody": "안녕하세요, G-SS Labs\n\nPagebloom에 {language}을(를) 추가해 주세요.\n\n앱 버전: {version}",
   "languageNoMail": "이메일 앱을 찾지 못했어요. {address}(으)로 보내 주세요.",
-  "languageCopyAddress": "복사"
+  "languageCopyAddress": "복사",
+  "photoCrop": "사진 자르기",
+  "cropTitle": "사진 자르기",
+  "cropDone": "완료",
+  "cropHint": "드래그하고 확대해 원하는 부분만 틀 안에 두세요.",
+  "cropRotate": "회전",
+  "cropReset": "초기화",
+  "cropOriginal": "원본",
+  "cropSquare": "정사각형",
+  "cropLandscape": "가로 4:3",
+  "cropPortrait": "세로 3:4"
 }

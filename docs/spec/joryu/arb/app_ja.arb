@@ -660,5 +660,15 @@
  "language.mailSubject": "Pagebloomの言語リクエスト：{language}",
  "language.mailBody": "G-SS Labs ご担当者様\n\nPagebloomに{language}を追加してください。\n\nアプリのバージョン：{version}",
  "language.noMail": "メールアプリが見つかりません。{address}までご連絡ください。",
- "language.copyAddress": "コピー"
+ "language.copyAddress": "コピー",
+ "photo.crop": "写真を切り抜く",
+ "crop.title": "写真を切り抜く",
+ "crop.done": "完了",
+ "crop.hint": "ドラッグとピンチで、残したい部分だけを枠に入れます。",
+ "crop.rotate": "回転",
+ "crop.reset": "元に戻す",
+ "crop.original": "元の形",
+ "crop.square": "正方形",
+ "crop.landscape": "横長 4:3",
+ "crop.portrait": "縦長 3:4"
 }

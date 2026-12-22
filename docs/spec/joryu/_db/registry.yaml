@@ -2126,6 +2126,7 @@
   - A004-ITEM-SCR06-38
   - A004-ITEM-SCR06-39
   - A004-ITEM-SCR06-40
+  - A004-ITEM-SCR06-41
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -2418,6 +2419,7 @@
   - A004-ITEM-SCR14-02
   - A004-ITEM-SCR14-03
   - A004-ITEM-SCR14-04
+  - A004-ITEM-SCR14-05
   - A004-MSG-W-08
   - A004-EVT-SCR14-03
   label: CONFIRMED
@@ -13264,4 +13266,50 @@
   cr: A004-CR-046
   parents:
   - A004-SCR-13
+  children: []
+- id: A004-ITEM-SCR14-05
+  type: ITEM
+  name: Avatar crop
+  control: 'full screen after Use my photo (also Welcome): square frame with signature corners, drag, pinch, double tap, Rotate, Reset, Done'
+  required: —
+  format: JPEG 512 px after crop
+  default: frame fitted to the middle of the photo
+  source_data: TBL-02 media (avatar file, encrypted)
+  editable: drag, pinch, tap
+  parent_fn: FN-08
+  doc: 40_screen-specs/SCR-14
+  rationale:
+    W1: Owner 2026-12-22 - keep only the part of the photo that matters
+    W3: All users
+    W8: Fixed frame with move/zoom (familiar from phone galleries), not corner handles
+    W10: Back = no change; unreadable photo = no change
+    H5: AC in test/app/photos/cr047_crop_test.dart
+  label: PROVISIONAL
+  source: CR-047 2026-12-22 (A004-DEC-43)
+  cr: A004-CR-047
+  parents:
+  - A004-SCR-14
+  children: []
+- id: A004-ITEM-SCR06-41
+  type: ITEM
+  name: Page photo crop
+  control: 'opens after adding one photo, or Crop photo in the photo sheet: frame Original / Square / 4:3 / 3:4, drag, pinch, Rotate, Reset, Done'
+  required: —
+  format: JPEG ≤ 300 KB (AC-FN04-01)
+  default: frame fitted to the middle of the photo
+  source_data: TBL-02 media_item (new file replaces the old in place)
+  editable: drag, pinch, tap
+  parent_fn: FN-04
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Owner 2026-12-22 - keep only the part of the photo that matters
+    W3: All users
+    W8: Fixed frame with move/zoom (familiar from phone galleries), not corner handles
+    W10: Back = photo unchanged; store failure = MSG-E-13
+    H5: AC in test/app/photos/cr047_crop_test.dart
+  label: PROVISIONAL
+  source: CR-047 2026-12-22 (A004-DEC-43)
+  cr: A004-CR-047
+  parents:
+  - A004-SCR-06
   children: []

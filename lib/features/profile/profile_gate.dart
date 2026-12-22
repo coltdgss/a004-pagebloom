@@ -5,6 +5,7 @@ import '../../data/repos/profile_repository.dart';
 import 'photo_source.dart';
 import 'profile_service.dart';
 import 'welcome_screen.dart';
+import '../photos/photo_crop.dart';
 
 /// Shows SCR-04 Welcome until a profile exists, then [builder] with the profile.
 class ProfileGate extends StatefulWidget {
@@ -13,11 +14,13 @@ class ProfileGate extends StatefulWidget {
     required this.service,
     required this.photos,
     required this.builder,
+    this.cropper,
   });
 
   final ProfileService service;
   final PhotoSource photos;
   final Widget Function(BuildContext, Profile) builder;
+  final PhotoCropper? cropper;
 
   @override
   State<ProfileGate> createState() => _ProfileGateState();
@@ -47,6 +50,7 @@ class _ProfileGateState extends State<ProfileGate> {
       return WelcomeScreen(
         service: widget.service,
         photos: widget.photos,
+        cropper: widget.cropper,
         onDone: (saved) => setState(() => _profile = saved),
       );
     }

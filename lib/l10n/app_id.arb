@@ -660,5 +660,15 @@
   "languageMailSubject": "Permintaan bahasa Pagebloom: {language}",
   "languageMailBody": "Halo G-SS Labs,\n\nMohon tambahkan {language} ke Pagebloom.\n\nVersi aplikasi: {version}",
   "languageNoMail": "Aplikasi email tidak ditemukan. Kirim ke {address}.",
-  "languageCopyAddress": "Salin"
+  "languageCopyAddress": "Salin",
+  "photoCrop": "Pangkas foto",
+  "cropTitle": "Pangkas foto",
+  "cropDone": "Selesai",
+  "cropHint": "Geser dan cubit agar hanya bagian yang kamu mau ada di dalam bingkai.",
+  "cropRotate": "Putar",
+  "cropReset": "Atur ulang",
+  "cropOriginal": "Asli",
+  "cropSquare": "Persegi",
+  "cropLandscape": "Lebar 4:3",
+  "cropPortrait": "Tinggi 3:4"
 }
