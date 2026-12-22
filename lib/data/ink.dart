@@ -11,8 +11,26 @@ class InkPoint {
   final int t;
 }
 
-/// Pen colours (index into the block palette) and widths.
-enum InkPen { ink, violet, blue, pink }
+/// Pen colours (index into the block palette) and widths. Stored by index:
+/// never reorder; CR-050 appended 12 more (16 in all).
+enum InkPen {
+  ink,
+  violet,
+  blue,
+  pink,
+  red,
+  coral,
+  orange,
+  yellow,
+  lime,
+  green,
+  teal,
+  sky,
+  navy,
+  lavender,
+  brown,
+  grey,
+}
 
 enum InkWidth { thin, medium, thick }
 
