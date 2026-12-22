@@ -6,6 +6,10 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pagebloom/app/app.dart';
+import 'package:pagebloom/theme/page_skeleton.dart';
+import 'package:pagebloom/theme/notched_nav.dart';
+import 'package:pagebloom/core/gss/screens/settings_list.dart';
+import 'package:pagebloom/core/gss/screens/jelly_switch.dart';
 import 'package:pagebloom/app/shell/app_shell.dart';
 import 'package:pagebloom/features/settings/settings_screen.dart';
 import 'package:pagebloom/features/settings/ui_kit_screen.dart';
@@ -235,5 +239,101 @@ void main() {
     kit.value = UiKit.modern;
     await tester.pumpAndSettle();
     expect(find.byType(FloatingNav), findsNothing);
+  });
+
+  testWidgets('ITEM-SCR13-21 rev 3 (nav/thanh-tab-co-khuyet): the Notched '
+      'tab bar slides its notch to the tapped tab; Soft uses it', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(360, 640);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    expect(UiKit.presets[KitPreset.soft]!.nav, KitNav.notched);
+    final kit = UiKitSetting(UiKit.presets[KitPreset.soft]!);
+    await tester.pumpWidget(PagebloomApp(kit: kit));
+    await tester.pumpAndSettle();
+    expect(find.byType(NotchedNav), findsOneWidget);
+    expect(find.byType(NavigationBar), findsNothing);
+    expect(tester.widget<NotchedNav>(find.byType(NotchedNav)).selected, 0);
+    await tester.tap(find.text('Stats'));
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<NotchedNav>(find.byType(NotchedNav)).selected,
+      AppTab.stats.index,
+    );
+    final bar = tester.getRect(find.byType(NotchedNav));
+    expect(bar.height, greaterThanOrEqualTo(64));
+    await expectLater(
+      find.byType(NotchedNav),
+      matchesGoldenFile(
+        '../../../docs/screens/CR-048/scr05_tabbar_notched.png',
+      ),
+    );
+  });
+
+  testWidgets('rev 3 (buttons/cong-tac-co-gian-nhu-thach): the jelly switch '
+      'toggles by tap on it or its row, says its state, and stretches while '
+      'held', (tester) async {
+    var on = false;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: StatefulBuilder(
+            builder: (context, set) => GssSwitchRow(
+              title: 'Lock',
+              value: on,
+              onChanged: (v) => set(() => on = v),
+            ),
+          ),
+        ),
+      ),
+    );
+    final sw = find.byType(GssJellySwitch);
+    expect(tester.getSize(sw).height, greaterThanOrEqualTo(48));
+    final g = await tester.startGesture(tester.getCenter(sw));
+    await tester.pump(const Duration(milliseconds: 150));
+    await tester.pump(const Duration(milliseconds: 200));
+    final knob = find.descendant(
+      of: sw,
+      matching: find.byType(AnimatedContainer),
+    );
+    expect(tester.getSize(knob.last).width, greaterThan(24));
+    await g.up();
+    await tester.pumpAndSettle();
+    expect(on, isTrue);
+    await tester.tap(find.text('Lock'));
+    await tester.pumpAndSettle();
+    expect(on, isFalse);
+    expect(
+      tester.getSemantics(sw),
+      isSemantics(
+        label: 'Lock',
+        hasToggledState: true,
+        isToggled: false,
+        hasTapAction: true,
+      ),
+    );
+  });
+
+  testWidgets('rev 3 (states/khung-xuong-khi-tai): the loading skeleton has '
+      'the page-card layout, its light sweep stops by itself, and nothing '
+      'moves with reduced motion', (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(home: Scaffold(body: PageSkeleton(count: 2))),
+    );
+    expect(tester.hasRunningAnimations, isTrue);
+    await tester.pumpAndSettle(); // the sweep runs a few times, then rests
+    expect(tester.hasRunningAnimations, isFalse);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Builder(
+          builder: (context) => MediaQuery(
+            data: MediaQuery.of(context).copyWith(disableAnimations: true),
+            child: const Scaffold(body: PageSkeleton(key: ValueKey(2))),
+          ),
+        ),
+      ),
+    );
+    expect(tester.hasRunningAnimations, isFalse);
   });
 }

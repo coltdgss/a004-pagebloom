@@ -4040,5 +4040,10 @@
   "@uiKitAutoSave": {
     "description": "CR-048 hint: changes save at once",
     "x-spec-key": "uiKit.autoSave"
+  },
+  "uiKitNavNotched": "Notched",
+  "@uiKitNavNotched": {
+    "description": "CR-048 tab bar style; max 18 chars",
+    "x-spec-key": "uiKit.nav.notched"
   }
 }

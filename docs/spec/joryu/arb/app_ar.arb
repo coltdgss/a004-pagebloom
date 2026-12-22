@@ -719,5 +719,6 @@
  "uiKit.sample.later": "لاحقًا",
  "uiKit.undo": "تراجع",
  "uiKit.parts": "كل جزء",
- "uiKit.autoSave": "تُحفظ التغييرات عند النقر."
+ "uiKit.autoSave": "تُحفظ التغييرات عند النقر.",
+ "uiKit.nav.notched": "بتجويف"
 }

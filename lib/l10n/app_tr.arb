@@ -719,5 +719,6 @@
   "uiKitSampleLater": "Sonra",
   "uiKitUndo": "Geri al",
   "uiKitParts": "Her parça",
-  "uiKitAutoSave": "Değişiklikler dokunduğunuzda kaydedilir."
+  "uiKitAutoSave": "Değişiklikler dokunduğunuzda kaydedilir.",
+  "uiKitNavNotched": "Çentikli"
 }

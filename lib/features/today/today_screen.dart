@@ -13,6 +13,7 @@ import '../../data/repos/settings_repository.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../theme/brand.dart';
 import '../../theme/glyphs.dart';
+import '../../theme/page_skeleton.dart';
 import '../entries/entry_card.dart';
 import '../insights/feature_use.dart';
 import '../insights/streak.dart';
@@ -295,7 +296,13 @@ class _TodayScreenState extends State<TodayScreen> {
               builder: (context, snap) {
                 if (snap.hasError) return _ErrorState(onRetry: _retry);
                 if (!snap.hasData) {
-                  return const SliverToBoxAdapter(child: _Skeleton());
+                  return const SliverToBoxAdapter(
+                    child: PageSkeleton(
+                      key: TodayScreen.loadingKey,
+                      count: 2,
+                      padding: EdgeInsets.fromLTRB(20, 4, 20, 0),
+                    ),
+                  );
                 }
                 final pages = snap.data!;
                 if (pages.isEmpty) return const _EmptyState();
@@ -304,9 +311,12 @@ class _TodayScreenState extends State<TodayScreen> {
                   sliver: SliverList.separated(
                     itemCount: pages.length,
                     separatorBuilder: (_, _) => const SizedBox(height: 12),
-                    itemBuilder: (context, i) => EntryCard(
-                      entry: pages[i],
-                      onTap: () => widget.onOpenEntry(pages[i].id),
+                    itemBuilder: (context, i) => RevealIn(
+                      index: i,
+                      child: EntryCard(
+                        entry: pages[i],
+                        onTap: () => widget.onOpenEntry(pages[i].id),
+                      ),
                     ),
                   ),
                 );
@@ -443,32 +453,6 @@ class _PageArt extends StatelessWidget {
 }
 
 /// Loading: skeleton cards (≤ 300 ms in practice).
-class _Skeleton extends StatelessWidget {
-  const _Skeleton();
-
-  @override
-  Widget build(BuildContext context) {
-    final c = Theme.of(context).colorScheme.surfaceContainerHigh;
-    return Padding(
-      key: TodayScreen.loadingKey,
-      padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
-      child: Column(
-        children: [
-          for (var i = 0; i < 2; i++)
-            Container(
-              height: 88,
-              margin: const EdgeInsets.only(bottom: 12),
-              decoration: BoxDecoration(
-                color: c,
-                borderRadius: Brand.signature(16),
-              ),
-            ),
-        ],
-      ),
-    );
-  }
-}
-
 /// Error (DB read): MSG-E-11 + Retry, no error codes (STD-SCR-08).
 class _ErrorState extends StatelessWidget {
   const _ErrorState({required this.onRetry});

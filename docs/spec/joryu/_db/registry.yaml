@@ -13279,7 +13279,7 @@
   editable: tap
   parent_fn: FN-13
   doc: 40_screen-specs/SCR-13
-  ui_kb: 'Phẳng hiện đại; Kính mờ (cards/the-nhieu-lop); Clay/mềm (dash/claymorphism-pastel); Skeuo (dash/skeuo-giay-va-da); Pixel/retro (buttons/cong-tac-ngay-dem-pixel); Neon (w26-blocks/the-neon-vien-xoay, without the moving border); nav/tab-di-dong-co-nut-noi for the floating bar. Mobile ✓ only, motion 0'
+  ui_kb: 'Phẳng hiện đại; Kính mờ (cards/the-nhieu-lop); Clay/mềm (dash/claymorphism-pastel); Skeuo (dash/skeuo-giay-va-da); Pixel/retro (buttons/cong-tac-ngay-dem-pixel); Neon (w26-blocks/the-neon-vien-xoay, without the moving border); nav/tab-di-dong-co-nut-noi for the floating bar. Mobile ✓ only, motion 0; rev 3 nav/thanh-tab-co-khuyet (Notched tab bar, motion 2), buttons/cong-tac-co-gian-nhu-thach (all Settings switches), states/khung-xuong-khi-tai (Today and History loading)'
   rationale:
     W1: Owner 2026-12-22 - choose the look of each part, modern or vintage, with a preview in Settings
     W3: All users, free (style is not sold)
@@ -13287,7 +13287,7 @@
     W10: Unknown or broken stored value → Modern part by part; a wrong tap is one Undo away; compact keeps 48 dp targets
     H5: AC in test/app/settings/cr048_ui_kit_test.dart; goldens docs/screens/CR-048/
   label: PROVISIONAL
-  source: CR-048 2026-12-22 (A004-DEC-44, A004-DEC-45)
+  source: CR-048 2026-12-22 (A004-DEC-44, A004-DEC-45, A004-DEC-46)
   cr: A004-CR-048
   parents:
   - A004-SCR-13

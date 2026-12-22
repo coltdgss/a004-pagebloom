@@ -719,5 +719,6 @@
  "uiKit.sample.later": "나중에",
  "uiKit.undo": "실행 취소",
  "uiKit.parts": "부분별",
- "uiKit.autoSave": "누르는 즉시 저장돼요."
+ "uiKit.autoSave": "누르는 즉시 저장돼요.",
+ "uiKit.nav.notched": "홈 있는"
 }

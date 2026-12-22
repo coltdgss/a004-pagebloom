@@ -719,5 +719,6 @@
   "uiKitSampleLater": "Più tardi",
   "uiKitUndo": "Annulla",
   "uiKitParts": "Ogni parte",
-  "uiKitAutoSave": "Le modifiche si salvano al tocco."
+  "uiKitAutoSave": "Le modifiche si salvano al tocco.",
+  "uiKitNavNotched": "Con incavo"
 }

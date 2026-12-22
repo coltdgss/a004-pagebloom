@@ -719,5 +719,6 @@
   "uiKitSampleLater": "Nanti",
   "uiKitUndo": "Urungkan",
   "uiKitParts": "Tiap bagian",
-  "uiKitAutoSave": "Perubahan tersimpan saat Anda mengetuk."
+  "uiKitAutoSave": "Perubahan tersimpan saat Anda mengetuk.",
+  "uiKitNavNotched": "Bertakik"
 }

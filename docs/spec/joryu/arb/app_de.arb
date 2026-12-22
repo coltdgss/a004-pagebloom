@@ -719,5 +719,6 @@
  "uiKit.sample.later": "Später",
  "uiKit.undo": "Rückgängig",
  "uiKit.parts": "Einzelne Teile",
- "uiKit.autoSave": "Änderungen werden beim Tippen gespeichert."
+ "uiKit.autoSave": "Änderungen werden beim Tippen gespeichert.",
+ "uiKit.nav.notched": "Mit Kerbe"
 }

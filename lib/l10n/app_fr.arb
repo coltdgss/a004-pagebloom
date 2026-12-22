@@ -719,5 +719,6 @@
   "uiKitSampleLater": "Plus tard",
   "uiKitUndo": "Annuler",
   "uiKitParts": "Chaque élément",
-  "uiKitAutoSave": "Les changements sont enregistrés dès que vous touchez."
+  "uiKitAutoSave": "Les changements sont enregistrés dès que vous touchez.",
+  "uiKitNavNotched": "Encoche"
 }

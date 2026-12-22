@@ -719,5 +719,6 @@
   "uiKitSampleLater": "Depois",
   "uiKitUndo": "Desfazer",
   "uiKitParts": "Cada parte",
-  "uiKitAutoSave": "As mudanças são salvas ao tocar."
+  "uiKitAutoSave": "As mudanças são salvas ao tocar.",
+  "uiKitNavNotched": "Com encaixe"
 }

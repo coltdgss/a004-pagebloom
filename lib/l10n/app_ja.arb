@@ -719,5 +719,6 @@
   "uiKitSampleLater": "あとで",
   "uiKitUndo": "元に戻す",
   "uiKitParts": "パーツごと",
-  "uiKitAutoSave": "タップするとすぐ保存されます。"
+  "uiKitAutoSave": "タップするとすぐ保存されます。",
+  "uiKitNavNotched": "くぼみ付き"
 }

@@ -6,6 +6,7 @@ import '../../l10n/gen/app_localizations.dart';
 import '../../theme/app_theme.dart';
 import '../../theme/glyphs.dart';
 import '../../theme/motion.dart';
+import '../../theme/notched_nav.dart';
 import '../../theme/ui_kit.dart';
 import '../templates/themes.dart';
 
@@ -165,8 +166,9 @@ class _UiKitScreenState extends State<UiKitScreen> {
                   name: (v) => switch (v) {
                     KitNav.standard => l10n.uiKitNavStandard,
                     KitNav.floating => l10n.uiKitNavFloating,
+                    KitNav.notched => l10n.uiKitNavNotched,
                   },
-                  sample: (v) => _NavSample(v == KitNav.floating),
+                  sample: (v) => _NavSample(v),
                   onPick: (v) => _choose(kit.copyWith(nav: v)),
                 ),
               ],
@@ -469,12 +471,13 @@ class _SpacingSample extends StatelessWidget {
 }
 
 class _NavSample extends StatelessWidget {
-  const _NavSample(this.floating);
-  final bool floating;
+  const _NavSample(this.nav);
+  final KitNav nav;
 
   @override
   Widget build(BuildContext context) {
     final s = Theme.of(context).colorScheme;
+    final floating = nav == KitNav.floating;
     return Container(
       width: 40,
       height: 28,
@@ -483,18 +486,46 @@ class _NavSample extends StatelessWidget {
         border: Border.all(color: s.outlineVariant),
         borderRadius: BorderRadius.circular(6),
       ),
-      child: Container(
-        height: 7,
-        margin: floating
-            ? const EdgeInsets.fromLTRB(6, 0, 6, 3)
-            : EdgeInsets.zero,
-        decoration: BoxDecoration(
-          color: s.primary,
-          borderRadius: floating
-              ? BorderRadius.circular(4)
-              : const BorderRadius.vertical(bottom: Radius.circular(5)),
-        ),
-      ),
+      child: nav == KitNav.notched
+          ? Stack(
+              clipBehavior: Clip.none,
+              alignment: Alignment.bottomCenter,
+              children: [
+                Container(
+                  height: 7,
+                  decoration: BoxDecoration(
+                    color: s.primary.withValues(alpha: .35),
+                    borderRadius: const BorderRadius.vertical(
+                      bottom: Radius.circular(5),
+                    ),
+                  ),
+                ),
+                Positioned(
+                  bottom: 3,
+                  child: Container(
+                    width: 11,
+                    height: 11,
+                    decoration: BoxDecoration(
+                      color: s.primary,
+                      shape: BoxShape.circle,
+                      border: Border.all(color: s.surface, width: 1.5),
+                    ),
+                  ),
+                ),
+              ],
+            )
+          : Container(
+              height: 7,
+              margin: floating
+                  ? const EdgeInsets.fromLTRB(6, 0, 6, 3)
+                  : EdgeInsets.zero,
+              decoration: BoxDecoration(
+                color: s.primary,
+                borderRadius: floating
+                    ? BorderRadius.circular(4)
+                    : const BorderRadius.vertical(bottom: Radius.circular(5)),
+              ),
+            ),
     );
   }
 }
@@ -738,7 +769,19 @@ class _Preview extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 10),
-                  if (kit.nav == KitNav.floating)
+                  if (kit.nav == KitNav.notched)
+                    NotchedNav(
+                      height: 56,
+                      selected: 0,
+                      onSelect: (_) {},
+                      items: [
+                        (glyph: GssGlyph.today, label: l10n.tabToday),
+                        (glyph: GssGlyph.history, label: l10n.tabHistory),
+                        (glyph: GssGlyph.stats, label: l10n.tabStats),
+                        (glyph: GssGlyph.settings, label: l10n.tabSettings),
+                      ],
+                    )
+                  else if (kit.nav == KitNav.floating)
                     Padding(
                       padding: const EdgeInsets.fromLTRB(24, 0, 24, 12),
                       child: FloatingNav(child: bar),

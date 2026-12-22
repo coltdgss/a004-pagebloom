@@ -3320,5 +3320,9 @@
  "uiKit.autoSave": "Changes save as you tap.",
  "@uiKit.autoSave": {
   "description": "CR-048 hint: changes save at once"
+ },
+ "uiKit.nav.notched": "Notched",
+ "@uiKit.nav.notched": {
+  "description": "CR-048 tab bar style; max 18 chars"
  }
 }
