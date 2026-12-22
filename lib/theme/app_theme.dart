@@ -7,6 +7,7 @@ import '../features/templates/themes.dart';
 import 'appearance.dart';
 import 'brand.dart';
 import 'glyphs.dart';
+import 'ui_kit.dart';
 
 /// Light and dark themes (M3 + brand pack). Dark mode follows the system.
 abstract final class AppTheme {
@@ -15,7 +16,14 @@ abstract final class AppTheme {
 
   /// CR-010: Classic follows the system light or dark mode; the other themes
   /// have one fixed look and draw their backdrop behind every screen.
-  static ThemeData of(PagebloomTheme t, Brightness system) {
+  /// CR-048: [kit] then shapes buttons, frames, spacing and headings.
+  static ThemeData of(
+    PagebloomTheme t,
+    Brightness system, [
+    UiKit kit = UiKit.modern,
+  ]) => applyKit(_colours(t, system), kit);
+
+  static ThemeData _colours(PagebloomTheme t, Brightness system) {
     if (t == PagebloomTheme.classic) return _build(system);
     final b = t.isDark ? Brightness.dark : Brightness.light;
     final base = _build(b);

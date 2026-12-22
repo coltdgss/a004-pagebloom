@@ -437,3 +437,13 @@
   impact: "lib/features/photos/photo_crop.dart (new), profile_screen, welcome_screen, profile_gate, editor_screen (Crop photo + auto crop), home/main wiring, GssGlyph.crop, ARB crop.* + photo.crop in 11 languages. No permission, no schema change."
   size: S
   proposal: accept
+- id: A004-CR-048
+  title: "Interface style: choose buttons, frames, headings, spacing and tab bar, with a live preview"
+  requester: Owner (2026-12-22T03:22Z "có bộ themes khác cho PageBloom đổi kiểu giao diện, kiểu nút, khung, kiểu hiển thị … nhặt ra thêm mấy cái giao diện đẹp hiện đại, hay vintage … cho phép ng dùng tùy ý cài đặt … ở từng thành phần. Có phần preview luôn trong phần cài đặt")
+  status: approved
+  decided: A004-DEC-44
+  date: '2026-12-22'
+  content: "SCR-13 Appearance gets an Interface style row (ITEM-SCR13-21). Its screen keeps a live preview on top (sample card, chips, two buttons, tab bar) drawn with the draft style, then six ready-made sets from the UI/UX knowledge base (Mobile ✓ only): Modern (Phẳng hiện đại, default = the theme before CR-048), Glass (Kính mờ), Soft (Clay/mềm), Vintage (Skeuo giấy: paper frame, Fraunces serif headings), Retro (Pixel/retro: hard offset shadow, typewriter headings, compact), Neon (Neon/đêm: outline buttons, glow frame). Each part can be changed on its own: Buttons (rounded, pill, sharp, puffy, outline, retro), Frames (line, shadow, glass, paper, retro, glow, flat), Headings (clean, serif, handwritten, typewriter; body text stays Plus Jakarta Sans), Spacing (roomy, compact; touch targets stay 48 dp), Tab bar (along the bottom, floating). A changed part makes the set Custom. Apply saves; Back discards; Reset returns to Modern. Colours stay with the Space, so every set works with every Space. No motion added (level 0)."
+  impact: "lib/theme/ui_kit.dart (new: UiKit, presets, applyKit, RetroBorder, KitLook, FloatingNav, UiKitSetting TBL-07 ui.kit), app_theme (kit parameter), app.dart, app_shell (floating bar), settings_screen row, lib/features/settings/ui_kit_screen.dart (new), bootstrap/main/home wiring, font PagebloomSerif = Fraunces SemiBold (OFL 1.1, ASSETS.md), ARB settings.uiKit + uiKit.* (47 keys) in 11 languages. No schema change (key-value), no permission, no data flow."
+  size: M
+  proposal: accept
