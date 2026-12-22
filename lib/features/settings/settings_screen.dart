@@ -41,6 +41,8 @@ import '../profile/profile_service.dart';
 import '../reminder/notification_ports.dart';
 import '../insights/insights_service.dart';
 import '../reminder/reminder_service.dart';
+import '../../theme/ui_kit.dart';
+import 'ui_kit_screen.dart';
 
 /// SCR-13 Settings (STD-SCR-04@1 with the deviations in the spec): profile card,
 /// Privacy (App lock, Privacy options), Accessibility (Mood symbols), Data (Trash),
@@ -70,6 +72,7 @@ class SettingsScreen extends StatefulWidget {
     this.diaryStyle,
     this.writingDesk,
     this.language,
+    this.uiKit,
     this.mail = const SystemMail(),
     this.draftLanguages = false,
     this.onOpenBackup,
@@ -141,6 +144,10 @@ class SettingsScreen extends StatefulWidget {
 
   /// CR-046 app language; null hides the Language group (tests).
   final AppLanguageSetting? language;
+
+  /// CR-048 interface style; null hides its row (tests).
+  final UiKitSetting? uiKit;
+  static const uiKitRowKey = ValueKey('settings.uiKit');
   final MailPort mail;
 
   /// Dev builds: also offer draft (unreviewed) translations.
@@ -705,6 +712,25 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   onTap: () => _pickTheme(a),
                 ),
               ),
+              // CR-048 ITEM-SCR13-21: buttons, frames, headings, tab bar.
+              if (widget.uiKit case final kit?)
+                ValueListenableBuilder(
+                  valueListenable: kit,
+                  builder: (context, k, _) => GssSettingsRow(
+                    key: SettingsScreen.uiKitRowKey,
+                    title: l10n.settingsUiKit,
+                    value: kitPresetName(l10n, k.preset),
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => UiKitScreen(
+                          setting: kit,
+                          settings: widget.settings,
+                          space: a.value,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
               // CR-035 ITEM-SCR13-18: how Today and pages look.
               if (widget.diaryStyle case final ds?)
                 ValueListenableBuilder(

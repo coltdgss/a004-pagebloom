@@ -7,6 +7,7 @@ import '../features/language/app_language.dart';
 import '../features/templates/themes.dart';
 import '../l10n/gen/app_localizations.dart';
 import '../theme/app_theme.dart';
+import '../theme/ui_kit.dart';
 import 'shell/app_shell.dart';
 import 'flavor.dart';
 
@@ -19,7 +20,11 @@ class PagebloomApp extends StatelessWidget {
     this.home,
     this.appearance,
     this.language,
+    this.kit,
   });
+
+  /// CR-048 interface style; null keeps Modern.
+  final ValueListenable<UiKit>? kit;
 
   /// CR-046 app language tag; null follows the phone.
   final AppLanguageSetting? language;
@@ -37,21 +42,26 @@ class PagebloomApp extends StatelessWidget {
   Widget build(BuildContext context) {
     final a = appearance;
     final lang = language;
+    final k = kit;
     return ListenableBuilder(
-      listenable: Listenable.merge([a, lang]),
-      builder: (_, _) => _app(a?.value ?? PagebloomTheme.classic, lang?.locale),
+      listenable: Listenable.merge([a, lang, k]),
+      builder: (_, _) => _app(
+        a?.value ?? PagebloomTheme.classic,
+        lang?.locale,
+        k?.value ?? UiKit.modern,
+      ),
     );
   }
 
-  Widget _app(PagebloomTheme t, Locale? locale) {
+  Widget _app(PagebloomTheme t, Locale? locale, UiKit kit) {
     return MaterialApp(
       locale: locale,
       debugShowCheckedModeBanner: flavor == Flavor.dev,
       // CR-046: the plural list adds Cupertino, which other locales need.
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
-      theme: AppTheme.of(t, Brightness.light),
-      darkTheme: AppTheme.of(t, Brightness.dark),
+      theme: AppTheme.of(t, Brightness.light, kit),
+      darkTheme: AppTheme.of(t, Brightness.dark, kit),
       themeMode: ThemeMode.system,
       home: home ?? const AppShell(),
     );

@@ -20,5 +20,6 @@ icons or SF Symbols in release builds; CI licence check reads this file).
 
 | assets/fonts/Caveat-SemiBold.ttf (family PagebloomHand) | Caveat by The Caveat Project Authors, Google Fonts | SIL OFL 1.1 (assets/fonts/OFL-Caveat.txt) | A004-CR-035, 2026-12-21 |
 | assets/fonts/CourierPrime-Regular.ttf (family PagebloomType) | Courier Prime by The Courier Prime Project Authors, Google Fonts | SIL OFL 1.1 (assets/fonts/OFL-CourierPrime.txt) | A004-CR-035, 2026-12-21 |
+| assets/fonts/Fraunces-SemiBold.ttf (family PagebloomSerif) | Fraunces by The Fraunces Project Authors, Google Fonts; static instance wght 600 opsz 36 SOFT 50, Latin subset (fontTools) | SIL OFL 1.1 (assets/fonts/OFL-Fraunces.txt) | A004-CR-048, 2026-12-22 |
 
 Subset fonts hold only the glyphs of the word stickers. When a sticker word changes, fetch a new subset with `https://fonts.googleapis.com/css2?family=<Family>&text=<all words>` and replace the file (CR-010).

@@ -15,6 +15,7 @@ import 'package:pagebloom/features/lock/lock_gate.dart';
 import 'package:pagebloom/features/reminder/reminder_service.dart';
 import 'package:pagebloom/features/settings/settings_screen.dart';
 import 'package:pagebloom/features/language/app_language.dart';
+import 'package:pagebloom/theme/ui_kit.dart';
 
 import '../gss/fakes.dart';
 import '../lock/lock_fakes.dart';
@@ -73,6 +74,7 @@ class SettingsHarness extends LockHarness {
     DiaryStyleSetting? diaryStyle,
     WritingDeskSetting? writingDesk,
     AppLanguageSetting? language,
+    UiKitSetting? uiKit,
     MailPort? mail,
     bool draftLanguages = false,
   }) async {
@@ -81,6 +83,7 @@ class SettingsHarness extends LockHarness {
       PagebloomApp(
         appearance: appearance,
         language: language,
+        kit: uiKit,
         home: LockGate(
           key: gateKey,
           lock: lock,
@@ -109,6 +112,7 @@ class SettingsHarness extends LockHarness {
                 diaryStyle: diaryStyle,
                 writingDesk: writingDesk,
                 language: language,
+                uiKit: uiKit,
                 mail: mail ?? const SystemMail(),
                 draftLanguages: draftLanguages,
                 removeAds: removeAds,

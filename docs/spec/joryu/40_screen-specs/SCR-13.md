@@ -44,6 +44,7 @@ Uses STD-SCR-04@1 (theme, language, notifications, privacy options, legal, resto
 | ITEM-SCR13-11 | Version | text | — | "Version 1.0.0 (100)" | — | package info | no |
 | ITEM-SCR13-12 | Image details switch | switch row 48 dp | — | "Add app name to image details"; subtitle "Only the app name and version. Never your words or location." | on | TBL-07 export.metadata | yes |
 | ITEM-SCR13-13 | Personal insights switch | switch row 48 dp | — | "Personal insights"; subtitle "Patterns from dates and moods, on this phone only." | on | TBL-07 insights.enabled | yes |
+| ITEM-SCR13-21 | Interface style row + screen | settings row → full screen: live preview, 6 set tiles, choice chips for Buttons, Frames, Headings, Spacing, Tab bar; Reset; Apply | — | "Interface style" (uiKit.* keys) | Modern | TBL-07 ui.kit | yes |
 
 ## 3a. Element rationale (§0.0)
 | Element | Parent | W1 Purpose | W3 User | W6 Moment | W8 Why this form | W10 Without it | H5 Measure |
@@ -61,6 +62,7 @@ Uses STD-SCR-04@1 (theme, language, notifications, privacy options, legal, resto
 | ITEM-SCR13-11 | FN-19 | Support: know the build | All users | About group, last line | Plain caption | Support cannot identify builds | — |
 | ITEM-SCR13-12 | FN-07 | Control tool-provenance metadata (BRM-04) | Privacy-minded users | Privacy group | Switch + plain subtitle | Hidden file details users cannot turn off | AC FN07-05 |
 | ITEM-SCR13-13 | FN-23 | Turn insights off (RULE-13) | All users | Privacy group | Switch + plain subtitle | No control over inferences | AC FN23-05 |
+| ITEM-SCR13-21 | FN-13 | Make the app look like mine, part by part (CR-048) | All users | Appearance group | Preview drawn with the draft style before Apply; sets from UI/UX KB (Mobile ✓, motion 0) | One look for everyone; Owner request unmet | test/app/settings/cr048_ui_kit_test.dart |
 
 ## 4. Events
 | EVT | Trigger | Service | Message | Next |
@@ -146,3 +148,4 @@ None
 | 0.2 | 2026-12-11 | Review fixes (RV-010) |
 | 0.3 | 2026-12-12 | CR-012: Image details switch in Privacy group (built with T-014) |
 | 0.4 | 2026-12-12 | CR-013: Personal insights switch |
+| 0.5 | 2026-12-22 | CR-048: Interface style row and screen (ITEM-SCR13-21); CR-046 language row is ITEM-SCR13-20 in the registry |

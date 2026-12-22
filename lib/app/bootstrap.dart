@@ -51,6 +51,7 @@ import '../features/photos/photo_service.dart';
 import '../features/purchase/remove_ads.dart';
 import '../features/scan/scan_port.dart';
 import '../features/language/app_language.dart';
+import '../theme/ui_kit.dart';
 import '../features/spaces/space_scene.dart';
 import '../features/spaces/space_unlocks.dart';
 import '../features/voice/voice_service.dart';
@@ -196,6 +197,9 @@ class AppServices {
   /// CR-046 app language (null = the phone's language).
   final AppLanguageSetting language = AppLanguageSetting();
 
+  /// CR-048 interface style (TBL-07 ui.kit).
+  final UiKitSetting uiKit = UiKitSetting();
+
   /// CR-038: photos become taped polaroids in the paper diary styles.
   void followDiaryLooks() {
     void apply() =>
@@ -312,6 +316,7 @@ class AppServices {
     await services.diaryStyle.load(services.settings);
     await services.writingDesk.load(services.settings);
     await services.language.load(services.settings);
+    await services.uiKit.load(services.settings);
     await services.bulletMarker.load(services.settings);
     services.followDiaryLooks();
     return services;
