@@ -660,5 +660,15 @@
   "languageMailSubject": "Pagebloom dil isteği: {language}",
   "languageMailBody": "Merhaba G-SS Labs,\n\nLütfen Pagebloom'a {language} ekleyin.\n\nUygulama sürümü: {version}",
   "languageNoMail": "E-posta uygulaması bulunamadı. {address} adresine yaz.",
-  "languageCopyAddress": "Kopyala"
+  "languageCopyAddress": "Kopyala",
+  "photoCrop": "Fotoğrafı kırp",
+  "cropTitle": "Fotoğrafı kırp",
+  "cropDone": "Bitti",
+  "cropHint": "Yalnızca istediğin kısım çerçevede kalsın diye sürükle ve yakınlaştır.",
+  "cropRotate": "Döndür",
+  "cropReset": "Sıfırla",
+  "cropOriginal": "Orijinal",
+  "cropSquare": "Kare",
+  "cropLandscape": "Geniş 4:3",
+  "cropPortrait": "Uzun 3:4"
 }

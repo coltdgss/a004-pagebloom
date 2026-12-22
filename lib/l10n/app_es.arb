@@ -660,5 +660,15 @@
   "languageMailSubject": "Solicitud de idioma para Pagebloom: {language}",
   "languageMailBody": "Hola, G-SS Labs:\n\nPor favor, añadid {language} a Pagebloom.\n\nVersión de la app: {version}",
   "languageNoMail": "No se encontró ninguna app de correo. Escribe a {address}.",
-  "languageCopyAddress": "Copiar"
+  "languageCopyAddress": "Copiar",
+  "photoCrop": "Recortar foto",
+  "cropTitle": "Recortar foto",
+  "cropDone": "Listo",
+  "cropHint": "Arrastra y pellizca para dejar dentro del marco solo lo que quieras.",
+  "cropRotate": "Girar",
+  "cropReset": "Restablecer",
+  "cropOriginal": "Original",
+  "cropSquare": "Cuadrado",
+  "cropLandscape": "Ancho 4:3",
+  "cropPortrait": "Alto 3:4"
 }

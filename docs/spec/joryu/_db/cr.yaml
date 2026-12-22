@@ -427,3 +427,13 @@
   impact: "lib/features/language/ (app_language.dart, language_screen.dart), app.dart (locale + plural localization delegates), settings_screen.dart Language group, bootstrap/main/home wiring, MainActivity.kt mail channel, tools/arb_sync.py syncs every app_*.arb, docs/spec/joryu/arb/app_{es,pt,fr,de,it,ja,ko,id,tr,ar}.arb. TBL-07 app.language. No new permission, no network, no schema change."
   size: M
   proposal: accept
+- id: A004-CR-047
+  title: "Crop a photo to keep only the part you want"
+  requester: Owner (2026-12-22T00:46Z "Phần chọn ảnh phải có cơ chế chọn vùng ảnh để loại bỏ những chi tiết k cần thiết", with a screenshot of the Profile avatar)
+  status: approved
+  decided: A004-DEC-43
+  date: '2026-12-22'
+  content: "After picking a photo, a crop screen opens: the photo moves (drag) and zooms (pinch, double tap fits again) under a fixed frame; Rotate turns it a quarter; Reset. Avatar (Welcome, Profile): square frame with the avatar's signature corners (ITEM-SCR14-05). Page photos: one new photo opens the crop at once; every photo's sheet has Crop photo; frame Original, Square, 4:3, 3:4 (ITEM-SCR06-41). The cut is stored as a new photo in place of the old; cancel changes nothing. All on the phone; metadata dropped."
+  impact: "lib/features/photos/photo_crop.dart (new), profile_screen, welcome_screen, profile_gate, editor_screen (Crop photo + auto crop), home/main wiring, GssGlyph.crop, ARB crop.* + photo.crop in 11 languages. No permission, no schema change."
+  size: S
+  proposal: accept

@@ -8,6 +8,7 @@ import '../../theme/brand.dart';
 import 'avatars.dart';
 import 'photo_source.dart';
 import 'profile_service.dart';
+import '../photos/photo_crop.dart';
 
 /// SCR-04 Welcome (STD-SCR-03@1, deviation: 2 cards). Card 1 mode, card 2 name + avatar.
 /// Skip on both cards. Nothing is saved until Start writing or Skip.
@@ -17,11 +18,15 @@ class WelcomeScreen extends StatefulWidget {
     required this.service,
     required this.photos,
     required this.onDone,
+    this.cropper,
   });
 
   final ProfileService service;
   final PhotoSource photos;
   final ValueChanged<Profile> onDone;
+
+  /// CR-047: crop the picked photo before it becomes the avatar.
+  final PhotoCropper? cropper;
 
   static const skipKey = ValueKey('welcome.skip');
   static const primaryKey = ValueKey('welcome.primary');
@@ -71,8 +76,13 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
   }
 
   Future<void> _pickPhoto() async {
-    final bytes = await widget.photos.pick();
-    if (bytes == null) return; // cancelled: no change
+    final picked = await widget.photos.pick();
+    if (picked == null || !mounted) return; // cancelled: no change
+    final crop = widget.cropper;
+    final bytes = crop == null
+        ? picked
+        : await crop(context, Uint8List.fromList(picked), CropKind.avatar);
+    if (bytes == null) return; // crop cancelled: no change
     final name = await widget.service.storeOwnPhoto(bytes);
     if (_avatarKind == 'own_photo') {
       await widget.service.discardPhoto(_avatarRef);
