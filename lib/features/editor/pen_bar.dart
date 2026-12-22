@@ -8,7 +8,8 @@ import '../../data/ink.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../theme/brand.dart';
 import '../../theme/glyphs.dart';
-import '../ink/ink_canvas.dart' show inkColour, inkWidth;
+import '../ink/ink_canvas.dart' show inkPenName, inkWidth;
+import '../ink/ink_palette.dart';
 import '../ink/page_pen_layer.dart';
 
 class PenBar extends StatelessWidget {
@@ -49,18 +50,13 @@ class PenBar extends StatelessWidget {
   static const doneKey = ValueKey('pen.done');
   static const deleteKey = ValueKey('pen.delete');
   static const zoomKey = ValueKey('pen.zoom');
+  static const colourKey = ValueKey('pen.colour');
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final erasing = tool == PenTool.eraseStroke || tool == PenTool.eraseArea;
-    final penNames = {
-      InkPen.ink: l10n.inkPenInk,
-      InkPen.violet: l10n.inkPenViolet,
-      InkPen.blue: l10n.inkPenBlue,
-      InkPen.pink: l10n.inkPenPink,
-    };
     final widthNames = {
       InkWidth.thin: l10n.inkThin,
       InkWidth.medium: l10n.inkMedium,
@@ -103,25 +99,27 @@ class PenBar extends StatelessWidget {
                     ),
                   ),
                 if (drawing) ...[
-                  for (final p in InkPen.values)
-                    _Choice(
-                      key: ValueKey('pen.colour.${p.name}'),
-                      label: penNames[p]!,
-                      selected: colour == p,
-                      onTap: () => onColour(p),
-                      child: Container(
-                        width: 22,
-                        height: 22,
-                        decoration: BoxDecoration(
-                          color: inkColour(p, ink),
-                          shape: BoxShape.circle,
-                          border: Border.all(
-                            color: colour == p ? Brand.violet : Brand.line,
-                            width: colour == p ? 3 : 1,
-                          ),
-                        ),
-                      ),
+                  // CR-050: one button opens all 16 colours; the pen and
+                  // the highlighter each keep their own.
+                  _Choice(
+                    key: colourKey,
+                    label: l10n.penColourNow(inkPenName(l10n, colour)),
+                    selected: false,
+                    onTap: () async {
+                      final p = await showInkPalette(
+                        context,
+                        current: colour,
+                        ink: ink,
+                        highlighter: tool == PenTool.highlighter,
+                      );
+                      if (p != null) onColour(p);
+                    },
+                    child: InkColourDot(
+                      pen: colour,
+                      ink: ink,
+                      highlighter: tool == PenTool.highlighter,
                     ),
+                  ),
                   for (final w in InkWidth.values)
                     _Choice(
                       key: ValueKey('pen.width.${w.name}'),

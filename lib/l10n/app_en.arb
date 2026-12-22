@@ -4045,5 +4045,155 @@
   "@uiKitNavNotched": {
     "description": "CR-048 tab bar style; max 18 chars",
     "x-spec-key": "uiKit.nav.notched"
+  },
+  "inkPenRed": "Red",
+  "@inkPenRed": {
+    "description": "SCR-06 pen colour name; max 10 chars (CR-050)",
+    "x-spec-key": "ink.pen.red"
+  },
+  "inkPenCoral": "Coral",
+  "@inkPenCoral": {
+    "description": "SCR-06 pen colour name; max 10 chars (CR-050)",
+    "x-spec-key": "ink.pen.coral"
+  },
+  "inkPenOrange": "Orange",
+  "@inkPenOrange": {
+    "description": "SCR-06 pen colour name; max 10 chars (CR-050)",
+    "x-spec-key": "ink.pen.orange"
+  },
+  "inkPenYellow": "Yellow",
+  "@inkPenYellow": {
+    "description": "SCR-06 pen colour name; max 10 chars (CR-050)",
+    "x-spec-key": "ink.pen.yellow"
+  },
+  "inkPenLime": "Lime",
+  "@inkPenLime": {
+    "description": "SCR-06 pen colour name; max 10 chars (CR-050)",
+    "x-spec-key": "ink.pen.lime"
+  },
+  "inkPenGreen": "Green",
+  "@inkPenGreen": {
+    "description": "SCR-06 pen colour name; max 10 chars (CR-050)",
+    "x-spec-key": "ink.pen.green"
+  },
+  "inkPenTeal": "Teal",
+  "@inkPenTeal": {
+    "description": "SCR-06 pen colour name; max 10 chars (CR-050)",
+    "x-spec-key": "ink.pen.teal"
+  },
+  "inkPenSky": "Sky",
+  "@inkPenSky": {
+    "description": "SCR-06 pen colour name; max 10 chars (CR-050)",
+    "x-spec-key": "ink.pen.sky"
+  },
+  "inkPenNavy": "Navy",
+  "@inkPenNavy": {
+    "description": "SCR-06 pen colour name; max 10 chars (CR-050)",
+    "x-spec-key": "ink.pen.navy"
+  },
+  "inkPenLavender": "Lavender",
+  "@inkPenLavender": {
+    "description": "SCR-06 pen colour name; max 10 chars (CR-050)",
+    "x-spec-key": "ink.pen.lavender"
+  },
+  "inkPenBrown": "Brown",
+  "@inkPenBrown": {
+    "description": "SCR-06 pen colour name; max 10 chars (CR-050)",
+    "x-spec-key": "ink.pen.brown"
+  },
+  "inkPenGrey": "Grey",
+  "@inkPenGrey": {
+    "description": "SCR-06 pen colour name; max 10 chars (CR-050)",
+    "x-spec-key": "ink.pen.grey"
+  },
+  "penColour": "Colour",
+  "@penColour": {
+    "description": "SCR-06 pen bar button that opens the colour grid; max 10 chars (CR-050)",
+    "x-spec-key": "pen.colour"
+  },
+  "penShapeLine": "Line",
+  "@penShapeLine": {
+    "description": "SCR-06 pen shape name, read aloud when a stroke snaps; max 14 chars (CR-050)",
+    "x-spec-key": "pen.shape.line"
+  },
+  "penShapeArrow": "Arrow",
+  "@penShapeArrow": {
+    "description": "SCR-06 pen shape name, read aloud when a stroke snaps; max 14 chars (CR-050)",
+    "x-spec-key": "pen.shape.arrow"
+  },
+  "penShapeCurve": "Curve",
+  "@penShapeCurve": {
+    "description": "SCR-06 pen shape name, read aloud when a stroke snaps; max 14 chars (CR-050)",
+    "x-spec-key": "pen.shape.curve"
+  },
+  "penShapeCircle": "Circle",
+  "@penShapeCircle": {
+    "description": "SCR-06 pen shape name, read aloud when a stroke snaps; max 14 chars (CR-050)",
+    "x-spec-key": "pen.shape.circle"
+  },
+  "penShapeEllipse": "Oval",
+  "@penShapeEllipse": {
+    "description": "SCR-06 pen shape name, read aloud when a stroke snaps; max 14 chars (CR-050)",
+    "x-spec-key": "pen.shape.ellipse"
+  },
+  "penShapeSquare": "Square",
+  "@penShapeSquare": {
+    "description": "SCR-06 pen shape name, read aloud when a stroke snaps; max 14 chars (CR-050)",
+    "x-spec-key": "pen.shape.square"
+  },
+  "penShapeRectangle": "Rectangle",
+  "@penShapeRectangle": {
+    "description": "SCR-06 pen shape name, read aloud when a stroke snaps; max 14 chars (CR-050)",
+    "x-spec-key": "pen.shape.rectangle"
+  },
+  "penShapeRounded": "Rounded box",
+  "@penShapeRounded": {
+    "description": "SCR-06 pen shape name, read aloud when a stroke snaps; max 14 chars (CR-050)",
+    "x-spec-key": "pen.shape.rounded"
+  },
+  "penShapeTriangle": "Triangle",
+  "@penShapeTriangle": {
+    "description": "SCR-06 pen shape name, read aloud when a stroke snaps; max 14 chars (CR-050)",
+    "x-spec-key": "pen.shape.triangle"
+  },
+  "penShapeStar": "Star",
+  "@penShapeStar": {
+    "description": "SCR-06 pen shape name, read aloud when a stroke snaps; max 14 chars (CR-050)",
+    "x-spec-key": "pen.shape.star"
+  },
+  "penShapeHeart": "Heart",
+  "@penShapeHeart": {
+    "description": "SCR-06 pen shape name, read aloud when a stroke snaps; max 14 chars (CR-050)",
+    "x-spec-key": "pen.shape.heart"
+  },
+  "penShapeCheck": "Tick",
+  "@penShapeCheck": {
+    "description": "SCR-06 pen shape name, read aloud when a stroke snaps; max 14 chars (CR-050)",
+    "x-spec-key": "pen.shape.check"
+  },
+  "penShapeMade": "Shape: {name}",
+  "@penShapeMade": {
+    "description": "SCR-06 screen reader announcement after a stroke snaps to a shape (CR-050)",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "pen.shape.made"
+  },
+  "penShapeHint": "Hold still at the end of a line to make it a neat shape",
+  "@penShapeHint": {
+    "description": "SCR-06 pen colour sheet: one-line hint about hold-to-snap; max 70 chars (CR-050)",
+    "x-spec-key": "pen.shape.hint"
+  },
+  "penColourNow": "Colour: {name}",
+  "@penColourNow": {
+    "description": "SCR-06 colour button label for screen readers: current colour name (CR-050)",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "pen.colourNow"
   }
 }

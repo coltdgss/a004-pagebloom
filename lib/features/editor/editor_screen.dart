@@ -266,7 +266,13 @@ class _EditorScreenState extends State<EditorScreen>
   bool _penMode = false;
   PenTool _penTool = PenTool.pen;
   bool _eraseArea = false;
-  InkPen _penColour = InkPen.ink;
+  InkPen _inkColour = InkPen.ink;
+
+  /// CR-050: the highlighter keeps its own colour.
+  InkPen _markerColour = InkPen.yellow;
+
+  InkPen get _penColour =>
+      _penTool == PenTool.highlighter ? _markerColour : _inkColour;
   InkWidth _penWidth = InkWidth.medium;
   Set<int> _penSel = const {};
   final List<List<InkStroke>> _penPast = [];
@@ -2311,7 +2317,13 @@ class _EditorScreenState extends State<EditorScreen>
                   hasSelection: _penSel.isNotEmpty,
                   zoom: _zoom,
                   onTool: _pickPenTool,
-                  onColour: (c) => setState(() => _penColour = c),
+                  onColour: (c) => setState(() {
+                    if (_penTool == PenTool.highlighter) {
+                      _markerColour = c;
+                    } else {
+                      _inkColour = c;
+                    }
+                  }),
                   onWidth: (w) => setState(() => _penWidth = w),
                   onDelete: _deleteSelection,
                   onResetZoom: () => setState(() {

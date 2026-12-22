@@ -457,3 +457,13 @@
   impact: "gss_core lib/core/gss/screens/settings_list.dart (GssSettingsGroup expanded/onExpand/headerKey; plain groups unchanged), settings_screen (zone state, zonesOpen for tests, Appearance first). Settings goldens re-taken (zone cards). No ARB, schema, permission or data change."
   size: S
   proposal: accept
+- id: A004-CR-050
+  title: "Pen: 16 colours for each pen, and draw-and-hold shapes"
+  requester: Owner (2026-12-22 comments on the preview, 15:06Z "Phần màu này phải có đủ 10~20 loại màu tùy ý cho từng loại bút hay đánh dấu" and 15:09Z "Bút viết này cần có 10 kiểu hình dáng mặc định & tự làm nét đường vẽ thành 1 trong số 10 kiểu đó khi người dùng vẽ & giữ nét vẽ …")
+  status: approved
+  decided: A004-DEC-49
+  date: '2026-12-22'
+  content: "SCR-06 pen bar: a colour button opens 16 colours (ITEM-SCR06-42); pen and highlighter keep separate colours. Page pen layer: hold still 0.5 s at the end of a line to snap it to one of 12 shapes; no hold, no change. Haptic tick and screen reader announcement on snap."
+  impact: "lib/data/ink.dart (InkPen +12 values appended, old indexes unchanged), ink_canvas (colours, inkPenName, colour button), new lib/features/ink/ink_palette.dart and shape_snap.dart, page_pen_layer (hold timer, snap), pen_bar, editor_screen (marker colour). ARB 28 keys x 11 languages. No schema change, no permission, nothing sent."
+  size: M
+  proposal: accept
