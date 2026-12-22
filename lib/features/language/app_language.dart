@@ -181,5 +181,6 @@ class SystemMail implements MailPort {
   }
 }
 
-/// Where language requests go (Play Console contact, 2026-12-12).
-const supportEmail = 'support@wtemple.app';
+/// Where language requests go: the developer email shown on Google Play
+/// (verified 2026-12-12), the same as in Privacy and Terms.
+const supportEmail = 'info@wtemple.app';
