@@ -1,0 +1,8 @@
+A004-CR-047 photo crop: check run 2026-12-22 (container Linux, Flutter 3.50.3)
+- flutter analyze: no issues
+- flutter test test/app test/acceptance: 496/496 passed (new: test/app/photos/cr047_crop_test.dart, 5 tests; goldens docs/screens/CR-047/)
+- arb_sync --check: in sync (11 languages; crop.* + photo.crop added to all)
+- scan_copy lib/l10n: critical 0 · check_strings: 0 · gic_check: 0/0/0
+- check_copyright: major 0 (minor: generated lib/l10n/gen files, not committed)
+- validate_db: critical 0 · major 0 · minor 8 (known)
+- Not run on a phone: pinch on a real screen, Android Photo Picker hand-off.

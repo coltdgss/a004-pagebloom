@@ -8,6 +8,7 @@ import '../../theme/brand.dart';
 import 'avatars.dart';
 import 'photo_source.dart';
 import 'profile_service.dart';
+import '../photos/photo_crop.dart';
 
 /// SCR-14 Profile and avatar: 24 system avatars (6 families x 4), own photo, name,
 /// main mode, Save. Back with unsaved changes asks MSG-W-08.
@@ -18,12 +19,16 @@ class ProfileScreen extends StatefulWidget {
     required this.photos,
     required this.initial,
     this.initialPhoto,
+    this.cropper,
   });
 
   final ProfileService service;
   final PhotoSource photos;
   final Profile initial;
   final Uint8List? initialPhoto;
+
+  /// CR-047: crop the picked photo before it becomes the avatar.
+  final PhotoCropper? cropper;
 
   static const saveKey = ValueKey('profile.save');
   static const photoKey = ValueKey('profile.photo');
@@ -57,8 +62,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
   }
 
   Future<void> _pick() async {
-    final bytes = await widget.photos.pick();
-    if (bytes == null) return;
+    final picked = await widget.photos.pick();
+    if (picked == null || !mounted) return;
+    final crop = widget.cropper;
+    final bytes = crop == null
+        ? picked
+        : await crop(context, Uint8List.fromList(picked), CropKind.avatar);
+    if (bytes == null) return; // crop cancelled: no change
     final name = await widget.service.storeOwnPhoto(bytes);
     if (_unsavedPhoto != null) {
       await widget.service.discardPhoto(_unsavedPhoto!);

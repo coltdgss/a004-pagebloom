@@ -23,6 +23,7 @@ enum GssGlyph {
   sticker,
   lock,
   layout,
+  crop,
   share,
   trash,
   edit,
@@ -219,6 +220,21 @@ class _GlyphPainter extends CustomPainter {
         canvas.drawRRect(page, stroke);
         canvas.drawLine(const Offset(4, 9.5), const Offset(20, 9.5), stroke);
         canvas.drawLine(const Offset(12, 9.5), const Offset(12, 20), stroke);
+      case GssGlyph.crop: // two crossing corner brackets (CR-047)
+        canvas.drawPath(
+          Path()
+            ..moveTo(7, 3)
+            ..lineTo(7, 17)
+            ..lineTo(21, 17),
+          stroke,
+        );
+        canvas.drawPath(
+          Path()
+            ..moveTo(3, 7)
+            ..lineTo(17, 7)
+            ..lineTo(17, 21),
+          stroke,
+        );
       case GssGlyph.share: // arrow up out of an open tray
         final tray = Path()
           ..moveTo(6, 11)

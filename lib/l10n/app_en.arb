@@ -3745,5 +3745,55 @@
   "@languageCopyAddress": {
     "description": "CR-046 snackbar action: copy the email address; max 10 chars",
     "x-spec-key": "language.copyAddress"
+  },
+  "photoCrop": "Crop photo",
+  "@photoCrop": {
+    "description": "CR-047 photo sheet: keep only part of the photo; max 32 chars",
+    "x-spec-key": "photo.crop"
+  },
+  "cropTitle": "Crop photo",
+  "@cropTitle": {
+    "description": "CR-047 crop screen title; max 24 chars",
+    "x-spec-key": "crop.title"
+  },
+  "cropDone": "Done",
+  "@cropDone": {
+    "description": "CR-047 crop screen: keep the framed part; max 12 chars",
+    "x-spec-key": "crop.done"
+  },
+  "cropHint": "Drag and pinch so only what you want is inside the frame.",
+  "@cropHint": {
+    "description": "CR-047 crop screen hint; max 70 chars",
+    "x-spec-key": "crop.hint"
+  },
+  "cropRotate": "Rotate",
+  "@cropRotate": {
+    "description": "CR-047 turn the photo a quarter; max 14 chars",
+    "x-spec-key": "crop.rotate"
+  },
+  "cropReset": "Reset",
+  "@cropReset": {
+    "description": "CR-047 back to the whole photo; max 14 chars",
+    "x-spec-key": "crop.reset"
+  },
+  "cropOriginal": "Original",
+  "@cropOriginal": {
+    "description": "CR-047 frame shape: the photo's own shape; max 12 chars",
+    "x-spec-key": "crop.original"
+  },
+  "cropSquare": "Square",
+  "@cropSquare": {
+    "description": "CR-047 frame shape 1:1; max 12 chars",
+    "x-spec-key": "crop.square"
+  },
+  "cropLandscape": "Wide 4:3",
+  "@cropLandscape": {
+    "description": "CR-047 frame shape 4:3; max 12 chars",
+    "x-spec-key": "crop.landscape"
+  },
+  "cropPortrait": "Tall 3:4",
+  "@cropPortrait": {
+    "description": "CR-047 frame shape 3:4; max 12 chars",
+    "x-spec-key": "crop.portrait"
   }
 }
