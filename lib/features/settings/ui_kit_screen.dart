@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../data/repos/settings_repository.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../theme/app_theme.dart';
+import '../../theme/bubble_nav.dart';
 import '../../theme/glyphs.dart';
 import '../../theme/motion.dart';
 import '../../theme/notched_nav.dart';
@@ -676,19 +677,19 @@ class _Preview extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final kit = theme.extension<KitLook>()?.kit ?? UiKit.modern;
-    final bar = NavigationBar(
+    final bar = BubbleNav(
       height: 56,
-      selectedIndex: 0,
-      backgroundColor: kit.nav == KitNav.floating ? Colors.transparent : null,
-      labelBehavior: NavigationDestinationLabelBehavior.alwaysHide,
-      onDestinationSelected: (_) {},
-      destinations: const [
-        NavigationDestination(icon: GlyphIcon(GssGlyph.today), label: ''),
-        NavigationDestination(icon: GlyphIcon(GssGlyph.history), label: ''),
-        NavigationDestination(icon: GlyphIcon(GssGlyph.stats), label: ''),
-        NavigationDestination(icon: GlyphIcon(GssGlyph.settings), label: ''),
+      selected: 0,
+      background: kit.nav == KitNav.floating ? Colors.transparent : null,
+      onSelect: (_) {},
+      items: [
+        (glyph: GssGlyph.today, label: l10n.tabToday),
+        (glyph: GssGlyph.history, label: l10n.tabHistory),
+        (glyph: GssGlyph.stats, label: l10n.tabStats),
+        (glyph: GssGlyph.settings, label: l10n.tabSettings),
       ],
     );
+
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(24),

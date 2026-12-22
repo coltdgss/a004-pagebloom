@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:pagebloom/theme/bubble_nav.dart';
 import 'package:pagebloom/app/app.dart';
 import 'package:pagebloom/theme/page_skeleton.dart';
 import 'package:pagebloom/theme/notched_nav.dart';
@@ -223,17 +224,17 @@ void main() {
     await tester.pumpWidget(PagebloomApp(kit: kit));
     await tester.pumpAndSettle();
     expect(find.byType(FloatingNav), findsOneWidget);
-    final bar = tester.getRect(find.byType(NavigationBar));
+    final bar = tester.getRect(find.byType(BubbleNav));
     expect(bar.bottom, lessThan(640));
     expect(bar.left, greaterThan(0));
-    for (final d in tester.widgetList(find.byType(NavigationDestination))) {
-      final size = tester.getSize(find.byWidget(d));
+    for (var i = 0; i < AppTab.values.length; i++) {
+      final size = tester.getSize(find.byKey(BubbleNav.tabKey(i)));
       expect(size.height >= 48 && size.width >= 48, isTrue);
     }
-    await tester.tap(find.text('Stats'));
+    await tester.tap(find.byKey(BubbleNav.tabKey(AppTab.stats.index)));
     await tester.pumpAndSettle();
     expect(
-      tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
+      tester.widget<BubbleNav>(find.byType(BubbleNav)).selected,
       AppTab.stats.index,
     );
     kit.value = UiKit.modern;
@@ -253,7 +254,7 @@ void main() {
     await tester.pumpWidget(PagebloomApp(kit: kit));
     await tester.pumpAndSettle();
     expect(find.byType(NotchedNav), findsOneWidget);
-    expect(find.byType(NavigationBar), findsNothing);
+    expect(find.byType(BubbleNav), findsNothing);
     expect(tester.widget<NotchedNav>(find.byType(NotchedNav)).selected, 0);
     await tester.tap(find.text('Stats'));
     await tester.pumpAndSettle();

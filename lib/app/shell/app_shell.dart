@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../theme/glyphs.dart';
 import '../../theme/swipe_back.dart';
+import '../../theme/bubble_nav.dart';
 import '../../theme/notched_nav.dart';
 import '../../theme/ui_kit.dart';
 
@@ -38,7 +39,6 @@ class _AppShellState extends State<AppShell> {
       AppTab.stats: l10n.tabStats,
       AppTab.settings: l10n.tabSettings,
     };
-    final floating = KitLook.of(context).nav == KitNav.floating;
     const glyphs = {
       AppTab.today: GssGlyph.today,
       AppTab.history: GssGlyph.history,
@@ -93,19 +93,13 @@ class _AppShellState extends State<AppShell> {
               )
             : _nav(
                 context,
-                NavigationBar(
-                  height: floating ? 64 : null,
-                  backgroundColor: floating ? Colors.transparent : null,
-                  selectedIndex: _tab.index,
-                  onDestinationSelected: (i) =>
-                      setState(() => _tab = AppTab.values[i]),
-                  destinations: [
+                BubbleNav(
+                  background: Colors.transparent,
+                  selected: _tab.index,
+                  onSelect: (i) => setState(() => _tab = AppTab.values[i]),
+                  items: [
                     for (final t in AppTab.values)
-                      NavigationDestination(
-                        icon: GlyphIcon(glyphs[t]!),
-                        selectedIcon: GlyphIcon(glyphs[t]!, filled: true),
-                        label: labels[t]!,
-                      ),
+                      (glyph: glyphs[t]!, label: labels[t]!),
                   ],
                 ),
               ),
@@ -115,7 +109,12 @@ class _AppShellState extends State<AppShell> {
 
   /// CR-048: the Interface style can float the tab bar as a pill.
   Widget _nav(BuildContext context, Widget bar) {
-    if (KitLook.of(context).nav != KitNav.floating) return bar;
+    if (KitLook.of(context).nav != KitNav.floating) {
+      return Material(
+        color: Theme.of(context).colorScheme.surfaceContainer,
+        child: SafeArea(top: false, child: bar),
+      );
+    }
     return SafeArea(
       top: false,
       child: Padding(

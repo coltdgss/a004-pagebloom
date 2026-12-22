@@ -90,46 +90,70 @@ class _GlyphPainter extends CustomPainter {
     );
 
     switch (glyph) {
-      case GssGlyph.today: // a page with two lines and a bloom dot
-        final page = sig(const Rect.fromLTWH(4, 3, 16, 18), 5);
+      // CR-048 rev 4 (Owner 22/12 "menu icons neater"): the four tab glyphs
+      // are one set: same 3..21 box, 1.75 stroke, round caps, one soft fill
+      // when chosen, and one small accent each.
+      case GssGlyph.today: // a page with a small bloom in its corner
+        final page = sig(const Rect.fromLTWH(4.5, 3, 15, 18), 4.5);
         if (filled) canvas.drawRRect(page, fill);
         canvas.drawRRect(page, stroke);
-        canvas.drawLine(const Offset(8, 9), const Offset(16, 9), stroke);
-        canvas.drawLine(const Offset(8, 13), const Offset(13, 13), stroke);
-        canvas.drawCircle(
-          const Offset(15.5, 16.5),
-          1.2,
-          stroke..style = PaintingStyle.fill,
+        canvas.drawLine(const Offset(8, 8.5), const Offset(13, 8.5), stroke);
+        canvas.drawLine(const Offset(8, 12.5), const Offset(16, 12.5), stroke);
+        final dot = Paint()..color = color;
+        for (final o in const [
+          Offset(14.8, 16.2),
+          Offset(16.6, 17.4),
+          Offset(14.8, 18.6),
+          Offset(13, 17.4),
+        ]) {
+          canvas.drawCircle(o, filled ? 1.05 : .9, dot);
+        }
+      case GssGlyph.history: // two pages fanned, the front one with lines
+        final back = sig(const Rect.fromLTWH(8, 3, 12, 15), 4);
+        final front = sig(const Rect.fromLTWH(4, 6, 12, 15), 4);
+        // The back page shows only where the front one does not cover it.
+        canvas.save();
+        canvas.clipPath(
+          Path.combine(
+            PathOperation.difference,
+            Path()..addRect(const Rect.fromLTWH(0, 0, 24, 24)),
+            Path()..addRRect(front.inflate(1.6)),
+          ),
         );
-        stroke.style = PaintingStyle.stroke;
-      case GssGlyph.history: // stacked pages
-        final back = sig(const Rect.fromLTWH(7, 3, 13, 14), 4);
-        final front = sig(const Rect.fromLTWH(4, 7, 13, 14), 4);
         canvas.drawRRect(back, stroke);
+        canvas.restore();
         if (filled) canvas.drawRRect(front, fill);
         canvas.drawRRect(front, stroke);
-        canvas.drawLine(const Offset(7.5, 12), const Offset(13.5, 12), stroke);
-        canvas.drawLine(const Offset(7.5, 16), const Offset(11.5, 16), stroke);
-      case GssGlyph.stats: // three bars on a baseline
-        for (final (x, top) in [(6.0, 12.0), (12.0, 6.0), (18.0, 9.0)]) {
-          final bar = sig(Rect.fromLTRB(x - 2, top, x + 2, 19), 1.6);
-          if (filled) canvas.drawRRect(bar, fill);
-          canvas.drawRRect(bar, stroke);
+        canvas.drawLine(const Offset(7.5, 11), const Offset(12.5, 11), stroke);
+        canvas.drawLine(const Offset(7.5, 15), const Offset(11, 15), stroke);
+      case GssGlyph.stats: // three rounded bars rising, no box
+        final bars = Paint()
+          ..color = color
+          ..strokeWidth = 3.4
+          ..strokeCap = StrokeCap.round;
+        for (final (x, top) in [(6.5, 13.5), (12.0, 6.0), (17.5, 10.0)]) {
+          if (filled) {
+            canvas.drawLine(Offset(x, top), Offset(x, 19), bars);
+          } else {
+            canvas.drawRRect(
+              RRect.fromRectAndRadius(
+                Rect.fromLTRB(x - 1.7, top - 1.7, x + 1.7, 20.7),
+                const Radius.circular(1.7),
+              ),
+              stroke,
+            );
+          }
         }
-        canvas.drawLine(const Offset(3, 21), const Offset(21, 21), stroke);
-      case GssGlyph.settings: // two sliders
-        canvas.drawLine(const Offset(4, 8), const Offset(20, 8), stroke);
-        canvas.drawLine(const Offset(4, 16), const Offset(20, 16), stroke);
+      case GssGlyph.settings: // two sliders with round knobs
         for (final c in [const Offset(9, 8), const Offset(15, 16)]) {
-          final knob = sig(
-            Rect.fromCenter(center: c, width: 6, height: 6),
-            2.4,
-          );
-          canvas.drawRRect(
-            knob,
+          canvas.drawLine(Offset(4, c.dy), Offset(c.dx - 4.4, c.dy), stroke);
+          canvas.drawLine(Offset(c.dx + 4.4, c.dy), Offset(20, c.dy), stroke);
+          canvas.drawCircle(
+            c,
+            2.8,
             Paint()..color = filled ? color : const Color(0x00000000),
           );
-          canvas.drawRRect(knob, stroke);
+          canvas.drawCircle(c, 2.8, stroke);
         }
       case GssGlyph.add: // plus with round caps
         canvas.drawLine(const Offset(12, 5), const Offset(12, 19), stroke);

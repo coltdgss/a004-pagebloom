@@ -2,6 +2,7 @@
 // A004-CR-040: swipe from the left edge to go back; flick between tabs.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:pagebloom/theme/bubble_nav.dart';
 import 'package:pagebloom/app/app.dart';
 import 'package:pagebloom/app/shell/app_shell.dart';
 import 'package:pagebloom/theme/swipe_back.dart';
@@ -35,9 +36,9 @@ Future<void> _pumpTwo(WidgetTester tester, Widget second) async {
         builder: (context) => Scaffold(
           body: Center(
             child: TextButton(
-              onPressed: () => Navigator.of(
-                context,
-              ).push(MaterialPageRoute<void>(builder: (_) => second)),
+              onPressed: () =>
+                  Navigator.of(context)
+                      .push(MaterialPageRoute<void>(builder: (_) => second)),
               child: const Text('Open'),
             ),
           ),
@@ -56,10 +57,7 @@ void main() {
       'with a swipe from the left edge past a third of the width', (
     tester,
   ) async {
-    await _pumpTwo(
-      tester,
-      const Scaffold(body: Center(child: Text('Second'))),
-    );
+    await _pumpTwo(tester, const Scaffold(body: Center(child: Text('Second'))));
     expect(find.byKey(EdgeSwipeBack.handleKey), findsOneWidget);
     // A short drag springs back.
     await tester.dragFrom(const Offset(4, 300), const Offset(60, 0));
@@ -86,16 +84,16 @@ void main() {
     tester,
   ) async {
     await pumpShell(tester);
-    NavigationBar bar() => tester.widget(find.byType(NavigationBar));
+    BubbleNav bar() => tester.widget(find.byType(BubbleNav));
     await tester.flingFrom(const Offset(300, 300), const Offset(-200, 0), 1500);
     await tester.pumpAndSettle();
-    expect(bar().selectedIndex, AppTab.history.index);
+    expect(bar().selected, AppTab.history.index);
     await tester.flingFrom(const Offset(300, 300), const Offset(-200, 0), 1500);
     await tester.pumpAndSettle();
-    expect(bar().selectedIndex, AppTab.stats.index);
+    expect(bar().selected, AppTab.stats.index);
     await tester.flingFrom(const Offset(60, 300), const Offset(200, 0), 1500);
     await tester.pumpAndSettle();
-    expect(bar().selectedIndex, AppTab.history.index);
+    expect(bar().selected, AppTab.history.index);
     // Slow drag: stays.
     await tester.timedDragFrom(
       const Offset(300, 300),
@@ -103,6 +101,6 @@ void main() {
       const Duration(seconds: 2),
     );
     await tester.pumpAndSettle();
-    expect(bar().selectedIndex, AppTab.history.index);
+    expect(bar().selected, AppTab.history.index);
   });
 }
