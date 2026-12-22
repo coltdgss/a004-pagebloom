@@ -49,7 +49,7 @@ void main() {
     final rows = MemoryEntitlements();
     final ent = removeAdsWith(FakeBilling(), rows: rows);
     await h.pumpSettings(tester, removeAds: ent);
-    await tester.ensureVisible(find.byKey(SettingsScreen.restoreKey));
+    await tester.scrollUntilVisible(find.byKey(SettingsScreen.restoreKey), 200);
     await tester.pumpAndSettle();
     expect(find.text('Remove ads'), findsOneWidget);
     await expectLater(

@@ -145,6 +145,8 @@ void main() {
     );
     expect(stored, 'rain');
 
+    await tester.ensureVisible(find.byKey(SettingsScreen.diaryStyleRowKey));
+    await tester.pump();
     await tester.tap(find.byKey(SettingsScreen.diaryStyleRowKey));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(SettingsScreen.diaryStyleKey('bullet')));
