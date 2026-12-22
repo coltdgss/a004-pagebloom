@@ -2394,6 +2394,7 @@
   - A004-ITEM-SCR13-19
   - A004-ITEM-SCR13-20
   - A004-ITEM-SCR13-21
+  - A004-ITEM-SCR13-22
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -13289,6 +13290,28 @@
   label: PROVISIONAL
   source: CR-048 2026-12-22 (A004-DEC-44, A004-DEC-45, A004-DEC-46)
   cr: A004-CR-048
+  parents:
+  - A004-SCR-13
+  children: []
+- id: A004-ITEM-SCR13-22
+  type: ITEM
+  name: Settings zones
+  control: 'Every Settings group is a folding zone (gss_core GssSettingsGroup expanded/onExpand): header card with name + chevron; all closed on entry; a tap opens one and closes the others; a tap on the open header or anywhere outside it closes it (not while a dialog or another screen is on top). Appearance is the first zone and holds every look setting (Space, Interface style, Diary style, Writing desk, Effects, Tilt)'
+  required: —
+  format: —
+  default: all closed
+  source_data: none (not saved)
+  editable: tap
+  parent_fn: FN-13
+  doc: 40_screen-specs/SCR-13
+  rationale:
+    W1: Owner 2026-12-22 15:03Z - look settings in one zone, other kinds in their own zones, closed by default, open on tap, close on a tap elsewhere
+    W3: All users
+    W10: Opening a row's dialog does not fold its zone; TalkBack reads each header as a button with expanded or collapsed
+    H5: AC in test/app/settings/cr049_zones_test.dart; goldens docs/screens/CR-049/
+  label: PROVISIONAL
+  source: CR-049 2026-12-22 (A004-DEC-48)
+  cr: A004-CR-049
   parents:
   - A004-SCR-13
   children: []

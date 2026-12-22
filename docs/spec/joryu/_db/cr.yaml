@@ -447,3 +447,13 @@
   impact: "lib/theme/ui_kit.dart (new: UiKit, presets, applyKit, RetroBorder, KitLook, FloatingNav, UiKitSetting TBL-07 ui.kit), app_theme (kit parameter), app.dart, app_shell (floating bar), settings_screen row, lib/features/settings/ui_kit_screen.dart (new), bootstrap/main/home wiring, font PagebloomSerif = Fraunces SemiBold (OFL 1.1, ASSETS.md), ARB settings.uiKit + uiKit.* (47 keys) in 11 languages. No schema change (key-value), no permission, no data flow."
   size: M
   proposal: accept
+- id: A004-CR-049
+  title: "Settings in folding zones: one zone for the look, one per kind of setting"
+  requester: Owner (2026-12-22T15:03Z "Phần cài đặt giao diện cho ứng dụng cần phải được quy hoạch lại vào 1 khu, các loại cài đặt khác phải được quy định riêng vào các khu khác nhau, luôn mặc định trạng thái đóng, khi nào click vào mới mở & tự động đóng lại khi người dùng click vào khu vực khác")
+  status: approved
+  decided: A004-DEC-48
+  date: '2026-12-22'
+  content: "SCR-13 groups become folding zones (ITEM-SCR13-22). Appearance moves to the top and keeps every look setting. All zones start closed; a tap on a header opens it and closes any other; a tap on the open header or anywhere outside closes it, except while a dialog or another screen covers it. Header: 56 dp, button with expanded state for screen readers, chevron turns (200 ms, none when animations are off)."
+  impact: "gss_core lib/core/gss/screens/settings_list.dart (GssSettingsGroup expanded/onExpand/headerKey; plain groups unchanged), settings_screen (zone state, zonesOpen for tests, Appearance first). Settings goldens re-taken (zone cards). No ARB, schema, permission or data change."
+  size: S
+  proposal: accept

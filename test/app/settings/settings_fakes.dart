@@ -77,6 +77,7 @@ class SettingsHarness extends LockHarness {
     UiKitSetting? uiKit,
     MailPort? mail,
     bool draftLanguages = false,
+    bool zonesOpen = true,
   }) async {
     await privacy.start();
     await tester.pumpWidget(
@@ -115,6 +116,7 @@ class SettingsHarness extends LockHarness {
                 uiKit: uiKit,
                 mail: mail ?? const SystemMail(),
                 draftLanguages: draftLanguages,
+                zonesOpen: zonesOpen,
                 removeAds: removeAds,
                 onRemoveAds: onRemoveAds,
                 onRestored: onRestored,
