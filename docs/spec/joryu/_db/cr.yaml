@@ -423,7 +423,7 @@
   status: approved
   decided: A004-DEC-42
   date: '2026-12-21'
-  content: "Settings > Language > App language (ITEM-SCR13-20): phone's language first, then 50 languages by their own names with search. Translated and reviewed languages are Ready; the rest show Coming soon and a tap opens the person's email app with a request. At the bottom, Another language: type a name, the email app opens with a note to support@wtemple.app. No email app: the address shows with Copy. Wave 1: AI draft translations for es, pt-BR, fr, de, it, ja, ko, id, tr, ar; drafts show only in dev builds until a native speaker reviews them (reviewedLanguageTags). Vietnamese is not listed (vn_release_locked)."
+  content: "Settings > Language > App language (ITEM-SCR13-20): phone's language first, then 50 languages by their own names with search. Translated and reviewed languages are Ready; the rest show Coming soon and a tap opens the person's email app with a request. At the bottom, Another language: type a name, the email app opens with a note to info@wtemple.app. No email app: the address shows with Copy. Wave 1: AI draft translations for es, pt-BR, fr, de, it, ja, ko, id, tr, ar; drafts show only in dev builds until a native speaker reviews them (reviewedLanguageTags). Vietnamese is not listed (vn_release_locked)."
   impact: "lib/features/language/ (app_language.dart, language_screen.dart), app.dart (locale + plural localization delegates), settings_screen.dart Language group, bootstrap/main/home wiring, MainActivity.kt mail channel, tools/arb_sync.py syncs every app_*.arb, docs/spec/joryu/arb/app_{es,pt,fr,de,it,ja,ko,id,tr,ar}.arb. TBL-07 app.language. No new permission, no network, no schema change."
   size: M
   proposal: accept
