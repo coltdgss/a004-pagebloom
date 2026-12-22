@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../theme/glyphs.dart';
 import '../../theme/swipe_back.dart';
+import '../../theme/notched_nav.dart';
 import '../../theme/ui_kit.dart';
 
 /// Tabs (P-017): Today / History / Stats / Settings. Tab screens arrive in later tasks
@@ -78,24 +79,36 @@ class _AppShellState extends State<AppShell> {
             ),
           ),
         ),
-        bottomNavigationBar: _nav(
-          context,
-          NavigationBar(
-            height: floating ? 64 : null,
-            backgroundColor: floating ? Colors.transparent : null,
-            selectedIndex: _tab.index,
-            onDestinationSelected: (i) =>
-                setState(() => _tab = AppTab.values[i]),
-            destinations: [
-              for (final t in AppTab.values)
-                NavigationDestination(
-                  icon: GlyphIcon(glyphs[t]!),
-                  selectedIcon: GlyphIcon(glyphs[t]!, filled: true),
-                  label: labels[t]!,
+        bottomNavigationBar: KitLook.of(context).nav == KitNav.notched
+            ? SafeArea(
+                top: false,
+                child: NotchedNav(
+                  selected: _tab.index,
+                  onSelect: (i) => setState(() => _tab = AppTab.values[i]),
+                  items: [
+                    for (final t in AppTab.values)
+                      (glyph: glyphs[t]!, label: labels[t]!),
+                  ],
                 ),
-            ],
-          ),
-        ),
+              )
+            : _nav(
+                context,
+                NavigationBar(
+                  height: floating ? 64 : null,
+                  backgroundColor: floating ? Colors.transparent : null,
+                  selectedIndex: _tab.index,
+                  onDestinationSelected: (i) =>
+                      setState(() => _tab = AppTab.values[i]),
+                  destinations: [
+                    for (final t in AppTab.values)
+                      NavigationDestination(
+                        icon: GlyphIcon(glyphs[t]!),
+                        selectedIcon: GlyphIcon(glyphs[t]!, filled: true),
+                        label: labels[t]!,
+                      ),
+                  ],
+                ),
+              ),
       ),
     );
   }

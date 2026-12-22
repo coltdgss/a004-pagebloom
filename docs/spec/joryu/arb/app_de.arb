@@ -709,7 +709,6 @@
  "uiKit.tabBar": "Tab-Leiste",
  "uiKit.nav.standard": "Unten",
  "uiKit.nav.floating": "Schwebend",
- "uiKit.apply": "Übernehmen",
  "uiKit.reset": "Zurücksetzen",
  "uiKit.saved": "Oberflächenstil gespeichert",
  "uiKit.sample.title": "Sonntag am Fenster",
@@ -717,5 +716,9 @@
  "uiKit.sample.calm": "Ruhig",
  "uiKit.sample.cozy": "Gemütlich",
  "uiKit.sample.write": "Seite schreiben",
- "uiKit.sample.later": "Später"
+ "uiKit.sample.later": "Später",
+ "uiKit.undo": "Rückgängig",
+ "uiKit.parts": "Einzelne Teile",
+ "uiKit.autoSave": "Änderungen werden beim Tippen gespeichert.",
+ "uiKit.nav.notched": "Mit Kerbe"
 }

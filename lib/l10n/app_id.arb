@@ -709,7 +709,6 @@
   "uiKitTabBar": "Bilah tab",
   "uiKitNavStandard": "Di bawah",
   "uiKitNavFloating": "Mengambang",
-  "uiKitApply": "Terapkan",
   "uiKitReset": "Atur ulang",
   "uiKitSaved": "Gaya antarmuka disimpan",
   "uiKitSampleTitle": "Minggu di dekat jendela",
@@ -717,5 +716,9 @@
   "uiKitSampleCalm": "Tenang",
   "uiKitSampleCozy": "Nyaman",
   "uiKitSampleWrite": "Tulis halaman",
-  "uiKitSampleLater": "Nanti"
+  "uiKitSampleLater": "Nanti",
+  "uiKitUndo": "Urungkan",
+  "uiKitParts": "Tiap bagian",
+  "uiKitAutoSave": "Perubahan tersimpan saat Anda mengetuk.",
+  "uiKitNavNotched": "Bertakik"
 }

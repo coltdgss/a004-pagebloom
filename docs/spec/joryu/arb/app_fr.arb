@@ -709,7 +709,6 @@
  "uiKit.tabBar": "Barre d'onglets",
  "uiKit.nav.standard": "En bas",
  "uiKit.nav.floating": "Flottante",
- "uiKit.apply": "Appliquer",
  "uiKit.reset": "Réinitialiser",
  "uiKit.saved": "Style de l'interface enregistré",
  "uiKit.sample.title": "Dimanche à la fenêtre",
@@ -717,5 +716,9 @@
  "uiKit.sample.calm": "Calme",
  "uiKit.sample.cozy": "Cosy",
  "uiKit.sample.write": "Écrire une page",
- "uiKit.sample.later": "Plus tard"
+ "uiKit.sample.later": "Plus tard",
+ "uiKit.undo": "Annuler",
+ "uiKit.parts": "Chaque élément",
+ "uiKit.autoSave": "Les changements sont enregistrés dès que vous touchez.",
+ "uiKit.nav.notched": "Encoche"
 }

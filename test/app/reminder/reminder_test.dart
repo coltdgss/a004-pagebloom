@@ -6,6 +6,7 @@ import 'package:pagebloom/core/gss/screens/permission_prompt.dart';
 import 'package:pagebloom/features/reminder/notification_ports.dart';
 import 'package:pagebloom/features/reminder/reminder_service.dart';
 import 'package:pagebloom/features/settings/settings_screen.dart';
+import 'package:pagebloom/core/gss/screens/jelly_switch.dart';
 
 import '../shell/shell_test.dart' show loadBrandFont;
 import 'reminder_fakes.dart';
@@ -127,7 +128,7 @@ void main() {
       await tester.tap(
         find.descendant(
           of: find.byKey(SettingsScreen.reminderKey),
-          matching: find.byType(Switch),
+          matching: find.byType(GssJellySwitch),
         ),
       );
       await tester.pumpAndSettle();

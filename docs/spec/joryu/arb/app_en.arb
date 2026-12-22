@@ -3277,10 +3277,6 @@
  "@uiKit.nav.floating": {
   "description": "CR-048 tab bar style; max 18 chars"
  },
- "uiKit.apply": "Apply",
- "@uiKit.apply": {
-  "description": "CR-048 save button; max 16 chars"
- },
  "uiKit.reset": "Reset",
  "@uiKit.reset": {
   "description": "CR-048 back to Modern; max 16 chars"
@@ -3312,5 +3308,21 @@
  "uiKit.sample.later": "Later",
  "@uiKit.sample.later": {
   "description": "CR-048 preview button"
+ },
+ "uiKit.undo": "Undo",
+ "@uiKit.undo": {
+  "description": "CR-048 toast action; max 12 chars"
+ },
+ "uiKit.parts": "Each part",
+ "@uiKit.parts": {
+  "description": "CR-048 section: each part"
+ },
+ "uiKit.autoSave": "Changes save as you tap.",
+ "@uiKit.autoSave": {
+  "description": "CR-048 hint: changes save at once"
+ },
+ "uiKit.nav.notched": "Notched",
+ "@uiKit.nav.notched": {
+  "description": "CR-048 tab bar style; max 18 chars"
  }
 }

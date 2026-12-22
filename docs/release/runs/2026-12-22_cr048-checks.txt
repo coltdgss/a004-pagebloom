@@ -1,6 +1,6 @@
 A004-CR-048 interface style: check run 2026-12-22 (container Linux, Flutter 3.50.3)
 - flutter analyze: No issues found
-- flutter test test/app test/acceptance: 501/501 passed (5 new in test/app/settings/cr048_ui_kit_test.dart)
+- flutter test test/app test/acceptance: 501/501 passed (5 in test/app/settings/cr048_ui_kit_test.dart; rev 2 autosave screen, A004-DEC-45)
 - arb_sync --check: in sync (11 languages, 47 new keys)
 - scan_copy lib/l10n: critical 0, major 0, minor 640 (unchanged)
 - check_strings lib: 0 findings
@@ -9,3 +9,5 @@ A004-CR-048 interface style: check run 2026-12-22 (container Linux, Flutter 3.50
 - validate_db: critical 0, major 0, minor 8 (known)
 - baseline verify: major 0, minor 3 (registry changed since J5, via CR-048)
 Goldens: docs/screens/CR-048/scr13_ui_kit_retro.png, scr13_ui_kit_custom.png
+Rev 3 (P-1IQY): notched tab bar, jelly switch (gss_core GssSwitchRow), loading skeleton; goldens regenerated for the switch: T-020 scr13_default/about, T-021 scr13_reminder_on/scr20_preprompt/scr20_denied, T-025 scr13_purchases, CR-010 scr13_futuristic; new CR-048/scr05_tabbar_notched.png.
+Rev 3 full run: 498 passed + 6 golden-only failures (switch look), regenerated and re-run: 23/23 in those 4 files → 504/504.

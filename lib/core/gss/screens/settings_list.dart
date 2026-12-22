@@ -1,6 +1,8 @@
 // © 2026 G-SS CO.,LTD
 import 'package:material_ui/material_ui.dart';
 
+import 'jelly_switch.dart';
+
 /// STD-SCR-04@1 Settings building blocks: titled groups of rows at least 56 dp tall.
 /// Shared core widgets: they hold no app copy and no app data; the app passes its
 /// own ARB strings and handlers.
@@ -112,28 +114,21 @@ class GssSwitchRow extends StatelessWidget {
               color: theme.colorScheme.onSurfaceVariant,
             ),
           );
+    // The jelly switch is its own control; tapping the row elsewhere
+    // toggles too, unless the row has its own action (e.g. pick a time).
     return ConstrainedBox(
       constraints: const BoxConstraints(minHeight: 56),
-      child: onTap == null
-          ? SwitchListTile(
-              contentPadding: const EdgeInsets.symmetric(horizontal: 20),
-              title: titleText,
-              subtitle: sub,
-              value: value,
-              onChanged: onChanged,
-            )
-          : ListTile(
-              contentPadding: const EdgeInsets.symmetric(horizontal: 20),
-              title: titleText,
-              subtitle: sub,
-              onTap: onTap,
-              // The switch is a separate control: give it the row title so a
-              // screen reader says what it turns on.
-              trailing: Semantics(
-                label: title,
-                child: Switch(value: value, onChanged: onChanged),
-              ),
-            ),
+      child: ListTile(
+        contentPadding: const EdgeInsets.only(left: 20, right: 10),
+        title: titleText,
+        subtitle: sub,
+        onTap: onTap ?? (onChanged == null ? null : () => onChanged!(!value)),
+        trailing: GssJellySwitch(
+          value: value,
+          onChanged: onChanged,
+          label: title,
+        ),
+      ),
     );
   }
 }

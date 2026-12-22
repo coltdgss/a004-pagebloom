@@ -23,8 +23,9 @@ enum KitFont { sans, serif, hand, mono }
 
 enum KitDensity { comfortable, compact }
 
-/// Tab bar along the bottom, or a floating pill above it.
-enum KitNav { standard, floating }
+/// Tab bar along the bottom, a floating pill above it, or a bar with a
+/// notch and a risen button under the chosen tab (rev 3, P-1IQY).
+enum KitNav { standard, floating, notched }
 
 /// A ready-made set; [custom] once a part is changed by hand.
 enum KitPreset { modern, glass, soft, vintage, retro, neon, custom }
@@ -62,7 +63,7 @@ class UiKit {
       preset: KitPreset.soft,
       button: KitButton.soft,
       frame: KitFrame.shadow,
-      nav: KitNav.floating,
+      nav: KitNav.notched,
     ),
     KitPreset.vintage: UiKit(
       preset: KitPreset.vintage,

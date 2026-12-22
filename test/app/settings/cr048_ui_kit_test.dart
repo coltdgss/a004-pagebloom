@@ -6,6 +6,10 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pagebloom/app/app.dart';
+import 'package:pagebloom/theme/page_skeleton.dart';
+import 'package:pagebloom/theme/notched_nav.dart';
+import 'package:pagebloom/core/gss/screens/settings_list.dart';
+import 'package:pagebloom/core/gss/screens/jelly_switch.dart';
 import 'package:pagebloom/app/shell/app_shell.dart';
 import 'package:pagebloom/features/settings/settings_screen.dart';
 import 'package:pagebloom/features/settings/ui_kit_screen.dart';
@@ -31,6 +35,7 @@ void main() {
     await loadBrandFont();
     await loadFont('PagebloomSerif', 'Fraunces-SemiBold.ttf');
     await loadFont('PagebloomType', 'CourierPrime-Regular.ttf');
+    await loadFont('PagebloomHand', 'Caveat-SemiBold.ttf');
   });
 
   test('A004-CR-048: every set and part survives save and load; bad values '
@@ -134,45 +139,6 @@ void main() {
     ),
   ).cardTheme.shape;
 
-  testWidgets('ITEM-SCR13-21: picking a set redraws the preview at once; '
-      'Apply saves it and the whole app follows', (tester) async {
-    final (h, kit) = await open(tester);
-    expect(find.byKey(UiKitScreen.previewKey), findsOneWidget);
-    for (final p in UiKit.presets.keys) {
-      expect(find.byKey(UiKitScreen.presetKey(p)), findsOneWidget);
-    }
-    expect(
-      tester.widget<FilledButton>(find.byKey(UiKitScreen.applyKey)).onPressed,
-      isNull,
-    );
-    await tester.ensureVisible(
-      find.byKey(UiKitScreen.presetKey(KitPreset.retro)),
-    );
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(UiKitScreen.presetKey(KitPreset.retro)));
-    await tester.pumpAndSettle();
-    expect(previewCard(tester), isA<RetroBorder>());
-    // Nothing is saved before Apply.
-    expect(kit.value, UiKit.modern);
-    await expectLater(
-      find.byType(MaterialApp),
-      matchesGoldenFile('../../../docs/screens/CR-048/scr13_ui_kit_retro.png'),
-    );
-    await tester.tap(find.byKey(UiKitScreen.applyKey));
-    await tester.pumpAndSettle();
-    expect(kit.value, UiKit.presets[KitPreset.retro]);
-    final stored = await tester.runAsync(
-      () => h.settings.read(UiKitSetting.key),
-    );
-    expect(UiKit.decode(stored), UiKit.presets[KitPreset.retro]);
-    // Back on Settings, which now uses the retro theme.
-    expect(find.text('Saved'), findsNothing);
-    expect(find.text('Retro'), findsOneWidget);
-    final ctx = tester.element(find.byKey(SettingsScreen.uiKitRowKey));
-    expect(KitLook.of(ctx), UiKit.presets[KitPreset.retro]);
-    await finish(tester);
-  });
-
   final list = find
       .descendant(
         of: find.byKey(UiKitScreen.listKey),
@@ -180,52 +146,69 @@ void main() {
       )
       .first;
 
-  testWidgets('ITEM-SCR13-21: changing one part makes a Custom style; Back '
-      'leaves the saved style; Reset returns to Modern', (tester) async {
+  testWidgets('ITEM-SCR13-21: a tap saves at once (no Save button), shows '
+      'a toast, and the whole app follows; Undo puts it back', (tester) async {
+    final (h, kit) = await open(tester);
+    expect(find.byKey(UiKitScreen.previewKey), findsOneWidget);
+    for (final p in UiKit.presets.keys) {
+      expect(find.byKey(UiKitScreen.presetKey(p)), findsOneWidget);
+    }
+    await tester.ensureVisible(
+      find.byKey(UiKitScreen.presetKey(KitPreset.retro)),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(UiKitScreen.presetKey(KitPreset.retro)));
+    await tester.pumpAndSettle();
+    expect(kit.value, UiKit.presets[KitPreset.retro]);
+    final stored = await tester.runAsync(
+      () => h.settings.read(UiKitSetting.key),
+    );
+    expect(UiKit.decode(stored), UiKit.presets[KitPreset.retro]);
+    expect(find.text('Interface style saved'), findsOneWidget);
+    await tester.drag(list, const Offset(0, 2000));
+    await tester.pumpAndSettle();
+    expect(previewCard(tester), isA<RetroBorder>());
+    // The screen itself already wears the new style.
+    expect(
+      KitLook.of(tester.element(find.byKey(UiKitScreen.previewKey))),
+      UiKit.presets[KitPreset.retro],
+    );
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('../../../docs/screens/CR-048/scr13_ui_kit_retro.png'),
+    );
+    await tester.tap(find.byKey(UiKitScreen.undoKey));
+    await tester.pumpAndSettle();
+    expect(kit.value, UiKit.modern);
+    await finish(tester);
+  });
+
+  testWidgets('ITEM-SCR13-21: changing one part makes a Custom style and '
+      'keeps the others; Reset returns to Modern', (tester) async {
     final (_, kit) = await open(tester);
     await tester.ensureVisible(
       find.byKey(UiKitScreen.presetKey(KitPreset.vintage)),
     );
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(UiKitScreen.presetKey(KitPreset.vintage)));
     await tester.pumpAndSettle();
     final pill = find.byKey(UiKitScreen.partKey(KitButton.pill));
     await tester.scrollUntilVisible(pill, 80, scrollable: list);
+    await tester.pumpAndSettle();
     await tester.tap(pill);
     await tester.pumpAndSettle();
-    expect(tester.widget<ChoiceChip>(pill).selected, isTrue);
-    // The paper frame of Vintage stays; only the buttons changed.
-    expect(
-      tester
-          .widget<ChoiceChip>(find.byKey(UiKitScreen.partKey(KitFrame.paper)))
-          .selected,
-      isTrue,
-    );
+    expect(kit.value.preset, KitPreset.custom);
+    expect(kit.value.button, KitButton.pill);
+    // The paper frame and serif headings of Vintage stay.
+    expect(kit.value.frame, KitFrame.paper);
+    expect(kit.value.font, KitFont.serif);
+    await tester.pump(const Duration(seconds: 4)); // toast gone
+    await tester.pumpAndSettle();
     await expectLater(
       find.byType(MaterialApp),
       matchesGoldenFile('../../../docs/screens/CR-048/scr13_ui_kit_custom.png'),
     );
     await tester.tap(find.byKey(UiKitScreen.resetKey));
-    await tester.pumpAndSettle();
-    expect(
-      tester
-          .widget<ChoiceChip>(
-            find.byKey(UiKitScreen.partKey(KitButton.rounded)),
-          )
-          .selected,
-      isTrue,
-    );
-    await tester.scrollUntilVisible(
-      find.byKey(UiKitScreen.presetKey(KitPreset.modern)),
-      -80,
-      scrollable: list,
-    );
-    await tester.ensureVisible(
-      find.byKey(UiKitScreen.presetKey(KitPreset.neon)),
-    );
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(UiKitScreen.presetKey(KitPreset.neon)));
-    await tester.pumpAndSettle();
-    await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
     expect(kit.value, UiKit.modern);
     await finish(tester);
@@ -256,5 +239,101 @@ void main() {
     kit.value = UiKit.modern;
     await tester.pumpAndSettle();
     expect(find.byType(FloatingNav), findsNothing);
+  });
+
+  testWidgets('ITEM-SCR13-21 rev 3 (nav/thanh-tab-co-khuyet): the Notched '
+      'tab bar slides its notch to the tapped tab; Soft uses it', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(360, 640);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    expect(UiKit.presets[KitPreset.soft]!.nav, KitNav.notched);
+    final kit = UiKitSetting(UiKit.presets[KitPreset.soft]!);
+    await tester.pumpWidget(PagebloomApp(kit: kit));
+    await tester.pumpAndSettle();
+    expect(find.byType(NotchedNav), findsOneWidget);
+    expect(find.byType(NavigationBar), findsNothing);
+    expect(tester.widget<NotchedNav>(find.byType(NotchedNav)).selected, 0);
+    await tester.tap(find.text('Stats'));
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<NotchedNav>(find.byType(NotchedNav)).selected,
+      AppTab.stats.index,
+    );
+    final bar = tester.getRect(find.byType(NotchedNav));
+    expect(bar.height, greaterThanOrEqualTo(64));
+    await expectLater(
+      find.byType(NotchedNav),
+      matchesGoldenFile(
+        '../../../docs/screens/CR-048/scr05_tabbar_notched.png',
+      ),
+    );
+  });
+
+  testWidgets('rev 3 (buttons/cong-tac-co-gian-nhu-thach): the jelly switch '
+      'toggles by tap on it or its row, says its state, and stretches while '
+      'held', (tester) async {
+    var on = false;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: StatefulBuilder(
+            builder: (context, set) => GssSwitchRow(
+              title: 'Lock',
+              value: on,
+              onChanged: (v) => set(() => on = v),
+            ),
+          ),
+        ),
+      ),
+    );
+    final sw = find.byType(GssJellySwitch);
+    expect(tester.getSize(sw).height, greaterThanOrEqualTo(48));
+    final g = await tester.startGesture(tester.getCenter(sw));
+    await tester.pump(const Duration(milliseconds: 150));
+    await tester.pump(const Duration(milliseconds: 200));
+    final knob = find.descendant(
+      of: sw,
+      matching: find.byType(AnimatedContainer),
+    );
+    expect(tester.getSize(knob.last).width, greaterThan(24));
+    await g.up();
+    await tester.pumpAndSettle();
+    expect(on, isTrue);
+    await tester.tap(find.text('Lock'));
+    await tester.pumpAndSettle();
+    expect(on, isFalse);
+    expect(
+      tester.getSemantics(sw),
+      isSemantics(
+        label: 'Lock',
+        hasToggledState: true,
+        isToggled: false,
+        hasTapAction: true,
+      ),
+    );
+  });
+
+  testWidgets('rev 3 (states/khung-xuong-khi-tai): the loading skeleton has '
+      'the page-card layout, its light sweep stops by itself, and nothing '
+      'moves with reduced motion', (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(home: Scaffold(body: PageSkeleton(count: 2))),
+    );
+    expect(tester.hasRunningAnimations, isTrue);
+    await tester.pumpAndSettle(); // the sweep runs a few times, then rests
+    expect(tester.hasRunningAnimations, isFalse);
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Builder(
+          builder: (context) => MediaQuery(
+            data: MediaQuery.of(context).copyWith(disableAnimations: true),
+            child: const Scaffold(body: PageSkeleton(key: ValueKey(2))),
+          ),
+        ),
+      ),
+    );
+    expect(tester.hasRunningAnimations, isFalse);
   });
 }

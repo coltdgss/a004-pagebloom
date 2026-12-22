@@ -709,7 +709,6 @@
  "uiKit.tabBar": "Barra de pestañas",
  "uiKit.nav.standard": "Abajo",
  "uiKit.nav.floating": "Flotante",
- "uiKit.apply": "Aplicar",
  "uiKit.reset": "Restablecer",
  "uiKit.saved": "Estilo de interfaz guardado",
  "uiKit.sample.title": "Domingo junto a la ventana",
@@ -717,5 +716,9 @@
  "uiKit.sample.calm": "Calma",
  "uiKit.sample.cozy": "Acogedor",
  "uiKit.sample.write": "Escribir una página",
- "uiKit.sample.later": "Luego"
+ "uiKit.sample.later": "Luego",
+ "uiKit.undo": "Deshacer",
+ "uiKit.parts": "Cada parte",
+ "uiKit.autoSave": "Los cambios se guardan al tocar.",
+ "uiKit.nav.notched": "Con muesca"
 }

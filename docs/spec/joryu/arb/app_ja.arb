@@ -709,7 +709,6 @@
  "uiKit.tabBar": "タブバー",
  "uiKit.nav.standard": "下に固定",
  "uiKit.nav.floating": "浮かせる",
- "uiKit.apply": "適用",
  "uiKit.reset": "リセット",
  "uiKit.saved": "スタイルを保存しました",
  "uiKit.sample.title": "窓辺の日曜日",
@@ -717,5 +716,9 @@
  "uiKit.sample.calm": "おだやか",
  "uiKit.sample.cozy": "ほっこり",
  "uiKit.sample.write": "ページを書く",
- "uiKit.sample.later": "あとで"
+ "uiKit.sample.later": "あとで",
+ "uiKit.undo": "元に戻す",
+ "uiKit.parts": "パーツごと",
+ "uiKit.autoSave": "タップするとすぐ保存されます。",
+ "uiKit.nav.notched": "くぼみ付き"
 }
