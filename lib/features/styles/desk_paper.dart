@@ -20,21 +20,39 @@ import 'paper_stickers.dart';
 
 /// What the desk changes on a page with no frame and no page colour.
 class DeskLook {
-  const DeskLook._(this.style, this.desk);
+  const DeskLook._(this.style, this.desk, this.night);
 
   /// Null when the plain page stays (Classic style on Paper).
-  static DeskLook? of(DiaryStyle style, WritingDesk desk) {
+  /// [night]: the Calm Night look is on (A004-CR-053), so light paper is
+  /// laid under a night veil instead of glaring white on a dark app.
+  static DeskLook? of(
+    DiaryStyle style,
+    WritingDesk desk, {
+    bool night = false,
+  }) {
     if (desk == WritingDesk.paper && style == DiaryStyle.classic) return null;
-    return DeskLook._(style, desk);
+    return DeskLook._(style, desk, night);
   }
 
   final DiaryStyle style;
   final WritingDesk desk;
+  final bool night;
 
   bool get dark => desk == WritingDesk.rain || desk == WritingDesk.lamp;
 
+  /// CR-053: light paper dimmed for Calm Night.
+  bool get veiled => night && !dark;
+
+  /// The night veil over light paper (NightTokens.bg at 84 %).
+  static const veil = Color(0xD60D1024);
+
+  /// Rules on veiled paper: thin and quiet, like the Calm family's lines.
+  static const veiledRule = Color(0x3DA9B0D6);
+
   /// Ink with ≥ 4.5:1 contrast on this paper.
-  Color get ink => switch (desk) {
+  Color get ink => veiled ? const Color(0xFFEEF0FF) : _paperInk;
+
+  Color get _paperInk => switch (desk) {
     WritingDesk.typewriter => const Color(0xFF26211C),
     WritingDesk.rain => const Color(0xFFF2F6FF),
     WritingDesk.lamp => const Color(0xFFFFE8C2),
@@ -141,6 +159,9 @@ class _DeskPainter extends CustomPainter {
       case WritingDesk.paper:
         _paper(canvas, s, r);
     }
+    // CR-053: under Calm Night the paper keeps its grain, margin and holes,
+    // but only as a faint memory under the night.
+    if (look.veiled) canvas.drawRect(r, Paint()..color = DeskLook.veil);
   }
 
   void _paper(Canvas canvas, Size s, Rect r) {

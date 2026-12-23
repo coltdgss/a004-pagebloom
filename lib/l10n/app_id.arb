@@ -748,5 +748,7 @@
   "penShapeCheck": "Centang",
   "penShapeMade": "Bentuk: {name}",
   "penShapeHint": "Tahan diam di ujung garis untuk jadi bentuk rapi",
-  "penColourNow": "Warna: {name}"
+  "penColourNow": "Warna: {name}",
+  "lookCalmNight": "Tampilan Malam Tenang",
+  "lookCalmNightHint": "Desain langit malam yang tenang untuk seluruh aplikasi. Matikan untuk kembali ke Ruang kamu."
 }

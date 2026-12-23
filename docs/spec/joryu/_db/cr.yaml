@@ -477,3 +477,23 @@
   impact: "New lib/features/spaces/depth.dart; templates/themes.dart (_fairyland, _cherryBranch, atmosphere on every Space); styles/today_hero.dart (cover and jar painters); theme/app_theme.dart (Space card theme). 10 goldens retaken (CR-010, CR-032, CR-034, CR-035, T-024). No ARB, schema, permission or data change."
   size: M
   proposal: accept
+- id: A004-CR-052
+  title: "Calm Night look: one switch to the ho-thien-ngu design language"
+  requester: Owner (2026-12-23 15:19Z "Thêm 1 nút trong Pagebloom cho nó chuyển sang giao diện giống kiểu giao diện Giao diện theo ngành · nhóm 9/50 Thiền & giấc ngủ hoàn toàn khác ngôn ngữ thiết kế giao diện hiện tại không ?")
+  status: approved
+  decided: A004-DEC-51
+  date: '2026-12-23'
+  content: "SCR-13 Appearance gets a Calm Night switch (ITEM-SCR13-23, TBL-07 ui.look). On: AppTheme.calm() from the family tokens (UI KB v7.19 ho-thien-ngu), NightSkyLayer behind every route, Lora + Quicksand fonts, glass cards, pill controls, always dark. Off: the Space and interface style come back unchanged."
+  impact: "New lib/theme/calm_night.dart (AppLook, AppLookSetting, NightBackdropTransitions), lib/features/spaces/night_sky.dart; app_theme (calm), app.dart, bootstrap, main, home, settings_screen; depth.ridges gets a lip parameter. Fonts Lora 500/600 and Quicksand 500/700 static (OFL 1.1, ASSETS.md). ARB 2 keys x 11 languages. TBL-07 new key ui.look. No schema change, no permission, nothing sent."
+  size: M
+  proposal: accept
+- id: A004-CR-053
+  title: "Calm Night without glare: night paper and quieter light"
+  requester: Owner (2026-12-23 16:31Z preview comment "màn này sao chói mắt thế?", 16:32Z "màn này & có thể còn nhiều màn nữa" with a screenshot of the writing page under Calm Night)
+  status: approved
+  decided: A004-DEC-52
+  date: '2026-12-23'
+  content: "Under Calm Night the writing page sat on the bare white window (the Notebook page-turn route skipped the night backdrop) and light paper kept light ink from the night theme. Now: the page-turn route puts the quiet night sky behind the page; light desk paper (Notebook, Keepsake, Bullet, Typewriter) gets a night veil (NightTokens.bg 84 %) with light ink (≥ 4.5:1, measured 10:1) and quiet rules; rain and lamp desks stay as they are. Normal look: the top-left key light drops from 32 % to 11 % and cards take an ivory paper tone, so light Spaces glare less. Frames and page colours the user picks stay as chosen."
+  impact: "page_turn.dart, calm_night.dart (NightBackdropTransitions.isOn), desk_paper.dart (DeskLook.night, veiled, veil, veiledRule), frames.dart (RulesPainter.color), editor_screen.dart, depth.dart (key light), app_theme.dart (ivory cards). 7 goldens retaken (CR-010 x2, CR-032 x2, CR-034, T-024 x2). New test in cr052_calm_night_test.dart. No ARB, schema, permission or data change."
+  size: S
+  proposal: accept

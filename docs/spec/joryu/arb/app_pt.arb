@@ -748,5 +748,7 @@
  "pen.shape.check": "Visto",
  "pen.shape.made": "Forma: {name}",
  "pen.shape.hint": "Segure parado no fim do traço para virar uma forma certinha",
- "pen.colourNow": "Cor: {name}"
+ "pen.colourNow": "Cor: {name}",
+ "look.calmNight": "Visual Noite calma",
+ "look.calmNightHint": "Um design tranquilo de céu noturno para todo o app. Desative para voltar ao seu Espaço."
 }

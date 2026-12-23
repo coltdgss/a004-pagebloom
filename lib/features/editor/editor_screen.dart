@@ -13,6 +13,7 @@ import '../../data/page_blocks.dart';
 import '../ads/frame_packs.dart';
 import '../../data/repos/entry_repository.dart';
 import '../../l10n/gen/app_localizations.dart';
+import '../../theme/calm_night.dart';
 import '../../theme/brand.dart';
 import '../../theme/motion.dart';
 import '../../theme/glyphs.dart';
@@ -1982,6 +1983,9 @@ class _EditorScreenState extends State<EditorScreen>
                                           child: CustomPaint(
                                             painter: RulesPainter(
                                               gap,
+                                              color: _desk?.veiled == true
+                                                  ? DeskLook.veiledRule
+                                                  : const Color(0xFFBFD3F2),
                                               fontSize:
                                                   theme
                                                       .textTheme
@@ -2399,6 +2403,7 @@ class _EditorScreenState extends State<EditorScreen>
     return DeskLook.of(
       widget.style?.value ?? DiaryStyle.classic,
       widget.desk?.value ?? WritingDesk.paper,
+      night: NightBackdropTransitions.isOn(context),
     );
   }
 

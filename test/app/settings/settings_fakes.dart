@@ -1,5 +1,6 @@
 // © 2026 G-SS CO.,LTD
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pagebloom/theme/calm_night.dart';
 import 'package:pagebloom/features/styles/diary_style.dart';
 import 'package:pagebloom/core/gss/billing/ad_free.dart';
 import 'package:pagebloom/theme/appearance.dart';
@@ -75,6 +76,7 @@ class SettingsHarness extends LockHarness {
     WritingDeskSetting? writingDesk,
     AppLanguageSetting? language,
     UiKitSetting? uiKit,
+    AppLookSetting? look,
     MailPort? mail,
     bool draftLanguages = false,
     bool zonesOpen = true,
@@ -85,6 +87,7 @@ class SettingsHarness extends LockHarness {
         appearance: appearance,
         language: language,
         kit: uiKit,
+        look: look,
         home: LockGate(
           key: gateKey,
           lock: lock,
@@ -114,6 +117,7 @@ class SettingsHarness extends LockHarness {
                 writingDesk: writingDesk,
                 language: language,
                 uiKit: uiKit,
+                look: look,
                 mail: mail ?? const SystemMail(),
                 draftLanguages: draftLanguages,
                 zonesOpen: zonesOpen,

@@ -748,5 +748,7 @@
   "penShapeCheck": "علامة صح",
   "penShapeMade": "الشكل: {name}",
   "penShapeHint": "اثبت في نهاية الخط ليصبح شكلًا مرتبًا",
-  "penColourNow": "اللون: {name}"
+  "penColourNow": "اللون: {name}",
+  "lookCalmNight": "مظهر الليل الهادئ",
+  "lookCalmNightHint": "تصميم هادئ لسماء الليل للتطبيق كله. أوقفه للعودة إلى الفضاء الذي اخترته."
 }

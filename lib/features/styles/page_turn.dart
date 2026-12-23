@@ -7,6 +7,8 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../theme/calm_night.dart';
+import '../spaces/night_sky.dart';
 import '../../theme/motion.dart';
 import '../../theme/swipe_back.dart';
 
@@ -18,9 +20,15 @@ class PageTurnRoute<T> extends PageRouteBuilder<T> {
         pageBuilder: (context, _, _) => builder(context),
         transitionsBuilder: (context, anim, _, page) {
           // CR-040: the left-edge back swipe works here too.
+          final route = ModalRoute.of(context)!;
+          // CR-052 fix: this route skips the theme's page transitions, so
+          // under Calm Night it puts the quiet night sky behind the page
+          // itself; without it the page sat on the bare white window.
           final child = EdgeSwipeBack(
-            route: ModalRoute.of(context)!,
-            child: page,
+            route: route,
+            child: NightBackdropTransitions.isOn(context)
+                ? NightSkyLayer(quiet: true, child: page)
+                : page,
           );
           if (Motion.reduced(context)) return child;
           return AnimatedBuilder(
