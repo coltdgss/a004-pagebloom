@@ -497,14 +497,3 @@
   impact: "page_turn.dart, calm_night.dart (NightBackdropTransitions.isOn), desk_paper.dart (DeskLook.night, veiled, veil, veiledRule), frames.dart (RulesPainter.color), editor_screen.dart, depth.dart (key light), app_theme.dart (ivory cards). 7 goldens retaken (CR-010 x2, CR-032 x2, CR-034, T-024 x2). New test in cr052_calm_night_test.dart. No ARB, schema, permission or data change."
   size: S
   proposal: accept
-- id: A004-CR-054
-  title: "Notebook resting pen opens the Pen tool"
-  requester: Owner (2026-12-23 16:52Z preview comment "hình cái but ở đây có ý nghĩa gì?")
-  status: approved
-  decided: A004-DEC-53
-  date: '2026-12-23'
-  content: "The fountain pen resting at the end of a Notebook page (CR-035) was decoration only and read as a button. It is now a 48 x 64 dp target named Pen for screen readers; a tap opens the Pen tool, the same as the Pen button in the tool bar. The drawing does not move."
-  impact: "editor_screen.dart (EditorScreen.nibKey), test cr035_wave2_test.dart. No ARB, golden, schema or data change."
-  size: S
-  proposal: accept
-

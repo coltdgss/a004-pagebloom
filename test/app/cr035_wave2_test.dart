@@ -108,21 +108,6 @@ void main() {
     expect(find.byKey(PenNib.nibKey), findsNothing);
   });
 
-  testWidgets('A004-CR-054: tapping the resting pen opens the Pen tool', (
-    tester,
-  ) async {
-    await open(tester, DiaryStyle.notebook, WritingDesk.paper);
-    final nib = find.byKey(EditorScreen.nibKey);
-    expect(nib, findsOneWidget);
-    expect(tester.getSize(nib).width, greaterThanOrEqualTo(48));
-    expect(find.bySemanticsLabel('Pen'), findsWidgets);
-    expect(find.byKey(EditorScreen.penBarKey), findsNothing);
-    await tester.tap(nib);
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 500));
-    expect(find.byKey(EditorScreen.penBarKey), findsOneWidget);
-  });
-
   testWidgets('SCR-13: Diary style and Writing desk rows pick and keep '
       'the choice', (tester) async {
     tester.view.physicalSize = const Size(360, 640);
