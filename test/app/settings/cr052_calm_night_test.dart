@@ -6,6 +6,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pagebloom/features/settings/settings_screen.dart';
 import 'package:pagebloom/features/spaces/night_sky.dart';
+import 'package:pagebloom/features/styles/desk_paper.dart';
+import 'package:pagebloom/features/styles/diary_style.dart';
 import 'package:pagebloom/features/spaces/space_scene.dart';
 import 'package:pagebloom/features/templates/themes.dart';
 import 'package:pagebloom/theme/app_theme.dart';
@@ -33,6 +35,31 @@ void main() {
   setUpAll(() async {
     await loadBrandFont();
     await _loadCalmFonts();
+  });
+
+  test('A004-CR-053: Calm Night veils light paper and keeps ink readable', () {
+    final day = DeskLook.of(DiaryStyle.notebook, WritingDesk.paper)!;
+    final night = DeskLook.of(
+      DiaryStyle.notebook,
+      WritingDesk.paper,
+      night: true,
+    )!;
+    expect(day.veiled, isFalse);
+    expect(night.veiled, isTrue);
+    // Rain and lamp are dark already: no veil, their own ink.
+    final lamp = DeskLook.of(
+      DiaryStyle.notebook,
+      WritingDesk.lamp,
+      night: true,
+    )!;
+    expect(lamp.veiled, isFalse);
+    expect(lamp.ink, DeskLook.of(DiaryStyle.notebook, WritingDesk.lamp)!.ink);
+    // Ink on the veiled notebook paper keeps ≥ 4.5:1 (RULE-01 contrast).
+    final paper = Color.alphaBlend(DeskLook.veil, const Color(0xFFFFFBF0));
+    double lum(Color c) => c.computeLuminance();
+    final ratio = (lum(night.ink) + .05) / (lum(paper) + .05);
+    expect(ratio, greaterThan(4.5));
+    expect(lum(paper), lessThan(.06)); // no glare: a dark page
   });
 
   test('A004-CR-052: the Calm Night theme follows the ho-thien-ngu tokens', () {

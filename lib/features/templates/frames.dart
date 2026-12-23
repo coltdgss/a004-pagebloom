@@ -81,9 +81,17 @@ TextStyle? ruledStyle(TextStyle? s, double? gap) {
 /// Rules drawn from the top of the text: one under each line of [ruledStyle]
 /// text, lifted by the space under the letters so they sit on the rule.
 class RulesPainter extends CustomPainter {
-  const RulesPainter(this.gap, {this.fontSize = 16, this.width});
+  const RulesPainter(
+    this.gap, {
+    this.fontSize = 16,
+    this.width,
+    this.color = const Color(0xFFBFD3F2),
+  });
   final double gap;
   final double fontSize;
+
+  /// Rule colour (CR-053: quieter on Calm Night paper).
+  final Color color;
 
   /// Stroke width; defaults to the frame's own rule weight.
   final double? width;
@@ -92,7 +100,7 @@ class RulesPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final lift = ((gap - fontSize * 1.2) / 2).clamp(0.0, gap / 3);
     final paint = Paint()
-      ..color = const Color(0xFFBFD3F2)
+      ..color = color
       ..strokeWidth = width ?? size.width * .004;
     for (var y = gap - lift; y < size.height; y += gap) {
       canvas.drawLine(Offset(0, y), Offset(size.width, y), paint);
@@ -101,7 +109,10 @@ class RulesPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(RulesPainter old) =>
-      old.gap != gap || old.fontSize != fontSize || old.width != width;
+      old.gap != gap ||
+      old.fontSize != fontSize ||
+      old.width != width ||
+      old.color != color;
 }
 
 /// Paints a frame family behind the page content at any size.

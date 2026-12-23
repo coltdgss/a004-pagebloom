@@ -27,7 +27,7 @@ abstract final class Depth {
           center: const Alignment(-.9, -1),
           radius: 1.1,
           colors: [
-            Colors.white.withValues(alpha: dark ? .06 : .32),
+            Colors.white.withValues(alpha: dark ? .06 : .11),
             Colors.white.withValues(alpha: 0),
           ],
         ).createShader(rect),
