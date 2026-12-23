@@ -165,23 +165,29 @@ abstract final class Depth {
     }
   }
 
-  /// Kasumi: flat mist bands with stepped, rounded ends and a fine gold
-  /// line, the classic way Japanese painting says "far away".
+  /// Kasumi: soft mist bands that fade out at both ends, the way Japanese
+  /// painting says "far away". No hard edge, so they never read as UI.
   static void kasumi(
     Canvas c, {
     required List<Rect> bands,
     required Color fill,
-    Color line = const Color(0xFFD9B66A),
   }) {
-    final body = Paint()..color = fill;
-    final edge = Paint()
-      ..color = line.withValues(alpha: .55)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = .8;
     for (final b in bands) {
       final rr = RRect.fromRectAndRadius(b, Radius.circular(b.height / 2));
-      c.drawRRect(rr, body);
-      c.drawRRect(rr, edge);
+      c.drawRRect(
+        rr,
+        Paint()
+          ..shader = LinearGradient(
+            colors: [
+              fill.withValues(alpha: 0),
+              fill,
+              fill,
+              fill.withValues(alpha: 0),
+            ],
+            stops: const [0, .3, .7, 1],
+          ).createShader(b)
+          ..maskFilter = MaskFilter.blur(BlurStyle.normal, b.height * .6),
+      );
     }
   }
 
