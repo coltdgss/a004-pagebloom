@@ -348,37 +348,28 @@ class ThemeBackdropPainter extends CustomPainter {
           stops: const [0, .55, 1],
         ).createShader(Rect.fromCircle(center: sun, radius: w * .2)),
     );
-    Depth.kasumi(
-      canvas,
-      bands: [
-        Rect.fromLTWH(w * .52, h * .155, w * .56, h * .014),
-        Rect.fromLTWH(w * .62, h * .174, w * .46, h * .014),
-      ],
-      fill: Colors.white.withValues(alpha: .42),
-    );
     Depth.ridges(
       canvas,
       s,
-      layers: const [Color(0xFFD3C6F4), Color(0xFFE6C8EC)],
-      top: .73,
-      bottom: .78,
+      layers: const [Color(0xFFDCD2F6), Color(0xFFEAD3EF)],
+      top: .79,
+      bottom: .83,
       seed: 4,
     );
     Depth.kasumi(
       canvas,
       bands: [
-        Rect.fromLTWH(-w * .08, h * .795, w * .5, h * .016),
-        Rect.fromLTWH(w * .04, h * .816, w * .34, h * .016),
-        Rect.fromLTWH(w * .62, h * .805, w * .5, h * .016),
+        Rect.fromLTWH(-w * .1, h * .845, w * .7, h * .022),
+        Rect.fromLTWH(w * .45, h * .86, w * .7, h * .02),
       ],
-      fill: Colors.white.withValues(alpha: .5),
+      fill: Colors.white.withValues(alpha: .55),
     );
     Depth.ridges(
       canvas,
       s,
-      layers: const [Color(0xFFC6E2CC), Color(0xFF9DCDAE)],
-      top: .845,
-      bottom: .905,
+      layers: const [Color(0xFFCFE6D3), Color(0xFFAFD6BC)],
+      top: .885,
+      bottom: .935,
       seed: 9,
       rough: .7,
     );
