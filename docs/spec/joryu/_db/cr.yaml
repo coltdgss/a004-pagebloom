@@ -467,3 +467,13 @@
   impact: "lib/data/ink.dart (InkPen +12 values appended, old indexes unchanged), ink_canvas (colours, inkPenName, colour button), new lib/features/ink/ink_palette.dart and shape_snap.dart, page_pen_layer (hold timer, snap), pen_bar, editor_screen (marker colour). ARB 28 keys x 11 languages. No schema change, no permission, nothing sent."
   size: M
   proposal: accept
+- id: A004-CR-051
+  title: "Backdrops with depth, and decoration made like a real product"
+  requester: Owner (2026-12-23 12:32Z "Điều chỉnh lại kiểu background thành kiểu có chiều sâu về mặt thiết kế. Các chi tiết trang trí trong giao diện phải được đầu tư thiết kế như 1 sản phẩm thật như được thiết kế từ bàn tay của các thiết kế viên người Nhật chuyên nghiệp")
+  status: approved
+  decided: A004-DEC-50
+  date: '2026-12-23'
+  content: "Every Space backdrop gets key light from the top left, a soft vignette and a fine washi grain (lib/features/spaces/depth.dart). Blossom Garden is redrawn as layered paper-cut hills that shadow the layer behind, soft kasumi mist, a pale sun and a sumi-brush cherry branch with clustered five-petal blossoms, stamens and buds; the toadstools, flat hills and sparkles are gone. Today notebook: cloth cover with weave, debossed stitch line, foil corners, gilt page edge, seigaiha washi tape with torn ends, satin ribbon. Mood jar: thick glass with inner wall, contact shadow, cork pores, twine bow. Space cards: soft ink-tinted shadow and a light paper edge. All still: no new motion, text area stays calm, contrast unchanged."
+  impact: "New lib/features/spaces/depth.dart; templates/themes.dart (_fairyland, _cherryBranch, atmosphere on every Space); styles/today_hero.dart (cover and jar painters); theme/app_theme.dart (Space card theme). 10 goldens retaken (CR-010, CR-032, CR-034, CR-035, T-024). No ARB, schema, permission or data change."
+  size: M
+  proposal: accept

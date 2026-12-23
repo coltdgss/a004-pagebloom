@@ -53,7 +53,23 @@ abstract final class AppTheme {
         backgroundColor: t.surface.withValues(alpha: .94),
         indicatorColor: t.accent.withValues(alpha: .28),
       ),
-      cardTheme: base.cardTheme.copyWith(color: t.surface),
+      // CR-051: cards read as sheets of paper resting on the scene: a soft
+      // shadow tinted by the Space's ink, and a light paper edge.
+      cardTheme: base.cardTheme.copyWith(
+        color: t.surface,
+        elevation: 2,
+        shadowColor: t.ink.withValues(alpha: t.isDark ? .5 : .22),
+        surfaceTintColor: Colors.transparent,
+        shape: base.cardTheme.shape is RoundedRectangleBorder
+            ? (base.cardTheme.shape! as RoundedRectangleBorder).copyWith(
+                side: BorderSide(
+                  color: t.isDark
+                      ? Colors.white.withValues(alpha: .10)
+                      : Colors.white.withValues(alpha: .85),
+                ),
+              )
+            : base.cardTheme.shape,
+      ),
     );
   }
 
