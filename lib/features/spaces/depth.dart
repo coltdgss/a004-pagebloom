@@ -260,8 +260,8 @@ abstract final class Depth {
     final r = size * open;
     final fill = Paint()
       ..shader = RadialGradient(
-        colors: const [Color(0xFFF7A3BF), Color(0xFFFFD9E6), Color(0xFFFFF6F9)],
-        stops: const [0, .45, 1],
+        colors: const [Color(0xFFF3A0BC), Color(0xFFFCE0EA), Color(0xFFFFFAFC)],
+        stops: const [0, .38, 1],
       ).createShader(Rect.fromCircle(center: Offset.zero, radius: r));
     final edge = Paint()
       ..color = const Color(0xFFD9708F).withValues(alpha: .45)
