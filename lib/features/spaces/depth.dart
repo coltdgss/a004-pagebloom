@@ -110,6 +110,7 @@ abstract final class Depth {
     double bottom = .9,
     int seed = 3,
     double rough = 1,
+    double lip = .55,
   }) {
     final r = math.Random(seed);
     final w = s.width, h = s.height;
@@ -158,7 +159,7 @@ abstract final class Depth {
       c.drawPath(
         edge,
         Paint()
-          ..color = Colors.white.withValues(alpha: .55 - .2 * k)
+          ..color = Colors.white.withValues(alpha: math.max(0, lip - .2 * k))
           ..style = PaintingStyle.stroke
           ..strokeWidth = 1,
       );

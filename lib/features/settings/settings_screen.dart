@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/gss/billing/ad_free.dart';
 
 import '../../theme/appearance.dart';
+import '../../theme/calm_night.dart';
 import '../templates/themes.dart';
 import '../styles/diary_style.dart';
 import '../styles/style_thumb.dart';
@@ -73,6 +74,7 @@ class SettingsScreen extends StatefulWidget {
     this.writingDesk,
     this.language,
     this.uiKit,
+    this.look,
     this.mail = const SystemMail(),
     this.draftLanguages = false,
     this.zonesOpen = false,
@@ -149,6 +151,10 @@ class SettingsScreen extends StatefulWidget {
   /// CR-048 interface style; null hides its row (tests).
   final UiKitSetting? uiKit;
   static const uiKitRowKey = ValueKey('settings.uiKit');
+
+  /// CR-052 Calm Night switch; null hides its row (tests).
+  final AppLookSetting? look;
+  static const lookRowKey = ValueKey('settings.look');
 
   /// CR-049: header of a folding zone (language, privacy, appearance,
   /// accessibility, habits, data, purchases, about).
@@ -665,6 +671,21 @@ class _SettingsScreenState extends State<SettingsScreen> {
             onExpand: (v) => _expandZone('appearance', v),
             headerKey: SettingsScreen.zoneKey('appearance'),
             children: [
+              // CR-052: one switch for the whole Calm Night look.
+              if (widget.look case final look?)
+                ValueListenableBuilder(
+                  valueListenable: look,
+                  builder: (context, l, _) => GssSwitchRow(
+                    key: SettingsScreen.lookRowKey,
+                    title: l10n.lookCalmNight,
+                    subtitle: l10n.lookCalmNightHint,
+                    value: l == AppLook.calmNight,
+                    onChanged: (v) => look.choose(
+                      widget.settings,
+                      v ? AppLook.calmNight : AppLook.pagebloom,
+                    ),
+                  ),
+                ),
               ValueListenableBuilder(
                 valueListenable: a,
                 builder: (context, t, _) => GssSettingsRow(

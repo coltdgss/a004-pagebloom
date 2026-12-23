@@ -3446,5 +3446,13 @@
     "type": "String"
    }
   }
+ },
+ "look.calmNight": "Calm Night look",
+ "@look.calmNight": {
+  "description": "CR-052 Appearance switch title (UI KB ho-thien-ngu); max 28 chars"
+ },
+ "look.calmNightHint": "A quiet night-sky design for the whole app. Turn it off to go back to your Space.",
+ "@look.calmNightHint": {
+  "description": "CR-052 subtitle under the Calm Night switch; max 100 chars"
  }
 }

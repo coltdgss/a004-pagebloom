@@ -748,5 +748,7 @@
   "penShapeCheck": "Marca",
   "penShapeMade": "Forma: {name}",
   "penShapeHint": "Mantén quieto al final del trazo para hacer una forma limpia",
-  "penColourNow": "Color: {name}"
+  "penColourNow": "Color: {name}",
+  "lookCalmNight": "Aspecto Noche serena",
+  "lookCalmNightHint": "Un diseño tranquilo de cielo nocturno para toda la app. Desactívalo para volver a tu Espacio."
 }

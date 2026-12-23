@@ -748,5 +748,7 @@
  "pen.shape.check": "Coche",
  "pen.shape.made": "Forme : {name}",
  "pen.shape.hint": "Restez immobile en fin de trait pour en faire une forme nette",
- "pen.colourNow": "Couleur : {name}"
+ "pen.colourNow": "Couleur : {name}",
+ "look.calmNight": "Style Nuit calme",
+ "look.calmNightHint": "Un design apaisant de ciel nocturne pour toute l’app. Désactivez-le pour retrouver votre Univers."
 }

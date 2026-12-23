@@ -748,5 +748,7 @@
   "penShapeCheck": "체크",
   "penShapeMade": "도형: {name}",
   "penShapeHint": "선 끝에서 잠깐 멈추면 반듯한 도형이 돼요",
-  "penColourNow": "색: {name}"
+  "penColourNow": "색: {name}",
+  "lookCalmNight": "고요한 밤 테마",
+  "lookCalmNightHint": "앱 전체를 고요한 밤하늘 디자인으로 바꿔요. 끄면 원래 스페이스로 돌아가요."
 }
