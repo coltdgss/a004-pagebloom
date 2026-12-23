@@ -748,5 +748,7 @@
   "penShapeCheck": "Haken",
   "penShapeMade": "Form: {name}",
   "penShapeHint": "Am Ende des Strichs kurz halten, dann wird eine saubere Form daraus",
-  "penColourNow": "Farbe: {name}"
+  "penColourNow": "Farbe: {name}",
+  "lookCalmNight": "Look Stille Nacht",
+  "lookCalmNightHint": "Ein ruhiges Nachthimmel-Design für die ganze App. Schalte es aus, um zu deiner Welt zurückzukehren."
 }

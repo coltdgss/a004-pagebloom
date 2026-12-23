@@ -748,5 +748,7 @@
  "pen.shape.check": "Spunta",
  "pen.shape.made": "Forma: {name}",
  "pen.shape.hint": "Tieni fermo alla fine del tratto per ottenere una forma pulita",
- "pen.colourNow": "Colore: {name}"
+ "pen.colourNow": "Colore: {name}",
+ "look.calmNight": "Stile Notte calma",
+ "look.calmNightHint": "Un design tranquillo con cielo notturno per tutta l’app. Disattivalo per tornare al tuo Spazio."
 }

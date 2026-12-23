@@ -748,5 +748,7 @@
   "penShapeCheck": "Onay",
   "penShapeMade": "Şekil: {name}",
   "penShapeHint": "Çizginin sonunda bekleyin, düzgün bir şekle dönüşsün",
-  "penColourNow": "Renk: {name}"
+  "penColourNow": "Renk: {name}",
+  "lookCalmNight": "Sakin Gece görünümü",
+  "lookCalmNightHint": "Tüm uygulama için sakin bir gece gökyüzü tasarımı. Kapatınca Alanına geri dönersin."
 }

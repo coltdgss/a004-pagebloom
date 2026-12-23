@@ -5,6 +5,8 @@ import 'swipe_back.dart';
 
 import '../features/templates/themes.dart';
 import 'appearance.dart';
+import 'calm_night.dart';
+import '../features/spaces/night_sky.dart';
 import 'brand.dart';
 import 'glyphs.dart';
 import 'ui_kit.dart';
@@ -22,6 +24,109 @@ abstract final class AppTheme {
     Brightness system, [
     UiKit kit = UiKit.modern,
   ]) => applyKit(_colours(t, system), kit);
+
+  /// CR-052: the Calm Night look (UI KB v7.19 ho-thien-ngu): always dark,
+  /// Lora headings over Quicksand text, glass cards with no border (radius
+  /// 24), pill controls, accent #a5b0ff. Space and interface style are set
+  /// aside while it is on.
+  static ThemeData calm() {
+    final base = _build(Brightness.dark);
+    final scheme = base.colorScheme.copyWith(
+      primary: NightTokens.accent,
+      onPrimary: NightTokens.bg,
+      primaryContainer: NightTokens.accent.withValues(alpha: .22),
+      onPrimaryContainer: NightTokens.ink,
+      secondary: NightTokens.accent2,
+      secondaryContainer: NightTokens.accent.withValues(alpha: .18),
+      onSecondaryContainer: NightTokens.ink,
+      tertiary: NightTokens.c3,
+      error: NightTokens.bad,
+      surface: NightTokens.solid,
+      onSurface: NightTokens.ink,
+      onSurfaceVariant: NightTokens.ink2,
+      surfaceContainerLowest: NightTokens.bg,
+      surfaceContainerLow: const Color(0xFF151933),
+      surfaceContainer: const Color(0xFF1A1E3A),
+      surfaceContainerHigh: const Color(0xFF222746),
+      surfaceContainerHighest: const Color(0xFF2A2F52),
+      outline: NightTokens.ink3,
+      outlineVariant: NightTokens.line,
+    );
+    const body = 'CalmText', head = 'CalmHead';
+    TextStyle? h(TextStyle? t) =>
+        t?.copyWith(fontFamily: head, fontWeight: FontWeight.w500);
+    final text = base.textTheme.apply(
+      fontFamily: body,
+      bodyColor: NightTokens.ink,
+      displayColor: NightTokens.ink,
+    );
+    final heads = text.copyWith(
+      displayLarge: h(text.displayLarge),
+      displayMedium: h(text.displayMedium),
+      displaySmall: h(text.displaySmall),
+      headlineLarge: h(text.headlineLarge),
+      headlineMedium: h(text.headlineMedium),
+      headlineSmall: h(text.headlineSmall),
+      titleLarge: h(text.titleLarge),
+    );
+    final shaped = applyKit(
+      base.copyWith(colorScheme: scheme),
+      const UiKit(preset: KitPreset.custom, button: KitButton.pill),
+    );
+    return shaped.copyWith(
+      textTheme: heads,
+      scaffoldBackgroundColor: Colors.transparent,
+      canvasColor: NightTokens.solid,
+      pageTransitionsTheme: const PageTransitionsTheme(
+        builders: {
+          TargetPlatform.android: NightBackdropTransitions(),
+          TargetPlatform.iOS: NightBackdropTransitions(),
+          TargetPlatform.fuchsia: NightBackdropTransitions(),
+          TargetPlatform.linux: NightBackdropTransitions(),
+          TargetPlatform.macOS: NightBackdropTransitions(),
+          TargetPlatform.windows: NightBackdropTransitions(),
+        },
+      ),
+      appBarTheme: shaped.appBarTheme.copyWith(
+        backgroundColor: Colors.transparent,
+        foregroundColor: NightTokens.ink,
+        titleTextStyle: h(text.titleLarge),
+      ),
+      navigationBarTheme: shaped.navigationBarTheme.copyWith(
+        backgroundColor: const Color(0xFF12152E).withValues(alpha: .92),
+        indicatorColor: NightTokens.accent.withValues(alpha: .22),
+      ),
+      cardTheme: shaped.cardTheme.copyWith(
+        color: NightTokens.surface,
+        elevation: 0,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+      ),
+      bottomSheetTheme: shaped.bottomSheetTheme.copyWith(
+        backgroundColor: NightTokens.solid,
+      ),
+      dialogTheme: shaped.dialogTheme.copyWith(
+        backgroundColor: NightTokens.solid,
+      ),
+      snackBarTheme: shaped.snackBarTheme.copyWith(
+        backgroundColor: const Color(0xFF2A2F52),
+        contentTextStyle: text.bodyMedium?.copyWith(color: NightTokens.ink),
+        actionTextColor: NightTokens.accent,
+      ),
+      switchTheme: SwitchThemeData(
+        thumbColor: WidgetStateProperty.resolveWith(
+          (st) => st.contains(WidgetState.selected)
+              ? NightTokens.bg
+              : NightTokens.ink2,
+        ),
+        trackColor: WidgetStateProperty.resolveWith(
+          (st) => st.contains(WidgetState.selected)
+              ? NightTokens.accent
+              : NightTokens.surface,
+        ),
+      ),
+    );
+  }
 
   static ThemeData _colours(PagebloomTheme t, Brightness system) {
     if (t == PagebloomTheme.classic) return _build(system);
