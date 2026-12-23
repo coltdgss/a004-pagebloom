@@ -44,6 +44,11 @@ class NightBackdropTransitions extends PageTransitionsBuilder {
   const NightBackdropTransitions();
   static const _inner = FadeForwardsPageTransitionsBuilder();
 
+  /// True when the Calm Night theme is in force (its builder is installed).
+  static bool isOn(BuildContext context) =>
+      Theme.of(context).pageTransitionsTheme.builders.values
+          .any((b) => b is NightBackdropTransitions);
+
   @override
   Widget buildTransitions<T>(
     PageRoute<T> route,
