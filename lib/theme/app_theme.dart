@@ -13,6 +13,7 @@ import 'ui_kit.dart';
 
 /// Light and dark themes (M3 + brand pack). Dark mode follows the system.
 abstract final class AppTheme {
+  static const _ivory = Color(0xFFEDE3D1);
   static ThemeData light() => _build(Brightness.light);
   static ThemeData dark() => _build(Brightness.dark);
 
@@ -160,8 +161,10 @@ abstract final class AppTheme {
       ),
       // CR-051: cards read as sheets of paper resting on the scene: a soft
       // shadow tinted by the Space's ink, and a light paper edge.
+      // Owner 23/12 ("chói mắt"): light Spaces get an ivory paper card
+      // instead of near-white, so the page does not glare.
       cardTheme: base.cardTheme.copyWith(
-        color: t.surface,
+        color: t.isDark ? t.surface : Color.lerp(t.surface, _ivory, .5),
         elevation: 2,
         shadowColor: t.ink.withValues(alpha: t.isDark ? .5 : .22),
         surfaceTintColor: Colors.transparent,
