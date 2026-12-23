@@ -36,6 +36,7 @@ Future<void> main() async {
         appearance: appearance,
         language: s.language,
         kit: s.uiKit,
+        look: s.look,
         home: LockGate(
           lock: s.lock,
           biometrics: biometrics,

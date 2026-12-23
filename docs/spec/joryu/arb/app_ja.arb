@@ -748,5 +748,7 @@
  "pen.shape.check": "チェック",
  "pen.shape.made": "図形: {name}",
  "pen.shape.hint": "線の最後で止めて押さえると、きれいな図形になります",
- "pen.colourNow": "色: {name}"
+ "pen.colourNow": "色: {name}",
+ "look.calmNight": "カームナイト",
+ "look.calmNightHint": "アプリ全体を静かな夜空のデザインにします。オフにすると元のスペースに戻ります。"
 }
