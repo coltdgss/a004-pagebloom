@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../theme/brand.dart';
 import '../spaces/particles.dart';
+import '../spaces/depth.dart';
 import '../spaces/scenery.dart';
 
 /// App themes (CR-010, A004-DEC-11), grown into Spaces by A004-CR-032
@@ -190,7 +191,7 @@ class ThemeBackdropPainter extends CustomPainter {
     );
     switch (theme) {
       case PagebloomTheme.classic:
-        return;
+        break;
       case PagebloomTheme.futuristic:
         _futuristic(canvas, size);
       case PagebloomTheme.fairyland:
@@ -204,6 +205,8 @@ class ThemeBackdropPainter extends CustomPainter {
       case PagebloomTheme.candy:
         SpaceScenery.paint(theme, canvas, size);
     }
+    // CR-051: light, vignette and washi grain on every Space.
+    Depth.atmosphere(canvas, size, dark: theme.isDark);
   }
 
   // Seeded positions so goldens and the app draw the same scene.
@@ -328,160 +331,116 @@ class ThemeBackdropPainter extends CustomPainter {
 
   void _fairyland(Canvas canvas, Size s) {
     final w = s.width, h = s.height;
-    // CR-034: no moon any more; it sat behind the greeting and the status
-    // bar. The cherry branch now carries the top of the scene.
-    // Sparkles.
-    final r = math.Random(11);
-    for (final o in _scatter(s, 22, 3, .75)) {
-      final size = 2.5 + r.nextDouble() * 4.5;
-      canvas.drawPath(
-        _star(o, size),
-        Paint()
-          ..color = (r.nextBool() ? Colors.white : const Color(0xFFFFE08A)),
-      );
-    }
-    // Rolling hills.
-    final hill = Path()
-      ..moveTo(0, h * .86)
-      ..quadraticBezierTo(w * .3, h * .78, w * .6, h * .85)
-      ..quadraticBezierTo(w * .85, h * .9, w, h * .82)
-      ..lineTo(w, h)
-      ..lineTo(0, h)
-      ..close();
-    canvas.drawPath(hill, Paint()..color = const Color(0xFFB9E4C9));
-    canvas.drawPath(
-      Path()
-        ..moveTo(0, h * .93)
-        ..quadraticBezierTo(w * .5, h * .86, w, h * .94)
-        ..lineTo(w, h)
-        ..lineTo(0, h)
-        ..close(),
-      Paint()..color = const Color(0xFF8FD3AE),
+    // CR-051: a paper-cut garden with depth. A pale sun behind the branch,
+    // far violet hills, a mist band, then near matcha hills; the middle of
+    // the screen stays clear for text.
+    final sun = Offset(w * .8, h * .1);
+    canvas.drawCircle(
+      sun,
+      w * .2,
+      Paint()
+        ..shader = RadialGradient(
+          colors: [
+            const Color(0xFFFFF4E4).withValues(alpha: .95),
+            const Color(0xFFFFE3EC).withValues(alpha: .5),
+            const Color(0xFFFFE3EC).withValues(alpha: 0),
+          ],
+          stops: const [0, .55, 1],
+        ).createShader(Rect.fromCircle(center: sun, radius: w * .2)),
     );
-    // Toadstools.
-    void mushroom(Offset base, double sz, Color cap) {
-      final stem = RRect.fromRectAndRadius(
-        Rect.fromCenter(
-          center: base - Offset(0, sz * .35),
-          width: sz * .4,
-          height: sz * .7,
-        ),
-        Radius.circular(sz * .15),
-      );
-      canvas.drawRRect(stem, Paint()..color = const Color(0xFFFFF6E6));
-      final capRect = Rect.fromCenter(
-        center: base - Offset(0, sz * .72),
-        width: sz * 1.3,
-        height: sz * .9,
-      );
-      final capPath = Path()
-        ..addArc(capRect, math.pi, math.pi)
-        ..close();
-      canvas.drawPath(capPath, Paint()..color = cap);
-      for (final d in [
-        const Offset(-.3, -.85),
-        const Offset(.18, -.98),
-        const Offset(.38, -.78),
-      ]) {
-        canvas.drawCircle(
-          base + d * sz,
-          sz * .08,
-          Paint()..color = Colors.white,
-        );
-      }
-    }
-
-    mushroom(Offset(w * .12, h * .965), w * .11, const Color(0xFFF0517E));
-    mushroom(Offset(w * .22, h * .975), w * .07, const Color(0xFFB065E8));
-    mushroom(Offset(w * .88, h * .955), w * .09, const Color(0xFFF08C29));
-    // CR-034: a flowering cherry branch reaching in from the top right; the
-    // falling petals of the Space come from it.
+    Depth.kasumi(
+      canvas,
+      bands: [
+        Rect.fromLTWH(w * .52, h * .155, w * .56, h * .014),
+        Rect.fromLTWH(w * .62, h * .174, w * .46, h * .014),
+      ],
+      fill: Colors.white.withValues(alpha: .42),
+    );
+    Depth.ridges(
+      canvas,
+      s,
+      layers: const [Color(0xFFD3C6F4), Color(0xFFE6C8EC)],
+      top: .73,
+      bottom: .78,
+      seed: 4,
+    );
+    Depth.kasumi(
+      canvas,
+      bands: [
+        Rect.fromLTWH(-w * .08, h * .795, w * .5, h * .016),
+        Rect.fromLTWH(w * .04, h * .816, w * .34, h * .016),
+        Rect.fromLTWH(w * .62, h * .805, w * .5, h * .016),
+      ],
+      fill: Colors.white.withValues(alpha: .5),
+    );
+    Depth.ridges(
+      canvas,
+      s,
+      layers: const [Color(0xFFC6E2CC), Color(0xFF9DCDAE)],
+      top: .845,
+      bottom: .905,
+      seed: 9,
+      rough: .7,
+    );
     _cherryBranch(canvas, s);
   }
 
+  /// CR-051: a sumi-brush branch from the top right, blossoms in small
+  /// clusters at the twig ends as on a real tree, buds still closed.
   void _cherryBranch(Canvas canvas, Size s) {
     final w = s.width, h = s.height;
-    final bark = Paint()
-      ..color = const Color(0xFF6B4250)
-      ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.round;
+    const bark = Color(0xFF4E2F3C);
     final main = Path()
-      ..moveTo(w * 1.02, h * .02)
-      ..cubicTo(w * .86, h * .03, w * .74, h * .09, w * .52, h * .1);
+      ..moveTo(w * 1.03, h * .015)
+      ..cubicTo(w * .9, h * .03, w * .78, h * .085, w * .58, h * .1);
     final twigs = [
       Path()
-        ..moveTo(w * .8, h * .055)
-        ..quadraticBezierTo(w * .74, h * .13, w * .66, h * .16),
+        ..moveTo(w * .82, h * .06)
+        ..quadraticBezierTo(w * .77, h * .12, w * .7, h * .148),
       Path()
-        ..moveTo(w * .66, h * .09)
-        ..quadraticBezierTo(w * .6, h * .05, w * .54, h * .035),
+        ..moveTo(w * .68, h * .093)
+        ..quadraticBezierTo(w * .63, h * .062, w * .56, h * .052),
       Path()
-        ..moveTo(w * .93, h * .03)
-        ..quadraticBezierTo(w * .9, h * .1, w * .84, h * .13),
+        ..moveTo(w * .94, h * .026)
+        ..quadraticBezierTo(w * .92, h * .085, w * .87, h * .118),
     ];
-    canvas.drawPath(main, bark..strokeWidth = w * .016);
+    Depth.brush(canvas, main, w0: w * .03, w1: w * .006, ink: bark);
     for (final t in twigs) {
-      canvas.drawPath(t, bark..strokeWidth = w * .008);
+      Depth.brush(canvas, t, w0: w * .012, w1: w * .003, ink: bark);
     }
-    // Blossoms: five notched petals, white heart, a few buds.
     final r = math.Random(34);
-    final spots = <Offset>[];
-    for (final p in [main, ...twigs]) {
-      for (final m in p.computeMetrics()) {
-        for (var d = m.length * .18; d < m.length; d += w * .05) {
-          spots.add(m.getTangentForOffset(d)!.position);
+    // Clusters: three to four flowers on short stalks near each tip.
+    final tips = <Offset>[
+      for (final p in [main, ...twigs])
+        for (final m in p.computeMetrics()) ...[
+          m.getTangentForOffset(m.length)!.position,
+          m.getTangentForOffset(m.length * .55)!.position,
+        ],
+    ];
+    final stalk = Paint()
+      ..color = const Color(0xFF7A4A55)
+      ..strokeWidth = .9
+      ..strokeCap = StrokeCap.round;
+    for (final tip in tips) {
+      final n = 2 + r.nextInt(3);
+      for (var i = 0; i < n; i++) {
+        final a = -math.pi / 2 + (r.nextDouble() - .5) * math.pi * 1.6;
+        final at =
+            tip + Offset.fromDirection(a, w * (.02 + r.nextDouble() * .02));
+        canvas.drawLine(tip, at, stalk);
+        if (r.nextDouble() < .22) {
+          Depth.bud(canvas, at, w * .016, a + math.pi / 2);
+        } else {
+          Depth.blossom(
+            canvas,
+            at,
+            w * (.024 + r.nextDouble() * .01),
+            r.nextDouble() * math.pi,
+            open: .85 + r.nextDouble() * .15,
+          );
         }
-        spots.add(m.getTangentForOffset(m.length)!.position);
       }
     }
-    for (final c in spots) {
-      final size = w * (.022 + r.nextDouble() * .014);
-      final at =
-          c + Offset((r.nextDouble() - .5) * 8, (r.nextDouble() - .2) * 8);
-      if (r.nextDouble() < .2) {
-        canvas.drawCircle(
-          at,
-          size * .45,
-          Paint()..color = const Color(0xFFEF7FA8),
-        );
-        continue;
-      }
-      _blossom(canvas, at, size, r.nextDouble() * math.pi);
-    }
-  }
-
-  static void _blossom(Canvas canvas, Offset c, double size, double turn) {
-    canvas.save();
-    canvas.translate(c.dx, c.dy);
-    canvas.rotate(turn);
-    final fill = Paint()
-      ..shader = const RadialGradient(
-        colors: [Color(0xFFFFF7FA), Color(0xFFFFC2D8), Color(0xFFFF8DB8)],
-        stops: [0, .4, 1],
-      ).createShader(Rect.fromCircle(center: Offset.zero, radius: size));
-    for (var k = 0; k < 5; k++) {
-      canvas.save();
-      canvas.rotate(k * math.pi * 2 / 5);
-      canvas.translate(0, -size * .5);
-      canvas.scale(size * .5, size * .5);
-      canvas.drawPath(SpaceParticlesPainter.sakuraPetal, fill);
-      canvas.restore();
-    }
-    canvas.drawCircle(
-      Offset.zero,
-      size * .18,
-      Paint()..color = const Color(0xFFFFF4C2),
-    );
-    final stamen = Paint()..color = const Color(0xFFE0558A);
-    for (var k = 0; k < 5; k++) {
-      final a = k * math.pi * 2 / 5 + .6;
-      canvas.drawCircle(
-        Offset(math.cos(a), math.sin(a)) * size * .3,
-        size * .05,
-        stamen,
-      );
-    }
-    canvas.restore();
   }
 
   void _kpop(Canvas canvas, Size s) {
