@@ -165,6 +165,7 @@ Future<void> _run() async {
   await s.bulletMarker.load(settings);
   await s.language.load(settings); // CR-046
   await s.uiKit.load(settings); // CR-048
+  await s.look.load(settings); // CR-052
   s.followDiaryLooks();
 
   // Onboarding done: adult, profile named, personal mode.
@@ -182,6 +183,7 @@ Future<void> _run() async {
       appearance: appearance,
       language: s.language,
       kit: s.uiKit,
+      look: s.look,
       home: PagebloomHome(
         services: s,
         appearance: appearance,
