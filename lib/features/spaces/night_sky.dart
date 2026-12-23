@@ -91,9 +91,9 @@ class NightSkyPainter extends CustomPainter {
       );
     }
     if (!quiet) {
-      // Crescent moon, top left, with a faint halo.
-      final m = Offset(w * .12, h * .07);
-      final mr = w * .045;
+      // Crescent moon between the title and the avatar, with a faint halo.
+      final m = Offset(w * .66, h * .055);
+      final mr = w * .035;
       canvas.drawCircle(
         m,
         mr * 3,
@@ -121,10 +121,11 @@ class NightSkyPainter extends CustomPainter {
         canvas,
         s,
         layers: const [Color(0xFF2A2C5E), Color(0xFF22234D), Color(0xFF1A1A3C)],
-        top: .8,
-        bottom: .9,
+        top: .86,
+        bottom: .93,
         seed: 12,
-        rough: .8,
+        rough: .7,
+        lip: .14,
       );
     }
     Depth.grain(canvas, s, dark: true, seed: 5);

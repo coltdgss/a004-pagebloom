@@ -2396,6 +2396,7 @@
   - A004-ITEM-SCR13-20
   - A004-ITEM-SCR13-21
   - A004-ITEM-SCR13-22
+  - A004-ITEM-SCR13-23
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -13313,6 +13314,29 @@
   label: PROVISIONAL
   source: CR-049 2026-12-22 (A004-DEC-48)
   cr: A004-CR-049
+  parents:
+  - A004-SCR-13
+  children: []
+- id: A004-ITEM-SCR13-23
+  type: ITEM
+  name: Calm Night look switch
+  control: 'Switch row at the top of the Appearance zone: on turns the whole app to the Calm Night look (UI KB v7.19 family ho-thien-ngu "Thiền & giấc ngủ"): still night sky with aurora, moon, stars and far hills behind every screen; Lora headings (CalmHead), Quicksand text (CalmText); glass cards radius 24 with no border; pill controls; accent #a5b0ff on #0d1024; always dark. Off returns the chosen Space and interface style untouched (the switch never changes them)'
+  required: —
+  format: TBL-07 ui.look = pagebloom | calmNight
+  default: pagebloom (off)
+  source_data: TBL-07 ui.look
+  editable: tap
+  parent_fn: FN-13
+  doc: 40_screen-specs/SCR-13
+  rationale:
+    W1: Owner 2026-12-23 15:19Z - one button that turns Pagebloom to the "Giao diện theo ngành, nhóm 9/50, Thiền & giấc ngủ" look, a fully different design language
+    W3: All users
+    W8: 'UI KB v7.19 ho-thien-ngu: bang-token-bo-da (tokens), trang-chu, thanh-tab-chinh, cai-dat, nut-va-o-nhap-cung-mot-da; Mobile ✓; motion level 0 (still sky, safe beside the History native ad)'
+    W10: The writing page gets the quiet sky (no moon or hills); text on the sky keeps contrast above 7:1
+    H5: AC in test/app/settings/cr052_calm_night_test.dart; goldens docs/screens/CR-052/
+  label: PROVISIONAL
+  source: CR-052 2026-12-23 (A004-DEC-51)
+  cr: A004-CR-052
   parents:
   - A004-SCR-13
   children: []
