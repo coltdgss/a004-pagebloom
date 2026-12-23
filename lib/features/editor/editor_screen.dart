@@ -162,6 +162,8 @@ class EditorScreen extends StatefulWidget {
   static const maxChars = 10000;
   static const counterFrom = 9500;
 
+  /// CR-054: the Notebook's resting pen opens the Pen tool.
+  static const nibKey = ValueKey('editor.nib');
   static const closeKey = ValueKey('editor.close');
   static const saveKey = ValueKey('editor.save');
   static const unsavedKey = ValueKey('editor.unsaved');
@@ -2241,10 +2243,34 @@ class _EditorScreenState extends State<EditorScreen>
                                       desk: WritingDesk.paper,
                                       style: DiaryStyle.notebook,
                                     ))
-                                      const Positioned(
-                                        right: 22,
-                                        bottom: 14,
-                                        child: IgnorePointer(child: PenNib()),
+                                      // CR-054: the resting pen is also a
+                                      // way in to handwriting (Pen tool).
+                                      Positioned(
+                                        right: 7,
+                                        bottom: 9,
+                                        child: Semantics(
+                                          button: true,
+                                          label: l10n.penTool,
+                                          excludeSemantics: true,
+                                          child: GestureDetector(
+                                            key: EditorScreen.nibKey,
+                                            behavior: HitTestBehavior.opaque,
+                                            onTap: _penMode
+                                                ? null
+                                                : () {
+                                                    _enterPen();
+                                                    _tipOnce(
+                                                      'pen',
+                                                      (l) => l.tipPen,
+                                                    );
+                                                  },
+                                            child: const SizedBox(
+                                              width: 48,
+                                              height: 64,
+                                              child: Center(child: PenNib()),
+                                            ),
+                                          ),
+                                        ),
                                       ),
                                     if (_pen.isNotEmpty || _penMode)
                                       Positioned.fill(
