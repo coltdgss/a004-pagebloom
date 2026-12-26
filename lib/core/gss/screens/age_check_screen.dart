@@ -60,7 +60,8 @@ class _AgeCheckScreenState extends State<AgeCheckScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final muted = theme.colorScheme.onSurface.withValues(alpha: 0.45);
+    // 0.62: unselected years still read at about 4.5:1 (G-SS UX rule).
+    final muted = theme.colorScheme.onSurface.withValues(alpha: 0.62);
     return Scaffold(
       body: SafeArea(
         child: Padding(
@@ -79,25 +80,47 @@ class _AgeCheckScreenState extends State<AgeCheckScreen> {
                 child: Semantics(
                   label: widget.title,
                   value: _year?.toString() ?? '',
-                  child: ListWheelScrollView.useDelegate(
-                    key: AgeCheckScreen.wheelKey,
-                    controller: _wheel,
-                    itemExtent: AgeCheckScreen.itemExtent,
-                    diameterRatio: 1.6,
-                    physics: const FixedExtentScrollPhysics(),
-                    onSelectedItemChanged: (i) => setState(() => _index = i),
-                    childDelegate: ListWheelChildBuilderDelegate(
-                      childCount: _years + 1,
-                      builder: (context, i) => Center(
-                        child: Text(
-                          _yearAt(i)?.toString() ?? '– – – –',
-                          style: theme.textTheme.titleLarge?.copyWith(
-                            fontWeight: i == _index
-                                ? FontWeight.w800
-                                : FontWeight.w500,
-                            color: i == AgeCheckScreen.blankAt || i != _index
-                                ? muted
-                                : null,
+                  // A tap on a year above or below rolls the wheel to it,
+                  // as people expect from a picker (dragging still works).
+                  child: LayoutBuilder(
+                    builder: (context, box) => GestureDetector(
+                      behavior: HitTestBehavior.translucent,
+                      onTapUp: (d) {
+                        final steps =
+                            ((d.localPosition.dy - box.maxHeight / 2) /
+                                    AgeCheckScreen.itemExtent)
+                                .round();
+                        if (steps == 0) return;
+                        final to = (_index + steps).clamp(0, _years);
+                        _wheel.animateToItem(
+                          to,
+                          duration: const Duration(milliseconds: 250),
+                          curve: Curves.easeOut,
+                        );
+                      },
+                      child: ListWheelScrollView.useDelegate(
+                        key: AgeCheckScreen.wheelKey,
+                        controller: _wheel,
+                        itemExtent: AgeCheckScreen.itemExtent,
+                        diameterRatio: 1.6,
+                        physics: const FixedExtentScrollPhysics(),
+                        onSelectedItemChanged: (i) =>
+                            setState(() => _index = i),
+                        childDelegate: ListWheelChildBuilderDelegate(
+                          childCount: _years + 1,
+                          builder: (context, i) => Center(
+                            child: Text(
+                              _yearAt(i)?.toString() ?? '– – – –',
+                              style: theme.textTheme.titleLarge?.copyWith(
+                                fontWeight: i == _index
+                                    ? FontWeight.w800
+                                    : FontWeight.w500,
+                                color:
+                                    i == AgeCheckScreen.blankAt || i != _index
+                                    ? muted
+                                    : null,
+                              ),
+                            ),
                           ),
                         ),
                       ),

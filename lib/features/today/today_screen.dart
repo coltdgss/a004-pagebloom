@@ -66,6 +66,7 @@ class TodayScreen extends StatefulWidget {
   static const avatarKey = ValueKey('today.avatar');
   static const streakKey = ValueKey('today.streak');
   static const skipKey = ValueKey('today.skipUsed');
+  static const emptyWriteKey = ValueKey('today.empty.write');
   static const emptyKey = ValueKey('today.empty');
   static const retryKey = ValueKey('today.retry');
   static const newPageKey = ValueKey('today.newPage');
@@ -305,7 +306,7 @@ class _TodayScreenState extends State<TodayScreen> {
                   );
                 }
                 final pages = snap.data!;
-                if (pages.isEmpty) return const _EmptyState();
+                if (pages.isEmpty) return _EmptyState(onWrite: _newPage);
                 return SliverPadding(
                   padding: const EdgeInsets.fromLTRB(20, 4, 20, 96),
                   sliver: SliverList.separated(
@@ -375,8 +376,11 @@ class _StreakRow extends StatelessWidget {
 }
 
 /// ITEM-SCR05-06: text pointing at +, no extra button (one primary action).
+/// A004-CR-055: the page art and its line are also a big target for the
+/// same action, so a first-time user who taps the page gets the page.
 class _EmptyState extends StatelessWidget {
-  const _EmptyState();
+  const _EmptyState({required this.onWrite});
+  final VoidCallback onWrite;
 
   @override
   Widget build(BuildContext context) {
@@ -389,12 +393,28 @@ class _EmptyState extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            _PageArt(color: theme.colorScheme.primary),
-            const SizedBox(height: 20),
-            Text(
-              AppLocalizations.of(context).todayEmpty,
-              textAlign: TextAlign.center,
-              style: theme.textTheme.titleMedium,
+            // Same action as +, which stays the one button for screen
+            // readers (ITEM-SCR05-06).
+            ExcludeSemantics(
+              child: InkWell(
+                key: TodayScreen.emptyWriteKey,
+                borderRadius: BorderRadius.circular(16),
+                onTap: onWrite,
+                child: Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Column(
+                    children: [
+                      _PageArt(color: theme.colorScheme.primary),
+                      const SizedBox(height: 20),
+                      Text(
+                        AppLocalizations.of(context).todayEmpty,
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.titleMedium,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
             ),
             const SizedBox(height: 12),
             Align(
