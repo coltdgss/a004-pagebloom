@@ -497,3 +497,14 @@
   impact: "page_turn.dart, calm_night.dart (NightBackdropTransitions.isOn), desk_paper.dart (DeskLook.night, veiled, veil, veiledRule), frames.dart (RulesPainter.color), editor_screen.dart, depth.dart (key light), app_theme.dart (ivory cards). 7 goldens retaken (CR-010 x2, CR-032 x2, CR-034, T-024 x2). New test in cr052_calm_night_test.dart. No ARB, schema, permission or data change."
   size: S
   proposal: accept
+- id: A004-CR-055
+  title: "UX pass: first run lands on the page, bigger targets, readable picker"
+  requester: Owner (2026-12-25 17:15Z "Hoàn thiện xong page Bloom chửa kiểu giao điện, ux đã tiện lợi, thân thiện ng dùng chưa?"; 2026-12-26 00:37Z card "Rà soát và sửa lỗi rõ ràng")
+  status: approved
+  decided: A004-DEC-54
+  date: '2026-12-26'
+  content: "Small, clear fixes from a full new-user walk (UI KB v7.43 rules: 44 px targets, 4.5:1 text, useful first): (1) Welcome's Start writing opens today's page instead of an empty Today (one-shot hand-over, later starts unchanged). (2) On an empty Today the waiting page and its line are a big tap target for the same action as + (screen readers keep + as the one button, ITEM-SCR05-06). (3) Age check (STD-SCR-02): a tap on a year rolls the wheel to it; unselected years at 62 % ink (about 4.5:1, was 45 %). (4) Page view: Edit gets a paper fill so its label stays readable over a Space. Larger proposals go to the Owner first."
+  impact: "profile_gate.dart (WelcomeHandoff), home.dart (_StartWriting), today_screen.dart (emptyWriteKey), lib/core/gss/screens/age_check_screen.dart, page_view_screen.dart. 5 goldens retaken (T-005 x2, T-008, T-029 x2). New test test/app/ux/cr055_ux_pass_test.dart. No ARB, schema or data change."
+  size: S
+  proposal: accept
+
