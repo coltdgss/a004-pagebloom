@@ -32,7 +32,10 @@ import '../data/repos/profile_repository.dart';
 import '../data/repos/settings_repository.dart';
 import '../features/insights/streak.dart';
 import '../features/lock/lock_ports.dart';
+import '../features/onboarding/entry_gate.dart';
+import '../features/photos/photo_crop.dart';
 import '../features/profile/photo_source.dart';
+import '../features/profile/profile_gate.dart';
 import '../features/profile/profile_service.dart';
 import '../features/styles/diary_style.dart';
 import '../theme/appearance.dart';
@@ -115,6 +118,9 @@ Future<void> main() async {
 
 Future<void> _run() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // ?fresh=1: a first launch, no sample pages, the real age and welcome
+  // screens, default look (UX review of the first run).
+  final fresh = Uri.base.queryParameters['fresh'] == '1';
   final sqlite = await WasmSqlite3.loadFromUrl(Uri.parse('sqlite3.wasm'));
   sqlite.registerVirtualFileSystem(InMemoryFileSystem(), makeDefault: true);
   final db = AppDatabase(WasmDatabase.inMemory(sqlite));
@@ -153,13 +159,15 @@ Future<void> _run() async {
         if (!t.free) t.id,
     ].join(','),
   );
-  await settings.write(Appearance.key, PagebloomTheme.fairyland.id);
+  if (!fresh) await settings.write(Appearance.key, PagebloomTheme.fairyland.id);
   await s.spacesPack.load();
   await s.spaces.load();
   await SpaceScene.load(settings);
   // CR-035 preview: starts in the Notebook diary style; Settings >
   // Appearance > Diary style switches between all four.
-  await settings.write(DiaryStyleSetting.key, DiaryStyle.notebook.id);
+  if (!fresh) {
+    await settings.write(DiaryStyleSetting.key, DiaryStyle.notebook.id);
+  }
   await s.diaryStyle.load(settings);
   await s.writingDesk.load(settings);
   await s.bulletMarker.load(settings);
@@ -169,11 +177,14 @@ Future<void> _run() async {
   s.followDiaryLooks();
 
   // Onboarding done: adult, profile named, personal mode.
-  if (await privacy.start()) await privacy.setBirthYear(2001);
-  final profile = await profiles.completeWelcome(
-    const Profile(displayName: 'Mai'),
-  );
-  await _seed(db);
+  final Profile profile;
+  if (fresh) {
+    profile = const Profile(displayName: '');
+  } else {
+    if (await privacy.start()) await privacy.setBirthYear(2001);
+    profile = await profiles.completeWelcome(const Profile(displayName: 'Mai'));
+    await _seed(db);
+  }
 
   final photos = SystemPhotoPicker(); // the browser file picker
   final biometrics = _NoBiometrics();
@@ -184,14 +195,32 @@ Future<void> _run() async {
       language: s.language,
       kit: s.uiKit,
       look: s.look,
-      home: PagebloomHome(
-        services: s,
-        appearance: appearance,
-        profile: profile,
-        photos: photos,
-        version: '1.0.0 (preview)',
-        biometrics: biometrics,
-      ),
+      home: fresh
+          ? EntryGate(
+              privacy: privacy,
+              analytics: analytics,
+              child: ProfileGate(
+                service: s.profile,
+                photos: photos,
+                cropper: showPhotoCrop,
+                builder: (_, p) => PagebloomHome(
+                  services: s,
+                  appearance: appearance,
+                  profile: p,
+                  photos: photos,
+                  version: '1.0.0 (preview)',
+                  biometrics: biometrics,
+                ),
+              ),
+            )
+          : PagebloomHome(
+              services: s,
+              appearance: appearance,
+              profile: profile,
+              photos: photos,
+              version: '1.0.0 (preview)',
+              biometrics: biometrics,
+            ),
     ),
   );
 }
