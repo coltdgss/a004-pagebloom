@@ -2,6 +2,7 @@
 import 'dart:async';
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/gss/analytics.dart';
@@ -12,11 +13,14 @@ import '../../data/repos/settings_repository.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../theme/brand.dart';
 import '../../theme/glyphs.dart';
+import '../../theme/page_skeleton.dart';
 import '../entries/entry_card.dart';
 import '../insights/feature_use.dart';
 import '../insights/streak.dart';
 import '../profile/avatars.dart';
 import '../profile/profile_service.dart';
+import '../styles/diary_style.dart';
+import '../styles/today_hero.dart';
 
 /// SCR-05 Today (FN-09): greeting, avatar, streak chip, mode switch, today's pages
 /// and the New page button. No ad slot (RULE-04).
@@ -32,6 +36,7 @@ class TodayScreen extends StatefulWidget {
     required this.onOpenEntry,
     required this.onOpenProfile,
     this.insight,
+    this.style,
     this.clock = DateTime.now,
   });
 
@@ -53,11 +58,15 @@ class TodayScreen extends StatefulWidget {
   /// ITEM-SCR05-10 insight card (FN-23), below the mode switch.
   final Widget? insight;
 
+  /// CR-035 diary style; null or Classic shows no hero.
+  final ValueListenable<DiaryStyle>? style;
+
   final DateTime Function() clock;
 
   static const avatarKey = ValueKey('today.avatar');
   static const streakKey = ValueKey('today.streak');
   static const skipKey = ValueKey('today.skipUsed');
+  static const emptyWriteKey = ValueKey('today.empty.write');
   static const emptyKey = ValueKey('today.empty');
   static const retryKey = ValueKey('today.retry');
   static const newPageKey = ValueKey('today.newPage');
@@ -230,6 +239,28 @@ class _TodayScreenState extends State<TodayScreen> {
                 ),
               ),
             ),
+            if (widget.style case final style?)
+              ValueListenableBuilder<DiaryStyle>(
+                valueListenable: style,
+                builder: (context, s, _) => SliverPadding(
+                  padding: EdgeInsets.fromLTRB(
+                    20,
+                    s == DiaryStyle.classic ? 0 : 12,
+                    20,
+                    0,
+                  ),
+                  sliver: SliverToBoxAdapter(
+                    child: TodayHero(
+                      style: s,
+                      entries: widget.entries,
+                      now: widget.clock(),
+                      name: name,
+                      onNewPage: _newPage,
+                      onOpenEntry: widget.onOpenEntry,
+                    ),
+                  ),
+                ),
+              ),
             SliverPadding(
               padding: const EdgeInsets.fromLTRB(20, 12, 20, 8),
               sliver: SliverToBoxAdapter(
@@ -266,18 +297,27 @@ class _TodayScreenState extends State<TodayScreen> {
               builder: (context, snap) {
                 if (snap.hasError) return _ErrorState(onRetry: _retry);
                 if (!snap.hasData) {
-                  return const SliverToBoxAdapter(child: _Skeleton());
+                  return const SliverToBoxAdapter(
+                    child: PageSkeleton(
+                      key: TodayScreen.loadingKey,
+                      count: 2,
+                      padding: EdgeInsets.fromLTRB(20, 4, 20, 0),
+                    ),
+                  );
                 }
                 final pages = snap.data!;
-                if (pages.isEmpty) return const _EmptyState();
+                if (pages.isEmpty) return _EmptyState(onWrite: _newPage);
                 return SliverPadding(
                   padding: const EdgeInsets.fromLTRB(20, 4, 20, 96),
                   sliver: SliverList.separated(
                     itemCount: pages.length,
                     separatorBuilder: (_, _) => const SizedBox(height: 12),
-                    itemBuilder: (context, i) => EntryCard(
-                      entry: pages[i],
-                      onTap: () => widget.onOpenEntry(pages[i].id),
+                    itemBuilder: (context, i) => RevealIn(
+                      index: i,
+                      child: EntryCard(
+                        entry: pages[i],
+                        onTap: () => widget.onOpenEntry(pages[i].id),
+                      ),
                     ),
                   ),
                 );
@@ -336,8 +376,11 @@ class _StreakRow extends StatelessWidget {
 }
 
 /// ITEM-SCR05-06: text pointing at +, no extra button (one primary action).
+/// A004-CR-055: the page art and its line are also a big target for the
+/// same action, so a first-time user who taps the page gets the page.
 class _EmptyState extends StatelessWidget {
-  const _EmptyState();
+  const _EmptyState({required this.onWrite});
+  final VoidCallback onWrite;
 
   @override
   Widget build(BuildContext context) {
@@ -350,12 +393,28 @@ class _EmptyState extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            _PageArt(color: theme.colorScheme.primary),
-            const SizedBox(height: 20),
-            Text(
-              AppLocalizations.of(context).todayEmpty,
-              textAlign: TextAlign.center,
-              style: theme.textTheme.titleMedium,
+            // Same action as +, which stays the one button for screen
+            // readers (ITEM-SCR05-06).
+            ExcludeSemantics(
+              child: InkWell(
+                key: TodayScreen.emptyWriteKey,
+                borderRadius: BorderRadius.circular(16),
+                onTap: onWrite,
+                child: Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Column(
+                    children: [
+                      _PageArt(color: theme.colorScheme.primary),
+                      const SizedBox(height: 20),
+                      Text(
+                        AppLocalizations.of(context).todayEmpty,
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.titleMedium,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
             ),
             const SizedBox(height: 12),
             Align(
@@ -414,32 +473,6 @@ class _PageArt extends StatelessWidget {
 }
 
 /// Loading: skeleton cards (≤ 300 ms in practice).
-class _Skeleton extends StatelessWidget {
-  const _Skeleton();
-
-  @override
-  Widget build(BuildContext context) {
-    final c = Theme.of(context).colorScheme.surfaceContainerHigh;
-    return Padding(
-      key: TodayScreen.loadingKey,
-      padding: const EdgeInsets.fromLTRB(20, 4, 20, 0),
-      child: Column(
-        children: [
-          for (var i = 0; i < 2; i++)
-            Container(
-              height: 88,
-              margin: const EdgeInsets.only(bottom: 12),
-              decoration: BoxDecoration(
-                color: c,
-                borderRadius: Brand.signature(16),
-              ),
-            ),
-        ],
-      ),
-    );
-  }
-}
-
 /// Error (DB read): MSG-E-11 + Retry, no error codes (STD-SCR-08).
 class _ErrorState extends StatelessWidget {
   const _ErrorState({required this.onRetry});

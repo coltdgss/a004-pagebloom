@@ -1,0 +1,681 @@
+# © 2026 G-SS CO.,LTD
+# AC run records (skill 4.32 preview record_ac_run.py, A004-DEC-26). registry.yaml results are not written here: see GSS-11 note.
+- ac: A004-AC-AD01-01
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-AD01-02
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-AD01-03
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-AD02-01
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-AD02-02
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-AD02-03
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-AD03-01
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-AD03-02
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-AD03-03
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-AD04-01
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-AD04-02
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-AD04-03
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN01-01
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN01-02
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN01-03
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN01-04
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN01-05
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN02-01
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN02-02
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN02-03
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN03-01
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN03-02
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN03-03
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN04-01
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN04-02
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN04-03
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN05-01
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN05-02
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN05-03
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN06-01
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN06-02
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN06-03
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN07-01
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN07-02
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN07-03
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN07-04
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN07-05
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN08-01
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN08-02
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN08-03
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN09-01
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN09-02
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN09-03
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN10-01
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN10-02
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN10-03
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN11-01
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN11-02
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN11-03
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN12-01
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN12-02
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN12-03
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN12-04
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN13-01
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN13-02
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN13-03
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN17-01
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN17-02
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN17-03
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN19-01
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN19-02
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN19-03
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN19-04
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN19-05
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN19-06
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN20-01
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN20-02
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN20-03
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN20-04
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN20-05
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN21-01
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN22-01
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN22-02
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN22-03
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN23-01
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN23-02
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN23-03
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN23-04
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN23-05
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN23-06
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN24-01
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN25-01
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN25-02
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN25-03
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN25-04
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN25-05
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN26-01
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN26-02
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN26-03
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN26-04
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN27-01
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN27-02
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN27-03
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-FN27-04
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-TR-01
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-TR-02
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS
+- ac: A004-AC-TR-03
+  cmd: flutter test test/app test/acceptance --file-reporter json
+  commit: f3e0e4b26e80
+  date: '2026-12-17'
+  output_sha: 095c6147ec840129
+  output: 2026-12-17_flutter-test.txt
+  result: PASS

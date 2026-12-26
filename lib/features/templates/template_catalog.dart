@@ -19,6 +19,9 @@ String frameName(AppLocalizations l, FrameFamily f) => switch (f) {
   FrameFamily.postcard => l.framePostcard,
   FrameFamily.filmStrip => l.frameFilmStrip,
   FrameFamily.sunshine => l.frameSunshine,
+  FrameFamily.neonGrid => l.frameNeonGrid,
+  FrameFamily.fairyGarden => l.frameFairyGarden,
+  FrameFamily.pinkStage => l.framePinkStage,
 };
 
 String colourName(AppLocalizations l, PageColour c) => switch (c) {
@@ -140,7 +143,9 @@ List<PageBlock> sectionBlocks(
 
 bool _hasContent(PageBlock b) => switch (b.kind) {
   BlockKind.text || BlockKind.quote => b.text.trim().isNotEmpty,
-  BlockKind.checklist => b.items.any((i) => i.text.trim().isNotEmpty),
+  BlockKind.checklist ||
+  BlockKind.bullets ||
+  BlockKind.numbers => b.items.any((i) => i.text.trim().isNotEmpty),
   BlockKind.heading || BlockKind.divider => false,
   BlockKind.photo || BlockKind.voice || BlockKind.mood => true,
   BlockKind.ink => b.strokes.isNotEmpty,

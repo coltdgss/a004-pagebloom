@@ -23,6 +23,26 @@ class GssAnalytics {
   Future<void> apply(PrivacyDecision decision) async {
     _enabled = decision.analyticsAllowed;
     await _port.setCollectionEnabled(_enabled);
+    if (_enabled) {
+      for (final e in _props.entries) {
+        await _port.setUserProperty(e.key, e.value);
+      }
+    }
+  }
+
+  final Map<String, String?> _props = {};
+
+  /// Sets a catalogue user property (code-like value). Kept while analytics
+  /// is off and sent once it is allowed, so the cohort is on every event.
+  Future<void> setUserProperty(String name, String? value) async {
+    if (!gssUserProperties.contains(name)) {
+      throw ArgumentError.value(name, 'name', 'not a GIC user property');
+    }
+    if (value != null && !_code.hasMatch(value)) {
+      throw ArgumentError.value(value, 'value', 'must be a short code');
+    }
+    _props[name] = value;
+    if (_enabled) await _port.setUserProperty(name, value);
   }
 
   /// Logs a catalogue event. Returns false when the event was dropped.

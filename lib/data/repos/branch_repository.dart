@@ -14,6 +14,17 @@ class BranchException implements Exception {
   String toString() => 'BranchException($error)';
 }
 
+/// Branches and page links removed by [BranchRepository.delete].
+class BranchSnapshot {
+  const BranchSnapshot(this.branches, this.pages);
+
+  /// Parents first.
+  final List<BranchRow> branches;
+
+  /// Page id -> branch id it was in.
+  final Map<String, String> pages;
+}
+
 /// REPO-BRANCH (TBL-09, CR-020): user branches for the History tree.
 /// Two levels at most: a branch may have a parent that has no parent itself.
 /// Branch names are user content and never leave the device (RULE-07).
@@ -141,19 +152,44 @@ class BranchRepository {
   });
 
   /// Deletes the branch and its sub-branches. Their pages stay and move to
-  /// No branch (AC FN27-03); no page is deleted.
-  Future<void> delete(String id) => _db.transaction(() async {
-    final ids = [
-      id,
-      ...await (_db.select(
-        _db.branches,
-      )..where((b) => b.parentId.equals(id))).map((b) => b.id).get(),
-    ];
+  /// No branch (AC FN27-03); no page is deleted. Returns what [restore]
+  /// needs to undo it (CR-021).
+  Future<BranchSnapshot> delete(String id) => _db.transaction(() async {
+    final rows = await (_db.select(
+      _db.branches,
+    )..where((b) => b.id.equals(id) | b.parentId.equals(id))).get();
+    rows.sort(
+      (a, b) => (a.parentId == null ? 0 : 1) - (b.parentId == null ? 0 : 1),
+    );
+    final ids = [for (final r in rows) r.id];
+    final pages = <String, String>{
+      for (final e in await (_db.select(
+        _db.entries,
+      )..where((e) => e.branchId.isIn(ids))).get())
+        e.id: e.branchId!,
+    };
     await (_db.update(_db.entries)..where((e) => e.branchId.isIn(ids))).write(
       const EntriesCompanion(branchId: Value(null)),
     );
     await (_db.delete(_db.branches)..where((b) => b.id.isIn(ids))).go();
+    return BranchSnapshot(rows, pages);
   });
+
+  /// Undo of [delete]: puts the branches back and their pages into them.
+  /// Pages deleted for good meanwhile are skipped.
+  Future<void> restore(BranchSnapshot snap) => _db.transaction(() async {
+    for (final r in snap.branches) {
+      await _db.into(_db.branches).insertOnConflictUpdate(r);
+    }
+    for (final MapEntry(key: entry, value: branch) in snap.pages.entries) {
+      await moveEntry(entry, branch);
+    }
+  });
+
+  /// The branch a page is in now (null = No branch or no such page).
+  Future<String?> branchOf(String entryId) async => (await (_db.select(
+    _db.entries,
+  )..where((e) => e.id.equals(entryId))).getSingleOrNull())?.branchId;
 
   /// Moves a page to [branchId], or to No branch when null. The page keeps
   /// its date and content (AC FN27-02).

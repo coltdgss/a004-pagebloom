@@ -163,3 +163,348 @@
   impact: "FN-27, AC FN27-01..04, T-034, SCR-10 view switch, SCR-09 menu item, TBL-09, TBL-01 branch_id, Drift schema v3, backup .pbk format (branches included), ARB tree.* keys"
   size: L
   proposal: accept
+- id: A004-CR-021
+  title: Explicit end to choices and Undo after tree changes
+  requester: Owner (2026-12-12 23:11 local, thread message)
+  status: proposed
+  date: '2026-12-12'
+  content: "Frames / Layouts sheet gets a Done button with the hint that the look is kept when the page is saved (ITEM-SCR07-06). Save shows a small unsaved dot while the page has changes (ITEM-SCR06-17). Every tree change (move a page by drag, by the sheet or from Page view, reorder a branch, delete a branch) shows a 5 s bar with Undo (ITEM-SCR10-19); delete still asks first and Undo restores the branches and their pages."
+  impact: "SCR-06, SCR-07, SCR-09, SCR-10, FN-27, BranchRepository (delete returns a snapshot, restore, branchOf), ARB picker.done, picker.hint, editor.unsaved, tree.movedTo, tree.movedOut, tree.deleted, tree.reordered, tree.undo"
+  size: S
+  proposal: accept (built as the recommended option while the Owner card is open)
+- id: A004-CR-022
+  title: Stickers stay on the page spot; Frames sheet shows more at once
+  requester: Owner (2026-12-12 23:19 and 23:20 local, thread messages)
+  status: approved
+  decided: A004-DEC-21
+  date: '2026-12-12'
+  content: "Stickers were drawn over the screen and stayed still while the page scrolled. Now background, blocks and stickers scroll as one page in the Editor; a sticker keeps the spot where it was put. Sticker x stays a fraction of page width; y becomes the distance from the page top in page widths (stored as yw; older y values are read as a fraction of a 3:4 page). Page view and export use the same units. A finger on a sticker moves the sticker, never the page; a new sticker lands in the part of the page on screen. The Frames sheet uses 3 columns so 9 of the 11 tiles (Plain + 10 families) show without scrolling and the next row peeks."
+  impact: "ITEM-SCR06-15, ITEM-SCR07-03, StickerPlacement JSON (yw), page_render, editor layout, goldens T-009, T-010, T-012, T-031"
+  size: S
+  proposal: accept
+- id: A004-CR-023
+  title: Full-screen writing page with tools that step aside (focus editor)
+  requester: Owner (2026-12-13 thread message with screenshot; go-ahead 12:06 local)
+  status: approved
+  decided: A004-DEC-23
+  date: '2026-12-13'
+  content: "Phase A (no data change): words sit straight on the page with no grey boxes; a block's menu shows only on the block in use (always with a screen reader or switch access); the five moods fold into one chip once picked (a tap reopens them; the row never hides while no mood is picked); the mood row and tools fold away when the user scrolls down and come back on scroll up, at the top or on a tap on the empty page; tools also step aside while the keyboard is up; Focus mode button in the top bar keeps only Close, Focus and Save and uses immersive system bars (restored on exit and on close); on wide screens lines stop at 680 dp, centred. Phase B (built after A): Pen tool opens pen mode with a pen layer over the whole page: pen and highlighter (see-through, drawn under pen lines) in 4 colours and 3 widths, eraser for whole lines or part of a line (tap Eraser again), Select (lasso) to move, resize with the corner handle and Delete, Undo/Redo in the top bar, two fingers pan and pinch zoom 1x..3x (never draw), palm rejection after a stylus, Back leaves pen mode first. Strokes are stored in page widths like stickers. Storage choice: instead of a Drift schema v4 the layer is an extra key p inside entry.blocks_json next to the blocks (no table change, no migration, a reader that does not know p reads the blocks unchanged; .pbk backup carries it with blocks_json). Page view draws the layer with the same page top as stickers. Existing ink blocks stay readable and editable."
+  impact: "SCR-06 (ITEM-SCR06-04, -08, -14, new -18, -19), block_list, editor layout, glyphs focus/focusExit, ARB editor.focusOn, editor.focusOff, editor.moodChange, goldens T-009, T-010, T-012, T-031, T-033; phase B also page_blocks schema v4, page_render, export, Drift migration tests"
+  size: L
+  proposal: accept
+  risks:
+  - {risk: "Tests and screenshots built on the old layout break", control: "Every changed golden is regenerated on purpose and looked at; block menu tests now touch the block first; new tests in test/app/editor/focus_editor_test.dart"}
+  - {risk: "Tools hidden by accident (page moved by the app while typing)", control: "Only user scrolls (UserScrollNotification) hide them; scroll up, top of page or a tap on the empty page brings them back; test 'Following the cursor is not a user scroll'"}
+  - {risk: "Save blocked because the mood row is hidden", control: "The mood row never folds while no mood is picked; Save never hides"}
+  - {risk: "Screen reader or switch users lose block actions", control: "MediaQuery.accessibleNavigation shows every block menu; folded bars are excluded from semantics; tested"}
+  - {risk: "System bars left hidden after focus mode", control: "edgeToEdge restored when leaving focus mode and in dispose"}
+  - {risk: "Conflict with open CR-021 (Save unsaved dot) if the Owner rejects it", control: "CR-023 branch is stacked on PR 38 (which holds CR-021); the dot code is separate from the focus code, so a CR-021 revert does not touch CR-023"}
+  - {risk: "Phase B data loss on a schema change", control: "No schema change: the layer is an extra key in blocks_json; tests check older JSON decodes with no layer and an empty layer writes the same JSON as before; old ink blocks untouched"}
+  - {risk: "Stray lines from a palm or a second finger", control: "Two fingers cancel the line being drawn and only pan or zoom; after a stylus touches, fingers stop drawing; tested"}
+  - {risk: "Done or Undo out of reach (small screen, 200% font)", control: "Five tools share the width with Done always in view; Undo and Redo in the top bar; test at 200% font"}
+  - {risk: "Drawing over text moves when fonts differ between Editor and Page view", control: "Known limit noted: the layer keeps page positions (like stickers); text reflow between screens can shift words under a drawing"}
+  - {risk: "Look-alike of another brand's app", control: "Behaviour only; icons drawn in code (GSS Glyphs), no Samsung names, icons or colours"}
+  - {risk: "Diary text leaking to logs or analytics through new code", control: "No new events or logs; RULE-07 test FN01-03 still passes"}
+- id: A004-CR-024
+  title: Build follow-ups while finishing the missing tasks (toolbar More, photo collage)
+  requester: Build (T-011, 2026-12-13), under the Owner's 13/12 ask to finish every missing part
+  status: proposed
+  date: '2026-12-13'
+  content: "1) Toolbar (ITEM-SCR06-08): with Photo, Scan, Voice, Pen, Frames, Stickers and Add block the bar would hold 7 slots of about 51 dp at 360 dp, too tight for labels. The bar now shows up to 5 labelled slots; with more tools the first 4 stay and a More slot opens the rest in a sheet. Order: Voice, Photo, Pen, Frames or Layouts, Stickers, Add block, then Scan. 2) Photo slots (ITEM-SCR06-09): frames have no photo slots of their own, so photos placed next to each other form one collage whose shape follows the count (1 wide, 2 side by side, 3 one big and two small, 4 square grid, 5 two over three, 6 three over three); the same collage shows in Page view and export. Tap or long press a photo for Replace or Remove; a line under the collage says how many more fit and offers Add photo. 3) Page view bottom bar: Share and Edit shrink with an ellipsis at 360 dp instead of overflowing. New ARB keys photo.label, photo.editHint, photo.replace, photo.remove, photo.room, editor.more. 4) Scan (T-013): a scan is one of the six photo slots; its label reads Scan with the page date (media_item has no time column, so no schema change); key scan.tag. The scanner is ML Kit in full mode (edge finding, manual corners, flattening), one page per scan, gallery import off."
+  impact: "ITEM-SCR06-08, ITEM-SCR06-09, SCR-06 spec, SCR-09 bottom bar, goldens T-009, T-010, T-031, CR-023 notebook"
+  size: S
+  proposal: accept
+- id: A004-CR-025
+  title: Dreamy frame pack drawn in code, unlock offline notice, ad wiring (T-024)
+  requester: Build (T-024, 2026-12-13), under the Owner's 13/12 ask to finish every missing part
+  status: proposed
+  date: '2026-12-13'
+  content: "1) The first extra frame pack (FN-13, AD-04) is 'Dreamy': three frame families painted in code from the CR-010 themes (Neon grid, Fairy garden, Pink stage). Nothing is downloaded, so AC FN06-02's 'network-needed notice for a pack not downloaded' becomes: offline, Watch an ad shows MSG-I-04 and the pack stays locked; the 10 built-in families never need the network. 2) SCR-07: locked tiles keep their preview, carry a small lock badge and read '{name}, locked' to screen readers (key frame.locked); tapping one opens SCR-16 (STD-SCR-07 GssUnlockSheet) with a 3-frame preview. An unlock is permanent (TBL-07 frames.unlocked). Under 13 or with Remove ads every pack is open and no ad is offered. 3) AD-05 sticker rewarded unlocks now use the real rewarded adapter (unit A004_rewarded_sticker). 4) AD-03 runs only after a share finished (onShared), skips moods 1-2 (P-021), pacing 1 per 5 min and 3 per day on this device (TBL-07 ad_last_interstitial_at, ad_interstitials_today). 5) Ad unit ids: dev builds use Google's public test units; prod builds request no ad until the Owner creates the AdMob app and its units. New ARB keys msg.i04, frame.neonGrid, frame.fairyGarden, frame.pinkStage, pack.dreamy, unlock.forFree, frame.locked."
+  impact: "FN-13, AD-01..05, SCR-07, SCR-16, TBL-07 keys, AC FN06-02 wording, goldens docs/screens/T-024"
+  size: S
+  proposal: accept
+- id: A004-CR-026
+  title: Remove ads purchase build notes (T-025)
+  requester: Build (T-025, 2026-12-13), under the Owner's 13/12 ask to finish every missing part
+  status: proposed
+  date: '2026-12-13'
+  content: "1) Play Billing through the in_app_purchase plugin (adds the com.android.vending.BILLING permission; Data safety gains 'Purchase history', handled by Google Play). Every finished purchase is acknowledged. 2) TBL-08 keeps sku, state 'owned' and verified_at; purchase_token_hash stays empty because Play keeps the token and Restore purchases rebuilds the row (no server, ADR-0001). 3) Restore purchases also restores sticker packs (CR-017/018) and answers with a short snackbar: new ARB keys restore.done 'Purchases restored.' and restore.none 'No purchases found for this account.'. 4) After purchase the Remove ads row reads 'Ads removed' (settings.adsRemoved) instead of disappearing, so the user can see the purchase took effect. 5) SCR-15 offline: price unknown, the buy button stays disabled and MSG-E-15 shows. 6) gss_core gains STD-SCR-06 GssPurchaseScreen, AdFreeEntitlement and the EntitlementStore port; AdService.changes lets every ad slot drop its ad at once after the purchase. The price stays with the Owner's Money gate (Q-P4-06); the app only shows the store's price text."
+  impact: "FN-12, SCR-13 Purchases group, SCR-15, TBL-08, Data safety draft, goldens docs/screens/T-025"
+  size: S
+  proposal: accept
+- id: A004-CR-027
+  title: Ad-free holdout build notes (T-026)
+  requester: Build (T-026, 2026-12-13), under the Owner's 13/12 ask to finish every missing part
+  status: proposed
+  date: '2026-12-13'
+  content: "1) The cohort is drawn once per install at first start (secure random) and stored in TBL-07 gss.ad_cohort ('holdout' or 'ads'); it never changes afterwards. 2) Share: Remote Config key ad_holdout_share when available, else the built-in 5% (gss-app.yaml ad_holdout). IF-RC listed 'default: not in holdout'; since the Firebase project does not exist yet that default would give no holdout at all, so the built-in 5% is used instead (Owner to confirm). 3) The flag reaches analytics as the user property gss_ad_cohort, sent only while analytics is allowed; it is a code, never content. gss_ad_cohort is not yet in the GIC user_properties list, so it is proposed to G-001 and listed in gss-app.yaml app_user_properties meanwhile. 4) Code lives in lib/core/gss/experiments (gss_core) instead of lib/core/experiments, so other apps reuse it."
+  impact: "FN-21, IF-RC, TBL-07 key, gss-app.yaml, GIC user_properties (G-001)"
+  finance_impact: {screen: G-001 S-34, cell: LED.HO}
+  g001: {screen: S-34, metrics: [d1_retention_ads_vs_holdout, d7_retention_ads_vs_holdout, arpdau_ads, ad_revenue_forgone, holdout_share], control: holdout share (Remote Config ad_holdout_share)}
+  note: "Owner rule 13/12 (via GSS-11): money or performance features must show in G-001 before merge. gss_ad_cohort is in GIC since gss-core e82efb0 (Owner 14:27). When CR-027 is approved, the registry COHORT element gets the same g001 block." 
+  size: S
+  proposal: accept
+- id: A004-CR-028
+  title: "Wave 1 friendlier features: writing prompt, mood reasons, insights first, first-use tips, varied reminder"
+  requester: Owner (2026-12-13, agreed to the feature upgrade proposal)
+  status: approved
+  decided: A004-DEC-24
+  date: '2026-12-13'
+  content: "1) SCR-06 new page: once loaded the text field takes focus (keyboard up) unless the page already has blocks or a screen reader is on; the empty field shows a writing prompt picked from a fixed set by time of day (morning before 11, day 11-17, evening after 17), never AI and never stored; a small Another prompt button under it cycles the set while the text is empty (ITEM-SCR06-22). 2) After a mood is picked on a page without tags, a row 'What shaped it?' shows reason chips Work, Study, Family, Friends, Health, Sleep, Weather; a tap adds #Work (etc.) to the end of the text, a second tap removes it. They are ordinary #tags, so the existing FN-23 mood-by-tag insight and History search use them; nothing new is stored and nothing leaves the device (ADR-0004, RULE-07) (ITEM-SCR06-23). 3) SCR-12 Stats shows the insight sentences first, above the charts (conclusion first). 4) First use of Pen, Photos, Scan, Voice, Frames, Stickers and Focus shows a one-line tip once (snackbar, 4 s); seen tips are kept in TBL-07 hints.seen (ITEM-SCR06-24). 5) The daily reminder text rotates through 5 lines by day; every line stays content-free (RULE-07)."
+  impact: "SCR-06 (new ITEM-SCR06-22..24), SCR-12 order, SVC reminder copy, TBL-07 key hints.seen, ARB editor.prompt.*, editor.anotherPrompt, editor.reasons*, reason.*, tip.*, notif.prompt2..5, tests test/app/editor, stats, reminder"
+  size: M
+  proposal: accept
+- id: A004-CR-029
+  title: "Quiet writing page: tools fold into two faded buttons; page title and stamped date"
+  requester: Owner (2026-12-13 21:48 local, thread message with screenshot)
+  status: approved
+  decided: A004-DEC-25
+  date: '2026-12-13'
+  content: "1) A touch inside the page (text, empty page, blocks, pen) folds the top tools (Close, Focus, Save, moods, reason chips, prompt) into one faded button at the top right (ITEM-SCR06-27) and the toolbar into one faded button at the bottom centre (ITEM-SCR06-28). A tap on the top button shows the top tools; a tap on the bottom button hides the keyboard and shows the toolbar. Scrolling to the top no longer brings them back by itself; scrolling down still folds them. Save without a mood unfolds the top and shakes the moods (MSG-V-01). The moods fold too, even before one is picked (Android check 2026-12-17: the Owner circled them). Focus mode and pen mode keep their own bars. 2) The top left always shows a page title field (ITEM-SCR06-25, max 80, hint Untitled page) and under it a small date line (ITEM-SCR06-26): a tick box, then the date and time. Unticked it shows the moment the page was opened, as a suggestion; a tap on the tick stamps the exact current moment (shown to the hundredth of a second) and that moment is the page date for storage (created_at, local_date); untick goes back to the suggestion. A tap on the date still opens the past date picker (EVT-SCR06-09), which clears the stamp. 3) Data: schema v4 adds entry.title and entry.stamped_at_ms (both nullable; old pages read as before; .pbk carries them; migration tests from v3 and v2). History cards and Page view show the title when set, else the first line as today."
+  impact: "SCR-06 (ITEM-SCR06-01 date button becomes ITEM-SCR06-26; new -25, -27, -28; CR-023 scroll-up rule), TBL-01 v4, REPO-ENTRY, draft store, backup .pbk, SCR-08 cards, SCR-09 header, ARB editor.title*, editor.stamp*, editor.showTools, editor.showToolbar, goldens"
+  size: M
+  proposal: accept
+- id: A004-CR-030
+  title: "Motion and polish from the 98_UIUX knowledge (no new flows)"
+  requester: Owner (2026-12-17, thread message)
+  status: approved
+  decided: A004-DEC-27
+  date: '2026-12-17'
+  content: "1) lib/theme/motion.dart holds every motion timing (fold 180 ms, quick 150, follow 250, shake 360, count 420, saved tick 450) and Motion.of returns zero when the system removes animations (MediaQuery.disableAnimations): editor bars, cursor follow, editor and lock shakes, tree chevrons follow it. 2) Stats: mood counts roll to their new value (Odometer, tabular figures, read as plain text) and mood bars grow to their length. 3) Save: a tick draws itself in place of Save (label Saved, live region), then the editor closes; with animations off it is drawn at once. 4) Stats under 3 pages: the hint gets one Write a page button (ITEM-SCR12-06). 5) Page cards (Today, History, Trash, calendar sheet) get a near and a far shadow like a sheet of paper. 6) Dark theme colours move into Brand (no inline colours in themes). Not taken: sign in and OTP patterns (no accounts), gauges, neon and glass styles, payment screens (Google Play draws them). Source: 98_UIUX is web code (React, Tailwind); only ideas and numbers are used, rewritten in Dart; no copied code, names or assets."
+  impact: "SCR-05, SCR-06, SCR-10, SCR-11 sheet, SCR-12, SCR-19 cards, lock shake, ARB stats.writePage and editor.saved, goldens"
+  size: S
+  proposal: accept
+- id: A004-CR-031
+  title: "Bloom: a flower opens over Today after a save"
+  requester: Owner (2026-12-20, decision card on the 98_UIUX ideas)
+  status: approved
+  decided: A004-DEC-28
+  date: '2026-12-20'
+  content: "When the editor closes after a successful save (after the CR-030 tick), a five-petal flower in the five mood colours opens over Today (centre, upper third) and fades: open 0.54 s, fade 0.36 s, 0.9 s in all (Motion.bloom). It ignores touches and is hidden from screen readers (the tick already announced Saved). Nothing is shown when the system removes animations. Why: ties the act of writing to the app name and gives a small reward each time (98_UIUX principle: one physical metaphor per screen, on its main action)."
+  impact: "SCR-05 (overlay only), lib/theme/bloom.dart, lib/theme/motion.dart, home save flow; no data, no text, no analytics"
+  size: S
+  proposal: accept
+- id: A004-CR-032
+  title: "Spaces: lively 3D scenes with flying particles, chosen by the user"
+  requester: Owner (2026-12-20, via the coordinator; proposal Doc https://claude.ai/artifact/FgT2cHHGoXxvkjAFv5Yaec)
+  status: approved
+  decided: A004-DEC-29
+  date: '2026-12-21'
+  content: "The CR-010 themes grow into Spaces. Each Space has five layers: a sky tinted by the time of day (top band, at most 10%), still scenery moved a little for depth, moving particles drawn in code, matching frames and stickers, and its own burst around the CR-031 flower after a save. 8 Spaces plus Classic: free Blossom Garden (was Fairyland, same id), Dreamy Sky, Starry Galaxy; locked Ocean Bubbles, Firefly Forest, Candy Pop 3D, Neon City (was Futuristic), K-pop Stage (was Pink stage; a generic style, no real group, name or logo). The mood of the last saved page sets the pace and density (low day slower and thinner). Effects Full / Light / Off (ITEM-SCR13-15) and Tilt to move, off by default (ITEM-SCR13-16, sensors_plus, no permission). The scene moves only when allowed: Effects not Off, the system not asking for fewer animations, no battery saver (Android PowerManager through channel com.gsslabs.pagebloom/power), the route on top, touched in the last 20 s, and on the writing page never while typing (3 s hold; at most 12 particles there). At most 30 frames a second, no 3D engine, nothing downloaded. Text keeps 4.5:1 on every Space. Locked Spaces open for good with one rewarded ad (reusing AD-04 A004_rewarded_framepack and the SCR-16 sheet), with the one-time Spaces pack (SKU spaces_pack_lifetime; price at the Owner's Money gate, the buy line stays hidden until the store returns a price), or Candy Pop 3D with a 30-day streak (A004-DEC-24). Under 13 only the free Spaces are listed: no ad, no purchase, no gift (ADR-0003). No coins (A004-DEC-18). Nothing about Spaces leaves the phone."
+  impact: "Every screen backdrop (BackdropPageTransitions → SpaceLayer), SCR-13 Appearance (ITEM-SCR13-14 changed, 15–17 new), SCR-16 reuse, SCR-05 save burst, lib/features/spaces/*, lib/features/templates/themes.dart, lib/theme/bloom.dart, MainActivity power channel, pubspec sensors_plus, ARB theme names and new space.*/effects.* keys, TBL-07 keys space.effects, space.tilt, spaces.unlocked, TBL-08 spaces_pack_lifetime, goldens CR-010 picker and CR-032. Revenue: AD-04 now also unlocks Spaces; new IAP line waits for a price."
+  size: L
+  proposal: accept
+  waves: "S1 frame of Spaces, picker with live previews, Effects, 3 free Spaces; S2 Ocean, Firefly, Candy, mood pace, tilt; S3 Neon City, K-pop Stage, unlocks and pack. Owner chose to build S1 to S3 in one go."
+- id: A004-CR-034
+  title: "Sakura petals in Blossom Garden; no continuous motion next to ads"
+  requester: Owner (2026-12-21 07:12 local, thread message; Owner rule 2026-12-21 07:13 local on the UI/UX Knowledge Base, via the coordinator)
+  status: approved
+  decided: A004-DEC-30
+  date: '2026-12-21'
+  content: "Blossom Garden petals are redrawn after a Canva reference sheet (Canva media MAHeUEtj-Ss in folder A004 02_design, inspiration only, redrawn in code): the notched sakura petal, white base fading to pink edge, a faint vein and soft shade, and a 3D tumble that turns the petal edge-on and shows its slightly darker back. Three depths: far petals small and soft, mid petals sharp, and with Effects Full (never on the writing page, never in picker previews) two or three large out-of-focus petals drift in a layer above the content, 0.62 opacity, 2 px blur, touch passes through. The young leaves are gone. A flowering cherry branch reaches in from the top right of the scenery; the crescent moon is removed because the Android check (2026-12-21, Owner PC) showed it behind the greeting and the status bar. Owner rule from the UI/UX Knowledge Base (00 INDEX, app type mobile-offline-ads): motion at most level 2, no continuous motion next to an ad. So every Space holds still while an ad is visible on the front tab (AD-01 History native, AD-02 Stats banner): GssAdSlot reports when its ad is drawn or goes (onVisible), the app wraps each slot in AdCalm, and hidden tabs in AppShell run with TickerMode off so their ads do not count. Traceability: UI/UX KB patterns w26-bg/bay-qua-bau-troi-sao (idea for the slow ambient drift, motion 2, Mobile ✓); level 3 stays only for the CR-031 save burst (reward moment on Today, a screen without ads); hero/cay-anh-dao-neon was looked at and not used (⚠ heavy, landing only). Tokens: data-theme clear, data-tone plum for Blossom Garden."
+  impact: "lib/features/spaces/particles.dart (petals, near layer), space_layer.dart (front layer, adsShown), space_scene.dart (adsShown, adVisible), new ad_calm.dart, lib/core/gss/ads/ad_slot.dart (onVisible, generic, no app import), lib/features/ads/ad_placements.dart, lib/app/shell/app_shell.dart (TickerMode per tab), lib/features/templates/themes.dart (Fairyland scenery: branch, no moon), goldens CR-034 new, CR-032 and CR-010 Blossom Garden goldens regenerated. No new text, no data, no revenue change."
+  size: S
+  proposal: accept
+
+- id: A004-CR-035
+  title: "Diary styles: Classic, Notebook, Keepsake, Bullet, chosen in Settings"
+  requester: Owner (2026-12-21T05:23Z, via the coordinator)
+  status: approved
+  decided: A004-DEC-31
+  date: '2026-12-21'
+  content: "Pagebloom carries all three diary3d directions shown to the Owner (G Notebook, H Keepsake, I Bullet) next to the current look (Classic), and the user picks one in Settings > Appearance > Diary style (ITEM-SCR13-18, TBL-07 diary.style, default classic). Wave 1: Today gets a style hero (ITEM-SCR05-12). Waves 2–3 (writing page paper per style, History shelf by year, Stats 12-month ring) follow under this CR. New features that need new data (letter to next year, habit grid) are not in this CR and go to the Owner first. Hand lettering uses Caveat SemiBold (OFL, bundled, ASSETS.md). UI/UX KB patterns (mobile-offline-ads, Mobile ✓): diary3d/tu-trang-tri-bia-so, lo-tam-trang-bang-bi-thuy-tinh, lac-polaroid-cho-anh-hien-hinh, dong-dau-ngay-thang, trang-tuan-kieu-bullet-journal; tokens data-theme clear, data-tone plum or sunset. Motion level 1–2, none next to ads (Today has no ads)."
+  impact: "new lib/features/styles/ (diary_style.dart, today_hero.dart, style_thumb.dart), today_screen.dart (style param), settings_screen.dart (row + sheet), bootstrap.dart and home.dart (DiaryStyleSetting), ARB 17 keys, font asset PagebloomHand, goldens CR-035 new. Classic goldens unchanged. No schema change, no revenue change."
+  size: L
+  proposal: accept
+  waves: "Owner 2026-12-21T05:40Z: bring all 25 diary3d designs into Pagebloom (gallery ⚠/✗ ones rebuilt for touch, motion ≤ 2); 05:41Z card: add habits, letter to next year and a paper map with typed place names (no GPS). Wave 2 (writing page): ITEM-SCR06-29 desk paper, ITEM-SCR06-30 page turn + sticker lift + free washi stickers, ITEM-SCR13-19 Writing desk (TBL-07 diary.desk), font PagebloomType = Courier Prime OFL. Wave 3 (review): ITEM-SCR10-20 bookshelf + keepsake drawer, ITEM-SCR12-08 paper hills, mood blocks, month ring; reader watchKept. Wave 4 other places, wave 5 new data (schema change)."
+- id: A004-CR-036
+  title: "Block helper row (duplicate, bullets, numbers, checklist), cute bullet icons, Back to Today"
+  requester: Owner (2026-12-21T06:27Z comment on the web preview; 06:34Z Back to Today agreed in the thread)
+  status: approved
+  decided: A004-DEC-32
+  date: '2026-12-21'
+  content: "The active block on the writing page shows a helper row under it: + Duplicate, Bullets, Numbers, Checklist (ITEM-SCR06-31). New block kinds bullets and numbers keep their lines in items; a bullet list has an icon (mk) from 8 drawn icons, picked by tapping the bullet, with a switch to make it the default for new lists (ITEM-SCR06-32, TBL-07 editor.bullet). Enter adds a line, Enter on an empty last line leaves the list. Page view and plain text (search, share text) show • and 1. 2. 3. Also: system Back on History, Stats or Settings returns to Today first (ITEM-SCR05-08)."
+  impact: "page_blocks.dart (kinds bullets, numbers; field mk; plainText), block_list.dart (helper row, list rows, picker, focus nodes), new list_markers.dart (ListMarker, MarkerIcon, BulletMarkerSetting), editor_screen.dart, home.dart, bootstrap.dart, page_render.dart, template_catalog.dart, app_shell.dart (PopScope), ARB 15 keys. Old app versions read the new kinds as empty text blocks (decode keeps unknown kinds as text) but the body text keeps the lines. No schema change (blocks_json is JSON), no revenue change. 7 editor goldens redrawn with the helper row."
+  size: M
+  proposal: accept
+- id: A004-CR-037
+  title: "Sticker shadow, select frame (scale, turn, flip, remove) and a photo card before the first pick"
+  requester: Owner (2026-12-21T06:29Z and 06:30Z comments on the web preview)
+  status: approved
+  decided: A004-DEC-33
+  date: '2026-12-21'
+  content: "Stickers cast a soft shadow everywhere (Editor, Page view, share image). A tap selects a sticker: a frame with a corner handle scales and turns it with one finger or a mouse, and Flip and Remove buttons sit above it (ITEM-SCR06-33). Flip is stored in sticker_json (f). Photos: the Android Photo Picker and iOS PHPicker give the app only the chosen photos, so no library permission is asked; a one-time card before the first pick explains it (ITEM-SCR06-34, TBL-07 photos.explained). The web preview gets photo picking from the device."
+  impact: "page_blocks.dart (StickerPlacement.flipped), sticker_layer.dart (PlacedSticker, selection overlay, snapAngle moved here), page_render.dart, editor_screen.dart (photo card), ARB 7 keys. No schema change, no permission change, no revenue change."
+  size: M
+  proposal: accept
+- id: A004-CR-038
+  title: "Scrapbook page: sticker tray under the page, polaroid photos, spiral holes on Bullet paper"
+  requester: Owner (2026-12-21T07:05Z screenshot in the thread)
+  status: approved
+  decided: A004-DEC-34
+  date: '2026-12-21'
+  content: "Stickers tool opens a tray under the page; drag a sticker up to place it where it is let go, tap to add, drag a placed sticker back onto the tray to put it away (ITEM-SCR06-35). Paper diary styles show photos as taped polaroids with a hand-written label (ITEM-SCR06-36). Bullet paper gets spiral-bound holes with wire loops."
+  impact: "sticker_tray.dart (new), sticker_layer.dart (onMove/onDrop), editor_screen.dart (tray, drop target), photo_grid.dart (polaroids), bootstrap.dart (followDiaryLooks), desk_paper.dart (holes), ARB 4 keys. Goldens: T-010 scr06_framed, CR-035 paper_bullet redrawn. No schema change, no permission change, no revenue change."
+  size: M
+  proposal: accept
+- id: A004-CR-039
+  title: "UI pack P-KQ6X in Pagebloom: date stamp, weather stickers, Bullet week spread, mood jar, month receipt"
+  requester: Owner (2026-12-21T07:34Z sent pack P-KQ6X; 07:43Z it is for Pagebloom)
+  status: approved
+  decided: A004-DEC-35
+  date: '2026-12-21'
+  content: "29 patterns read from the UI Gallery cards (Mobile flag, motion level): 7 already in Pagebloom, 6 added here (ITEM-SCR06-37/38, ITEM-SCR10-21, ITEM-SCR12-09/10; the ticket sticker existed), the paper map stays in wave 5, 15 not used (desktop cursor effects, continuous backgrounds over motion level 2, landing-only text effects, lantern tab bar next to ads; the consent box goes through gss_core and Google UMP). Analysis: /mnt/project-files/A004-journal/uiux/2026-12-21_A004_DES_ui-pack-P-KQ6X-fit_v1.md"
+  impact: "scrapbook_bits.dart (new), paper_stickers.dart (5 weather), sticker_tray.dart (order), editor_screen.dart (stamp), stats_screen.dart (2 cards), review_views.dart + history_screen.dart (week spread), ARB 25 keys. Goldens CR-035 editor_paper_* and stats_notebook redrawn. No schema, permission or revenue change."
+  size: M
+  proposal: accept
+- id: A004-CR-040
+  title: "Swipe from the left edge to go back on every screen; flick between tabs"
+  requester: Owner (2026-12-21T08:13Z thread)
+  status: approved
+  decided: A004-DEC-36
+  date: '2026-12-21'
+  content: "EdgeSwipeBack on every pushed screen (theme page transitions and the Notebook page turn): drag from the left edge, past a third or a flick goes back through maybePop. TabSwipe on the shell: a quick flick moves to the next or previous tab (ITEM-SCR05-13/14). On-screen Back and Close stay."
+  impact: "lib/theme/swipe_back.dart (new), app_theme.dart, appearance.dart, page_turn.dart, app_shell.dart. Goldens T-009 scr06_new_light(_200) redrawn (caret phase only). No schema, permission or revenue change."
+  size: S
+  proposal: accept
+- id: A004-CR-041
+  title: "Pick a year, month and day to find old pages"
+  requester: Owner (2026-12-21T08:09Z comment on the web preview)
+  status: approved
+  decided: A004-DEC-37
+  date: '2026-12-21'
+  content: "Date jump sheet (lib/features/history/date_jump.dart): years, a month grid with days-with-pages counts, then days. History: calendar button next to search filters the list to a year, month or day, shown as a clearable chip (ITEM-SCR10-22). Calendar: tap the month title to jump to any year and month (ITEM-SCR11-05). New glyph GssGlyph.calendar."
+  impact: "EntryReader.watchSearch gains from/to; history_screen.dart, calendar_screen.dart, glyphs.dart. Goldens T-015 scr10_*, T-016 scr11_*, CR-035 history_notebook, CR-039 history_week redrawn (new button / title chevron). No schema, permission or revenue change."
+  size: S
+  proposal: accept
+- id: A004-CR-042
+  title: "Block tools in one small dropdown instead of a row of chips"
+  requester: Owner (2026-12-21T08:42Z thread, screenshot of the list chips)
+  status: approved
+  decided: A004-DEC-38
+  date: '2026-12-21'
+  content: "ITEM-SCR06-31 becomes a pill showing the block type with a menu (Text, Bullets, Numbers, Checklist, Bullet style, Duplicate). Saves a full chip row under the active block; nothing is cut off on narrow phones."
+  impact: "lib/features/editor/block_list.dart; test/app/editor/cr036_test.dart opens the menu first; editor goldens redrawn (T-009, T-010, T-011, T-031, T-033, CR-023, CR-029, CR-035, CR-036, CR-038, acceptance FN-05/06/26). No schema change."
+  size: S
+  proposal: accept
+- id: A004-CR-043
+  title: "Photos move, turn and scale like stickers"
+  requester: Owner (2026-12-21T08:44Z thread)
+  status: approved
+  decided: A004-DEC-39
+  date: '2026-12-21'
+  content: "Move freely on the page takes a photo out of the collage into the sticker layer as placement photo:<media id> (ITEM-SCR06-39). Remove puts it back in the collage. Page view draws it in place; collage leaves it out."
+  impact: "lib/features/photos/free_photo.dart (new), editor_screen.dart, page_render.dart, entry_card.dart. Uses entry.sticker_json; no schema, permission or revenue change."
+  size: S
+  proposal: accept
+- id: A004-CR-044
+  title: "Speak to write with the phone's on-device recognizer (Android)"
+  requester: Owner (2026-12-21T09:28Z question; card 09:33Z "Làm ngay bản Android")
+  status: approved
+  decided: A004-DEC-40
+  date: '2026-12-21'
+  content: "Speak tool + bar (ITEM-SCR06-40). Android 12+ on-device SpeechRecognizer through MainActivity channel com.gsslabs.pagebloom/dictation; partial words shown faded, finished phrases inserted at the caret; continuous across pauses until Done. ML Kit GenAI advanced mode (Gemini Nano phones) and iOS SpeechAnalyzer/DictationTranscriber are later steps."
+  impact: "android/app/src/main/kotlin/.../Dictation.kt (new), MainActivity.kt, lib/features/dictation/ (new), editor_screen.dart, bootstrap.dart, home.dart, glyphs.dart (speak). No new permission (RECORD_AUDIO exists), no network, no schema change."
+  size: M
+  proposal: accept
+- id: A004-CR-045
+  title: "Offer the phone's own speech language pack for Speak"
+  requester: Owner (2026-12-21T09:46Z "Có gợi ý tải gói ngôn ngữ cần thiết trực tiếp từ thiết bị để hỗ trợ việc nhập liệu")
+  status: approved
+  decided: A004-DEC-41
+  date: '2026-12-21'
+  content: "Before listening, the Speak bar checks the on-device pack for the phone's language (SpeechRecognizer.checkRecognitionSupport, Android 13+). Missing → message + Get pack, which calls triggerModelDownload (the system speech service downloads it; progress on Android 14+, otherwise Check again). Pack being downloaded → wait message + Check again. No pack for the language → say so and point to the keyboard mic. A language error while listening (codes 12/13) re-checks and offers the pack. Android 12 cannot tell: listen as before."
+  impact: "Dictation.kt (pack, download, pack events), lib/features/dictation/dictation.dart (port pack/download, DictationPack), speak_bar.dart (pack phases), ARB speak.pack*. No new permission, no app network use (the system service downloads), no schema change."
+  size: S
+  proposal: accept
+- id: A004-CR-046
+  title: "App language picker (50 languages) and a request button for new languages"
+  requester: Owner (2026-12-21T10:18Z "Phần cài đặt cần có chọn ngôn ngữ của 50 nước phổ biến nhất & dưới cùng có nút khác để người dùng gợi ý Nhà phát hành ứng dụng tạo thêm ngôn ngữ giao diện mới"; 10:20Z card "Khung + 10 ngôn ngữ trước")
+  status: approved
+  decided: A004-DEC-42
+  date: '2026-12-21'
+  content: "Settings > Language > App language (ITEM-SCR13-20): phone's language first, then 50 languages by their own names with search. Translated and reviewed languages are Ready; the rest show Coming soon and a tap opens the person's email app with a request. At the bottom, Another language: type a name, the email app opens with a note to info@wtemple.app. No email app: the address shows with Copy. Wave 1: AI draft translations for es, pt-BR, fr, de, it, ja, ko, id, tr, ar; drafts show only in dev builds until a native speaker reviews them (reviewedLanguageTags). Vietnamese is not listed (vn_release_locked)."
+  impact: "lib/features/language/ (app_language.dart, language_screen.dart), app.dart (locale + plural localization delegates), settings_screen.dart Language group, bootstrap/main/home wiring, MainActivity.kt mail channel, tools/arb_sync.py syncs every app_*.arb, docs/spec/joryu/arb/app_{es,pt,fr,de,it,ja,ko,id,tr,ar}.arb. TBL-07 app.language. No new permission, no network, no schema change."
+  size: M
+  proposal: accept
+- id: A004-CR-047
+  title: "Crop a photo to keep only the part you want"
+  requester: Owner (2026-12-22T00:46Z "Phần chọn ảnh phải có cơ chế chọn vùng ảnh để loại bỏ những chi tiết k cần thiết", with a screenshot of the Profile avatar)
+  status: approved
+  decided: A004-DEC-43
+  date: '2026-12-22'
+  content: "After picking a photo, a crop screen opens: the photo moves (drag) and zooms (pinch, double tap fits again) under a fixed frame; Rotate turns it a quarter; Reset. Avatar (Welcome, Profile): square frame with the avatar's signature corners (ITEM-SCR14-05). Page photos: one new photo opens the crop at once; every photo's sheet has Crop photo; frame Original, Square, 4:3, 3:4 (ITEM-SCR06-41). The cut is stored as a new photo in place of the old; cancel changes nothing. All on the phone; metadata dropped."
+  impact: "lib/features/photos/photo_crop.dart (new), profile_screen, welcome_screen, profile_gate, editor_screen (Crop photo + auto crop), home/main wiring, GssGlyph.crop, ARB crop.* + photo.crop in 11 languages. No permission, no schema change."
+  size: S
+  proposal: accept
+- id: A004-CR-048
+  title: "Interface style: choose buttons, frames, headings, spacing and tab bar, with a live preview"
+  requester: Owner (2026-12-22T03:22Z "có bộ themes khác cho PageBloom đổi kiểu giao diện, kiểu nút, khung, kiểu hiển thị … nhặt ra thêm mấy cái giao diện đẹp hiện đại, hay vintage … cho phép ng dùng tùy ý cài đặt … ở từng thành phần. Có phần preview luôn trong phần cài đặt")
+  status: approved
+  decided: A004-DEC-44, A004-DEC-45, A004-DEC-46, A004-DEC-47
+  date: '2026-12-22'
+  content: "SCR-13 Appearance gets an Interface style row (ITEM-SCR13-21). Its screen keeps a live preview on top (sample card, chips, two buttons, tab bar) drawn with the draft style, then six ready-made sets from the UI/UX knowledge base (Mobile ✓ only): Modern (Phẳng hiện đại, default = the theme before CR-048), Glass (Kính mờ), Soft (Clay/mềm), Vintage (Skeuo giấy: paper frame, Fraunces serif headings), Retro (Pixel/retro: hard offset shadow, typewriter headings, compact), Neon (Neon/đêm: outline buttons, glow frame). Each part can be changed on its own: Buttons (rounded, pill, sharp, puffy, outline, retro), Frames (line, shadow, glass, paper, retro, glow, flat), Headings (clean, serif, handwritten, typewriter; body text stays Plus Jakarta Sans), Spacing (roomy, compact; touch targets stay 48 dp), Tab bar (along the bottom, floating). A changed part makes the set Custom. Rev 2 (Owner 03:46Z, UI pick P-UNB0 = KB forms/cai-dat-tu-luu, A004-DEC-45): every tap saves at once with a toast that can Undo, no Apply button; grouped rounded cards with small uppercase labels; each part is a sliding pill of choices with a small drawn sample; Reset returns to Modern. Rev 3 (Owner 03:51Z, UI pick P-1IQY, A004-DEC-46): Tab bar gets a Notched choice (nav/thanh-tab-co-khuyet; the Soft set uses it); every Settings switch becomes the jelly switch (buttons/cong-tac-co-gian-nhu-thach, STD-SCR-04 GssSwitchRow); Today and History load with a page-card skeleton and a short light sweep, then cards fade in row by row (states/khung-xuong-khi-tai). Boarding-pass tear kept for wave 5 travel pages; the custom consent box is not used (Google UMP stays). Analysis: docs/design/2026-12-22_A004_DES_ui-pick-P-1IQY-fit_v1.md. Colours stay with the Space, so every set works with every Space. No motion added (level 0). Rev 4 (Owner comment 14:54Z on the preview, A004-DEC-47, proposed): the four tab glyphs redrawn as one matched set, and the standard and floating tab bars become bubble tabs (nav/tab-bong-bong, motion 1): the chosen tab is a pill with icon and name, the others icon only, names kept for screen readers, 48 dp+ targets."
+  impact: "lib/theme/ui_kit.dart (new: UiKit, presets, applyKit, RetroBorder, KitLook, FloatingNav, UiKitSetting TBL-07 ui.kit), app_theme (kit parameter), app.dart, app_shell (floating bar), settings_screen row, lib/features/settings/ui_kit_screen.dart (new), bootstrap/main/home wiring, font PagebloomSerif = Fraunces SemiBold (OFL 1.1, ASSETS.md), ARB settings.uiKit + uiKit.* (47 keys) in 11 languages. No schema change (key-value), no permission, no data flow."
+  size: M
+  proposal: accept
+- id: A004-CR-049
+  title: "Settings in folding zones: one zone for the look, one per kind of setting"
+  requester: Owner (2026-12-22T15:03Z "Phần cài đặt giao diện cho ứng dụng cần phải được quy hoạch lại vào 1 khu, các loại cài đặt khác phải được quy định riêng vào các khu khác nhau, luôn mặc định trạng thái đóng, khi nào click vào mới mở & tự động đóng lại khi người dùng click vào khu vực khác")
+  status: approved
+  decided: A004-DEC-48
+  date: '2026-12-22'
+  content: "SCR-13 groups become folding zones (ITEM-SCR13-22). Appearance moves to the top and keeps every look setting. All zones start closed; a tap on a header opens it and closes any other; a tap on the open header or anywhere outside closes it, except while a dialog or another screen covers it. Header: 56 dp, button with expanded state for screen readers, chevron turns (200 ms, none when animations are off)."
+  impact: "gss_core lib/core/gss/screens/settings_list.dart (GssSettingsGroup expanded/onExpand/headerKey; plain groups unchanged), settings_screen (zone state, zonesOpen for tests, Appearance first). Settings goldens re-taken (zone cards). No ARB, schema, permission or data change."
+  size: S
+  proposal: accept
+- id: A004-CR-050
+  title: "Pen: 16 colours for each pen, and draw-and-hold shapes"
+  requester: Owner (2026-12-22 comments on the preview, 15:06Z "Phần màu này phải có đủ 10~20 loại màu tùy ý cho từng loại bút hay đánh dấu" and 15:09Z "Bút viết này cần có 10 kiểu hình dáng mặc định & tự làm nét đường vẽ thành 1 trong số 10 kiểu đó khi người dùng vẽ & giữ nét vẽ …")
+  status: approved
+  decided: A004-DEC-49
+  date: '2026-12-22'
+  content: "SCR-06 pen bar: a colour button opens 16 colours (ITEM-SCR06-42); pen and highlighter keep separate colours. Page pen layer: hold still 0.5 s at the end of a line to snap it to one of 12 shapes; no hold, no change. Haptic tick and screen reader announcement on snap."
+  impact: "lib/data/ink.dart (InkPen +12 values appended, old indexes unchanged), ink_canvas (colours, inkPenName, colour button), new lib/features/ink/ink_palette.dart and shape_snap.dart, page_pen_layer (hold timer, snap), pen_bar, editor_screen (marker colour). ARB 28 keys x 11 languages. No schema change, no permission, nothing sent."
+  size: M
+  proposal: accept
+- id: A004-CR-051
+  title: "Backdrops with depth, and decoration made like a real product"
+  requester: Owner (2026-12-23 12:32Z "Điều chỉnh lại kiểu background thành kiểu có chiều sâu về mặt thiết kế. Các chi tiết trang trí trong giao diện phải được đầu tư thiết kế như 1 sản phẩm thật như được thiết kế từ bàn tay của các thiết kế viên người Nhật chuyên nghiệp")
+  status: approved
+  decided: A004-DEC-50
+  date: '2026-12-23'
+  content: "Every Space backdrop gets key light from the top left, a soft vignette and a fine washi grain (lib/features/spaces/depth.dart). Blossom Garden is redrawn as layered paper-cut hills that shadow the layer behind, soft kasumi mist, a pale sun and a sumi-brush cherry branch with clustered five-petal blossoms, stamens and buds; the toadstools, flat hills and sparkles are gone. Today notebook: cloth cover with weave, debossed stitch line, foil corners, gilt page edge, seigaiha washi tape with torn ends, satin ribbon. Mood jar: thick glass with inner wall, contact shadow, cork pores, twine bow. Space cards: soft ink-tinted shadow and a light paper edge. All still: no new motion, text area stays calm, contrast unchanged."
+  impact: "New lib/features/spaces/depth.dart; templates/themes.dart (_fairyland, _cherryBranch, atmosphere on every Space); styles/today_hero.dart (cover and jar painters); theme/app_theme.dart (Space card theme). 10 goldens retaken (CR-010, CR-032, CR-034, CR-035, T-024). No ARB, schema, permission or data change."
+  size: M
+  proposal: accept
+- id: A004-CR-052
+  title: "Calm Night look: one switch to the ho-thien-ngu design language"
+  requester: Owner (2026-12-23 15:19Z "Thêm 1 nút trong Pagebloom cho nó chuyển sang giao diện giống kiểu giao diện Giao diện theo ngành · nhóm 9/50 Thiền & giấc ngủ hoàn toàn khác ngôn ngữ thiết kế giao diện hiện tại không ?")
+  status: approved
+  decided: A004-DEC-51
+  date: '2026-12-23'
+  content: "SCR-13 Appearance gets a Calm Night switch (ITEM-SCR13-23, TBL-07 ui.look). On: AppTheme.calm() from the family tokens (UI KB v7.19 ho-thien-ngu), NightSkyLayer behind every route, Lora + Quicksand fonts, glass cards, pill controls, always dark. Off: the Space and interface style come back unchanged."
+  impact: "New lib/theme/calm_night.dart (AppLook, AppLookSetting, NightBackdropTransitions), lib/features/spaces/night_sky.dart; app_theme (calm), app.dart, bootstrap, main, home, settings_screen; depth.ridges gets a lip parameter. Fonts Lora 500/600 and Quicksand 500/700 static (OFL 1.1, ASSETS.md). ARB 2 keys x 11 languages. TBL-07 new key ui.look. No schema change, no permission, nothing sent."
+  size: M
+  proposal: accept
+- id: A004-CR-053
+  title: "Calm Night without glare: night paper and quieter light"
+  requester: Owner (2026-12-23 16:31Z preview comment "màn này sao chói mắt thế?", 16:32Z "màn này & có thể còn nhiều màn nữa" with a screenshot of the writing page under Calm Night)
+  status: approved
+  decided: A004-DEC-52
+  date: '2026-12-23'
+  content: "Under Calm Night the writing page sat on the bare white window (the Notebook page-turn route skipped the night backdrop) and light paper kept light ink from the night theme. Now: the page-turn route puts the quiet night sky behind the page; light desk paper (Notebook, Keepsake, Bullet, Typewriter) gets a night veil (NightTokens.bg 84 %) with light ink (≥ 4.5:1, measured 10:1) and quiet rules; rain and lamp desks stay as they are. Normal look: the top-left key light drops from 32 % to 11 % and cards take an ivory paper tone, so light Spaces glare less. Frames and page colours the user picks stay as chosen."
+  impact: "page_turn.dart, calm_night.dart (NightBackdropTransitions.isOn), desk_paper.dart (DeskLook.night, veiled, veil, veiledRule), frames.dart (RulesPainter.color), editor_screen.dart, depth.dart (key light), app_theme.dart (ivory cards). 7 goldens retaken (CR-010 x2, CR-032 x2, CR-034, T-024 x2). New test in cr052_calm_night_test.dart. No ARB, schema, permission or data change."
+  size: S
+  proposal: accept
+- id: A004-CR-055
+  title: "UX pass: first run lands on the page, bigger targets, readable picker"
+  requester: Owner (2026-12-25 17:15Z "Hoàn thiện xong page Bloom chửa kiểu giao điện, ux đã tiện lợi, thân thiện ng dùng chưa?"; 2026-12-26 00:37Z card "Rà soát và sửa lỗi rõ ràng")
+  status: approved
+  decided: A004-DEC-54
+  date: '2026-12-26'
+  content: "Small, clear fixes from a full new-user walk (UI KB v7.43 rules: 44 px targets, 4.5:1 text, useful first): (1) Welcome's Start writing opens today's page instead of an empty Today (one-shot hand-over, later starts unchanged). (2) On an empty Today the waiting page and its line are a big tap target for the same action as + (screen readers keep + as the one button, ITEM-SCR05-06). (3) Age check (STD-SCR-02): a tap on a year rolls the wheel to it; unselected years at 62 % ink (about 4.5:1, was 45 %). (4) Page view: Edit gets a paper fill so its label stays readable over a Space. Larger proposals go to the Owner first."
+  impact: "profile_gate.dart (WelcomeHandoff), home.dart (_StartWriting), today_screen.dart (emptyWriteKey), lib/core/gss/screens/age_check_screen.dart, page_view_screen.dart. 5 goldens retaken (T-005 x2, T-008, T-029 x2). New test test/app/ux/cr055_ux_pass_test.dart. No ARB, schema or data change."
+  size: S
+  proposal: accept
+

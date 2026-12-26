@@ -3,6 +3,10 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/gen/app_localizations.dart';
 import '../../theme/glyphs.dart';
+import '../../theme/swipe_back.dart';
+import '../../theme/bubble_nav.dart';
+import '../../theme/notched_nav.dart';
+import '../../theme/ui_kit.dart';
 
 /// Tabs (P-017): Today / History / Stats / Settings. Tab screens arrive in later tasks
 /// (T-008 Today, History, Stats, Settings); until then each tab is an empty page.
@@ -41,31 +45,81 @@ class _AppShellState extends State<AppShell> {
       AppTab.stats: GssGlyph.stats,
       AppTab.settings: GssGlyph.settings,
     };
-    return Scaffold(
-      body: SafeArea(
-        bottom: false,
-        child: IndexedStack(
-          index: _tab.index,
-          children: [
-            for (final t in AppTab.values)
-              KeyedSubtree(
-                key: ValueKey(t),
-                child: widget.pages[t] ?? const SizedBox.expand(),
-              ),
-          ],
-        ),
-      ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _tab.index,
-        onDestinationSelected: (i) => setState(() => _tab = AppTab.values[i]),
-        destinations: [
-          for (final t in AppTab.values)
-            NavigationDestination(
-              icon: GlyphIcon(glyphs[t]!),
-              selectedIcon: GlyphIcon(glyphs[t]!, filled: true),
-              label: labels[t]!,
+    // CR-036 (Owner 21/12): system Back on History, Stats or Settings goes
+    // to Today first; only Back on Today leaves the app.
+    return PopScope(
+      canPop: _tab == AppTab.today,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) setState(() => _tab = AppTab.today);
+      },
+      child: Scaffold(
+        body: SafeArea(
+          bottom: false,
+          // CR-040: a quick flick left or right moves between tabs.
+          child: TabSwipe(
+            onNext: _tab.index < AppTab.values.length - 1
+                ? () => setState(() => _tab = AppTab.values[_tab.index + 1])
+                : null,
+            onPrevious: _tab.index > 0
+                ? () => setState(() => _tab = AppTab.values[_tab.index - 1])
+                : null,
+            child: IndexedStack(
+              index: _tab.index,
+              children: [
+                for (final t in AppTab.values)
+                  KeyedSubtree(
+                    key: ValueKey(t),
+                    // Hidden tabs stay alive but stop animating (CR-034).
+                    child: TickerMode(
+                      enabled: t == _tab,
+                      child: widget.pages[t] ?? const SizedBox.expand(),
+                    ),
+                  ),
+              ],
             ),
-        ],
+          ),
+        ),
+        bottomNavigationBar: KitLook.of(context).nav == KitNav.notched
+            ? SafeArea(
+                top: false,
+                child: NotchedNav(
+                  selected: _tab.index,
+                  onSelect: (i) => setState(() => _tab = AppTab.values[i]),
+                  items: [
+                    for (final t in AppTab.values)
+                      (glyph: glyphs[t]!, label: labels[t]!),
+                  ],
+                ),
+              )
+            : _nav(
+                context,
+                BubbleNav(
+                  background: Colors.transparent,
+                  selected: _tab.index,
+                  onSelect: (i) => setState(() => _tab = AppTab.values[i]),
+                  items: [
+                    for (final t in AppTab.values)
+                      (glyph: glyphs[t]!, label: labels[t]!),
+                  ],
+                ),
+              ),
+      ),
+    );
+  }
+
+  /// CR-048: the Interface style can float the tab bar as a pill.
+  Widget _nav(BuildContext context, Widget bar) {
+    if (KitLook.of(context).nav != KitNav.floating) {
+      return Material(
+        color: Theme.of(context).colorScheme.surfaceContainer,
+        child: SafeArea(top: false, child: bar),
+      );
+    }
+    return SafeArea(
+      top: false,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+        child: FloatingNav(child: bar),
       ),
     );
   }

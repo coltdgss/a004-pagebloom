@@ -8,6 +8,7 @@
 | Actors / permissions | User (single actor); Lock applies (SCR-01) |
 | Traceability | BR-02, BR-04 · FN-10, FN-11, FN-12, FN-19, FN-20 · UC-08, UC-09, UC-10 · SVC-07, SVC-08, SVC-09, SVC-12 · TBL-06, TBL-07, TBL-08 |
 | Mockup | 41_mockups/SCR-13.html |
+| Bản UI | v7.19 (UI KB; Calm Night look = family ho-thien-ngu: bang-token-bo-da, trang-chu, thanh-tab-chinh, cai-dat, nut-va-o-nhap-cung-mot-da) |
 
 ## 1. Entry / exit
 | From | Parameters | Result |
@@ -44,6 +45,9 @@ Uses STD-SCR-04@1 (theme, language, notifications, privacy options, legal, resto
 | ITEM-SCR13-11 | Version | text | — | "Version 1.0.0 (100)" | — | package info | no |
 | ITEM-SCR13-12 | Image details switch | switch row 48 dp | — | "Add app name to image details"; subtitle "Only the app name and version. Never your words or location." | on | TBL-07 export.metadata | yes |
 | ITEM-SCR13-13 | Personal insights switch | switch row 48 dp | — | "Personal insights"; subtitle "Patterns from dates and moods, on this phone only." | on | TBL-07 insights.enabled | yes |
+| ITEM-SCR13-21 | Interface style row + screen | settings row → full screen (KB forms/cai-dat-tu-luu): live preview, 6 set tiles, one card with a sliding pill per part (Buttons, Frames, Headings, Spacing, Tab bar); tap saves + toast with Undo; Reset | — | "Interface style" (uiKit.* keys) | Modern | TBL-07 ui.kit | yes |
+| ITEM-SCR13-22 | Settings zones | each group is a folding zone card (name + chevron), all closed on entry; one open at a time; a tap outside closes it; Appearance first with every look setting | — | group names (settings.group.*) | all closed | — | yes |
+| ITEM-SCR13-23 | Calm Night look | switch at the top of Appearance; on = whole app in the ho-thien-ngu look (night sky, Lora/Quicksand, glass cards, pill controls, dark); off = Space and interface style as before | — | look.calmNight, look.calmNightHint | off | TBL-07 ui.look | yes |
 
 ## 3a. Element rationale (§0.0)
 | Element | Parent | W1 Purpose | W3 User | W6 Moment | W8 Why this form | W10 Without it | H5 Measure |
@@ -61,6 +65,9 @@ Uses STD-SCR-04@1 (theme, language, notifications, privacy options, legal, resto
 | ITEM-SCR13-11 | FN-19 | Support: know the build | All users | About group, last line | Plain caption | Support cannot identify builds | — |
 | ITEM-SCR13-12 | FN-07 | Control tool-provenance metadata (BRM-04) | Privacy-minded users | Privacy group | Switch + plain subtitle | Hidden file details users cannot turn off | AC FN07-05 |
 | ITEM-SCR13-13 | FN-23 | Turn insights off (RULE-13) | All users | Privacy group | Switch + plain subtitle | No control over inferences | AC FN23-05 |
+| ITEM-SCR13-21 | FN-13 | Make the app look like mine, part by part (CR-048) | All users | Appearance group | Preview + autosave with Undo (P-UNB0); sets from UI/UX KB (Mobile ✓, motion 0) | One look for everyone; Owner request unmet | test/app/settings/cr048_ui_kit_test.dart |
+| ITEM-SCR13-22 | FN-13 | Find a setting without a long list (CR-049) | All users | Whole screen | Zones closed by default, accordion, tap outside closes | Long scroll, look settings hard to find | test/app/settings/cr049_zones_test.dart |
+| ITEM-SCR13-23 | FN-13 | Switch the whole app to a calm night design (CR-052) | All users | Appearance zone | One switch, saved, reversible without losing the Space | Only colour changes, no different design language | test/app/settings/cr052_calm_night_test.dart |
 
 ## 4. Events
 | EVT | Trigger | Service | Message | Next |
@@ -146,3 +153,6 @@ None
 | 0.2 | 2026-12-11 | Review fixes (RV-010) |
 | 0.3 | 2026-12-12 | CR-012: Image details switch in Privacy group (built with T-014) |
 | 0.4 | 2026-12-12 | CR-013: Personal insights switch |
+| 0.5 | 2026-12-22 | CR-048: Interface style row and screen (ITEM-SCR13-21); CR-046 language row is ITEM-SCR13-20 in the registry |
+| 0.6 | 2026-12-22 | CR-049: folding Settings zones, Appearance first (ITEM-SCR13-22) |
+| 0.7 | 2026-12-23 | CR-052: Calm Night look switch (ITEM-SCR13-23), Bản UI v7.19 |

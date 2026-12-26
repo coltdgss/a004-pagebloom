@@ -1964,5 +1964,2246 @@
   "@treeUntitled": {
     "description": "SCR-10 Tree page row when the page has no text; max 20 chars; tone plain (CR-020)",
     "x-spec-key": "tree.untitled"
+  },
+  "pickerDone": "Done",
+  "@pickerDone": {
+    "description": "SCR-07 picker button that closes the sheet; max 10 chars; tone plain (CR-021)",
+    "x-spec-key": "picker.done"
+  },
+  "pickerHint": "Kept when you save the page",
+  "@pickerHint": {
+    "description": "SCR-07 picker note next to Done; max 32 chars; tone plain (CR-021)",
+    "x-spec-key": "picker.hint"
+  },
+  "editorUnsaved": "Unsaved changes",
+  "@editorUnsaved": {
+    "description": "SCR-06 Save button state read by TalkBack; max 20 chars; tone plain (CR-021)",
+    "x-spec-key": "editor.unsaved"
+  },
+  "treeMovedTo": "Moved to {name}",
+  "@treeMovedTo": {
+    "description": "SCR-09/10 snackbar after moving a page; name is the user branch name; max 40 chars; tone plain (CR-021)",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "tree.movedTo"
+  },
+  "treeMovedOut": "Moved to No branch",
+  "@treeMovedOut": {
+    "description": "SCR-09/10 snackbar after moving a page out of branches; max 24 chars; tone plain (CR-021)",
+    "x-spec-key": "tree.movedOut"
+  },
+  "treeDeleted": "Branch deleted. Pages kept.",
+  "@treeDeleted": {
+    "description": "SCR-10 snackbar after deleting a branch; max 32 chars; tone plain (CR-021)",
+    "x-spec-key": "tree.deleted"
+  },
+  "treeReordered": "Order changed",
+  "@treeReordered": {
+    "description": "SCR-10 snackbar after Move up / Move down; max 20 chars; tone plain (CR-021)",
+    "x-spec-key": "tree.reordered"
+  },
+  "treeUndo": "Undo",
+  "@treeUndo": {
+    "description": "SCR-09/10 snackbar action; max 8 chars; tone plain (CR-021)",
+    "x-spec-key": "tree.undo"
+  },
+  "stickerCharGoofyToast": "Toast",
+  "@stickerCharGoofyToast": {
+    "description": "Screen reader name of character sticker goofy.toast; max 16 chars (Android check 13/12)",
+    "x-spec-key": "sticker.char.goofyToast"
+  },
+  "stickerCharGoofyMochi": "Mochi",
+  "@stickerCharGoofyMochi": {
+    "description": "Screen reader name of character sticker goofy.mochi; max 16 chars (Android check 13/12)",
+    "x-spec-key": "sticker.char.goofyMochi"
+  },
+  "stickerCharGoofyBean": "Bean",
+  "@stickerCharGoofyBean": {
+    "description": "Screen reader name of character sticker goofy.bean; max 16 chars (Android check 13/12)",
+    "x-spec-key": "sticker.char.goofyBean"
+  },
+  "stickerCharGoofyCloud": "Cloud",
+  "@stickerCharGoofyCloud": {
+    "description": "Screen reader name of character sticker goofy.cloud; max 16 chars (Android check 13/12)",
+    "x-spec-key": "sticker.char.goofyCloud"
+  },
+  "stickerCharGoofyEgg": "Egg",
+  "@stickerCharGoofyEgg": {
+    "description": "Screen reader name of character sticker goofy.egg; max 16 chars (Android check 13/12)",
+    "x-spec-key": "sticker.char.goofyEgg"
+  },
+  "stickerCharGoofyPotato": "Potato",
+  "@stickerCharGoofyPotato": {
+    "description": "Screen reader name of character sticker goofy.potato; max 16 chars (Android check 13/12)",
+    "x-spec-key": "sticker.char.goofyPotato"
+  },
+  "stickerCharGoofyDumpling": "Dumpling",
+  "@stickerCharGoofyDumpling": {
+    "description": "Screen reader name of character sticker goofy.dumpling; max 16 chars (Android check 13/12)",
+    "x-spec-key": "sticker.char.goofyDumpling"
+  },
+  "stickerCharGoofyFrog": "Frog",
+  "@stickerCharGoofyFrog": {
+    "description": "Screen reader name of character sticker goofy.frog; max 16 chars (Android check 13/12)",
+    "x-spec-key": "sticker.char.goofyFrog"
+  },
+  "stickerCharGoofyMilk": "Milk carton",
+  "@stickerCharGoofyMilk": {
+    "description": "Screen reader name of character sticker goofy.milk; max 16 chars (Android check 13/12)",
+    "x-spec-key": "sticker.char.goofyMilk"
+  },
+  "stickerCharGoofyDrop": "Water drop",
+  "@stickerCharGoofyDrop": {
+    "description": "Screen reader name of character sticker goofy.drop; max 16 chars (Android check 13/12)",
+    "x-spec-key": "sticker.char.goofyDrop"
+  },
+  "stickerCharGoofySock": "Sock",
+  "@stickerCharGoofySock": {
+    "description": "Screen reader name of character sticker goofy.sock; max 16 chars (Android check 13/12)",
+    "x-spec-key": "sticker.char.goofySock"
+  },
+  "stickerCharGoofySprout": "Sprout",
+  "@stickerCharGoofySprout": {
+    "description": "Screen reader name of character sticker goofy.sprout; max 16 chars (Android check 13/12)",
+    "x-spec-key": "sticker.char.goofySprout"
+  },
+  "stickerCharGrumpSheet": "Sheet ghost",
+  "@stickerCharGrumpSheet": {
+    "description": "Screen reader name of character sticker grump.sheet; max 16 chars (Android check 13/12)",
+    "x-spec-key": "sticker.char.grumpSheet"
+  },
+  "stickerCharGrumpCyclops": "Cyclops",
+  "@stickerCharGrumpCyclops": {
+    "description": "Screen reader name of character sticker grump.cyclops; max 16 chars (Android check 13/12)",
+    "x-spec-key": "sticker.char.grumpCyclops"
+  },
+  "stickerCharGrumpBat": "Bat",
+  "@stickerCharGrumpBat": {
+    "description": "Screen reader name of character sticker grump.bat; max 16 chars (Android check 13/12)",
+    "x-spec-key": "sticker.char.grumpBat"
+  },
+  "stickerCharGrumpShroom": "Mushroom",
+  "@stickerCharGrumpShroom": {
+    "description": "Screen reader name of character sticker grump.shroom; max 16 chars (Android check 13/12)",
+    "x-spec-key": "sticker.char.grumpShroom"
+  },
+  "stickerCharGrumpZombiecat": "Zombie cat",
+  "@stickerCharGrumpZombiecat": {
+    "description": "Screen reader name of character sticker grump.zombiecat; max 16 chars (Android check 13/12)",
+    "x-spec-key": "sticker.char.grumpZombiecat"
+  },
+  "stickerCharGrumpPumpkin": "Pumpkin",
+  "@stickerCharGrumpPumpkin": {
+    "description": "Screen reader name of character sticker grump.pumpkin; max 16 chars (Android check 13/12)",
+    "x-spec-key": "sticker.char.grumpPumpkin"
+  },
+  "stickerCharGrumpEyeball": "Eyeball",
+  "@stickerCharGrumpEyeball": {
+    "description": "Screen reader name of character sticker grump.eyeball; max 16 chars (Android check 13/12)",
+    "x-spec-key": "sticker.char.grumpEyeball"
+  },
+  "stickerCharGrumpTooth": "Tooth",
+  "@stickerCharGrumpTooth": {
+    "description": "Screen reader name of character sticker grump.tooth; max 16 chars (Android check 13/12)",
+    "x-spec-key": "sticker.char.grumpTooth"
+  },
+  "stickerCharGrumpDevil": "Little devil",
+  "@stickerCharGrumpDevil": {
+    "description": "Screen reader name of character sticker grump.devil; max 16 chars (Android check 13/12)",
+    "x-spec-key": "sticker.char.grumpDevil"
+  },
+  "stickerCharGrumpBunny": "Grumpy bunny",
+  "@stickerCharGrumpBunny": {
+    "description": "Screen reader name of character sticker grump.bunny; max 16 chars (Android check 13/12)",
+    "x-spec-key": "sticker.char.grumpBunny"
+  },
+  "stickerCharGrumpSlime": "Slime",
+  "@stickerCharGrumpSlime": {
+    "description": "Screen reader name of character sticker grump.slime; max 16 chars (Android check 13/12)",
+    "x-spec-key": "sticker.char.grumpSlime"
+  },
+  "stickerCharGrumpMummy": "Mummy",
+  "@stickerCharGrumpMummy": {
+    "description": "Screen reader name of character sticker grump.mummy; max 16 chars (Android check 13/12)",
+    "x-spec-key": "sticker.char.grumpMummy"
+  },
+  "stickerLockedName": "{name}, locked",
+  "@stickerLockedName": {
+    "description": "Screen reader label for a locked sticker tile: name, then locked (Android check 13/12)",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Toast"
+      }
+    },
+    "x-spec-key": "sticker.lockedName"
+  },
+  "editorFocusOn": "Focus mode",
+  "@editorFocusOn": {
+    "description": "SCR-06 top bar button that hides the tools so the page fills the screen; max 20 chars; tone plain (CR-023)",
+    "x-spec-key": "editor.focusOn"
+  },
+  "editorFocusOff": "Show tools",
+  "@editorFocusOff": {
+    "description": "SCR-06 top bar button that leaves focus mode; max 20 chars; tone plain (CR-023)",
+    "x-spec-key": "editor.focusOff"
+  },
+  "editorMoodChange": "Change mood",
+  "@editorMoodChange": {
+    "description": "SCR-06 hint on the small mood chip after a mood is picked; tap opens the five moods again; max 20 chars; tone plain (CR-023)",
+    "x-spec-key": "editor.moodChange"
+  },
+  "penTool": "Pen",
+  "@penTool": {
+    "description": "SCR-06 toolbar button and pen bar tool: draw anywhere on the page; max 12 chars; tone plain (CR-023)",
+    "x-spec-key": "pen.tool"
+  },
+  "penHighlighter": "Highlighter",
+  "@penHighlighter": {
+    "description": "SCR-06 pen bar tool: see-through wide line; max 12 chars (CR-023)",
+    "x-spec-key": "pen.highlighter"
+  },
+  "penEraser": "Eraser",
+  "@penEraser": {
+    "description": "SCR-06 pen bar tool; tap again to switch between whole lines and part of a line; max 12 chars (CR-023)",
+    "x-spec-key": "pen.eraser"
+  },
+  "penEraserStrokes": "Whole lines",
+  "@penEraserStrokes": {
+    "description": "SCR-06 eraser mode read out and shown under the tool; max 14 chars (CR-023)",
+    "x-spec-key": "pen.eraserStrokes"
+  },
+  "penEraserArea": "Part of line",
+  "@penEraserArea": {
+    "description": "SCR-06 eraser mode read out and shown under the tool; max 14 chars (CR-023)",
+    "x-spec-key": "pen.eraserArea"
+  },
+  "penSelect": "Select",
+  "@penSelect": {
+    "description": "SCR-06 pen bar lasso tool: circle lines to move or resize them; max 12 chars (CR-023)",
+    "x-spec-key": "pen.select"
+  },
+  "penRedo": "Redo",
+  "@penRedo": {
+    "description": "SCR-06 pen bar: bring back the last undone change; max 12 chars (CR-023)",
+    "x-spec-key": "pen.redo"
+  },
+  "penDone": "Done",
+  "@penDone": {
+    "description": "SCR-06 pen bar: leave pen mode, the page keeps the drawing until Save; max 12 chars (CR-023)",
+    "x-spec-key": "pen.done"
+  },
+  "penDelete": "Delete",
+  "@penDelete": {
+    "description": "SCR-06 pen bar: remove the selected lines (Undo brings them back); max 12 chars (CR-023)",
+    "x-spec-key": "pen.delete"
+  },
+  "penZoom": "{percent}% · Reset",
+  "@penZoom": {
+    "description": "SCR-06 pen bar chip while zoomed; tap goes back to 100%; max 16 chars (CR-023)",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    },
+    "x-spec-key": "pen.zoom"
+  },
+  "penLayer": "Drawing on the page, {count} lines",
+  "@penLayer": {
+    "description": "SCR-06 and SCR-09 screen reader label of the page drawing; max 40 chars (CR-023)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "x-spec-key": "pen.layer"
+  },
+  "photoLabel": "Photo {index} of {count}",
+  "@photoLabel": {
+    "description": "SCR-06/SCR-09 screen reader label of a photo slot; max 24 chars (T-011)",
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    },
+    "x-spec-key": "photo.label"
+  },
+  "photoEditHint": "Replace or remove",
+  "@photoEditHint": {
+    "description": "SCR-06 screen reader hint on a photo slot; max 24 chars (T-011)",
+    "x-spec-key": "photo.editHint"
+  },
+  "photoReplace": "Replace photo",
+  "@photoReplace": {
+    "description": "SCR-06 photo sheet action; max 20 chars (T-011)",
+    "x-spec-key": "photo.replace"
+  },
+  "photoRemove": "Remove photo",
+  "@photoRemove": {
+    "description": "SCR-06 photo sheet action; the photo leaves the page when saved; max 20 chars (T-011)",
+    "x-spec-key": "photo.remove"
+  },
+  "photoRoom": "{count, plural, =0{Page is full} =1{1 more photo fits} other{{count} more photos fit}}",
+  "@photoRoom": {
+    "description": "SCR-06 line under the photos that says how many more fit (max 6); max 28 chars (T-011)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "x-spec-key": "photo.room"
+  },
+  "editorMore": "More",
+  "@editorMore": {
+    "description": "SCR-06 toolbar slot that opens the rest of the tools when more than five fit; max 10 chars (T-011)",
+    "x-spec-key": "editor.more"
+  },
+  "scanTag": "Scan · {date}",
+  "@scanTag": {
+    "description": "SCR-06/SCR-09 small label on a scanned paper page with the page date (FN-03); max 18 chars (T-013)",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "scan.tag"
+  },
+  "stickerWordOneul": "Today, in Korean",
+  "@stickerWordOneul": {
+    "description": "SCR-07 screen reader name of the Korean word sticker (CR-010); max 28 chars",
+    "x-spec-key": "sticker.word.oneul"
+  },
+  "stickerWordSaranghae": "Love you, in Korean",
+  "@stickerWordSaranghae": {
+    "description": "SCR-07 screen reader name of the Korean word sticker (CR-010); max 28 chars",
+    "x-spec-key": "sticker.word.saranghae"
+  },
+  "stickerWordHwaiting": "You got this, in Korean",
+  "@stickerWordHwaiting": {
+    "description": "SCR-07 screen reader name of the Korean word sticker (CR-010); max 28 chars",
+    "x-spec-key": "sticker.word.hwaiting"
+  },
+  "stickerWordDaebak": "Awesome, in Korean",
+  "@stickerWordDaebak": {
+    "description": "SCR-07 screen reader name of the Korean word sticker (CR-010); max 28 chars",
+    "x-spec-key": "sticker.word.daebak"
+  },
+  "stickerWordHaengbok": "Happy, in Korean",
+  "@stickerWordHaengbok": {
+    "description": "SCR-07 screen reader name of the Korean word sticker (CR-010); max 28 chars",
+    "x-spec-key": "sticker.word.haengbok"
+  },
+  "stickerWordChoego": "The best, in Korean",
+  "@stickerWordChoego": {
+    "description": "SCR-07 screen reader name of the Korean word sticker (CR-010); max 28 chars",
+    "x-spec-key": "sticker.word.choego"
+  },
+  "stickerWordKawaii": "Cute, in Japanese",
+  "@stickerWordKawaii": {
+    "description": "SCR-07 screen reader name of the Japanese word sticker (CR-010); max 28 chars",
+    "x-spec-key": "sticker.word.kawaii"
+  },
+  "stickerWordSaikou": "The best, in Japanese",
+  "@stickerWordSaikou": {
+    "description": "SCR-07 screen reader name of the Japanese word sticker (CR-010); max 28 chars",
+    "x-spec-key": "sticker.word.saikou"
+  },
+  "stickerWordArigatou": "Thank you, in Japanese",
+  "@stickerWordArigatou": {
+    "description": "SCR-07 screen reader name of the Japanese word sticker (CR-010); max 28 chars",
+    "x-spec-key": "sticker.word.arigatou"
+  },
+  "stickerWordYume": "Dream, in Japanese",
+  "@stickerWordYume": {
+    "description": "SCR-07 screen reader name of the Japanese word sticker (CR-010); max 28 chars",
+    "x-spec-key": "sticker.word.yume"
+  },
+  "stickerWordGanbatte": "Do your best, in Japanese",
+  "@stickerWordGanbatte": {
+    "description": "SCR-07 screen reader name of the Japanese word sticker (CR-010); max 28 chars",
+    "x-spec-key": "sticker.word.ganbatte"
+  },
+  "stickerWordSugoi": "Amazing, in Japanese",
+  "@stickerWordSugoi": {
+    "description": "SCR-07 screen reader name of the Japanese word sticker (CR-010); max 28 chars",
+    "x-spec-key": "sticker.word.sugoi"
+  },
+  "stickerWords": "Words",
+  "@stickerWords": {
+    "description": "SCR-07 sticker sheet section of free Korean and Japanese word stickers (CR-010); max 16 chars",
+    "x-spec-key": "sticker.words"
+  },
+  "settingsGroupAppearance": "Appearance",
+  "@settingsGroupAppearance": {
+    "description": "SCR-13 group title (CR-010); max 24 chars",
+    "x-spec-key": "settings.groupAppearance"
+  },
+  "settingsTheme": "Space",
+  "@settingsTheme": {
+    "description": "SCR-13 row that opens the Spaces picker (CR-010, renamed by CR-032); max 20 chars",
+    "x-spec-key": "settings.theme"
+  },
+  "themeClassic": "Classic",
+  "@themeClassic": {
+    "description": "SCR-13 theme name (CR-010); max 16 chars",
+    "x-spec-key": "theme.classic"
+  },
+  "themeFuturistic": "Neon City",
+  "@themeFuturistic": {
+    "description": "SCR-13 Space name (CR-032, was Futuristic); max 16 chars",
+    "x-spec-key": "theme.futuristic"
+  },
+  "themeFairyland": "Blossom Garden",
+  "@themeFairyland": {
+    "description": "SCR-13 Space name (CR-032, was Fairyland); max 16 chars",
+    "x-spec-key": "theme.fairyland"
+  },
+  "themeKpop": "K-pop Stage",
+  "@themeKpop": {
+    "description": "SCR-13 Space name (CR-032, generic style, no real group); max 16 chars",
+    "x-spec-key": "theme.kpop"
+  },
+  "themePickerTitle": "Choose your space",
+  "@themePickerTitle": {
+    "description": "SCR-13 Spaces sheet title (CR-032); max 28 chars",
+    "x-spec-key": "theme.pickerTitle"
+  },
+  "msgI04": "No ad available right now. Try again later.",
+  "@msgI04": {
+    "description": "MSG-I-04 (T-024)",
+    "x-spec-key": "msg.i04"
+  },
+  "frameNeonGrid": "Neon grid",
+  "@frameNeonGrid": {
+    "description": "SCR-07 frame family name in the Dreamy pack; max 14 chars (T-024)",
+    "x-spec-key": "frame.neonGrid"
+  },
+  "frameFairyGarden": "Fairy garden",
+  "@frameFairyGarden": {
+    "description": "SCR-07 frame family name in the Dreamy pack; max 14 chars (T-024)",
+    "x-spec-key": "frame.fairyGarden"
+  },
+  "framePinkStage": "Pink stage",
+  "@framePinkStage": {
+    "description": "SCR-07 frame family name in the Dreamy pack; max 14 chars (T-024)",
+    "x-spec-key": "frame.pinkStage"
+  },
+  "packDreamy": "Dreamy frames",
+  "@packDreamy": {
+    "description": "SCR-07/SCR-16 name of the extra frame pack; max 20 chars (T-024)",
+    "x-spec-key": "pack.dreamy"
+  },
+  "unlockForFree": "Watch one short ad and keep these frames for good.",
+  "@unlockForFree": {
+    "description": "SCR-16 line under the pack preview; max 60 chars (T-024)",
+    "x-spec-key": "unlock.forFree"
+  },
+  "frameLocked": "{name}, locked",
+  "@frameLocked": {
+    "description": "SCR-07 screen reader label of a locked frame tile; max 30 chars (T-024)",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "frame.locked"
+  },
+  "msgE06": "Purchase didn't go through. You weren't charged.",
+  "@msgE06": {
+    "description": "MSG-E-06 SCR-15 purchase failed or cancelled; max 60 chars (T-025)",
+    "x-spec-key": "msg.e06"
+  },
+  "msgI09": "Your purchase is pending. It will unlock when payment completes.",
+  "@msgI09": {
+    "description": "MSG-I-09 SCR-15 pending payment; max 70 chars (T-025)",
+    "x-spec-key": "msg.i09"
+  },
+  "restoreDone": "Purchases restored.",
+  "@restoreDone": {
+    "description": "SCR-13 snackbar after Restore purchases found the purchase; max 30 chars (T-025, CR-026)",
+    "x-spec-key": "restore.done"
+  },
+  "restoreNone": "No purchases found for this account.",
+  "@restoreNone": {
+    "description": "SCR-13 snackbar when Restore purchases found nothing; max 40 chars (T-025, CR-026)",
+    "x-spec-key": "restore.none"
+  },
+  "editorPromptMorning1": "What are you looking forward to today?",
+  "@editorPromptMorning1": {
+    "description": "SCR-06 writing prompt (CR-028); max 48 chars; one gentle question; morning",
+    "x-spec-key": "editor.prompt.morning1"
+  },
+  "editorPromptMorning2": "How did you sleep, and how do you feel?",
+  "@editorPromptMorning2": {
+    "description": "SCR-06 writing prompt (CR-028); max 48 chars; one gentle question; morning",
+    "x-spec-key": "editor.prompt.morning2"
+  },
+  "editorPromptMorning3": "What is one thing you want to get done?",
+  "@editorPromptMorning3": {
+    "description": "SCR-06 writing prompt (CR-028); max 48 chars; one gentle question; morning",
+    "x-spec-key": "editor.prompt.morning3"
+  },
+  "editorPromptMorning4": "Who would you like to see today?",
+  "@editorPromptMorning4": {
+    "description": "SCR-06 writing prompt (CR-028); max 48 chars; one gentle question; morning",
+    "x-spec-key": "editor.prompt.morning4"
+  },
+  "editorPromptDay1": "What has happened so far today?",
+  "@editorPromptDay1": {
+    "description": "SCR-06 writing prompt (CR-028); max 48 chars; one gentle question; daytime",
+    "x-spec-key": "editor.prompt.day1"
+  },
+  "editorPromptDay2": "What is on your mind right now?",
+  "@editorPromptDay2": {
+    "description": "SCR-06 writing prompt (CR-028); max 48 chars; one gentle question; daytime",
+    "x-spec-key": "editor.prompt.day2"
+  },
+  "editorPromptDay3": "What surprised you today?",
+  "@editorPromptDay3": {
+    "description": "SCR-06 writing prompt (CR-028); max 48 chars; one gentle question; daytime",
+    "x-spec-key": "editor.prompt.day3"
+  },
+  "editorPromptDay4": "What do you need a break from?",
+  "@editorPromptDay4": {
+    "description": "SCR-06 writing prompt (CR-028); max 48 chars; one gentle question; daytime",
+    "x-spec-key": "editor.prompt.day4"
+  },
+  "editorPromptEvening1": "What made you smile today?",
+  "@editorPromptEvening1": {
+    "description": "SCR-06 writing prompt (CR-028); max 48 chars; one gentle question; evening",
+    "x-spec-key": "editor.prompt.evening1"
+  },
+  "editorPromptEvening2": "What was hard today, and how did you get through?",
+  "@editorPromptEvening2": {
+    "description": "SCR-06 writing prompt (CR-028); max 48 chars; one gentle question; evening",
+    "x-spec-key": "editor.prompt.evening2"
+  },
+  "editorPromptEvening3": "What are you grateful for tonight?",
+  "@editorPromptEvening3": {
+    "description": "SCR-06 writing prompt (CR-028); max 48 chars; one gentle question; evening",
+    "x-spec-key": "editor.prompt.evening3"
+  },
+  "editorPromptEvening4": "What would you tell yourself this morning?",
+  "@editorPromptEvening4": {
+    "description": "SCR-06 writing prompt (CR-028); max 48 chars; one gentle question; evening",
+    "x-spec-key": "editor.prompt.evening4"
+  },
+  "editorAnotherPrompt": "Another prompt",
+  "@editorAnotherPrompt": {
+    "description": "SCR-06 ITEM-SCR06-22 text button; max 18 chars",
+    "x-spec-key": "editor.anotherPrompt"
+  },
+  "editorReasons": "What shaped it?",
+  "@editorReasons": {
+    "description": "SCR-06 ITEM-SCR06-23 row label; max 24 chars",
+    "x-spec-key": "editor.reasons"
+  },
+  "reasonWork": "Work",
+  "@reasonWork": {
+    "description": "SCR-06 mood reason chip, also written as #tag; one word, no spaces; max 10 chars",
+    "x-spec-key": "reason.work"
+  },
+  "reasonStudy": "Study",
+  "@reasonStudy": {
+    "description": "SCR-06 mood reason chip, also written as #tag; one word, no spaces; max 10 chars",
+    "x-spec-key": "reason.study"
+  },
+  "reasonFamily": "Family",
+  "@reasonFamily": {
+    "description": "SCR-06 mood reason chip, also written as #tag; one word, no spaces; max 10 chars",
+    "x-spec-key": "reason.family"
+  },
+  "reasonFriends": "Friends",
+  "@reasonFriends": {
+    "description": "SCR-06 mood reason chip, also written as #tag; one word, no spaces; max 10 chars",
+    "x-spec-key": "reason.friends"
+  },
+  "reasonHealth": "Health",
+  "@reasonHealth": {
+    "description": "SCR-06 mood reason chip, also written as #tag; one word, no spaces; max 10 chars",
+    "x-spec-key": "reason.health"
+  },
+  "reasonSleep": "Sleep",
+  "@reasonSleep": {
+    "description": "SCR-06 mood reason chip, also written as #tag; one word, no spaces; max 10 chars",
+    "x-spec-key": "reason.sleep"
+  },
+  "reasonWeather": "Weather",
+  "@reasonWeather": {
+    "description": "SCR-06 mood reason chip, also written as #tag; one word, no spaces; max 10 chars",
+    "x-spec-key": "reason.weather"
+  },
+  "tipPen": "Draw anywhere. Two fingers move and zoom the page.",
+  "@tipPen": {
+    "description": "SCR-06 first-use tip snackbar (CR-028); max 70 chars",
+    "x-spec-key": "tip.pen"
+  },
+  "tipPhotos": "Add up to 6 photos. Tap one to remove it.",
+  "@tipPhotos": {
+    "description": "SCR-06 first-use tip snackbar (CR-028); max 70 chars",
+    "x-spec-key": "tip.photos"
+  },
+  "tipScan": "Scan a paper page; it stays only on this phone.",
+  "@tipScan": {
+    "description": "SCR-06 first-use tip snackbar (CR-028); max 70 chars",
+    "x-spec-key": "tip.scan"
+  },
+  "tipVoice": "Tap to record, tap again to stop. It stays on this phone.",
+  "@tipVoice": {
+    "description": "SCR-06 first-use tip snackbar (CR-028); max 70 chars",
+    "x-spec-key": "tip.voice"
+  },
+  "tipFrames": "Pick a frame to change the whole page look.",
+  "@tipFrames": {
+    "description": "SCR-06 first-use tip snackbar (CR-028); max 70 chars",
+    "x-spec-key": "tip.frames"
+  },
+  "tipStickers": "Drag a sticker to move it. Pinch to resize.",
+  "@tipStickers": {
+    "description": "SCR-06 first-use tip snackbar (CR-028); max 70 chars",
+    "x-spec-key": "tip.stickers"
+  },
+  "tipFocus": "Focus hides everything but your words. Tap again to exit.",
+  "@tipFocus": {
+    "description": "SCR-06 first-use tip snackbar (CR-028); max 70 chars",
+    "x-spec-key": "tip.focus"
+  },
+  "notifPrompt2": "A minute for your page?",
+  "@notifPrompt2": {
+    "description": "Daily reminder notification text (CR-028); max 40 chars; never shows diary content (RULE-07)",
+    "x-spec-key": "notif.prompt2"
+  },
+  "notifPrompt3": "How was today? Jot one line.",
+  "@notifPrompt3": {
+    "description": "Daily reminder notification text (CR-028); max 40 chars; never shows diary content (RULE-07)",
+    "x-spec-key": "notif.prompt3"
+  },
+  "notifPrompt4": "Your page is waiting for you.",
+  "@notifPrompt4": {
+    "description": "Daily reminder notification text (CR-028); max 40 chars; never shows diary content (RULE-07)",
+    "x-spec-key": "notif.prompt4"
+  },
+  "notifPrompt5": "One small note before bed?",
+  "@notifPrompt5": {
+    "description": "Daily reminder notification text (CR-028); max 40 chars; never shows diary content (RULE-07)",
+    "x-spec-key": "notif.prompt5"
+  },
+  "statsInsightsMore": "Show {count} more",
+  "@statsInsightsMore": {
+    "description": "SCR-12 insights Show more button (CR-028); max 20 chars",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "x-spec-key": "stats.insightsMore"
+  },
+  "editorTitleHint": "Untitled page",
+  "@editorTitleHint": {
+    "description": "SCR-06 ITEM-SCR06-25 title hint (CR-029); max 24 chars",
+    "x-spec-key": "editor.titleHint"
+  },
+  "editorTitleLabel": "Page title",
+  "@editorTitleLabel": {
+    "description": "SCR-06 ITEM-SCR06-25 screen reader label; max 24 chars",
+    "x-spec-key": "editor.titleLabel"
+  },
+  "editorStamp": "Use this exact time",
+  "@editorStamp": {
+    "description": "SCR-06 ITEM-SCR06-26 tick box label for screen readers (CR-029); max 30 chars",
+    "x-spec-key": "editor.stamp"
+  },
+  "editorShowTools": "Show tools",
+  "@editorShowTools": {
+    "description": "SCR-06 ITEM-SCR06-27 faded top button tooltip (CR-029); max 20 chars",
+    "x-spec-key": "editor.showTools"
+  },
+  "editorShowToolbar": "Show toolbar",
+  "@editorShowToolbar": {
+    "description": "SCR-06 ITEM-SCR06-28 faded bottom button tooltip (CR-029); max 20 chars",
+    "x-spec-key": "editor.showToolbar"
+  },
+  "statsWritePage": "Write a page",
+  "@statsWritePage": {
+    "description": "SCR-12 Stats empty state button (CR-030); opens a new page; max 20 chars",
+    "x-spec-key": "stats.writePage"
+  },
+  "editorSaved": "Saved",
+  "@editorSaved": {
+    "description": "SCR-06 screen reader label of the tick drawn after a save (CR-030); max 12 chars",
+    "x-spec-key": "editor.saved"
+  },
+  "themeSky": "Dreamy Sky",
+  "@themeSky": {
+    "description": "SCR-13 Space name (CR-032); max 16 chars",
+    "x-spec-key": "theme.sky"
+  },
+  "themeGalaxy": "Starry Galaxy",
+  "@themeGalaxy": {
+    "description": "SCR-13 Space name (CR-032); max 16 chars",
+    "x-spec-key": "theme.galaxy"
+  },
+  "themeOcean": "Ocean Bubbles",
+  "@themeOcean": {
+    "description": "SCR-13 Space name (CR-032); max 16 chars",
+    "x-spec-key": "theme.ocean"
+  },
+  "themeFirefly": "Firefly Forest",
+  "@themeFirefly": {
+    "description": "SCR-13 Space name (CR-032); max 16 chars",
+    "x-spec-key": "theme.firefly"
+  },
+  "themeCandy": "Candy Pop 3D",
+  "@themeCandy": {
+    "description": "SCR-13 Space name (CR-032); max 16 chars",
+    "x-spec-key": "theme.candy"
+  },
+  "spaceLocked": "{name}, locked",
+  "@spaceLocked": {
+    "description": "SCR-13 screen reader label of a locked Space tile (CR-032)",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "space.locked"
+  },
+  "spaceUnlockBody": "Watch one short ad and keep this space for good.",
+  "@spaceUnlockBody": {
+    "description": "SCR-16 body when unlocking a Space (CR-032); max 70 chars",
+    "x-spec-key": "space.unlockBody"
+  },
+  "spacePack": "Get all spaces · {price}",
+  "@spacePack": {
+    "description": "SCR-16 quieter paid choice: the Spaces pack with the store's price (CR-032); max 32 chars",
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "space.pack"
+  },
+  "spaceStreakHint": "Free with a 30-day streak",
+  "@spaceStreakHint": {
+    "description": "SCR-16 line under the Candy Pop preview (CR-032); max 40 chars",
+    "x-spec-key": "space.streakHint"
+  },
+  "spaceStreakGift": "30 days in a row! Candy Pop 3D is yours.",
+  "@spaceStreakGift": {
+    "description": "SCR-13 snackbar when the 30-day streak gift opens (CR-032); max 48 chars",
+    "x-spec-key": "space.streakGift"
+  },
+  "settingsEffects": "Effects",
+  "@settingsEffects": {
+    "description": "SCR-13 row: how much a Space moves (CR-032); max 20 chars",
+    "x-spec-key": "settings.effects"
+  },
+  "effectsFull": "Full",
+  "@effectsFull": {
+    "description": "SCR-13 effects level (CR-032); max 12 chars",
+    "x-spec-key": "effects.full"
+  },
+  "effectsLight": "Light",
+  "@effectsLight": {
+    "description": "SCR-13 effects level (CR-032); max 12 chars",
+    "x-spec-key": "effects.light"
+  },
+  "effectsOff": "Off",
+  "@effectsOff": {
+    "description": "SCR-13 effects level (CR-032); max 12 chars",
+    "x-spec-key": "effects.off"
+  },
+  "settingsTilt": "Tilt to move",
+  "@settingsTilt": {
+    "description": "SCR-13 switch: the Space follows the phone's tilt (CR-032); max 24 chars",
+    "x-spec-key": "settings.tilt"
+  },
+  "settingsDiaryStyle": "Diary style",
+  "@settingsDiaryStyle": {
+    "description": "SCR-13 row: how Today and pages look (CR-035); max 20 chars",
+    "x-spec-key": "settings.diaryStyle"
+  },
+  "diaryStyleTitle": "Choose your diary style",
+  "@diaryStyleTitle": {
+    "description": "SCR-13 diary style sheet title (CR-035); max 32 chars",
+    "x-spec-key": "diaryStyle.title"
+  },
+  "diaryStyleClassic": "Classic",
+  "@diaryStyleClassic": {
+    "description": "Diary style name (CR-035); max 16 chars",
+    "x-spec-key": "diaryStyle.classic"
+  },
+  "diaryStyleClassicHint": "Clean cards, nothing extra",
+  "@diaryStyleClassicHint": {
+    "description": "Diary style one-line hint (CR-035); max 40 chars",
+    "x-spec-key": "diaryStyle.classicHint"
+  },
+  "diaryStyleNotebook": "Notebook",
+  "@diaryStyleNotebook": {
+    "description": "Diary style name: a real notebook you decorate (CR-035); max 16 chars",
+    "x-spec-key": "diaryStyle.notebook"
+  },
+  "diaryStyleNotebookHint": "A notebook to decorate, a mood jar",
+  "@diaryStyleNotebookHint": {
+    "description": "Diary style one-line hint (CR-035); max 40 chars",
+    "x-spec-key": "diaryStyle.notebookHint"
+  },
+  "diaryStyleKeepsake": "Keepsake",
+  "@diaryStyleKeepsake": {
+    "description": "Diary style name: polaroids and stamps (CR-035); max 16 chars",
+    "x-spec-key": "diaryStyle.keepsake"
+  },
+  "diaryStyleKeepsakeHint": "Polaroids, date stamps, memories",
+  "@diaryStyleKeepsakeHint": {
+    "description": "Diary style one-line hint (CR-035); max 40 chars",
+    "x-spec-key": "diaryStyle.keepsakeHint"
+  },
+  "diaryStyleBullet": "Bullet",
+  "@diaryStyleBullet": {
+    "description": "Diary style name: bullet journal week (CR-035); max 16 chars",
+    "x-spec-key": "diaryStyle.bullet"
+  },
+  "diaryStyleBulletHint": "Your week at a glance, light and quick",
+  "@diaryStyleBulletHint": {
+    "description": "Diary style one-line hint (CR-035); max 40 chars",
+    "x-spec-key": "diaryStyle.bulletHint"
+  },
+  "todayNotebookLabel": "{name}'s pages",
+  "@todayNotebookLabel": {
+    "description": "SCR-05 Notebook cover label (CR-035); max 22 chars",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "today.notebookLabel"
+  },
+  "todayNotebookLabelNoName": "My pages",
+  "@todayNotebookLabelNoName": {
+    "description": "SCR-05 Notebook cover label without a name (CR-035); max 22 chars",
+    "x-spec-key": "today.notebookLabelNoName"
+  },
+  "todayNotebookTap": "Tap the notebook to open today's page",
+  "@todayNotebookTap": {
+    "description": "SCR-05 Notebook hint under the cover (CR-035); max 44 chars",
+    "x-spec-key": "today.notebookTap"
+  },
+  "todayJarTitle": "Your mood jar",
+  "@todayJarTitle": {
+    "description": "SCR-05 Notebook mood jar card title (CR-035); max 24 chars",
+    "x-spec-key": "today.jarTitle"
+  },
+  "todayJarCount": "{count, plural, =0{Save a page to drop your first marble} =1{1 marble this month} other{{count} marbles this month}}",
+  "@todayJarCount": {
+    "description": "SCR-05 mood jar: one marble per saved page this month (CR-035); max 44 chars",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "x-spec-key": "today.jarCount"
+  },
+  "todayKeepsakeEmpty": "Today's keepsake develops when you write",
+  "@todayKeepsakeEmpty": {
+    "description": "SCR-05 Keepsake polaroid before any page today (CR-035); max 44 chars",
+    "x-spec-key": "today.keepsakeEmpty"
+  },
+  "todayKeepsakeUntitled": "Today",
+  "@todayKeepsakeUntitled": {
+    "description": "SCR-05 Keepsake polaroid caption when the page has no title (CR-035); max 20 chars",
+    "x-spec-key": "today.keepsakeUntitled"
+  },
+  "todayWeekTitle": "Week {week}",
+  "@todayWeekTitle": {
+    "description": "SCR-05 Bullet week heading (CR-035); max 12 chars",
+    "placeholders": {
+      "week": {
+        "type": "int"
+      }
+    },
+    "x-spec-key": "today.weekTitle"
+  },
+  "todayWeekWrite": "Tap to write today",
+  "@todayWeekWrite": {
+    "description": "SCR-05 Bullet: today's row when empty (CR-035); max 28 chars",
+    "x-spec-key": "today.weekWrite"
+  },
+  "settingsWritingDesk": "Writing desk",
+  "@settingsWritingDesk": {
+    "description": "SCR-13 Appearance row (CR-035 wave 2)",
+    "x-spec-key": "settings.writingDesk"
+  },
+  "writingDeskTitle": "Where do you write?",
+  "@writingDeskTitle": {
+    "description": "Writing desk sheet title (CR-035)",
+    "x-spec-key": "writingDesk.title"
+  },
+  "writingDeskPaper": "Paper",
+  "@writingDeskPaper": {
+    "description": "Writing desk name (CR-035)",
+    "x-spec-key": "writingDesk.paper"
+  },
+  "writingDeskPaperHint": "Paper that matches your diary style",
+  "@writingDeskPaperHint": {
+    "description": "Writing desk hint; max 40 chars",
+    "x-spec-key": "writingDesk.paperHint"
+  },
+  "writingDeskTypewriter": "Typewriter",
+  "@writingDeskTypewriter": {
+    "description": "Writing desk name (CR-035)",
+    "x-spec-key": "writingDesk.typewriter"
+  },
+  "writingDeskTypewriterHint": "Typed letters, one key at a time",
+  "@writingDeskTypewriterHint": {
+    "description": "Writing desk hint; max 40 chars",
+    "x-spec-key": "writingDesk.typewriterHint"
+  },
+  "writingDeskRain": "Rainy window",
+  "@writingDeskRain": {
+    "description": "Writing desk name (CR-035)",
+    "x-spec-key": "writingDesk.rain"
+  },
+  "writingDeskRainHint": "Write on misted glass at night",
+  "@writingDeskRainHint": {
+    "description": "Writing desk hint; max 40 chars",
+    "x-spec-key": "writingDesk.rainHint"
+  },
+  "writingDeskLamp": "Night lamp",
+  "@writingDeskLamp": {
+    "description": "Writing desk name (CR-035)",
+    "x-spec-key": "writingDesk.lamp"
+  },
+  "writingDeskLampHint": "A warm light follows your finger",
+  "@writingDeskLampHint": {
+    "description": "Writing desk hint; max 40 chars",
+    "x-spec-key": "writingDesk.lampHint"
+  },
+  "editorVellumLift": "Lift the tracing paper",
+  "@editorVellumLift": {
+    "description": "Screen reader label of the pressed flower corner on Keepsake paper (CR-035)",
+    "x-spec-key": "editor.vellumLift"
+  },
+  "stickerPaper": "Washi and paper",
+  "@stickerPaper": {
+    "description": "Free sticker section title (CR-035)",
+    "x-spec-key": "sticker.paper"
+  },
+  "stickerWashiDots": "Dotted washi tape",
+  "@stickerWashiDots": {
+    "description": "Sticker name for screen readers",
+    "x-spec-key": "sticker.washiDots"
+  },
+  "stickerWashiStripes": "Striped washi tape",
+  "@stickerWashiStripes": {
+    "description": "Sticker name for screen readers",
+    "x-spec-key": "sticker.washiStripes"
+  },
+  "stickerWashiGrid": "Grid washi tape",
+  "@stickerWashiGrid": {
+    "description": "Sticker name for screen readers",
+    "x-spec-key": "sticker.washiGrid"
+  },
+  "stickerWashiFloral": "Floral washi tape",
+  "@stickerWashiFloral": {
+    "description": "Sticker name for screen readers",
+    "x-spec-key": "sticker.washiFloral"
+  },
+  "stickerWashiGold": "Gold foil washi tape",
+  "@stickerWashiGold": {
+    "description": "Sticker name for screen readers",
+    "x-spec-key": "sticker.washiGold"
+  },
+  "stickerPaperTicket": "Train ticket",
+  "@stickerPaperTicket": {
+    "description": "Sticker name for screen readers",
+    "x-spec-key": "sticker.paperTicket"
+  },
+  "stickerPaperFlower": "Pressed flower",
+  "@stickerPaperFlower": {
+    "description": "Sticker name for screen readers",
+    "x-spec-key": "sticker.paperFlower"
+  },
+  "stickerPaperCoffee": "Coffee ring",
+  "@stickerPaperCoffee": {
+    "description": "Sticker name for screen readers",
+    "x-spec-key": "sticker.paperCoffee"
+  },
+  "reviewShelfTitle": "Your diaries",
+  "@reviewShelfTitle": {
+    "description": "History bookshelf title (CR-035 wave 3)",
+    "x-spec-key": "review.shelfTitle"
+  },
+  "reviewBookLabel": "{year} diary, {count, plural, =1{1 page} other{{count} pages}}",
+  "@reviewBookLabel": {
+    "description": "Screen reader label of a year book",
+    "placeholders": {
+      "year": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    },
+    "x-spec-key": "review.bookLabel"
+  },
+  "reviewYearSummary": "{year}: {pages, plural, =1{1 page} other{{pages} pages}} on {days, plural, =1{1 day} other{{days} days}}, mostly {mood}",
+  "@reviewYearSummary": {
+    "description": "Summary under the bookshelf",
+    "placeholders": {
+      "year": {
+        "type": "String"
+      },
+      "pages": {
+        "type": "int"
+      },
+      "days": {
+        "type": "int"
+      },
+      "mood": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "review.yearSummary"
+  },
+  "reviewDrawerTitle": "Keepsake drawer",
+  "@reviewDrawerTitle": {
+    "description": "History drawer of photos and voice notes (CR-035)",
+    "x-spec-key": "review.drawerTitle"
+  },
+  "reviewDrawerEmpty": "Photos, scans and voice notes you keep will wait here.",
+  "@reviewDrawerEmpty": {
+    "description": "Empty keepsake drawer",
+    "x-spec-key": "review.drawerEmpty"
+  },
+  "reviewKeepVoice": "Voice note, {date}",
+  "@reviewKeepVoice": {
+    "description": "Screen reader label of a voice keepsake",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "review.keepVoice"
+  },
+  "reviewKeepPhoto": "Photo, {date}",
+  "@reviewKeepPhoto": {
+    "description": "Screen reader label of a photo keepsake",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "review.keepPhoto"
+  },
+  "reviewHillMood": "{day}: {mood}",
+  "@reviewHillMood": {
+    "description": "Paper hills: picked day and its mood",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "mood": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "review.hillMood"
+  },
+  "reviewHillNone": "{day}: no page",
+  "@reviewHillNone": {
+    "description": "Paper hills: picked day without a page",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "review.hillNone"
+  },
+  "reviewHillsTitle": "Your week in paper hills",
+  "@reviewHillsTitle": {
+    "description": "Stats card title (CR-035)",
+    "x-spec-key": "review.hillsTitle"
+  },
+  "reviewBlocksTitle": "Mood blocks this month",
+  "@reviewBlocksTitle": {
+    "description": "Stats card title (CR-035)",
+    "x-spec-key": "review.blocksTitle"
+  },
+  "reviewBlocksLabel": "{count, plural, =1{1 day} other{{count} days}} with a page this month",
+  "@reviewBlocksLabel": {
+    "description": "Screen reader label of the mood blocks",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "x-spec-key": "review.blocksLabel"
+  },
+  "reviewBlocksHint": "Tap a day to lift it.",
+  "@reviewBlocksHint": {
+    "description": "Mood blocks hint",
+    "x-spec-key": "review.blocksHint"
+  },
+  "reviewBlocksEmpty": "No page that day.",
+  "@reviewBlocksEmpty": {
+    "description": "Mood blocks: picked day without a page",
+    "x-spec-key": "review.blocksEmpty"
+  },
+  "reviewRingTitle": "Your year, month by month",
+  "@reviewRingTitle": {
+    "description": "Stats card title (CR-035)",
+    "x-spec-key": "review.ringTitle"
+  },
+  "reviewMonthPages": "{count, plural, =0{No pages} =1{1 page} other{{count} pages}}",
+  "@reviewMonthPages": {
+    "description": "Month ring page count",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "x-spec-key": "review.monthPages"
+  },
+  "blockBullets": "Bullets",
+  "@blockBullets": {
+    "description": "Block kind and helper button: bullet list (CR-036)",
+    "x-spec-key": "block.bullets"
+  },
+  "blockNumbers": "Numbers",
+  "@blockNumbers": {
+    "description": "Block kind and helper button: numbered list (CR-036)",
+    "x-spec-key": "block.numbers"
+  },
+  "blockDuplicate": "Duplicate",
+  "@blockDuplicate": {
+    "description": "Helper button under the active block: copy it right below (CR-036)",
+    "x-spec-key": "block.duplicate"
+  },
+  "blockHelpers": "Block tools",
+  "@blockHelpers": {
+    "description": "Screen reader name of the helper row under the active block (CR-036)",
+    "x-spec-key": "block.helpers"
+  },
+  "blockBulletStyle": "Bullet style",
+  "@blockBulletStyle": {
+    "description": "Button and sheet title: pick the bullet icon of this list (CR-036)",
+    "x-spec-key": "block.bulletStyle"
+  },
+  "blockBulletDefault": "Use for new lists too",
+  "@blockBulletDefault": {
+    "description": "Switch in the bullet style sheet: the chosen icon becomes the default (CR-036)",
+    "x-spec-key": "block.bulletDefault"
+  },
+  "blockBulletDefaultOn": "New lists will start with this icon.",
+  "@blockBulletDefaultOn": {
+    "description": "Snack bar after setting a default bullet icon (CR-036)",
+    "x-spec-key": "block.bulletDefaultOn"
+  },
+  "markerDot": "Dot",
+  "@markerDot": {
+    "description": "Bullet icon name (CR-036)",
+    "x-spec-key": "marker.dot"
+  },
+  "markerHeart": "Heart",
+  "@markerHeart": {
+    "description": "Bullet icon name (CR-036)",
+    "x-spec-key": "marker.heart"
+  },
+  "markerStar": "Star",
+  "@markerStar": {
+    "description": "Bullet icon name (CR-036)",
+    "x-spec-key": "marker.star"
+  },
+  "markerFlower": "Flower",
+  "@markerFlower": {
+    "description": "Bullet icon name (CR-036)",
+    "x-spec-key": "marker.flower"
+  },
+  "markerCloud": "Cloud",
+  "@markerCloud": {
+    "description": "Bullet icon name (CR-036)",
+    "x-spec-key": "marker.cloud"
+  },
+  "markerSparkle": "Sparkle",
+  "@markerSparkle": {
+    "description": "Bullet icon name (CR-036)",
+    "x-spec-key": "marker.sparkle"
+  },
+  "markerCheck": "Tick",
+  "@markerCheck": {
+    "description": "Bullet icon name (CR-036)",
+    "x-spec-key": "marker.check"
+  },
+  "markerArrow": "Arrow",
+  "@markerArrow": {
+    "description": "Bullet icon name (CR-036)",
+    "x-spec-key": "marker.arrow"
+  },
+  "blockBulletStyleOf": "Bullet style: {name}",
+  "@blockBulletStyleOf": {
+    "description": "Screen reader name of a bullet: opens the picker; name is the icon (CR-036)",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "block.bulletStyleOf"
+  },
+  "stickerFlip": "Flip sticker",
+  "@stickerFlip": {
+    "description": "Button above a selected sticker: mirror it left to right (CR-037)",
+    "x-spec-key": "sticker.flip"
+  },
+  "photoExplainTitle": "Add photos to this page",
+  "@photoExplainTitle": {
+    "description": "Title of the one-time card before the first photo pick (CR-037)",
+    "x-spec-key": "photo.explain.title"
+  },
+  "photoExplainPick": "You choose the photos. Pagebloom only gets the ones you tap, not your whole gallery.",
+  "@photoExplainPick": {
+    "description": "Card line: the system picker shares only chosen photos (CR-037)",
+    "x-spec-key": "photo.explain.pick"
+  },
+  "photoExplainLock": "Photos are made smaller and locked on this phone with your diary.",
+  "@photoExplainLock": {
+    "description": "Card line: photos compressed and encrypted on device (CR-037)",
+    "x-spec-key": "photo.explain.lock"
+  },
+  "photoExplainLimit": "Up to 6 photos on a page.",
+  "@photoExplainLimit": {
+    "description": "Card line: photo limit per page (CR-037)",
+    "x-spec-key": "photo.explain.limit"
+  },
+  "photoExplainGo": "Choose photos",
+  "@photoExplainGo": {
+    "description": "Card button: open the system photo picker (CR-037)",
+    "x-spec-key": "photo.explain.go"
+  },
+  "photoExplainLater": "Not now",
+  "@photoExplainLater": {
+    "description": "Card button: close without picking (CR-037)",
+    "x-spec-key": "photo.explain.later"
+  },
+  "stickerTrayAll": "All",
+  "@stickerTrayAll": {
+    "description": "First tile of the sticker tray: opens every sticker (CR-038)",
+    "x-spec-key": "sticker.tray.all"
+  },
+  "stickerTrayClose": "Close sticker tray",
+  "@stickerTrayClose": {
+    "description": "Tooltip of the tray close button (CR-038)",
+    "x-spec-key": "sticker.tray.close"
+  },
+  "stickerTrayPutAway": "Let go to put it away",
+  "@stickerTrayPutAway": {
+    "description": "Shown on the tray while a placed sticker is over it (CR-038)",
+    "x-spec-key": "sticker.tray.putAway"
+  },
+  "stickerPutAway": "Sticker put away",
+  "@stickerPutAway": {
+    "description": "Snack bar after a sticker is dropped back on the tray (CR-038)",
+    "x-spec-key": "sticker.putAway"
+  },
+  "stickerWeatherSunny": "Sunny",
+  "@stickerWeatherSunny": {
+    "description": "Weather sticker name (CR-039)",
+    "x-spec-key": "sticker.weather.sunny"
+  },
+  "stickerWeatherCloudy": "Cloudy",
+  "@stickerWeatherCloudy": {
+    "description": "Weather sticker name (CR-039)",
+    "x-spec-key": "sticker.weather.cloudy"
+  },
+  "stickerWeatherRainy": "Rainy",
+  "@stickerWeatherRainy": {
+    "description": "Weather sticker name (CR-039)",
+    "x-spec-key": "sticker.weather.rainy"
+  },
+  "stickerWeatherSnowy": "Snowy",
+  "@stickerWeatherSnowy": {
+    "description": "Weather sticker name (CR-039)",
+    "x-spec-key": "sticker.weather.snowy"
+  },
+  "stickerWeatherWindy": "Windy",
+  "@stickerWeatherWindy": {
+    "description": "Weather sticker name (CR-039)",
+    "x-spec-key": "sticker.weather.windy"
+  },
+  "stampLabel": "Date stamp: {date}",
+  "@stampLabel": {
+    "description": "Screen reader label of the red date stamp on the page (CR-039)",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "stamp.label"
+  },
+  "moodJarLabel": "Mood jar, {count, plural, =1{1 marble} other{{count} marbles}}. Tap to shake",
+  "@moodJarLabel": {
+    "description": "Screen reader label of the mood jar (CR-039)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "x-spec-key": "moodJar.label"
+  },
+  "moodJarCount": "{count, plural, =0{No marbles yet this month} =1{1 marble this month} other{{count} marbles this month}}",
+  "@moodJarCount": {
+    "description": "Under the mood jar: one marble per page this month (CR-039)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "x-spec-key": "moodJar.count"
+  },
+  "moodJarMost": "Most often: {mood}",
+  "@moodJarMost": {
+    "description": "Most common mood of the month in the jar (CR-039)",
+    "placeholders": {
+      "mood": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "moodJar.most"
+  },
+  "moodJarHint": "One marble for every page. Tap the jar to shake it.",
+  "@moodJarHint": {
+    "description": "Hint under the mood jar (CR-039)",
+    "x-spec-key": "moodJar.hint"
+  },
+  "moodJarTitle": "Mood jar",
+  "@moodJarTitle": {
+    "description": "Stats card title (CR-039)",
+    "x-spec-key": "moodJar.title"
+  },
+  "receiptTitle": "Month receipt",
+  "@receiptTitle": {
+    "description": "Stats card title: the month as a till receipt, a summary only (CR-039)",
+    "x-spec-key": "receipt.title"
+  },
+  "receiptHeader": "PAGEBLOOM · {month}",
+  "@receiptHeader": {
+    "description": "Top line of the month receipt (CR-039)",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "receipt.header"
+  },
+  "receiptPages": "Pages",
+  "@receiptPages": {
+    "description": "Receipt line (CR-039)",
+    "x-spec-key": "receipt.pages"
+  },
+  "receiptDays": "Days written",
+  "@receiptDays": {
+    "description": "Receipt line (CR-039)",
+    "x-spec-key": "receipt.days"
+  },
+  "receiptWords": "Words",
+  "@receiptWords": {
+    "description": "Receipt line (CR-039)",
+    "x-spec-key": "receipt.words"
+  },
+  "receiptLongest": "Longest page (words)",
+  "@receiptLongest": {
+    "description": "Receipt line (CR-039)",
+    "x-spec-key": "receipt.longest"
+  },
+  "receiptStreak": "Best run of days",
+  "@receiptStreak": {
+    "description": "Receipt line (CR-039)",
+    "x-spec-key": "receipt.streak"
+  },
+  "receiptMood": "Most felt",
+  "@receiptMood": {
+    "description": "Receipt line: most common mood (CR-039)",
+    "x-spec-key": "receipt.mood"
+  },
+  "receiptThanks": "Thank you for writing",
+  "@receiptThanks": {
+    "description": "Bottom line of the month receipt (CR-039)",
+    "x-spec-key": "receipt.thanks"
+  },
+  "receiptLabel": "Month receipt for {month}: {pages, plural, =1{1 page} other{{pages} pages}}, {words} words",
+  "@receiptLabel": {
+    "description": "Screen reader label of the month receipt (CR-039)",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "pages": {
+        "type": "int"
+      },
+      "words": {
+        "type": "int"
+      }
+    },
+    "x-spec-key": "receipt.label"
+  },
+  "weekTitle": "This week",
+  "@weekTitle": {
+    "description": "History card title for the Bullet week spread (CR-039)",
+    "x-spec-key": "week.title"
+  },
+  "weekOf": "Week of {date}",
+  "@weekOf": {
+    "description": "Title above the week spread (CR-039)",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "week.of"
+  },
+  "weekBack": "Previous week",
+  "@weekBack": {
+    "description": "Tooltip (CR-039)",
+    "x-spec-key": "week.back"
+  },
+  "weekNext": "Next week",
+  "@weekNext": {
+    "description": "Tooltip (CR-039)",
+    "x-spec-key": "week.next"
+  },
+  "jumpTitle": "Go to a date",
+  "@jumpTitle": {
+    "description": "CR-041 date jump sheet title (History, Calendar); max 28 chars",
+    "x-spec-key": "jump.title"
+  },
+  "jumpToday": "Today",
+  "@jumpToday": {
+    "description": "CR-041 date jump: shortcut to today; max 12 chars",
+    "x-spec-key": "jump.today"
+  },
+  "jumpWholeYear": "Show all of {year}",
+  "@jumpWholeYear": {
+    "description": "CR-041 button: show every page of the picked year; max 28 chars",
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "jump.wholeYear"
+  },
+  "jumpWholeMonth": "Show all of {month}",
+  "@jumpWholeMonth": {
+    "description": "CR-041 button: show every page of the picked month, e.g. 'March 2025'; max 32 chars",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "jump.wholeMonth"
+  },
+  "jumpDays": "{count, plural, =0{No pages} =1{1 day} other{{count} days}}",
+  "@jumpDays": {
+    "description": "CR-041 month tile: number of days with pages; max 10 chars",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    },
+    "x-spec-key": "jump.days"
+  },
+  "jumpHint": "Highlighted months and days have pages.",
+  "@jumpHint": {
+    "description": "CR-041 date jump: small hint under the grids; max 48 chars",
+    "x-spec-key": "jump.hint"
+  },
+  "historyJump": "Go to a date",
+  "@historyJump": {
+    "description": "CR-041 tooltip of the date button next to History search",
+    "x-spec-key": "history.jump"
+  },
+  "historyClearDate": "Clear date",
+  "@historyClearDate": {
+    "description": "CR-041 tooltip/label to remove the date filter chip in History",
+    "x-spec-key": "history.clearDate"
+  },
+  "calendarPickMonth": "Pick month and year",
+  "@calendarPickMonth": {
+    "description": "CR-041 screen reader hint on the Calendar month title, which opens the date jump",
+    "x-spec-key": "calendar.pickMonth"
+  },
+  "jumpMonthLabel": "{month}, {days}",
+  "@jumpMonthLabel": {
+    "description": "CR-041 screen reader label of a month tile, e.g. 'Mar, 3 days'",
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "days": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "jump.monthLabel"
+  },
+  "blockListStyleOf": "Block type: {name}. Change type, bullet icon or duplicate",
+  "@blockListStyleOf": {
+    "description": "CR-042 screen reader label of the small block-type dropdown under the active block",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "block.listStyleOf"
+  },
+  "photoFree": "Move freely on the page",
+  "@photoFree": {
+    "description": "CR-043 photo sheet: take the photo out of the collage so it can be moved, turned and resized like a sticker; max 32 chars",
+    "x-spec-key": "photo.free"
+  },
+  "photoFreeHint": "Drag to move. Use the corner to turn and resize.",
+  "@photoFreeHint": {
+    "description": "CR-043 snackbar after a photo is placed freely; max 60 chars",
+    "x-spec-key": "photo.freeHint"
+  },
+  "photoBackToGrid": "Photo back in the collage",
+  "@photoBackToGrid": {
+    "description": "CR-043 snackbar when a free photo is put back (Remove on its frame or dropped on the tray); max 32 chars",
+    "x-spec-key": "photo.backToGrid"
+  },
+  "photoFreeLabel": "Photo on the page",
+  "@photoFreeLabel": {
+    "description": "CR-043 screen reader name of a free photo on the page",
+    "x-spec-key": "photo.freeLabel"
+  },
+  "photoBackToGridAction": "Put back in the collage",
+  "@photoBackToGridAction": {
+    "description": "CR-043 tooltip of the Remove button on a free photo's frame (it returns to the collage)",
+    "x-spec-key": "photo.backToGridAction"
+  },
+  "speakTool": "Speak",
+  "@speakTool": {
+    "description": "CR-044 editor tool: speak and the words are written on the page; max 10 chars",
+    "x-spec-key": "speak.tool"
+  },
+  "speakListening": "Listening… speak freely",
+  "@speakListening": {
+    "description": "CR-044 speak bar while no words yet; max 32 chars",
+    "x-spec-key": "speak.listening"
+  },
+  "speakStop": "Done",
+  "@speakStop": {
+    "description": "CR-044 speak bar: stop listening and keep the words; max 10 chars",
+    "x-spec-key": "speak.stop"
+  },
+  "speakClose": "Close",
+  "@speakClose": {
+    "description": "CR-044 speak bar close tooltip (drops unfinished words)",
+    "x-spec-key": "speak.close"
+  },
+  "speakOnDevice": "Heard on this phone only",
+  "@speakOnDevice": {
+    "description": "CR-044 speak bar privacy line: recognition runs on the device; max 32 chars",
+    "x-spec-key": "speak.onDevice"
+  },
+  "speakMicDenied": "Allow the microphone to speak to write.",
+  "@speakMicDenied": {
+    "description": "CR-044 speak bar when the mic permission is denied; max 48 chars",
+    "x-spec-key": "speak.micDenied"
+  },
+  "speakUnavailable": "Speak isn't ready on this phone. Try the mic on your keyboard.",
+  "@speakUnavailable": {
+    "description": "CR-044 speak bar when on-device recognition cannot start; max 70 chars",
+    "x-spec-key": "speak.unavailable"
+  },
+  "speakError": "Didn't catch that.",
+  "@speakError": {
+    "description": "CR-044 speak bar after a recognition error; max 28 chars",
+    "x-spec-key": "speak.error"
+  },
+  "speakRetry": "Try again",
+  "@speakRetry": {
+    "description": "CR-044 speak bar retry button; max 12 chars",
+    "x-spec-key": "speak.retry"
+  },
+  "tipSpeak": "Speak and your words appear on the page. Say \"new line\" for a break. Nothing leaves this phone.",
+  "@tipSpeak": {
+    "description": "CR-044 one-time tip the first time Speak is used",
+    "x-spec-key": "tip.speak"
+  },
+  "speakThisLanguage": "this language",
+  "@speakThisLanguage": {
+    "description": "CR-045 stands in for {language} when the phone gives no language name",
+    "x-spec-key": "speak.thisLanguage"
+  },
+  "speakPackNeeded": "Get the {language} voice pack once. Then Speak works without internet.",
+  "@speakPackNeeded": {
+    "description": "CR-045 speak bar when the phone's on-device language pack is missing; language = English name from the phone, e.g. English; max 80 chars",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "speak.packNeeded"
+  },
+  "speakPackGet": "Get pack",
+  "@speakPackGet": {
+    "description": "CR-045 speak bar button: ask the phone to download the language pack; max 12 chars",
+    "x-spec-key": "speak.packGet"
+  },
+  "speakPackDownloading": "Getting the {language} pack… you can keep writing.",
+  "@speakPackDownloading": {
+    "description": "CR-045 speak bar while the phone downloads the language pack; max 64 chars",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "speak.packDownloading"
+  },
+  "speakPackProgress": "{percent}% done",
+  "@speakPackProgress": {
+    "description": "CR-045 small line under the download message (Android 14+ reports progress)",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    },
+    "x-spec-key": "speak.packProgress"
+  },
+  "speakPackWaiting": "Your phone will finish the {language} pack soon, often on Wi-Fi.",
+  "@speakPackWaiting": {
+    "description": "CR-045 speak bar when the system scheduled the download for later; max 72 chars",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "speak.packWaiting"
+  },
+  "speakPackCheck": "Check again",
+  "@speakPackCheck": {
+    "description": "CR-045 speak bar button: check whether the pack is ready now; max 14 chars",
+    "x-spec-key": "speak.packCheck"
+  },
+  "speakPackFailed": "Couldn't get the pack. Try again on Wi-Fi.",
+  "@speakPackFailed": {
+    "description": "CR-045 speak bar when the download failed; max 48 chars",
+    "x-spec-key": "speak.packFailed"
+  },
+  "speakPackUnsupported": "This phone has no {language} voice pack yet. Try the mic on your keyboard.",
+  "@speakPackUnsupported": {
+    "description": "CR-045 speak bar when the phone offers no on-device pack for the language; max 80 chars",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "speak.packUnsupported"
+  },
+  "speakPackBy": "Downloaded by your phone, not by Pagebloom",
+  "@speakPackBy": {
+    "description": "CR-045 small privacy line under the pack messages: the system speech service downloads it; max 44 chars",
+    "x-spec-key": "speak.packBy"
+  },
+  "settingsGroupLanguage": "Language",
+  "@settingsGroupLanguage": {
+    "description": "CR-046 SCR-13 group title",
+    "x-spec-key": "settings.groupLanguage"
+  },
+  "settingsAppLanguage": "App language",
+  "@settingsAppLanguage": {
+    "description": "CR-046 SCR-13 row that opens the language list; max 24 chars",
+    "x-spec-key": "settings.appLanguage"
+  },
+  "languageTitle": "App language",
+  "@languageTitle": {
+    "description": "CR-046 language screen title",
+    "x-spec-key": "language.title"
+  },
+  "languageSearch": "Search languages",
+  "@languageSearch": {
+    "description": "CR-046 search field hint on the language screen",
+    "x-spec-key": "language.search"
+  },
+  "languagePhone": "Phone's language",
+  "@languagePhone": {
+    "description": "CR-046 first row: follow the phone's language (the default); also the row value in Settings",
+    "x-spec-key": "language.phone"
+  },
+  "languagePhoneHint": "Follows your phone's settings",
+  "@languagePhoneHint": {
+    "description": "CR-046 subtitle of the phone's-language row",
+    "x-spec-key": "language.phoneHint"
+  },
+  "languageReady": "Ready to use",
+  "@languageReady": {
+    "description": "CR-046 section header: translated languages",
+    "x-spec-key": "language.ready"
+  },
+  "languageDraft": "{language} · draft translation",
+  "@languageDraft": {
+    "description": "CR-046 subtitle of a translated language not yet reviewed (dev builds only); language = English name",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "language.draft"
+  },
+  "languageSoon": "Coming soon",
+  "@languageSoon": {
+    "description": "CR-046 section header: languages not translated yet",
+    "x-spec-key": "language.soon"
+  },
+  "languageSoonHint": "{language} · tap to ask for it",
+  "@languageSoonHint": {
+    "description": "CR-046 subtitle of a language not translated yet; language = English name",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "language.soonHint"
+  },
+  "languageNone": "No language matches.",
+  "@languageNone": {
+    "description": "CR-046 shown when the search finds nothing",
+    "x-spec-key": "language.none"
+  },
+  "languageOther": "Another language",
+  "@languageOther": {
+    "description": "CR-046 button at the bottom: ask G-SS Labs for a language not in the list; max 28 chars",
+    "x-spec-key": "language.other"
+  },
+  "languageOtherHint": "Tell us which language you'd like. We read every request.",
+  "@languageOtherHint": {
+    "description": "CR-046 text in the Another language sheet",
+    "x-spec-key": "language.otherHint"
+  },
+  "languageOtherField": "Language name",
+  "@languageOtherField": {
+    "description": "CR-046 field label in the Another language sheet",
+    "x-spec-key": "language.otherField"
+  },
+  "languageSend": "Write email",
+  "@languageSend": {
+    "description": "CR-046 button: opens the email app with the request filled in; max 16 chars",
+    "x-spec-key": "language.send"
+  },
+  "languageAskTitle": "Ask for {language}?",
+  "@languageAskTitle": {
+    "description": "CR-046 dialog title when tapping a Coming soon language; language = its own name",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "language.askTitle"
+  },
+  "languageAskBody": "Your email app opens with a short note to G-SS Labs. You check it and send it. Nothing from your diary is included.",
+  "@languageAskBody": {
+    "description": "CR-046 explains the request goes by the person's own email",
+    "x-spec-key": "language.askBody"
+  },
+  "languageMailSubject": "Pagebloom language request: {language}",
+  "@languageMailSubject": {
+    "description": "CR-046 email subject (the person can edit it)",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "language.mailSubject"
+  },
+  "languageMailBody": "Hi G-SS Labs,\n\nPlease add {language} to Pagebloom.\n\nApp version: {version}",
+  "@languageMailBody": {
+    "description": "CR-046 email body (the person can edit it); no diary content",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "language.mailBody"
+  },
+  "languageNoMail": "No email app found. Write to {address}.",
+  "@languageNoMail": {
+    "description": "CR-046 snackbar when the phone has no email app",
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "language.noMail"
+  },
+  "languageCopyAddress": "Copy",
+  "@languageCopyAddress": {
+    "description": "CR-046 snackbar action: copy the email address; max 10 chars",
+    "x-spec-key": "language.copyAddress"
+  },
+  "photoCrop": "Crop photo",
+  "@photoCrop": {
+    "description": "CR-047 photo sheet: keep only part of the photo; max 32 chars",
+    "x-spec-key": "photo.crop"
+  },
+  "cropTitle": "Crop photo",
+  "@cropTitle": {
+    "description": "CR-047 crop screen title; max 24 chars",
+    "x-spec-key": "crop.title"
+  },
+  "cropDone": "Done",
+  "@cropDone": {
+    "description": "CR-047 crop screen: keep the framed part; max 12 chars",
+    "x-spec-key": "crop.done"
+  },
+  "cropHint": "Drag and pinch so only what you want is inside the frame.",
+  "@cropHint": {
+    "description": "CR-047 crop screen hint; max 70 chars",
+    "x-spec-key": "crop.hint"
+  },
+  "cropRotate": "Rotate",
+  "@cropRotate": {
+    "description": "CR-047 turn the photo a quarter; max 14 chars",
+    "x-spec-key": "crop.rotate"
+  },
+  "cropReset": "Reset",
+  "@cropReset": {
+    "description": "CR-047 back to the whole photo; max 14 chars",
+    "x-spec-key": "crop.reset"
+  },
+  "cropOriginal": "Original",
+  "@cropOriginal": {
+    "description": "CR-047 frame shape: the photo's own shape; max 12 chars",
+    "x-spec-key": "crop.original"
+  },
+  "cropSquare": "Square",
+  "@cropSquare": {
+    "description": "CR-047 frame shape 1:1; max 12 chars",
+    "x-spec-key": "crop.square"
+  },
+  "cropLandscape": "Wide 4:3",
+  "@cropLandscape": {
+    "description": "CR-047 frame shape 4:3; max 12 chars",
+    "x-spec-key": "crop.landscape"
+  },
+  "cropPortrait": "Tall 3:4",
+  "@cropPortrait": {
+    "description": "CR-047 frame shape 3:4; max 12 chars",
+    "x-spec-key": "crop.portrait"
+  },
+  "settingsUiKit": "Interface style",
+  "@settingsUiKit": {
+    "description": "CR-048 Appearance row; max 28 chars",
+    "x-spec-key": "settings.uiKit"
+  },
+  "uiKitTitle": "Interface style",
+  "@uiKitTitle": {
+    "description": "CR-048 screen title; max 24 chars",
+    "x-spec-key": "uiKit.title"
+  },
+  "uiKitPreview": "Preview",
+  "@uiKitPreview": {
+    "description": "CR-048 label over the live preview",
+    "x-spec-key": "uiKit.preview"
+  },
+  "uiKitNote": "Colours come from your Space. Here you choose shapes, frames and type.",
+  "@uiKitNote": {
+    "description": "CR-048 hint under the preview",
+    "x-spec-key": "uiKit.note"
+  },
+  "uiKitSets": "Ready-made sets",
+  "@uiKitSets": {
+    "description": "CR-048 section: ready-made sets",
+    "x-spec-key": "uiKit.sets"
+  },
+  "uiKitSetModern": "Modern",
+  "@uiKitSetModern": {
+    "description": "CR-048 preset name; max 14 chars",
+    "x-spec-key": "uiKit.set.modern"
+  },
+  "uiKitSetGlass": "Glass",
+  "@uiKitSetGlass": {
+    "description": "CR-048 preset name; max 14 chars",
+    "x-spec-key": "uiKit.set.glass"
+  },
+  "uiKitSetSoft": "Soft",
+  "@uiKitSetSoft": {
+    "description": "CR-048 preset name; max 14 chars",
+    "x-spec-key": "uiKit.set.soft"
+  },
+  "uiKitSetVintage": "Vintage",
+  "@uiKitSetVintage": {
+    "description": "CR-048 preset name; max 14 chars",
+    "x-spec-key": "uiKit.set.vintage"
+  },
+  "uiKitSetRetro": "Retro",
+  "@uiKitSetRetro": {
+    "description": "CR-048 preset name; max 14 chars",
+    "x-spec-key": "uiKit.set.retro"
+  },
+  "uiKitSetNeon": "Neon",
+  "@uiKitSetNeon": {
+    "description": "CR-048 preset name; max 14 chars",
+    "x-spec-key": "uiKit.set.neon"
+  },
+  "uiKitSetCustom": "Custom",
+  "@uiKitSetCustom": {
+    "description": "CR-048 preset name; max 14 chars",
+    "x-spec-key": "uiKit.set.custom"
+  },
+  "uiKitButtons": "Buttons",
+  "@uiKitButtons": {
+    "description": "CR-048 section",
+    "x-spec-key": "uiKit.buttons"
+  },
+  "uiKitButtonRounded": "Rounded",
+  "@uiKitButtonRounded": {
+    "description": "CR-048 button shape; max 14 chars",
+    "x-spec-key": "uiKit.button.rounded"
+  },
+  "uiKitButtonPill": "Pill",
+  "@uiKitButtonPill": {
+    "description": "CR-048 button shape; max 14 chars",
+    "x-spec-key": "uiKit.button.pill"
+  },
+  "uiKitButtonSharp": "Sharp",
+  "@uiKitButtonSharp": {
+    "description": "CR-048 button shape; max 14 chars",
+    "x-spec-key": "uiKit.button.sharp"
+  },
+  "uiKitButtonSoft": "Puffy",
+  "@uiKitButtonSoft": {
+    "description": "CR-048 button shape; max 14 chars",
+    "x-spec-key": "uiKit.button.soft"
+  },
+  "uiKitButtonOutline": "Outline",
+  "@uiKitButtonOutline": {
+    "description": "CR-048 button shape; max 14 chars",
+    "x-spec-key": "uiKit.button.outline"
+  },
+  "uiKitButtonRetro": "Retro",
+  "@uiKitButtonRetro": {
+    "description": "CR-048 button shape; max 14 chars",
+    "x-spec-key": "uiKit.button.retro"
+  },
+  "uiKitFrames": "Frames",
+  "@uiKitFrames": {
+    "description": "CR-048 section: card frames",
+    "x-spec-key": "uiKit.frames"
+  },
+  "uiKitFrameLine": "Line",
+  "@uiKitFrameLine": {
+    "description": "CR-048 frame style; max 14 chars",
+    "x-spec-key": "uiKit.frame.line"
+  },
+  "uiKitFrameShadow": "Shadow",
+  "@uiKitFrameShadow": {
+    "description": "CR-048 frame style; max 14 chars",
+    "x-spec-key": "uiKit.frame.shadow"
+  },
+  "uiKitFrameGlass": "Glass",
+  "@uiKitFrameGlass": {
+    "description": "CR-048 frame style; max 14 chars",
+    "x-spec-key": "uiKit.frame.glass"
+  },
+  "uiKitFramePaper": "Paper",
+  "@uiKitFramePaper": {
+    "description": "CR-048 frame style; max 14 chars",
+    "x-spec-key": "uiKit.frame.paper"
+  },
+  "uiKitFrameRetro": "Retro",
+  "@uiKitFrameRetro": {
+    "description": "CR-048 frame style; max 14 chars",
+    "x-spec-key": "uiKit.frame.retro"
+  },
+  "uiKitFrameGlow": "Glow",
+  "@uiKitFrameGlow": {
+    "description": "CR-048 frame style; max 14 chars",
+    "x-spec-key": "uiKit.frame.glow"
+  },
+  "uiKitFrameFlat": "Flat",
+  "@uiKitFrameFlat": {
+    "description": "CR-048 frame style; max 14 chars",
+    "x-spec-key": "uiKit.frame.flat"
+  },
+  "uiKitHeadings": "Headings",
+  "@uiKitHeadings": {
+    "description": "CR-048 section: heading font",
+    "x-spec-key": "uiKit.headings"
+  },
+  "uiKitFontSans": "Clean",
+  "@uiKitFontSans": {
+    "description": "CR-048 heading font; max 18 chars",
+    "x-spec-key": "uiKit.font.sans"
+  },
+  "uiKitFontSerif": "Serif",
+  "@uiKitFontSerif": {
+    "description": "CR-048 heading font; max 18 chars",
+    "x-spec-key": "uiKit.font.serif"
+  },
+  "uiKitFontHand": "Handwritten",
+  "@uiKitFontHand": {
+    "description": "CR-048 heading font; max 18 chars",
+    "x-spec-key": "uiKit.font.hand"
+  },
+  "uiKitFontMono": "Typewriter",
+  "@uiKitFontMono": {
+    "description": "CR-048 heading font; max 18 chars",
+    "x-spec-key": "uiKit.font.mono"
+  },
+  "uiKitSpacing": "Spacing",
+  "@uiKitSpacing": {
+    "description": "CR-048 section",
+    "x-spec-key": "uiKit.spacing"
+  },
+  "uiKitDensityComfortable": "Roomy",
+  "@uiKitDensityComfortable": {
+    "description": "CR-048 spacing; max 14 chars",
+    "x-spec-key": "uiKit.density.comfortable"
+  },
+  "uiKitDensityCompact": "Compact",
+  "@uiKitDensityCompact": {
+    "description": "CR-048 spacing; max 14 chars",
+    "x-spec-key": "uiKit.density.compact"
+  },
+  "uiKitTabBar": "Tab bar",
+  "@uiKitTabBar": {
+    "description": "CR-048 section",
+    "x-spec-key": "uiKit.tabBar"
+  },
+  "uiKitNavStandard": "Along the bottom",
+  "@uiKitNavStandard": {
+    "description": "CR-048 tab bar style; max 18 chars",
+    "x-spec-key": "uiKit.nav.standard"
+  },
+  "uiKitNavFloating": "Floating",
+  "@uiKitNavFloating": {
+    "description": "CR-048 tab bar style; max 18 chars",
+    "x-spec-key": "uiKit.nav.floating"
+  },
+  "uiKitReset": "Reset",
+  "@uiKitReset": {
+    "description": "CR-048 back to Modern; max 16 chars",
+    "x-spec-key": "uiKit.reset"
+  },
+  "uiKitSaved": "Interface style saved",
+  "@uiKitSaved": {
+    "description": "CR-048 snackbar",
+    "x-spec-key": "uiKit.saved"
+  },
+  "uiKitSampleTitle": "Sunday by the window",
+  "@uiKitSampleTitle": {
+    "description": "CR-048 preview sample heading",
+    "x-spec-key": "uiKit.sample.title"
+  },
+  "uiKitSampleBody": "Rain on the glass, warm tea and a page to fill.",
+  "@uiKitSampleBody": {
+    "description": "CR-048 preview sample text",
+    "x-spec-key": "uiKit.sample.body"
+  },
+  "uiKitSampleCalm": "Calm",
+  "@uiKitSampleCalm": {
+    "description": "CR-048 preview chip",
+    "x-spec-key": "uiKit.sample.calm"
+  },
+  "uiKitSampleCozy": "Cozy",
+  "@uiKitSampleCozy": {
+    "description": "CR-048 preview chip",
+    "x-spec-key": "uiKit.sample.cozy"
+  },
+  "uiKitSampleWrite": "Write a page",
+  "@uiKitSampleWrite": {
+    "description": "CR-048 preview button",
+    "x-spec-key": "uiKit.sample.write"
+  },
+  "uiKitSampleLater": "Later",
+  "@uiKitSampleLater": {
+    "description": "CR-048 preview button",
+    "x-spec-key": "uiKit.sample.later"
+  },
+  "uiKitUndo": "Undo",
+  "@uiKitUndo": {
+    "description": "CR-048 toast action; max 12 chars",
+    "x-spec-key": "uiKit.undo"
+  },
+  "uiKitParts": "Each part",
+  "@uiKitParts": {
+    "description": "CR-048 section: each part",
+    "x-spec-key": "uiKit.parts"
+  },
+  "uiKitAutoSave": "Changes save as you tap.",
+  "@uiKitAutoSave": {
+    "description": "CR-048 hint: changes save at once",
+    "x-spec-key": "uiKit.autoSave"
+  },
+  "uiKitNavNotched": "Notched",
+  "@uiKitNavNotched": {
+    "description": "CR-048 tab bar style; max 18 chars",
+    "x-spec-key": "uiKit.nav.notched"
+  },
+  "inkPenRed": "Red",
+  "@inkPenRed": {
+    "description": "SCR-06 pen colour name; max 10 chars (CR-050)",
+    "x-spec-key": "ink.pen.red"
+  },
+  "inkPenCoral": "Coral",
+  "@inkPenCoral": {
+    "description": "SCR-06 pen colour name; max 10 chars (CR-050)",
+    "x-spec-key": "ink.pen.coral"
+  },
+  "inkPenOrange": "Orange",
+  "@inkPenOrange": {
+    "description": "SCR-06 pen colour name; max 10 chars (CR-050)",
+    "x-spec-key": "ink.pen.orange"
+  },
+  "inkPenYellow": "Yellow",
+  "@inkPenYellow": {
+    "description": "SCR-06 pen colour name; max 10 chars (CR-050)",
+    "x-spec-key": "ink.pen.yellow"
+  },
+  "inkPenLime": "Lime",
+  "@inkPenLime": {
+    "description": "SCR-06 pen colour name; max 10 chars (CR-050)",
+    "x-spec-key": "ink.pen.lime"
+  },
+  "inkPenGreen": "Green",
+  "@inkPenGreen": {
+    "description": "SCR-06 pen colour name; max 10 chars (CR-050)",
+    "x-spec-key": "ink.pen.green"
+  },
+  "inkPenTeal": "Teal",
+  "@inkPenTeal": {
+    "description": "SCR-06 pen colour name; max 10 chars (CR-050)",
+    "x-spec-key": "ink.pen.teal"
+  },
+  "inkPenSky": "Sky",
+  "@inkPenSky": {
+    "description": "SCR-06 pen colour name; max 10 chars (CR-050)",
+    "x-spec-key": "ink.pen.sky"
+  },
+  "inkPenNavy": "Navy",
+  "@inkPenNavy": {
+    "description": "SCR-06 pen colour name; max 10 chars (CR-050)",
+    "x-spec-key": "ink.pen.navy"
+  },
+  "inkPenLavender": "Lavender",
+  "@inkPenLavender": {
+    "description": "SCR-06 pen colour name; max 10 chars (CR-050)",
+    "x-spec-key": "ink.pen.lavender"
+  },
+  "inkPenBrown": "Brown",
+  "@inkPenBrown": {
+    "description": "SCR-06 pen colour name; max 10 chars (CR-050)",
+    "x-spec-key": "ink.pen.brown"
+  },
+  "inkPenGrey": "Grey",
+  "@inkPenGrey": {
+    "description": "SCR-06 pen colour name; max 10 chars (CR-050)",
+    "x-spec-key": "ink.pen.grey"
+  },
+  "penColour": "Colour",
+  "@penColour": {
+    "description": "SCR-06 pen bar button that opens the colour grid; max 10 chars (CR-050)",
+    "x-spec-key": "pen.colour"
+  },
+  "penShapeLine": "Line",
+  "@penShapeLine": {
+    "description": "SCR-06 pen shape name, read aloud when a stroke snaps; max 14 chars (CR-050)",
+    "x-spec-key": "pen.shape.line"
+  },
+  "penShapeArrow": "Arrow",
+  "@penShapeArrow": {
+    "description": "SCR-06 pen shape name, read aloud when a stroke snaps; max 14 chars (CR-050)",
+    "x-spec-key": "pen.shape.arrow"
+  },
+  "penShapeCurve": "Curve",
+  "@penShapeCurve": {
+    "description": "SCR-06 pen shape name, read aloud when a stroke snaps; max 14 chars (CR-050)",
+    "x-spec-key": "pen.shape.curve"
+  },
+  "penShapeCircle": "Circle",
+  "@penShapeCircle": {
+    "description": "SCR-06 pen shape name, read aloud when a stroke snaps; max 14 chars (CR-050)",
+    "x-spec-key": "pen.shape.circle"
+  },
+  "penShapeEllipse": "Oval",
+  "@penShapeEllipse": {
+    "description": "SCR-06 pen shape name, read aloud when a stroke snaps; max 14 chars (CR-050)",
+    "x-spec-key": "pen.shape.ellipse"
+  },
+  "penShapeSquare": "Square",
+  "@penShapeSquare": {
+    "description": "SCR-06 pen shape name, read aloud when a stroke snaps; max 14 chars (CR-050)",
+    "x-spec-key": "pen.shape.square"
+  },
+  "penShapeRectangle": "Rectangle",
+  "@penShapeRectangle": {
+    "description": "SCR-06 pen shape name, read aloud when a stroke snaps; max 14 chars (CR-050)",
+    "x-spec-key": "pen.shape.rectangle"
+  },
+  "penShapeRounded": "Rounded box",
+  "@penShapeRounded": {
+    "description": "SCR-06 pen shape name, read aloud when a stroke snaps; max 14 chars (CR-050)",
+    "x-spec-key": "pen.shape.rounded"
+  },
+  "penShapeTriangle": "Triangle",
+  "@penShapeTriangle": {
+    "description": "SCR-06 pen shape name, read aloud when a stroke snaps; max 14 chars (CR-050)",
+    "x-spec-key": "pen.shape.triangle"
+  },
+  "penShapeStar": "Star",
+  "@penShapeStar": {
+    "description": "SCR-06 pen shape name, read aloud when a stroke snaps; max 14 chars (CR-050)",
+    "x-spec-key": "pen.shape.star"
+  },
+  "penShapeHeart": "Heart",
+  "@penShapeHeart": {
+    "description": "SCR-06 pen shape name, read aloud when a stroke snaps; max 14 chars (CR-050)",
+    "x-spec-key": "pen.shape.heart"
+  },
+  "penShapeCheck": "Tick",
+  "@penShapeCheck": {
+    "description": "SCR-06 pen shape name, read aloud when a stroke snaps; max 14 chars (CR-050)",
+    "x-spec-key": "pen.shape.check"
+  },
+  "penShapeMade": "Shape: {name}",
+  "@penShapeMade": {
+    "description": "SCR-06 screen reader announcement after a stroke snaps to a shape (CR-050)",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "pen.shape.made"
+  },
+  "penShapeHint": "Hold still at the end of a line to make it a neat shape",
+  "@penShapeHint": {
+    "description": "SCR-06 pen colour sheet: one-line hint about hold-to-snap; max 70 chars (CR-050)",
+    "x-spec-key": "pen.shape.hint"
+  },
+  "penColourNow": "Colour: {name}",
+  "@penColourNow": {
+    "description": "SCR-06 colour button label for screen readers: current colour name (CR-050)",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    },
+    "x-spec-key": "pen.colourNow"
+  },
+  "lookCalmNight": "Calm Night look",
+  "@lookCalmNight": {
+    "description": "CR-052 Appearance switch title (UI KB ho-thien-ngu); max 28 chars",
+    "x-spec-key": "look.calmNight"
+  },
+  "lookCalmNightHint": "A quiet night-sky design for the whole app. Turn it off to go back to your Space.",
+  "@lookCalmNightHint": {
+    "description": "CR-052 subtitle under the Calm Night switch; max 100 chars",
+    "x-spec-key": "look.calmNightHint"
   }
 }

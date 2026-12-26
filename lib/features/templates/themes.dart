@@ -4,9 +4,14 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 
 import '../../theme/brand.dart';
+import '../spaces/particles.dart';
+import '../spaces/depth.dart';
+import '../spaces/scenery.dart';
 
-/// App themes (CR-010, A004-DEC-11). Picked in SCR-13 Appearance and stored in
-/// TBL-07 key `theme` as [id]. Classic is the default. Every theme keeps text at
+/// App themes (CR-010, A004-DEC-11), grown into Spaces by A004-CR-032
+/// (A004-DEC-29): each one also has moving particles and depth, drawn by
+/// SpaceLayer. Picked in SCR-13 Appearance and stored in TBL-07 key `theme` as
+/// [id]. Classic is the default. Every theme keeps text at
 /// 4.5:1 or more on [surface] and on [background].
 enum PagebloomTheme {
   classic(
@@ -18,17 +23,10 @@ enum PagebloomTheme {
     inkOnBackground: Brand.navy,
     accent: Brand.violet,
     accent2: Brand.mint,
+    spark: Brand.violet,
+    particles: ParticleKind.none,
   ),
-  futuristic(
-    id: 'futuristic',
-    background: Color(0xFF070B1E),
-    gradient: [Color(0xFF070B1E), Color(0xFF1A0F45), Color(0xFF2B0B4A)],
-    surface: Color(0xFF121A3A),
-    ink: Color(0xFFE8F7FF),
-    inkOnBackground: Color(0xFFE8F7FF),
-    accent: Color(0xFF29E7FF),
-    accent2: Color(0xFFFF3DCB),
-  ),
+  // CR-032: Fairyland became Blossom Garden (same id, so a saved pick moves on).
   fairyland(
     id: 'fairyland',
     background: Color(0xFFF3E9FF),
@@ -38,7 +36,83 @@ enum PagebloomTheme {
     inkOnBackground: Color(0xFF3B2459),
     accent: Color(0xFFB065E8),
     accent2: Color(0xFF5BC79A),
+    spark: Color(0xFFFF9FC4),
+    particles: ParticleKind.petals,
   ),
+  sky(
+    id: 'sky',
+    background: Color(0xFFEAF1FF),
+    gradient: [Color(0xFFC4DCFF), Color(0xFFF2E3FF), Color(0xFFFFE7EE)],
+    surface: Color(0xFFFDFBFF),
+    ink: Color(0xFF24305E),
+    inkOnBackground: Color(0xFF24305E),
+    accent: Color(0xFF5B7BEA),
+    accent2: Color(0xFFFF9EC7),
+    spark: Color(0xFFFFD27A),
+    particles: ParticleKind.clouds,
+  ),
+  galaxy(
+    id: 'galaxy',
+    background: Color(0xFF080A1F),
+    gradient: [Color(0xFF080A1F), Color(0xFF1B1446), Color(0xFF3A1650)],
+    surface: Color(0xFF141A3D),
+    ink: Color(0xFFEEF0FF),
+    inkOnBackground: Color(0xFFEEF0FF),
+    accent: Color(0xFFB69CFF),
+    accent2: Color(0xFF6FE3FF),
+    spark: Color(0xFFFFE6A8),
+    particles: ParticleKind.stars,
+  ),
+  ocean(
+    id: 'ocean',
+    background: Color(0xFF0B3A5C),
+    gradient: [Color(0xFF0E6A8C), Color(0xFF0B3A5C), Color(0xFF082640)],
+    surface: Color(0xFF0F3550),
+    ink: Color(0xFFE9FBFF),
+    inkOnBackground: Color(0xFFE9FBFF),
+    accent: Color(0xFF5FE0E6),
+    accent2: Color(0xFFFFC66B),
+    spark: Color(0xFF9FEFFF),
+    particles: ParticleKind.bubbles,
+  ),
+  firefly(
+    id: 'firefly',
+    background: Color(0xFF0F1F17),
+    gradient: [Color(0xFF1B2E3A), Color(0xFF13261C), Color(0xFF0B1810)],
+    surface: Color(0xFF18291F),
+    ink: Color(0xFFF1F7EC),
+    inkOnBackground: Color(0xFFF1F7EC),
+    accent: Color(0xFFF6D55C),
+    accent2: Color(0xFF8FD18A),
+    spark: Color(0xFFF6D55C),
+    particles: ParticleKind.fireflies,
+  ),
+  candy(
+    id: 'candy',
+    background: Color(0xFFFFF0F6),
+    gradient: [Color(0xFFFFD6EC), Color(0xFFFFF0D9), Color(0xFFD9F5FF)],
+    surface: Colors.white,
+    ink: Color(0xFF4A1D3F),
+    inkOnBackground: Color(0xFF4A1D3F),
+    accent: Color(0xFFE0458A),
+    accent2: Color(0xFF39C6E6),
+    spark: Color(0xFFFFB13B),
+    particles: ParticleKind.candy,
+  ),
+  // CR-032: Futuristic became Neon City.
+  futuristic(
+    id: 'futuristic',
+    background: Color(0xFF070B1E),
+    gradient: [Color(0xFF070B1E), Color(0xFF1A0F45), Color(0xFF2B0B4A)],
+    surface: Color(0xFF121A3A),
+    ink: Color(0xFFE8F7FF),
+    inkOnBackground: Color(0xFFE8F7FF),
+    accent: Color(0xFF29E7FF),
+    accent2: Color(0xFFFF3DCB),
+    spark: Color(0xFF29E7FF),
+    particles: ParticleKind.neonRain,
+  ),
+  // CR-032: K-pop pink became K-pop Stage (a generic style, no real group).
   kpop(
     id: 'kpop',
     background: Color(0xFF0E0B10),
@@ -48,6 +122,8 @@ enum PagebloomTheme {
     inkOnBackground: Color(0xFFFFF1F7),
     accent: Color(0xFFFF5FA8),
     accent2: Color(0xFFFFC2DA),
+    spark: Colors.white,
+    particles: ParticleKind.stage,
   );
 
   const PagebloomTheme({
@@ -59,6 +135,8 @@ enum PagebloomTheme {
     required this.inkOnBackground,
     required this.accent,
     required this.accent2,
+    required this.spark,
+    required this.particles,
   });
 
   final String id;
@@ -69,6 +147,22 @@ enum PagebloomTheme {
   final Color inkOnBackground;
   final Color accent;
   final Color accent2;
+
+  /// Third colour of the Space's particles (CR-032).
+  final Color spark;
+
+  /// What flies in this Space (CR-032); none for Classic.
+  final ParticleKind particles;
+
+  /// Colours handed to the particle painter, main one first.
+  List<Color> get sparks => [spark, accent, accent2];
+
+  /// Free for everyone; the others open with one rewarded ad, the Spaces
+  /// pack, or a 30-day streak (Candy Pop), never for users under 13.
+  bool get free => switch (this) {
+    classic || fairyland || sky || galaxy => true,
+    _ => false,
+  };
 
   bool get isDark => background.computeLuminance() < .2;
 
@@ -97,14 +191,22 @@ class ThemeBackdropPainter extends CustomPainter {
     );
     switch (theme) {
       case PagebloomTheme.classic:
-        return;
+        break;
       case PagebloomTheme.futuristic:
         _futuristic(canvas, size);
       case PagebloomTheme.fairyland:
         _fairyland(canvas, size);
       case PagebloomTheme.kpop:
         _kpop(canvas, size);
+      case PagebloomTheme.sky:
+      case PagebloomTheme.galaxy:
+      case PagebloomTheme.ocean:
+      case PagebloomTheme.firefly:
+      case PagebloomTheme.candy:
+        SpaceScenery.paint(theme, canvas, size);
     }
+    // CR-051: light, vignette and washi grain on every Space.
+    Depth.atmosphere(canvas, size, dark: theme.isDark);
   }
 
   // Seeded positions so goldens and the app draw the same scene.
@@ -229,111 +331,105 @@ class ThemeBackdropPainter extends CustomPainter {
 
   void _fairyland(Canvas canvas, Size s) {
     final w = s.width, h = s.height;
-    // Crescent moon.
-    final mc = Offset(w * .16, h * .09);
-    final moon = Path.combine(
-      PathOperation.difference,
-      Path()..addOval(Rect.fromCircle(center: mc, radius: w * .075)),
-      Path()..addOval(
-        Rect.fromCircle(
-          center: mc + Offset(w * .035, -w * .02),
-          radius: w * .065,
-        ),
-      ),
-    );
+    // CR-051: a paper-cut garden with depth. A pale sun behind the branch,
+    // far violet hills, a mist band, then near matcha hills; the middle of
+    // the screen stays clear for text.
+    final sun = Offset(w * .8, h * .1);
     canvas.drawCircle(
-      mc,
-      w * .13,
+      sun,
+      w * .2,
       Paint()
-        ..color = const Color(0xFFFFF2B3).withValues(alpha: .6)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 14),
+        ..shader = RadialGradient(
+          colors: [
+            const Color(0xFFFFF4E4).withValues(alpha: .95),
+            const Color(0xFFFFE3EC).withValues(alpha: .5),
+            const Color(0xFFFFE3EC).withValues(alpha: 0),
+          ],
+          stops: const [0, .55, 1],
+        ).createShader(Rect.fromCircle(center: sun, radius: w * .2)),
     );
-    canvas.drawPath(moon, Paint()..color = const Color(0xFFFFE08A));
-    // Sparkles.
-    final r = math.Random(11);
-    for (final o in _scatter(s, 22, 3, .75)) {
-      final size = 2.5 + r.nextDouble() * 4.5;
-      canvas.drawPath(
-        _star(o, size),
-        Paint()
-          ..color = (r.nextBool() ? Colors.white : const Color(0xFFFFE08A)),
-      );
-    }
-    // Rolling hills.
-    final hill = Path()
-      ..moveTo(0, h * .86)
-      ..quadraticBezierTo(w * .3, h * .78, w * .6, h * .85)
-      ..quadraticBezierTo(w * .85, h * .9, w, h * .82)
-      ..lineTo(w, h)
-      ..lineTo(0, h)
-      ..close();
-    canvas.drawPath(hill, Paint()..color = const Color(0xFFB9E4C9));
-    canvas.drawPath(
-      Path()
-        ..moveTo(0, h * .93)
-        ..quadraticBezierTo(w * .5, h * .86, w, h * .94)
-        ..lineTo(w, h)
-        ..lineTo(0, h)
-        ..close(),
-      Paint()..color = const Color(0xFF8FD3AE),
+    Depth.ridges(
+      canvas,
+      s,
+      layers: const [Color(0xFFDCD2F6), Color(0xFFEAD3EF)],
+      top: .79,
+      bottom: .83,
+      seed: 4,
     );
-    // Toadstools.
-    void mushroom(Offset base, double sz, Color cap) {
-      final stem = RRect.fromRectAndRadius(
-        Rect.fromCenter(
-          center: base - Offset(0, sz * .35),
-          width: sz * .4,
-          height: sz * .7,
-        ),
-        Radius.circular(sz * .15),
-      );
-      canvas.drawRRect(stem, Paint()..color = const Color(0xFFFFF6E6));
-      final capRect = Rect.fromCenter(
-        center: base - Offset(0, sz * .72),
-        width: sz * 1.3,
-        height: sz * .9,
-      );
-      final capPath = Path()
-        ..addArc(capRect, math.pi, math.pi)
-        ..close();
-      canvas.drawPath(capPath, Paint()..color = cap);
-      for (final d in [
-        const Offset(-.3, -.85),
-        const Offset(.18, -.98),
-        const Offset(.38, -.78),
-      ]) {
-        canvas.drawCircle(
-          base + d * sz,
-          sz * .08,
-          Paint()..color = Colors.white,
-        );
-      }
-    }
+    Depth.kasumi(
+      canvas,
+      bands: [
+        Rect.fromLTWH(-w * .1, h * .845, w * .7, h * .022),
+        Rect.fromLTWH(w * .45, h * .86, w * .7, h * .02),
+      ],
+      fill: Colors.white.withValues(alpha: .55),
+    );
+    Depth.ridges(
+      canvas,
+      s,
+      layers: const [Color(0xFFCFE6D3), Color(0xFFAFD6BC)],
+      top: .885,
+      bottom: .935,
+      seed: 9,
+      rough: .7,
+    );
+    _cherryBranch(canvas, s);
+  }
 
-    mushroom(Offset(w * .12, h * .965), w * .11, const Color(0xFFF0517E));
-    mushroom(Offset(w * .22, h * .975), w * .07, const Color(0xFFB065E8));
-    mushroom(Offset(w * .88, h * .955), w * .09, const Color(0xFFF08C29));
-    // Fairy-light vine across the top.
-    final vine = Path()
-      ..moveTo(w * .3, 0)
-      ..quadraticBezierTo(w * .55, h * .06, w * .95, h * .015);
-    canvas.drawPath(
-      vine,
-      Paint()
-        ..color = const Color(0xFF5BC79A)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.6,
-    );
-    for (final metric in vine.computeMetrics()) {
-      for (var d = 12.0; d < metric.length; d += 22) {
-        final t = metric.getTangentForOffset(d)!;
-        canvas.drawCircle(
-          t.position + const Offset(0, 4),
-          3,
-          Paint()
-            ..color = const Color(0xFFFFE08A)
-            ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 1.5),
-        );
+  /// CR-051: a sumi-brush branch from the top right, blossoms in small
+  /// clusters at the twig ends as on a real tree, buds still closed.
+  void _cherryBranch(Canvas canvas, Size s) {
+    final w = s.width, h = s.height;
+    const bark = Color(0xFF4E2F3C);
+    final main = Path()
+      ..moveTo(w * 1.03, h * .015)
+      ..cubicTo(w * .9, h * .03, w * .78, h * .085, w * .58, h * .1);
+    final twigs = [
+      Path()
+        ..moveTo(w * .82, h * .06)
+        ..quadraticBezierTo(w * .77, h * .12, w * .7, h * .148),
+      Path()
+        ..moveTo(w * .68, h * .093)
+        ..quadraticBezierTo(w * .63, h * .062, w * .56, h * .052),
+      Path()
+        ..moveTo(w * .94, h * .026)
+        ..quadraticBezierTo(w * .92, h * .085, w * .87, h * .118),
+    ];
+    Depth.brush(canvas, main, w0: w * .03, w1: w * .006, ink: bark);
+    for (final t in twigs) {
+      Depth.brush(canvas, t, w0: w * .012, w1: w * .003, ink: bark);
+    }
+    final r = math.Random(34);
+    // Clusters: three to four flowers on short stalks near each tip.
+    final tips = <Offset>[
+      for (final p in [main, ...twigs])
+        for (final m in p.computeMetrics()) ...[
+          m.getTangentForOffset(m.length)!.position,
+          m.getTangentForOffset(m.length * .55)!.position,
+        ],
+    ];
+    final stalk = Paint()
+      ..color = const Color(0xFF7A4A55)
+      ..strokeWidth = .9
+      ..strokeCap = StrokeCap.round;
+    for (final tip in tips) {
+      final n = 2 + r.nextInt(3);
+      for (var i = 0; i < n; i++) {
+        final a = -math.pi / 2 + (r.nextDouble() - .5) * math.pi * 1.6;
+        final at =
+            tip + Offset.fromDirection(a, w * (.02 + r.nextDouble() * .02));
+        canvas.drawLine(tip, at, stalk);
+        if (r.nextDouble() < .22) {
+          Depth.bud(canvas, at, w * .016, a + math.pi / 2);
+        } else {
+          Depth.blossom(
+            canvas,
+            at,
+            w * (.024 + r.nextDouble() * .01),
+            r.nextDouble() * math.pi,
+            open: .85 + r.nextDouble() * .15,
+          );
+        }
       }
     }
   }

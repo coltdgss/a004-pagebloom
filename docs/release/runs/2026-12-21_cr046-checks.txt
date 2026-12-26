@@ -1,0 +1,10 @@
+A004-CR-046 app language picker: check run 2026-12-21 (container Linux, Flutter 3.50.3)
+- flutter analyze: no issues
+- flutter test test/app test/acceptance: 491/491 passed (new: test/app/settings/cr046_language_test.dart, 5 tests; goldens docs/screens/CR-046/)
+- arb_sync --check: in sync (11 languages)
+- check_strings lib: 0 findings (3 language endonyms marked "copy-ok: endonym")
+- gic_check: critical 0 · major 0 · minor 0
+- check_copyright: major 0 (minor: generated lib/l10n/gen files, not committed)
+- validate_db: critical 0 · major 0 · minor 8 (known); baseline verify: minor 3 (registry changed since J5, CR-046 approved)
+- scan_copy lib/l10n: critical 0 after a hotfix to the vendored tools/joryu/scan_copy.py ahead of skill 4.35 (thread GSS-11): Vietnamese = only letters unique to Vietnamese (â ê ô ă are normal in pt/fr/ro/tr; was 103 false positives), and TODO/FIXME/XXX matched upper case only (es/pt "todo" = "all"; was 10 false positives). See tools/joryu/VERSION.
+- Kotlin (MainActivity mail channel) not compiled: no Android SDK in the container.

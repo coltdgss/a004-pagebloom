@@ -6,7 +6,8 @@ Fails (exit 1) when lib/ Dart code has:
   - a user-facing string literal: Text('...'), or label:/hintText:/tooltip:/semanticsLabel:... with letters
   - Vietnamese letters, the internal-note brackets, TODO/FIXME/lorem ipsum inside a string literal
 Generated localizations (lib/l10n/gen) are skipped. A line may opt out with `// copy-ok: <reason>`
-(only for strings the user never sees, e.g. a route name).
+(only for strings the user never sees, e.g. a route name, or a language's own
+name in the CR-046 language list, which is never translated).
 Usage: python3 tools/check_strings.py [paths...]   (default: lib)
 """
 import re, sys

@@ -12,10 +12,15 @@ import 'features/lock/lock_ports.dart';
 import 'features/onboarding/entry_gate.dart';
 import 'features/profile/photo_source.dart';
 import 'features/profile/profile_gate.dart';
+import 'theme/appearance.dart';
+import 'features/photos/photo_crop.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  final s = await AppServices.open();
+  // Dev builds use Google's test ad units; prod has none until the Owner
+  // creates the AdMob units (T-024).
+  final s = await AppServices.open(devAds: currentFlavor() == Flavor.dev);
+  final appearance = await Appearance.load(s.settings); // CR-010
   final photos = SystemPhotoPicker();
   final biometrics = LocalAuthBiometrics();
   final info = await PackageInfo.fromPlatform();
@@ -28,6 +33,10 @@ Future<void> main() async {
     RestartScope(
       child: PagebloomApp(
         flavor: currentFlavor(),
+        appearance: appearance,
+        language: s.language,
+        kit: s.uiKit,
+        look: s.look,
         home: LockGate(
           lock: s.lock,
           biometrics: biometrics,
@@ -37,12 +46,14 @@ Future<void> main() async {
             child: ProfileGate(
               service: s.profile,
               photos: photos,
+              cropper: showPhotoCrop,
               builder: (_, p) => PagebloomHome(
                 services: s,
                 profile: p,
                 photos: photos,
                 version: version,
                 biometrics: biometrics,
+                appearance: appearance,
               ),
             ),
           ),

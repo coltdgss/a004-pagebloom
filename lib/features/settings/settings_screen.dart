@@ -4,6 +4,17 @@ import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/gss/billing/ad_free.dart';
+
+import '../../theme/appearance.dart';
+import '../../theme/calm_night.dart';
+import '../templates/themes.dart';
+import '../styles/diary_style.dart';
+import '../styles/style_thumb.dart';
+import '../spaces/space_picker.dart';
+import '../spaces/space_scene.dart';
+import '../spaces/space_unlocks.dart';
+
 import '../export/export_service.dart';
 import '../../core/gss/analytics.dart';
 import '../../core/gss/consent.dart';
@@ -15,6 +26,8 @@ import '../../data/db/app_database.dart';
 import '../../data/repos/entry_repository.dart';
 import '../../data/repos/profile_repository.dart';
 import '../../data/repos/settings_repository.dart';
+import '../language/app_language.dart';
+import '../language/language_screen.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../theme/brand.dart';
 import '../insights/feature_use.dart';
@@ -29,6 +42,8 @@ import '../profile/profile_service.dart';
 import '../reminder/notification_ports.dart';
 import '../insights/insights_service.dart';
 import '../reminder/reminder_service.dart';
+import '../../theme/ui_kit.dart';
+import 'ui_kit_screen.dart';
 
 /// SCR-13 Settings (STD-SCR-04@1 with the deviations in the spec): profile card,
 /// Privacy (App lock, Privacy options), Accessibility (Mood symbols), Data (Trash),
@@ -52,8 +67,22 @@ class SettingsScreen extends StatefulWidget {
     this.onMoreApps,
     this.reminder,
     this.insights,
+    this.appearance,
+    this.spaces,
+    this.spacesPack,
+    this.diaryStyle,
+    this.writingDesk,
+    this.language,
+    this.uiKit,
+    this.look,
+    this.mail = const SystemMail(),
+    this.draftLanguages = false,
+    this.zonesOpen = false,
     this.onOpenBackup,
     this.pickTime,
+    this.removeAds,
+    this.onRemoveAds,
+    this.onRestored,
     this.clock = DateTime.now,
   });
 
@@ -84,6 +113,66 @@ class SettingsScreen extends StatefulWidget {
 
   /// ITEM-SCR13-13 Personal insights switch (FN-23). Null hides the row.
   final InsightsService? insights;
+
+  /// FN-12 Purchases group (T-025). Null hides the group; it is also hidden
+  /// under 13 (RULE-11, AC FN12-04).
+  final AdFreeEntitlement? removeAds;
+
+  /// Opens SCR-15.
+  final Future<void> Function()? onRemoveAds;
+
+  /// After Restore purchases (sticker packs are restored there too).
+  final Future<void> Function()? onRestored;
+  static const removeAdsKey = ValueKey('settings.removeAds');
+  static const restoreKey = ValueKey('settings.restore');
+
+  /// CR-010 Appearance > Theme. Null hides the group.
+  final Appearance? appearance;
+  static const themeRowKey = ValueKey('settings.theme');
+  static ValueKey<String> themeKey(String id) => SpacePicker.tileKey(id);
+
+  /// CR-032 S3: locked Spaces and the Spaces pack. Null: every Space open.
+  final SpaceUnlocks? spaces;
+  final AdFreeEntitlement? spacesPack;
+  static const effectsRowKey = ValueKey('settings.effects');
+  static const tiltRowKey = ValueKey('settings.tilt');
+  static ValueKey<String> effectsKey(String id) =>
+      ValueKey('settings.effects.$id');
+
+  /// CR-035 ITEM-SCR13-18: diary style. Null hides the row.
+  final DiaryStyleSetting? diaryStyle;
+
+  /// CR-035 wave 2 ITEM-SCR13-19; null hides the row.
+  final WritingDeskSetting? writingDesk;
+
+  /// CR-046 app language; null hides the Language group (tests).
+  final AppLanguageSetting? language;
+
+  /// CR-048 interface style; null hides its row (tests).
+  final UiKitSetting? uiKit;
+  static const uiKitRowKey = ValueKey('settings.uiKit');
+
+  /// CR-052 Calm Night switch; null hides its row (tests).
+  final AppLookSetting? look;
+  static const lookRowKey = ValueKey('settings.look');
+
+  /// CR-049: header of a folding zone (language, privacy, appearance,
+  /// accessibility, habits, data, purchases, about).
+  static ValueKey<String> zoneKey(String id) => ValueKey('settings.zone.$id');
+  final MailPort mail;
+
+  /// Dev builds: also offer draft (unreviewed) translations.
+  final bool draftLanguages;
+
+  /// CR-049: zones start closed. Tests of the rows inside can open them all.
+  final bool zonesOpen;
+  static const languageRowKey = ValueKey('settings.language');
+  static const writingDeskRowKey = ValueKey('settings.writingDesk');
+  static ValueKey<String> writingDeskKey(String id) =>
+      ValueKey('settings.writingDesk.$id');
+  static const diaryStyleRowKey = ValueKey('settings.diaryStyle');
+  static ValueKey<String> diaryStyleKey(String id) =>
+      ValueKey('settings.diaryStyle.$id');
 
   /// The time picker; tests inject one. Default: the Material dial.
   final Future<TimeOfDay?> Function(BuildContext context, TimeOfDay initial)?
@@ -124,6 +213,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
   bool _insightsOn = true;
   String? _lastBackup;
   bool _busy = false;
+
+  /// CR-049 (Owner 22/12): one zone open at a time; all closed on entry.
+  String? _open;
+
+  bool _zoneOpen(String id) => widget.zonesOpen || _open == id;
+
+  void _expandZone(String id, bool open) {
+    if (widget.zonesOpen) return;
+    if (open) {
+      setState(() => _open = id);
+    } else if (_open == id) {
+      setState(() => _open = null);
+    }
+  }
 
   @override
   void initState() {
@@ -210,6 +313,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   /// EVT-SCR13-03: the UMP Privacy options form; offline → MSG-E-15.
+  /// EVT-SCR13-04: rebuilds what the store account owns (AC FN12-03).
+  Future<void> _restore(AdFreeEntitlement ent) async {
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    var found = await ent.restore();
+    if (widget.spacesPack case final p?) found = await p.restore() || found;
+    await widget.onRestored?.call();
+    messenger.showSnackBar(
+      SnackBar(content: Text(found ? l10n.restoreDone : l10n.restoreNone)),
+    );
+  }
+
   Future<void> _privacyOptions() async {
     if (_busy) return;
     _busy = true;
@@ -340,6 +455,135 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
   }
 
+  /// CR-010/CR-032: each Space shows a small live preview; a tap applies an
+  /// open one at once, a locked one offers its unlock. A 30-day streak opens
+  /// the gift Space first (A004-DEC-24).
+  Future<void> _pickTheme(Appearance a) async {
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    if (widget.spaces case final u?) {
+      final streak = computeStreak(
+        await widget.entries.liveDates(),
+        widget.clock(),
+      );
+      if (await u.grantStreakGift(streak.days)) {
+        messenger.showSnackBar(SnackBar(content: Text(l10n.spaceStreakGift)));
+      }
+    }
+    if (!mounted) return;
+    await showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (c) => SpacePicker(
+        current: a.value,
+        unlocks: widget.spaces,
+        pack: widget.spacesPack,
+        onChoose: (t) => a.choose(widget.settings, t),
+      ),
+    );
+  }
+
+  /// CR-035: Classic / Notebook / Keepsake / Bullet, each with a small preview.
+  Future<void> _pickDiaryStyle(DiaryStyleSetting setting) async {
+    final l10n = AppLocalizations.of(context);
+    final picked = await showModalBottomSheet<DiaryStyle>(
+      context: context,
+      showDragHandle: true,
+      // Four rows with previews: taller than the default sheet on 640 dp.
+      isScrollControlled: true,
+      builder: (c) => SafeArea(
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+                child: Text(
+                  l10n.diaryStyleTitle,
+                  style: Theme.of(c).textTheme.titleMedium
+                      ?.copyWith(fontWeight: FontWeight.w800),
+                ),
+              ),
+              for (final st in DiaryStyle.values)
+                ListTile(
+                  key: SettingsScreen.diaryStyleKey(st.id),
+                  leading: DiaryStyleThumb(style: st),
+                  title: Text(diaryStyleName(l10n, st)),
+                  subtitle: Text(diaryStyleHint(l10n, st)),
+                  selected: setting.value == st,
+                  onTap: () => Navigator.of(c).pop(st),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (picked != null) await setting.choose(widget.settings, picked);
+  }
+
+  /// CR-035 wave 2: Paper / Typewriter / Rainy window / Night lamp.
+  Future<void> _pickWritingDesk(WritingDeskSetting setting) async {
+    final l10n = AppLocalizations.of(context);
+    final picked = await showModalBottomSheet<WritingDesk>(
+      context: context,
+      showDragHandle: true,
+      // Four rows with previews: taller than the default sheet on 640 dp.
+      isScrollControlled: true,
+      builder: (c) => SafeArea(
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+                child: Text(
+                  l10n.writingDeskTitle,
+                  style: Theme.of(c).textTheme.titleMedium
+                      ?.copyWith(fontWeight: FontWeight.w800),
+                ),
+              ),
+              for (final d in WritingDesk.values)
+                ListTile(
+                  key: SettingsScreen.writingDeskKey(d.id),
+                  leading: WritingDeskThumb(desk: d),
+                  title: Text(writingDeskName(l10n, d)),
+                  subtitle: Text(writingDeskHint(l10n, d)),
+                  selected: setting.value == d,
+                  onTap: () => Navigator.of(c).pop(d),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (picked != null) await setting.choose(widget.settings, picked);
+  }
+
+  /// CR-032: Full / Light / Off.
+  Future<void> _pickEffects() async {
+    final l10n = AppLocalizations.of(context);
+    final picked = await showModalBottomSheet<SpaceEffects>(
+      context: context,
+      showDragHandle: true,
+      builder: (c) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (final e in SpaceEffects.values)
+              ListTile(
+                key: SettingsScreen.effectsKey(e.id),
+                title: Text(effectsName(l10n, e)),
+                selected: SpaceScene.effects.value == e,
+                onTap: () => Navigator.of(c).pop(e),
+              ),
+          ],
+        ),
+      ),
+    );
+    if (picked != null) await SpaceScene.setEffects(widget.settings, picked);
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -419,8 +663,135 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
           ),
         ),
+        // CR-049: Appearance is the first zone; every look setting lives here.
+        if (widget.appearance case final a?)
+          GssSettingsGroup(
+            title: l10n.settingsGroupAppearance,
+            expanded: _zoneOpen('appearance'),
+            onExpand: (v) => _expandZone('appearance', v),
+            headerKey: SettingsScreen.zoneKey('appearance'),
+            children: [
+              // CR-052: one switch for the whole Calm Night look.
+              if (widget.look case final look?)
+                ValueListenableBuilder(
+                  valueListenable: look,
+                  builder: (context, l, _) => GssSwitchRow(
+                    key: SettingsScreen.lookRowKey,
+                    title: l10n.lookCalmNight,
+                    subtitle: l10n.lookCalmNightHint,
+                    value: l == AppLook.calmNight,
+                    onChanged: (v) => look.choose(
+                      widget.settings,
+                      v ? AppLook.calmNight : AppLook.pagebloom,
+                    ),
+                  ),
+                ),
+              ValueListenableBuilder(
+                valueListenable: a,
+                builder: (context, t, _) => GssSettingsRow(
+                  key: SettingsScreen.themeRowKey,
+                  title: l10n.settingsTheme,
+                  value: themeName(l10n, t),
+                  onTap: () => _pickTheme(a),
+                ),
+              ),
+              // CR-048 ITEM-SCR13-21: buttons, frames, headings, tab bar.
+              if (widget.uiKit case final kit?)
+                ValueListenableBuilder(
+                  valueListenable: kit,
+                  builder: (context, k, _) => GssSettingsRow(
+                    key: SettingsScreen.uiKitRowKey,
+                    title: l10n.settingsUiKit,
+                    value: kitPresetName(l10n, k.preset),
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => UiKitScreen(
+                          setting: kit,
+                          settings: widget.settings,
+                          space: a.value,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              // CR-035 ITEM-SCR13-18: how Today and pages look.
+              if (widget.diaryStyle case final ds?)
+                ValueListenableBuilder(
+                  valueListenable: ds,
+                  builder: (context, st, _) => GssSettingsRow(
+                    key: SettingsScreen.diaryStyleRowKey,
+                    title: l10n.settingsDiaryStyle,
+                    value: diaryStyleName(l10n, st),
+                    onTap: () => _pickDiaryStyle(ds),
+                  ),
+                ),
+              // CR-035 ITEM-SCR13-19: where pages are written.
+              if (widget.writingDesk case final wd?)
+                ValueListenableBuilder(
+                  valueListenable: wd,
+                  builder: (context, d, _) => GssSettingsRow(
+                    key: SettingsScreen.writingDeskRowKey,
+                    title: l10n.settingsWritingDesk,
+                    value: writingDeskName(l10n, d),
+                    onTap: () => _pickWritingDesk(wd),
+                  ),
+                ),
+              // CR-032 ITEM-SCR13-15: how much the Space moves.
+              ValueListenableBuilder(
+                valueListenable: SpaceScene.effects,
+                builder: (context, e, _) => GssSettingsRow(
+                  key: SettingsScreen.effectsRowKey,
+                  title: l10n.settingsEffects,
+                  value: effectsName(l10n, e),
+                  onTap: _pickEffects,
+                ),
+              ),
+              // CR-032 ITEM-SCR13-16: depth follows the phone's tilt.
+              ValueListenableBuilder(
+                valueListenable: SpaceScene.tilt,
+                builder: (context, on, _) => GssSwitchRow(
+                  key: SettingsScreen.tiltRowKey,
+                  title: l10n.settingsTilt,
+                  value: on,
+                  onChanged: (v) => SpaceScene.setTilt(widget.settings, v),
+                ),
+              ),
+            ],
+          ),
+        // CR-046 ITEM-SCR13-20: app language.
+        if (widget.language case final lang?)
+          GssSettingsGroup(
+            title: l10n.settingsGroupLanguage,
+            expanded: _zoneOpen('language'),
+            onExpand: (v) => _expandZone('language', v),
+            headerKey: SettingsScreen.zoneKey('language'),
+            children: [
+              ValueListenableBuilder(
+                valueListenable: lang,
+                builder: (context, tag, _) => GssSettingsRow(
+                  key: SettingsScreen.languageRowKey,
+                  title: l10n.settingsAppLanguage,
+                  value: languageByTag(tag)?.native ?? l10n.languagePhone,
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => LanguageScreen(
+                        setting: lang,
+                        settings: widget.settings,
+                        mail: widget.mail,
+                        version: widget.version,
+                        showDrafts: widget.draftLanguages,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
         GssSettingsGroup(
           title: l10n.settingsGroupPrivacy,
+          expanded: _zoneOpen('privacy'),
+          onExpand: (v) => _expandZone('privacy', v),
+          headerKey: SettingsScreen.zoneKey('privacy'),
           children: [
             GssSwitchRow(
               key: SettingsScreen.lockKey,
@@ -459,6 +830,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
         ),
         GssSettingsGroup(
           title: l10n.settingsGroupAccessibility,
+          expanded: _zoneOpen('accessibility'),
+          onExpand: (v) => _expandZone('accessibility', v),
+          headerKey: SettingsScreen.zoneKey('accessibility'),
           children: [
             GssSwitchRow(
               key: SettingsScreen.moodSymbolsRowKey,
@@ -471,6 +845,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
         if (widget.reminder != null)
           GssSettingsGroup(
             title: l10n.settingsGroupHabits,
+            expanded: _zoneOpen('habits'),
+            onExpand: (v) => _expandZone('habits', v),
+            headerKey: SettingsScreen.zoneKey('habits'),
             children: [
               GssSwitchRow(
                 key: SettingsScreen.reminderKey,
@@ -488,6 +865,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
         GssSettingsGroup(
           title: l10n.settingsGroupData,
+          expanded: _zoneOpen('data'),
+          onExpand: (v) => _expandZone('data', v),
+          headerKey: SettingsScreen.zoneKey('data'),
           children: [
             if (widget.onOpenBackup != null)
               GssSettingsRow(
@@ -515,8 +895,40 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
           ],
         ),
+        if (widget.removeAds case final ent?
+            when widget.privacy.decision.purchasesVisible)
+          ListenableBuilder(
+            listenable: ent,
+            builder: (context, _) => GssSettingsGroup(
+              title: l10n.settingsGroupPurchases,
+              expanded: _zoneOpen('purchases'),
+              onExpand: (v) => _expandZone('purchases', v),
+              headerKey: SettingsScreen.zoneKey('purchases'),
+              children: [
+                if (ent.owned)
+                  GssSettingsRow(
+                    key: SettingsScreen.removeAdsKey,
+                    title: l10n.settingsAdsRemoved,
+                  )
+                else
+                  GssSettingsRow(
+                    key: SettingsScreen.removeAdsKey,
+                    title: l10n.settingsRemoveAds,
+                    onTap: widget.onRemoveAds,
+                  ),
+                GssSettingsRow(
+                  key: SettingsScreen.restoreKey,
+                  title: l10n.settingsRestore,
+                  onTap: () => _restore(ent),
+                ),
+              ],
+            ),
+          ),
         GssSettingsGroup(
           title: l10n.settingsGroupAbout,
+          expanded: _zoneOpen('about'),
+          onExpand: (v) => _expandZone('about', v),
+          headerKey: SettingsScreen.zoneKey('about'),
           children: [
             GssSettingsRow(
               key: SettingsScreen.legalKey,
@@ -530,3 +942,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
   }
 }
+
+String themeName(AppLocalizations l, PagebloomTheme t) => spaceName(l, t);
+
+String effectsName(AppLocalizations l, SpaceEffects e) => switch (e) {
+  SpaceEffects.full => l.effectsFull,
+  SpaceEffects.light => l.effectsLight,
+  SpaceEffects.off => l.effectsOff,
+};

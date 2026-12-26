@@ -1,0 +1,6 @@
+A004-CR-035 wave 1 (diary styles, Today heroes) - checks 2026-12-21, Linux container, Flutter 3.50.3
+flutter analyze: No issues found
+flutter test test/app test/acceptance: 439 passed (438 + 1 golden fix; CR-010 scr13_themes/scr13_futuristic were stale on main 14dff61 and are regenerated)
+test/app/cr035_styles_test.dart: 5/5
+arb_sync --check: in sync · scan_copy: 0/0/0 · check_strings: 0 · gic_check: 0/0/0
+validate_db: 658 elements, 0 critical, 0 major, 8 minor (pre-existing) · baseline verify: minor only

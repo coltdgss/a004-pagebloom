@@ -54,6 +54,7 @@ class PageViewScreen extends StatefulWidget {
   final BranchRepository? branches;
   final DateTime Function() clock;
 
+  static const titleKey = ValueKey('page.title');
   static const shareKey = ValueKey('page.share');
   static const editKey = ValueKey('page.edit');
   static const trashKey = ValueKey('page.trash');
@@ -168,6 +169,14 @@ class _PageViewScreenState extends State<PageViewScreen> {
     return Scaffold(
       appBar: AppBar(
         leading: BackButton(onPressed: () => Navigator.of(context).maybePop()),
+        // CR-029: the page title, when the writer gave one.
+        title: page?.entry.title == null
+            ? null
+            : Text(
+                page!.entry.title!,
+                key: PageViewScreen.titleKey,
+                overflow: TextOverflow.ellipsis,
+              ),
       ),
       body: page == null
           ? const SizedBox.shrink()
@@ -181,39 +190,68 @@ class _PageViewScreenState extends State<PageViewScreen> {
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
                 child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    FilledButton.icon(
-                      key: PageViewScreen.shareKey,
-                      style: FilledButton.styleFrom(
-                        minimumSize: const Size(48, 48),
+                    Flexible(
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          // T-011 check: at 360 dp both labelled buttons share
+                          // the room left by the two icon buttons.
+                          Flexible(
+                            child: FilledButton.icon(
+                              key: PageViewScreen.shareKey,
+                              style: FilledButton.styleFrom(
+                                minimumSize: const Size(48, 48),
+                              ),
+                              onPressed: _share,
+                              icon: const GlyphIcon(GssGlyph.share, size: 20),
+                              label: Text(
+                                l10n.pageShare,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          Flexible(
+                            child: OutlinedButton.icon(
+                              key: PageViewScreen.editKey,
+                              style: OutlinedButton.styleFrom(
+                                minimumSize: const Size(48, 48),
+                                // CR-055: a paper fill keeps the label at
+                                // 4.5:1 over a busy Space backdrop.
+                                backgroundColor: Theme.of(context)
+                                    .colorScheme
+                                    .surface,
+                              ),
+                              onPressed: () => widget.onEdit(widget.entryId),
+                              icon: const GlyphIcon(GssGlyph.edit, size: 20),
+                              label: Text(
+                                l10n.pageEdit,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
-                      onPressed: _share,
-                      icon: const GlyphIcon(GssGlyph.share, size: 20),
-                      label: Text(l10n.pageShare),
                     ),
-                    const SizedBox(width: 8),
-                    OutlinedButton.icon(
-                      key: PageViewScreen.editKey,
-                      style: OutlinedButton.styleFrom(
-                        minimumSize: const Size(48, 48),
-                      ),
-                      onPressed: () => widget.onEdit(widget.entryId),
-                      icon: const GlyphIcon(GssGlyph.edit, size: 20),
-                      label: Text(l10n.pageEdit),
-                    ),
-                    const Spacer(),
-                    if (widget.branches != null)
-                      IconButton(
-                        key: PageViewScreen.moveKey,
-                        tooltip: l10n.treeMoveTo,
-                        onPressed: _move,
-                        icon: const GlyphIcon(GssGlyph.branch),
-                      ),
-                    IconButton(
-                      key: PageViewScreen.trashKey,
-                      tooltip: l10n.pageMoveToTrash,
-                      onPressed: _trash,
-                      icon: const GlyphIcon(GssGlyph.trash),
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (widget.branches != null)
+                          IconButton(
+                            key: PageViewScreen.moveKey,
+                            tooltip: l10n.treeMoveTo,
+                            onPressed: _move,
+                            icon: const GlyphIcon(GssGlyph.branch),
+                          ),
+                        IconButton(
+                          key: PageViewScreen.trashKey,
+                          tooltip: l10n.pageMoveToTrash,
+                          onPressed: _trash,
+                          icon: const GlyphIcon(GssGlyph.trash),
+                        ),
+                      ],
                     ),
                   ],
                 ),

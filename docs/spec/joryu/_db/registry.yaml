@@ -1368,7 +1368,7 @@
   type: AC
   given: Reminder set for 20:00 and no entry today
   when: Device clock reaches 20:00
-  then: A local notification shows a fixed prompt ("Time for today's page") with no diary text, mood or tag
+  then: A local notification shows one of the fixed reminder lines (MSG-I-05 or notif.prompt2..5, rotating by day, CR-028) with no diary text, mood or tag
   label: PROVISIONAL
   source: P2 doc §AC
   doc: 25_acceptance-criteria
@@ -2043,6 +2043,9 @@
   - A004-ITEM-SCR05-08
   - A004-ITEM-SCR05-10
   - A004-ITEM-SCR05-11
+  - A004-ITEM-SCR05-12
+  - A004-ITEM-SCR05-13
+  - A004-ITEM-SCR05-14
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -2099,6 +2102,32 @@
   - A004-ITEM-SCR06-14
   - A004-ITEM-SCR06-15
   - A004-ITEM-SCR06-16
+  - A004-ITEM-SCR06-17
+  - A004-ITEM-SCR06-18
+  - A004-ITEM-SCR06-19
+  - A004-ITEM-SCR06-20
+  - A004-ITEM-SCR06-21
+  - A004-ITEM-SCR06-22
+  - A004-ITEM-SCR06-23
+  - A004-ITEM-SCR06-24
+  - A004-ITEM-SCR06-25
+  - A004-ITEM-SCR06-26
+  - A004-ITEM-SCR06-27
+  - A004-ITEM-SCR06-28
+  - A004-ITEM-SCR06-29
+  - A004-ITEM-SCR06-30
+  - A004-ITEM-SCR06-31
+  - A004-ITEM-SCR06-32
+  - A004-ITEM-SCR06-33
+  - A004-ITEM-SCR06-34
+  - A004-ITEM-SCR06-35
+  - A004-ITEM-SCR06-36
+  - A004-ITEM-SCR06-37
+  - A004-ITEM-SCR06-38
+  - A004-ITEM-SCR06-39
+  - A004-ITEM-SCR06-40
+  - A004-ITEM-SCR06-41
+  - A004-ITEM-SCR06-42
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -2128,6 +2157,8 @@
   - A004-ITEM-SCR07-03
   - A004-ITEM-SCR07-04
   - A004-ITEM-SCR07-05
+  - A004-ITEM-SCR07-06
+  - A004-ITEM-SCR07-07
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -2246,6 +2277,10 @@
   - A004-ITEM-SCR10-16
   - A004-ITEM-SCR10-17
   - A004-ITEM-SCR10-18
+  - A004-ITEM-SCR10-19
+  - A004-ITEM-SCR10-20
+  - A004-ITEM-SCR10-21
+  - A004-ITEM-SCR10-22
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -2272,6 +2307,7 @@
   - A004-ITEM-SCR11-02
   - A004-ITEM-SCR11-03
   - A004-ITEM-SCR11-04
+  - A004-ITEM-SCR11-05
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -2302,6 +2338,9 @@
   - A004-ITEM-SCR12-05
   - A004-ITEM-SCR12-06
   - A004-ITEM-SCR12-07
+  - A004-ITEM-SCR12-08
+  - A004-ITEM-SCR12-09
+  - A004-ITEM-SCR12-10
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -2348,6 +2387,16 @@
   - A004-ITEM-SCR13-11
   - A004-ITEM-SCR13-12
   - A004-ITEM-SCR13-13
+  - A004-ITEM-SCR13-14
+  - A004-ITEM-SCR13-15
+  - A004-ITEM-SCR13-16
+  - A004-ITEM-SCR13-17
+  - A004-ITEM-SCR13-18
+  - A004-ITEM-SCR13-19
+  - A004-ITEM-SCR13-20
+  - A004-ITEM-SCR13-21
+  - A004-ITEM-SCR13-22
+  - A004-ITEM-SCR13-23
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -2374,6 +2423,7 @@
   - A004-ITEM-SCR14-02
   - A004-ITEM-SCR14-03
   - A004-ITEM-SCR14-04
+  - A004-ITEM-SCR14-05
   - A004-MSG-W-08
   - A004-EVT-SCR14-03
   label: CONFIRMED
@@ -2915,7 +2965,7 @@
 - id: A004-TBL-01
   type: TBL
   name: entry
-  columns: id TEXT PK (UUIDv7), created_at, local_date, mode CODE-MODE, mood INT 1-5, body TEXT (plain text of the blocks), layout_id, frame_id, colour, sticker_json (sticker layer), blocks_json NULL (v2, CR-016), branch_id NULL (v3, CR-020), deleted_at NULL, updated_at
+  columns: id TEXT PK (UUIDv7), created_at, local_date, mode CODE-MODE, mood INT 1-5, body TEXT (plain text of the blocks), layout_id, frame_id, colour, sticker_json (sticker layer), blocks_json NULL (v2, CR-016), branch_id NULL (v3, CR-020), title NULL (v4, CR-029), stamped_at_ms NULL (v4, CR-029, exact ms of the tick), deleted_at NULL, updated_at
   indexes: idx(local_date), idx(deleted_at)
   storage: DB (SQLCipher)
   retention: Trash 30 days then purge
@@ -5223,10 +5273,11 @@
     W3: All users
     W6: Bottom
     W8: Labels always shown (UI-1.5 64 dp)
-    W10: Areas unreachable
-    H5: Tab switches per session
+    W10: Areas unreachable. CR-036 (Owner 2026-12-21) - system Back on History, Stats or Settings returns to Today; only Back on Today leaves the app
+    H5: Tab switches per session; AC in test/app/shell/shell_test.dart (CR-036)
     W2: Today / History / Stats / Settings, glyph + label
     H1: —
+  cr: A004-CR-036
   parents:
   - A004-SCR-05
   children: []
@@ -5410,9 +5461,9 @@
 - id: A004-ITEM-SCR06-08
   type: ITEM
   name: Toolbar
-  control: 4 buttons 56 dp + label
+  control: up to 5 slots 56 dp + label; with more tools 4 slots + More (CR-024)
   required: —
-  format: Voice / Photo / Scan / Layout (Work) or Frames (Personal); at 200% font the bar grows to 2 lines, labels never hidden
+  format: Voice / Photo / Pen / Layout (Work) or Frames (Personal) / Stickers / Add block / Scan; at 200% font the bar grows to 2 lines, labels never hidden
   default: —
   source_data: —
   editable: —
@@ -5422,7 +5473,7 @@
     W1: Reach capture tools with one thumb
     W3: All users
     W6: Bottom, above keyboard
-    W8: 4 labelled buttons; no overflow menu
+    W8: 5 labelled slots; More only when more tools exist (CR-024)
     W10: Capture tools hidden
     H5: Use per tool
     W2: Voice / Photo / Scan / Layout (Work) or Frames (Personal); at 200% font the bar grows to 2 lines, labels never hidden
@@ -5437,8 +5488,8 @@
   name: Photo slot
   control: image slot
   required: 'no'
-  format: max 6 per page, ≤300 KB each
-  default: empty frame slot "Add photo"
+  format: max 6 per page, ≤300 KB each; one collage shaped by the count (CR-024)
+  default: no collage; Add photo under it while fewer than 6"
   source_data: TBL-02
   editable: 'yes (long-press: replace/remove)'
   parent_fn: FN-04
@@ -5589,7 +5640,7 @@
   name: Sticker layer
   control: free layer above blocks; drag, pinch, twist (15 degree snap), long-press to remove
   required: 'no'
-  format: stickers placed by fraction of page size
+  format: x as a fraction of page width, y as distance from the page top in page widths; the layer scrolls with the page (CR-022)
   default: empty; shown once a sticker is placed from the Stickers tool (ITEM-SCR06-16)
   source_data: entry.sticker_json
   editable: move, scale 0.5-3x, rotate, remove
@@ -5599,7 +5650,7 @@
     W1: Stickers go anywhere on the page, not only between blocks (Owner 16:07)
     W3: Personal mode users decorating pages
     W6: Over the page content, under the toolbar
-    W8: 'Fractions of page size, so a page looks the same on every phone'
+    W8: 'Glued to the page, not the screen: scrolls with the content and keeps its spot when the page grows; page-width units look the same on every phone (CR-022, Owner 16:19Z)'
     W10: Sticker covers text (user moves it; long-press removes)
     H5: stickers per page, pack attach rate (CR-017)
     W2: sticker art from packs
@@ -5663,7 +5714,7 @@
 - id: A004-ITEM-SCR07-03
   type: ITEM
   name: Frame family grid (Personal)
-  control: grid 2 cols
+  control: grid 3 cols (CR-022, 9 of 11 tiles in view at 360x800)
   required: —
   format: 10 families with thumbnail; locked packs show 'Ad' badge
   default: current
@@ -8894,7 +8945,7 @@
   level: ST (system test)
   viewpoints: display, input, events, permissions, exceptions, non-functional as applicable
   steps: Given Reminder set for 20:00 and no entry today; When Device clock reaches 20:00
-  expected: A local notification shows a fixed prompt ("Time for today's page") with no diary text, mood or tag
+  expected: A local notification shows one of the fixed reminder lines (MSG-I-05 or notif.prompt2..5, rotating by day, CR-028) with no diary text, mood or tag
   automation: test/acceptance/a004_fn_11_test.dart
   doc: 53_test-viewpoints-cases
   parents:
@@ -12165,3 +12216,1195 @@
     - A004-FN-20
   personal: true
   crud_source: T-034 2026-12-12; R/D by FN-20 backup, restore and delete all
+- id: A004-ITEM-SCR07-06
+  type: ITEM
+  name: Done bar
+  control: hint text + filled button 88x48 dp
+  required: —
+  format: '"Kept when you save the page" / "Done"'
+  default: —
+  source_data: —
+  editable: tap
+  parent_fn: FN-05, FN-06
+  doc: 40_screen-specs/SCR-07
+  rationale:
+    W1: Give every choice an explicit end; the look only sticks when the page is saved (Owner 12/12)
+    W3: Anyone picking a frame, colour or layout
+    W6: Bottom of the Frames / Layouts sheet
+    W8: Done closes; the hint says the page Save keeps it, so no second save step
+    W10: User thinks the look is already saved, or does not know how to close
+    H5: Sheet closes by Done vs by swipe
+    W2: button + hint
+    H1: tap Done
+  label: PROVISIONAL
+  source: CR-021 2026-12-12 (Owner message 16:11Z, proposed)
+  cr: A004-CR-021
+  parents:
+  - A004-SCR-07
+  children: []
+- id: A004-ITEM-SCR06-17
+  type: ITEM
+  name: Unsaved dot
+  control: 8 dp badge on Save, screen reader value "Unsaved changes"
+  required: —
+  format: dot
+  default: —
+  source_data: editor dirty state
+  editable: —
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Show that changes are not kept yet until Save (Owner 12/12)
+    W3: Everyone writing a page
+    W6: Top right corner of Save
+    W8: 'Small dot, not a dialog: informs without blocking writing; autosave draft still protects work'
+    W10: User closes believing the page was saved
+    H5: Save taps after edits
+    W2: badge
+    H1: read
+  label: PROVISIONAL
+  source: CR-021 2026-12-12 (Owner message 16:11Z, proposed)
+  cr: A004-CR-021
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR10-19
+  type: ITEM
+  name: Undo bar
+  control: snack bar 5 s with Undo action
+  required: —
+  format: '"Moved to {name}" / "Moved to No branch" / "Branch deleted. Pages kept." / "Order changed"'
+  default: —
+  source_data: TBL-01 branch_id, TBL-09
+  editable: tap Undo
+  parent_fn: FN-27
+  doc: 40_screen-specs/SCR-10
+  rationale:
+    W1: Every move, reorder or delete in the tree says what happened and can be taken back (Owner 12/12)
+    W3: People who sort pages on SCR-10 and SCR-09
+    W6: Bottom of the screen, 5 s
+    W8: 'Undo instead of a confirm before each drag: keeps sorting fast; delete still asks first'
+    W10: A wrong drop moves a page silently
+    H5: Undo taps per tree change
+    W2: snack bar
+    H1: tap Undo
+  label: PROVISIONAL
+  source: CR-021 2026-12-12 (Owner message 16:11Z, proposed)
+  cr: A004-CR-021
+  parents:
+  - A004-SCR-10
+  children: []
+- id: A004-ITEM-SCR06-18
+  type: ITEM
+  name: Focus mode button
+  control: icon button 48x48 dp in the top bar, tooltip "Focus mode" / "Show tools"
+  required: —
+  format: four corners out / in
+  default: —
+  source_data: editor focus state
+  editable: tap
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Give the whole screen to the page while writing (Owner 13/12, Samsung Notes level)
+    W3: Everyone writing a page
+    W6: Top bar, left of Save
+    W8: One tap in and out; close and Save stay so nothing is trapped
+    W10: User cannot find the tools again
+    H5: Focus mode sessions per page
+    W2: icon button
+    H1: tap
+  label: PROVISIONAL
+  source: CR-023 2026-12-13 (A004-DEC-23)
+  cr: A004-CR-023
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR06-19
+  type: ITEM
+  name: Mood chip
+  control: 'chip 48 dp target: colour dot + mood word + chevron, hint "Change mood"'
+  required: —
+  format: picked mood word
+  default: —
+  source_data: editor mood
+  editable: tap opens the five moods
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: After the mood is picked the five chips fold into one so the page gets the room (Owner 13/12)
+    W3: Everyone writing a page
+    W6: Top of the page, under the top bar
+    W8: Colour + word kept (RULE-01); one tap reopens the row
+    W10: User cannot change the mood
+    H5: Mood changes after the first pick
+    W2: chip
+    H1: tap
+  label: PROVISIONAL
+  source: CR-023 2026-12-13 (A004-DEC-23)
+  cr: A004-CR-023
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR06-20
+  type: ITEM
+  name: Pen bar
+  control: 'bottom bar in pen mode: colour dots and widths (48 dp), Delete and zoom chip when needed; 5 labelled tools Pen, Highlighter, Eraser (tap again: Whole lines / Part of line), Select, Done; Undo and Redo move to the top bar'
+  required: —
+  format: tools
+  default: —
+  source_data: editor pen state
+  editable: tap
+  parent_fn: FN-26
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Draw anywhere on the page with the tools a note app user expects (Owner 13/12, Samsung Notes level)
+    W3: People who write or doodle by finger or stylus
+    W6: Bottom of SCR-06 while pen mode is on
+    W8: Done always in view; labels wrap with large text, never cut; Undo/Redo in the top bar to keep the bar to one row of tools
+    W10: User trapped in pen mode or loses a drawing
+    H5: Pen sessions, tool switches
+    W2: bar
+    H1: tap
+  label: PROVISIONAL
+  source: CR-023 phase B 2026-12-13 (A004-DEC-23)
+  cr: A004-CR-023
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR06-21
+  type: ITEM
+  name: Page pen layer
+  control: drawing over the whole page; one finger or stylus draws, erases or circles; two fingers pan and pinch zoom 1x..3x; after a stylus, fingers never draw
+  required: —
+  format: strokes in page widths (x 0..1, y from page top)
+  default: —
+  source_data: entry.blocks_json key p
+  editable: pen mode
+  parent_fn: FN-26
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Handwriting and marks anywhere on the page, kept on their spot when the page scrolls (Owner 13/12)
+    W3: People who write or doodle by finger or stylus
+    W6: Over the page, under no other layer in pen mode
+    W8: Stored next to the blocks in blocks_json, so no table change and older pages read as before
+    W10: A palm or a second finger leaves stray lines
+    H5: Lines per page
+    W2: canvas
+    H1: draw
+  label: PROVISIONAL
+  source: CR-023 phase B 2026-12-13 (A004-DEC-23)
+  cr: A004-CR-023
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR06-22
+  type: ITEM
+  name: Writing prompt
+  control: hint text in the empty text field plus a small Another prompt text button
+  required: —
+  format: text, from ARB editor.prompt.*
+  default: by time of day
+  source_data: —
+  editable: empty text field
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: A blank page stops people; one question gets the first line out (Owner 13/12 proposal)
+    W3: Anyone opening a new page
+    W6: Only while the text is empty
+    W8: Fixed lines in ARB, no AI, nothing stored
+    W10: Prompt feels repetitive, so Another prompt cycles the set
+    H5: Share of new pages with text in the first minute
+    W2: hint
+    H1: tap
+  label: CONFIRMED
+  source: CR-028 2026-12-13 (A004-DEC-24)
+  cr: A004-CR-028
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR06-23
+  type: ITEM
+  name: Mood reason chips
+  control: row of 7 filter chips under the mood chip
+  required: —
+  format: adds or removes #Reason in the text
+  default: none selected
+  source_data: entry tags via #words
+  editable: after a mood is picked, while the page has no other tags
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Picked moods were not used again; a reason links mood to life and feeds insights
+    W3: Writers who picked a mood
+    W6: Right after the mood pick
+    W8: Ordinary #tags, so no new data and existing insights read them
+    W10: User wants other words, so they can type any #tag
+    H5: Share of pages with a reason tag
+    W2: chip
+    H1: tap
+  label: CONFIRMED
+  source: CR-028 2026-12-13 (A004-DEC-24)
+  cr: A004-CR-028
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR06-24
+  type: ITEM
+  name: First-use tool tips
+  control: one-line snackbar the first time a tool is opened
+  required: —
+  format: text, from ARB tip.*
+  default: —
+  source_data: TBL-07 hints.seen
+  editable: once per tool per install
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Tools looked present but unexplained; a one-line tip at the moment of use explains them
+    W3: New users
+    W6: First open of Pen, Photos, Scan, Voice, Frames, Stickers, Focus
+    W8: Snackbar 4 s, no blocking dialog
+    W10: Tip annoys, so it shows only once
+    H5: Second use of each tool
+    W2: snackbar
+    H1: read
+  label: CONFIRMED
+  source: CR-028 2026-12-13 (A004-DEC-24)
+  cr: A004-CR-028
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR06-25
+  type: ITEM
+  name: Page title
+  control: one-line text field at the top left, hint Untitled page
+  required: —
+  format: text, max 80 chars
+  default: empty (cards then use the first line)
+  source_data: entry.title
+  editable: always, also while the tools are folded
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Owner 13/12 - a diary page needs its own name to find it again
+    W3: Every writer
+    W6: Top left of SCR-06, always visible
+    W8: A column of its own (schema v4) so History and search can show it
+    W10: Left empty, so cards keep showing the first line
+    H5: Share of pages with a title
+    W2: text field
+    H1: type
+  label: CONFIRMED
+  source: CR-029 2026-12-13 (A004-DEC-25)
+  cr: A004-CR-029
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR06-26
+  type: ITEM
+  name: Page date line with time tick
+  control: small line under the title - a tick box then the date and time; the tick stamps the exact moment, the date opens the past date picker
+  required: —
+  format: date and time; ticked shows h:mm:ss.cc
+  default: the moment the page was opened (suggested)
+  source_data: entry.created_at, entry.local_date, entry.stamped_at_ms
+  editable: always
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Owner 13/12 - the page date is suggested as today and one tap fixes the exact moment, used for storage
+    W3: Every writer
+    W6: Under the title
+    W8: Tick stores milliseconds (stamped_at_ms) next to created_at seconds
+    W10: Wrong day, so tap the date for the past date picker
+    H5: Share of pages with a stamped time
+    W2: checkbox and text button
+    H1: tap
+  label: CONFIRMED
+  source: CR-029 2026-12-13 (A004-DEC-25)
+  cr: A004-CR-029
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR06-27
+  type: ITEM
+  name: Top tools button
+  control: faded round button at the top right while the top tools are folded
+  required: —
+  format: —
+  default: —
+  source_data: —
+  editable: folded state
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Owner 13/12 - while writing, Close, Focus, Save, moods and prompts fold into one faded button
+    W3: Writers
+    W6: Top right, in place of Focus and Save
+    W8: Opacity 0.55, 48 dp target
+    W10: User looks for Save, so one tap brings everything back
+    H5: Taps per saved page
+    W2: icon button
+    H1: tap
+  label: CONFIRMED
+  source: CR-029 2026-12-13 (A004-DEC-25)
+  cr: A004-CR-029
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR06-28
+  type: ITEM
+  name: Bottom tools button
+  control: faded round button at the bottom centre while the toolbar is folded
+  required: —
+  format: —
+  default: —
+  source_data: —
+  editable: folded state
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Owner 13/12 - the toolbar folds into one faded button so the page gets the room
+    W3: Writers
+    W6: Bottom centre, above the keyboard
+    W8: One tap hides the keyboard and shows the toolbar
+    W10: Tool needed while typing, so one tap
+    H5: Tool opens per page
+    W2: icon button
+    H1: tap
+  label: CONFIRMED
+  source: CR-029 2026-12-13 (A004-DEC-25)
+  cr: A004-CR-029
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR06-29
+  type: ITEM
+  name: Desk paper
+  control: 'behind a personal page with no frame and no page colour: Notebook ruled cream paper with margin and a fountain pen that dips as you write; Keepsake warm paper with a pressed flower under tracing paper (tap lifts it); Bullet dot grid; Typewriter off-white paper, Courier Prime, light key click; Rainy window misted glass at night, up to 12 drops that hold still while typing; Night lamp dark room, warm glow where the finger last touched'
+  required: —
+  format: —
+  default: plain page (Classic on Paper)
+  source_data: TBL-07 diary.style, diary.desk
+  editable: from SCR-13; a frame or colour on SCR-07 wins
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: 'Owner 2026-12-21: bring every diary3d design into Pagebloom; the page should feel like the chosen diary'
+    W3: Writers, all ages (no revenue tie)
+    W8: 'UI/UX KB diary3d: viet-nhat-ky-bang-but-may, trang-hoa-ep-duoi-giay-can, trang-tuan-kieu-bullet-journal, go-nhat-ky-bang-may-danh-chu, viet-len-kinh-mo-ngay-mua (⚠ level 3 in gallery, here level 2: 12 drops, still while typing), den-ban-roi-trang-viet-dem (✗ mouse in gallery, here last touch). Tokens data-theme clear (paper) or night (rain, lamp), data-tone plum'
+    W10: Ink contrast ≥ 4.5:1 per desk; reduced motion and Effects Off stop the rain
+    H5: AC in test/app/cr035_wave2_test.dart; goldens docs/screens/CR-035/editor_*.png
+  label: PROVISIONAL
+  source: CR-035 wave 2 2026-12-21 (A004-DEC-31)
+  cr: A004-CR-035
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR06-30
+  type: ITEM
+  name: Page turn and sticker lift
+  control: 'Notebook style: opening a page turns a sheet on its left hinge with a sweeping shadow (420 ms). Every style: a sticker under the finger lifts 10 % with a far soft shadow and settles when let go. Free Washi and paper section in the sticker sheet: 5 washi tapes, train ticket, pressed flower, coffee ring'
+  required: —
+  format: sticker id paper.<id>
+  default: —
+  source_data: TBL-01 sticker_json
+  editable: drag
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Scrapbook feel without paid assets
+    W8: 'UI/UX KB diary3d: lat-trang-cong-co-bong-do (one turn on open, level 2), dan-sticker-va-bang-washi (lift on drag, level 1). Drawn in code'
+    W10: Reduced motion shows the page at once and no scale
+    H5: AC in test/app/cr035_wave2_test.dart
+  label: PROVISIONAL
+  source: CR-035 wave 2 2026-12-21 (A004-DEC-31)
+  cr: A004-CR-035
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR06-31
+  type: ITEM
+  name: Block type dropdown
+  control: 'under the active block only (CR-023 quiet page): CR-042 one small pill (32 dp seen, 48 dp to tap) showing the block type (Text, Bullets, Numbers, Checklist) with a down chevron; its menu lists Text (lists only), Bullets, Numbers, Checklist, Bullet style (bullets only) and Duplicate. Duplicate puts a copy right below. A list item turns a text or quote block into that list, one line per item; on the lead it starts a new list under it; Text turns the list back into text. Enter adds a line; Enter on an empty last line leaves the list into a new text block'
+  required: —
+  format: block kinds bullets|numbers|checklist (TBL-01 blocks_json k, items i)
+  default: hidden until a block is touched
+  source_data: TBL-01 blocks_json
+  editable: tap
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Owner 2026-12-21 (preview comment) - every block offers duplicate with a + and friendly, professional list writing right on the writing screen
+    W8: 'UI/UX KB mobile-offline-ads, Mobile ✓: editor/khoi-noi-dung-keo-tha (blocks), cong-cu-noi-theo-lua-chon (tools next to the selection); data-theme clear, data-tone plum; motion level 0 (no animation)'
+    W10: Media and mood blocks show no helper; dividers and handwriting only Duplicate; 30 lines per list max; screen readers reach the row as a labelled group
+    H5: AC in test/app/editor/cr036_test.dart
+  label: PROVISIONAL
+  source: CR-036 2026-12-21 (A004-DEC-32)
+  cr: A004-CR-036
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR06-32
+  type: ITEM
+  name: Bullet icon picker
+  control: 'tap a bullet (or the Bullets chip on a list) → sheet Bullet style: 8 icons drawn in code (dot, heart, star, flower, cloud, sparkle, tick, arrow) as 64 dp tiles, and a switch Use for new lists too; a pick applies to this list, the switch also saves it as the default'
+  required: —
+  format: enum dot|heart|star|flower|cloud|sparkle|check|arrow; block field mk
+  default: dot
+  source_data: TBL-01 blocks_json mk; TBL-07 editor.bullet
+  editable: tap
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Owner 2026-12-21 - cute icons the user picks or sets as default, on the writing screen
+    W8: Own drawn icons (no icon font, no stock art); each icon keeps its soft colour; page view and share image show the same icon
+    W10: Unknown stored id → dot; a new list freezes the default it started with, so changing the default does not restyle old pages
+    H5: AC in test/app/editor/cr036_test.dart
+  label: PROVISIONAL
+  source: CR-036 2026-12-21 (A004-DEC-32)
+  cr: A004-CR-036
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR06-33
+  type: ITEM
+  name: Sticker select frame
+  control: 'every placed sticker casts a soft shadow (farther while lifted). Tap a sticker → frame + corner handle (44 dp) that scales and turns it with one finger or a mouse (soft snap to 15° within 4°), and a bar above with Flip and Remove. Tap outside or the sticker again → frame goes. Two-finger pinch/twist and long-press remove still work'
+  required: —
+  format: sticker_json f (flipped, true only)
+  default: not flipped
+  source_data: TBL-01 sticker_json
+  editable: tap, drag
+  parent_fn: FN-06
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Owner 2026-12-21 (preview comment) - stickers need drop shadows and free zoom, rotate and flip
+    W8: 'UI/UX KB mobile-offline-ads, Mobile ✓: diary3d/dan-sticker-va-bang-washi (lift + shadow), editor/khung-chon-co-tay-nam (one-finger handle, works without multi-touch); data-theme clear; motion level 1'
+    W10: Page view and share image show the same shadow and flip; old pages read as not flipped; screen readers select with a tap and remove with the long-press action
+    H5: AC in test/app/editor/cr037_test.dart
+  label: PROVISIONAL
+  source: CR-037 2026-12-21 (A004-DEC-33)
+  cr: A004-CR-037
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR06-34
+  type: ITEM
+  name: Photo card before the first pick
+  control: 'bottom sheet once, before the first Photo pick: photo glyph, title Add photos to this page, 3 lines (only the photos you tap; made smaller and locked on this phone; up to 6 per page), Choose photos / Not now'
+  required: —
+  format: TBL-07 photos.explained = 1 after Choose photos
+  default: not seen
+  source_data: TBL-07 photos.explained
+  editable: tap
+  parent_fn: FN-04
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Owner 2026-12-21 asked for a consent screen before reaching device photos
+    W8: 'The system Photo Picker (Android) and PHPicker (iOS) share only the chosen photos, so no library permission is asked (Play photo and video permissions policy). The card explains this instead of a permission dialog. UI/UX KB onboarding/xin-quyen-co-giai-thich, Mobile ✓, data-theme clear'
+    W10: Not now picks nothing and asks again next time; shown with the first-use tips only
+    H5: AC in test/app/editor/cr037_test.dart
+  label: PROVISIONAL
+  source: CR-037 2026-12-21 (A004-DEC-33)
+  cr: A004-CR-037
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR06-35
+  type: ITEM
+  name: Sticker tray
+  control: 'Stickers tool opens a tray docked under the page: All (full sticker sheet: packs, unlocks, words), owned stickers then free washi and paper bits in a row that scrolls sideways, close button. Drag a tile up onto the page → it lands where the finger lets go; tap a tile → added below the words. Drag a placed sticker over the tray → "Let go to put it away" → it is removed (snack bar Sticker put away)'
+  required: —
+  format: sticker_json (same placements)
+  default: closed
+  source_data: TBL-01 sticker_json
+  editable: tap, drag
+  parent_fn: FN-06
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Owner 2026-12-21T07:05Z sent a spiral-pad screenshot (tray under the page, drag up, drop back to put away) and asked if Pagebloom has it
+    W8: 'UI/UX KB mobile-offline-ads, Mobile ✓: diary3d/dan-sticker-va-bang-washi (tray + drag up, drop back to put away); data-theme clear; motion level 1 (lift only), nothing moves on its own'
+    W10: Tap works for people who cannot drag; locked stickers stay in All with their unlock choices; the tray closes with the bottom bar; a drop outside the page does nothing
+    H5: AC in test/app/editor/cr038_test.dart
+  label: PROVISIONAL
+  source: CR-038 2026-12-21 (A004-DEC-34)
+  cr: A004-CR-038
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR06-36
+  type: ITEM
+  name: Polaroid photos
+  control: 'in the paper diary styles (Notebook, Keepsake, Bullet) photos show as white polaroid cards, tilted ±2–3° in turn, with a strip of washi tape and the photo label in hand writing under the picture; one photo at 62% width, more go two per row. Classic keeps the photo grid'
+  required: —
+  format: view only (no data change)
+  default: follows diary.style
+  source_data: TBL-07 diary.style
+  editable: —
+  parent_fn: FN-04
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Owner 2026-12-21T07:05Z screenshot (taped polaroid with caption)
+    W8: 'UI/UX KB diary3d/anh-polaroid-dan-washi idea, Mobile ✓; still image, no motion'
+    W10: Missing photo shows the empty slot inside the card; tap still opens replace/remove in the editor. Bullet paper also gets spiral holes with wire loops down the left edge (drawn, no image)
+    H5: AC in test/app/editor/cr038_test.dart
+  label: PROVISIONAL
+  source: CR-038 2026-12-21 (A004-DEC-34)
+  cr: A004-CR-038
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR06-37
+  type: ITEM
+  name: Date stamp
+  control: 'red ink rubber stamp (month, day, year) at the bottom left of a paper page (Notebook, Keepsake, Bullet on the Paper desk), tilted, faint double print; presses down once (280 ms) when shown or when the date changes'
+  required: —
+  format: view only (entry date)
+  default: page date
+  source_data: TBL-01 created_at
+  editable: —
+  parent_fn: FN-06
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Owner 2026-12-21T07:43Z - UI pack P-KQ6X is for Pagebloom; analyse and bring in what fits
+    W8: 'UI/UX KB diary3d/dong-dau-ngay-thang, Mobile ✓, motion level 2 once, off with reduced motion; data-theme clear'
+    W10: Not on frames, page colours, Work mode or the other desks; screen readers hear Date stamp and the date
+    H5: AC in test/app/cr039_ui_pack_test.dart
+  label: PROVISIONAL
+  source: CR-039 2026-12-21 (A004-DEC-35)
+  cr: A004-CR-039
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR06-38
+  type: ITEM
+  name: Weather stickers
+  control: 'five free paper stickers (Sunny, Cloudy, Rainy, Snowy, Windy) first among the paper bits in the sticker tray and sheet; round paper chip, still drawing'
+  required: —
+  format: sticker_json paper.<sunny|cloudy|rainy|snowy|windy>
+  default: —
+  source_data: TBL-01 sticker_json
+  editable: tap, drag
+  parent_fn: FN-06
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Owner 2026-12-21T07:43Z - UI pack P-KQ6X is for Pagebloom; analyse and bring in what fits
+    W8: 'UI/UX KB cards/the-thoi-tiet (Mobile ✓, v3) rebuilt still: the person picks the weather, no network, no location, no motion'
+    W10: Same rules as other stickers (move, scale, flip, put away)
+    H5: AC in test/app/cr039_ui_pack_test.dart
+  label: PROVISIONAL
+  source: CR-039 2026-12-21 (A004-DEC-35)
+  cr: A004-CR-039
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR10-21
+  type: ITEM
+  name: Week spread
+  control: 'Bullet style only, above the bookshelf: this week as an open dot-grid notebook, Mon–Thu left, Fri–Sun right; each day lists up to 3 pages as a line with a mood dot, a tap opens the page; arrows go back a week and forward to this week'
+  required: —
+  format: view only
+  default: this week (Monday first)
+  source_data: TBL-01 entry
+  editable: tap
+  parent_fn: FN-09
+  doc: 40_screen-specs/SCR-10
+  rationale:
+    W1: Owner 2026-12-21T07:43Z - UI pack P-KQ6X is for Pagebloom; analyse and bring in what fits
+    W8: 'UI/UX KB diary3d/trang-tuan-kieu-bullet-journal, Mobile ✓, static (no motion); data-theme clear'
+    W10: Empty day shows a dot; next arrow disabled on this week; each line is at least 44 dp tall
+    H5: AC in test/app/cr039_ui_pack_test.dart
+  label: PROVISIONAL
+  source: CR-039 2026-12-21 (A004-DEC-35)
+  cr: A004-CR-039
+  parents:
+  - A004-SCR-10
+  children: []
+- id: A004-ITEM-SCR12-09
+  type: ITEM
+  name: Mood jar
+  control: 'paper styles: glass jar with one marble per page this month in its mood colour, count, most common mood word, hint; a tap shakes the jar once (700 ms)'
+  required: —
+  format: view only
+  default: this month
+  source_data: TBL-01 entry.mood
+  editable: tap
+  parent_fn: FN-09
+  doc: 40_screen-specs/SCR-12
+  rationale:
+    W1: Owner 2026-12-21T07:43Z - UI pack P-KQ6X is for Pagebloom; analyse and bring in what fits
+    W8: 'UI/UX KB diary3d/lo-tam-trang-bang-bi-thuy-tinh, Mobile ✓, motion level 2 only on tap, none with reduced motion; RULE-01 mood word shown beside the colour'
+    W10: Up to 45 marbles drawn; screen reader label gives the count
+    H5: AC in test/app/cr039_ui_pack_test.dart
+  label: PROVISIONAL
+  source: CR-039 2026-12-21 (A004-DEC-35)
+  cr: A004-CR-039
+  parents:
+  - A004-SCR-12
+  children: []
+- id: A004-ITEM-SCR12-10
+  type: ITEM
+  name: Month receipt
+  control: 'paper styles: the month printed as a till receipt (typewriter face): pages, days written, words, longest page, best run of days, most felt mood, thank-you line; slides out of the printer slot once (650 ms)'
+  required: —
+  format: view only
+  default: this month
+  source_data: TBL-01 entry
+  editable: —
+  parent_fn: FN-09
+  doc: 40_screen-specs/SCR-12
+  rationale:
+    W1: Owner 2026-12-21T07:43Z - UI pack P-KQ6X is for Pagebloom; analyse and bring in what fits
+    W8: 'UI/UX KB pay/bien-lai-in-ra, Mobile ✓, motion level 2 once; a summary only, never a purchase or price (no money impact)'
+    W10: Word counts are computed on the phone and never leave it (RULE-07); screen reader label gives month, pages, words
+    H5: AC in test/app/cr039_ui_pack_test.dart
+  label: PROVISIONAL
+  source: CR-039 2026-12-21 (A004-DEC-35)
+  cr: A004-CR-039
+  parents:
+  - A004-SCR-12
+  children: []
+- id: A004-ITEM-SCR05-13
+  type: ITEM
+  name: Tab flick
+  control: 'on Today, History, Stats and Settings a quick flick left goes to the next tab, right to the previous one (≥ 600 px/s, mostly sideways); the tab bar shows the change'
+  required: —
+  format: gesture
+  default: on
+  source_data: —
+  editable: swipe
+  parent_fn: P-017
+  doc: 40_screen-specs/SCR-05
+  rationale:
+    W1: Owner 2026-12-21T08:13Z - some screens lack a way back; swipe left/right to move between screens or leave, as phones do
+    W8: 'Same order as the tab bar; motion level 1 (no animation of its own); sideways lists, the 12-month ring, chip rows and the sticker tray keep their own swipes (the deeper gesture wins)'
+    W10: Slow drags and vertical scrolls never change tab; no flick past the first or last tab
+    H5: AC in test/app/cr040_swipe_test.dart
+  label: PROVISIONAL
+  source: CR-040 2026-12-21 (A004-DEC-36)
+  cr: A004-CR-040
+  parents:
+  - A004-SCR-05
+  children: []
+- id: A004-ITEM-SCR05-14
+  type: ITEM
+  name: Edge swipe back
+  control: 'every screen after the first (page, page view, profile, settings pages, share, legal): drag from the 24 dp left strip, the screen follows the finger with a growing back arrow; let go past a third of the width or flick to go back'
+  required: —
+  format: gesture
+  default: on
+  source_data: —
+  editable: swipe
+  parent_fn: P-017
+  doc: 40_screen-specs/SCR-05
+  rationale:
+    W1: Owner 2026-12-21T08:13Z - some screens lack a way back; swipe left/right to move between screens or leave, as phones do
+    W8: 'Goes through maybePop like system Back, so PopScope rules hold: unsaved words ask first (MSG-W-02), pen mode ends first, History/Stats/Settings Back to Today (ITEM-SCR05-08). Android system back gesture and the on-screen Back/Close stay'
+    W10: Not on the first screen; a short drag springs back; mirrored for right-to-left languages; reduced motion skips the spring
+    H5: AC in test/app/cr040_swipe_test.dart
+  label: PROVISIONAL
+  source: CR-040 2026-12-21 (A004-DEC-36)
+  cr: A004-CR-040
+  parents:
+  - A004-SCR-05
+  children: []
+- id: A004-ITEM-SCR13-19
+  type: ITEM
+  name: Writing desk
+  control: 'row in Appearance under Diary style; bottom sheet with Paper, Typewriter, Rainy window, Night lamp, each with a drawn preview and a one-line hint'
+  required: —
+  format: enum paper|typewriter|rain|lamp
+  default: paper
+  source_data: TBL-07 diary.desk
+  editable: tap
+  parent_fn: FN-13
+  doc: 40_screen-specs/SCR-13
+  rationale:
+    W1: Owner 2026-12-21 - every design selectable in Settings
+    W10: Unknown stored id → Paper; sheet scrolls on 640 dp phones
+    H5: AC in test/app/cr035_wave2_test.dart
+  label: PROVISIONAL
+  source: CR-035 wave 2 2026-12-21 (A004-DEC-31)
+  cr: A004-CR-035
+  parents:
+  - A004-SCR-13
+  children: []
+- id: A004-ITEM-SCR10-20
+  type: ITEM
+  name: Bookshelf and keepsake drawer
+  control: 'above search in the list view, in paper diary styles: one leather book per year (tap slides it out, summary line: pages, days, most common mood); a wooden drawer (tap opens) with the last 6 photos, scans and voice notes as small polaroids and cassettes, a tap opens that page'
+  required: —
+  format: —
+  default: hidden in Classic
+  source_data: TBL-01 entries, TBL-02 media_item (local, read only)
+  editable: tap
+  parent_fn: FN-09
+  doc: 40_screen-specs/SCR-10
+  rationale:
+    W1: 'Owner 2026-12-21: bring every diary3d design into Pagebloom; years and kept things make the diary worth coming back to'
+    W8: 'UI/UX KB diary3d: ke-sach-nhat-ky-qua-cac-nam, ngan-keo-ky-vat. Motion only on tap (level 1–2), so it is safe on History, which has the AD-01 native ad (A004-CR-034 rule). Tokens data-theme clear, data-tone plum'
+    W10: No media → drawer says where kept things will wait
+    H5: AC in test/app/cr035_wave3_test.dart; golden history_notebook.png
+  label: PROVISIONAL
+  source: CR-035 wave 3 2026-12-21 (A004-DEC-31)
+  cr: A004-CR-035
+  parents:
+  - A004-SCR-10
+  children: []
+- id: A004-ITEM-SCR12-08
+  type: ITEM
+  name: Paper hills, mood blocks, month ring
+  control: 'above the classic cards, in paper diary styles: the last 7 days as layered paper hills (tap a day: its mood); this month as isometric mood blocks (tap lifts a day and shows its first line); the 12 months as pages on a drum, swipe snaps to one month (pages and a mood colour strip)'
+  required: —
+  format: —
+  default: hidden in Classic
+  source_data: TBL-01 entries (local, read only)
+  editable: tap, swipe
+  parent_fn: FN-09
+  doc: 40_screen-specs/SCR-12
+  rationale:
+    W1: Mood over time in shapes that feel like a paper diary
+    W8: 'UI/UX KB diary3d: bieu-do-tuan-bang-nui-giay-cat (✗ mouse in gallery → tap), lich-tam-trang-3d (⚠ heavy 3D in gallery → one fixed isometric view), vong-12-thang-xoay-tron. No continuous motion; Stats has the AD-02 banner'
+    W10: Day without a page → low grey ridge or flat tile
+    H5: AC in test/app/cr035_wave3_test.dart; golden stats_notebook.png
+  label: PROVISIONAL
+  source: CR-035 wave 3 2026-12-21 (A004-DEC-31)
+  cr: A004-CR-035
+  parents:
+  - A004-SCR-12
+  children: []
+- id: A004-ITEM-SCR13-14
+  type: ITEM
+  name: Space row (was Theme row)
+  control: 'settings row "Space" with the current Space name; opens a sheet of 9 live preview tiles, 3 per row (CR-032: Classic, Blossom Garden, Dreamy Sky, Starry Galaxy free; Ocean Bubbles, Firefly Forest, Candy Pop 3D, Neon City, K-pop Stage locked until opened)'
+  required: —
+  format: one of 9
+  default: —
+  source_data: TBL-07 theme
+  editable: tap
+  parent_fn: FN-06
+  doc: 40_screen-specs/SCR-13
+  rationale:
+    W1: 'Make the app feel like the user''s own space (Owner 12/12: livelier look)'
+    W3: All users
+    W6: SCR-13 Appearance group
+    W8: Preview tiles show the real backdrop; a tap applies at once with no restart; Classic follows system dark mode
+    W10: User cannot read text on a busy backdrop
+    H5: Theme picks per theme
+    W2: row + sheet
+    H1: tap
+  label: PROVISIONAL
+  source: CR-010 2026-12-13 (A004-DEC-11); CR-032 2026-12-21 (A004-DEC-29)
+  cr: A004-CR-032
+  parents:
+  - A004-SCR-13
+  children: []
+- id: A004-ITEM-SCR13-15
+  type: ITEM
+  name: Effects row
+  control: 'settings row "Effects" with Full / Light / Off; a tap opens a sheet with the three choices'
+  required: —
+  format: full | light | off
+  default: full (still in widget tests until loaded)
+  source_data: TBL-07 space.effects
+  editable: tap
+  parent_fn: FN-06
+  doc: 40_screen-specs/SCR-13
+  rationale:
+    W1: 'Let each person choose how lively the Space is (Owner 20/12: playful 3D modes)'
+    W3: All users; Light for older phones, Off for people who dislike motion
+    W6: SCR-13 Appearance group, under Space
+    W8: Three levels instead of a switch, so a calmer middle exists; the system "remove animations" setting always wins
+    W10: Motion sickness or battery worry → Off; the scene is then drawn once, still
+    H3: Full ≤60 particles (≤12 on the writing page), Light ≤24 (≤6)
+    H5: AC in test/app/cr032_test.dart
+    W2: row + sheet
+    H1: tap
+  label: PROVISIONAL
+  source: CR-032 2026-12-21 (A004-DEC-29)
+  cr: A004-CR-032
+  parents:
+  - A004-SCR-13
+  children: []
+- id: A004-ITEM-SCR13-16
+  type: ITEM
+  name: Tilt to move switch
+  control: 'switch row "Tilt to move": the Space''s depth follows the phone''s tilt (accelerometer, no permission on Android)'
+  required: —
+  format: on | off
+  default: off
+  source_data: TBL-07 space.tilt
+  editable: tap
+  parent_fn: FN-06
+  doc: 40_screen-specs/SCR-13
+  rationale:
+    W1: The 3D feel of a Space, by the person's choice
+    W3: Users who like motion
+    W6: SCR-13 Appearance group
+    W8: Off by default (Owner-approved proposal) because sensors cost a little battery; without it depth follows scrolling
+    W10: No sensor or Effects not Full → never listened to
+    H5: AC in test/app/cr032_test.dart
+    W2: switch
+    H1: tap
+  label: PROVISIONAL
+  source: CR-032 2026-12-21 (A004-DEC-29)
+  cr: A004-CR-032
+  parents:
+  - A004-SCR-13
+  children: []
+- id: A004-ITEM-SCR13-17
+  type: ITEM
+  name: Space lock badge and unlock
+  control: 'small lock glyph on a locked Space tile; a tap opens SCR-16 (STD-SCR-07) with the live preview, Watch an ad (AD-04) and, when the store has a price, "Get all spaces · price"'
+  required: —
+  format: —
+  default: locked for the 5 non-free Spaces
+  source_data: TBL-07 spaces.unlocked; TBL-08 spaces_pack_lifetime
+  editable: tap
+  parent_fn: FN-13
+  doc: 40_screen-specs/SCR-13
+  rationale:
+    W1: Revenue from decoration without coins (A004-DEC-18), IAP + ads per app (revenue rule)
+    W3: 13+ users; under 13 locked Spaces are not listed at all (ADR-0003)
+    W6: SCR-13 Spaces sheet
+    W8: One earned reward opens a Space for good; the pack opens all; a 30-day streak opens Candy Pop 3D (A004-DEC-24)
+    W10: No ad and no price → MSG-I-04 snackbar, nothing changes
+    H2: Pack price at the Owner's Money gate; the buy line is hidden until the store returns a price
+    H5: AC in test/app/cr032_test.dart
+    W2: badge + sheet
+    H1: tap
+  label: PROVISIONAL
+  source: CR-032 2026-12-21 (A004-DEC-29)
+  cr: A004-CR-032
+  parents:
+  - A004-SCR-13
+  children: []
+- id: A004-ITEM-SCR13-18
+  type: ITEM
+  name: Diary style
+  control: 'row in Appearance with the current style name; a tap opens a bottom sheet with 4 choices (Classic, Notebook, Keepsake, Bullet), each with a small drawn preview and one line of hint'
+  required: —
+  format: enum classic|notebook|keepsake|bullet
+  default: classic
+  source_data: TBL-07 diary.style
+  editable: tap
+  parent_fn: FN-13
+  doc: 40_screen-specs/SCR-13
+  rationale:
+    W1: 'Owner 2026-12-21: Pagebloom carries every diary3d direction and the user picks the style in Settings (retention: the diary looks like theirs)'
+    W2: 4 styles, all free, no lock, no ad
+    W3: All users, under 13 included (no revenue tie)
+    W6: SCR-13 Appearance, under Theme
+    W8: 'UI/UX KB diary3d (mobile-offline-ads, Mobile ✓ only): Notebook = tu-trang-tri-bia-so + lo-tam-trang-bang-bi-thuy-tinh; Keepsake = lac-polaroid-cho-anh-hien-hinh + dong-dau-ngay-thang; Bullet = trang-tuan-kieu-bullet-journal. Tokens data-theme clear, data-tone plum (Notebook, Keepsake) or sunset (Bullet)'
+    W10: Unknown stored id → Classic
+    H1: tap row → sheet → tap a style → Today changes at once
+    H5: AC in test/app/cr035_styles_test.dart
+  label: PROVISIONAL
+  source: CR-035 2026-12-21 (A004-DEC-31)
+  cr: A004-CR-035
+  parents:
+  - A004-SCR-13
+  children: []
+- id: A004-ITEM-SCR05-12
+  type: ITEM
+  name: Style hero
+  control: 'between the streak row and the Work/Personal switch, by diary style: Notebook = tilted cover (tap opens today''s page) + mood jar (one marble per page this month, mood colour); Keepsake = polaroid of today''s first page that develops + date stamp; Bullet = this week Mon–Sun in hand lettering with mood dots, today highlighted. Classic shows nothing'
+  required: —
+  format: —
+  default: hidden (Classic)
+  source_data: TBL-01 entries (local, read only, current month or week)
+  editable: tap
+  parent_fn: FN-09
+  doc: 40_screen-specs/SCR-05
+  rationale:
+    W1: Make Today feel like a real diary object (Gen Z keepsake look) without new data
+    W2: 3 heroes, read-only views of existing pages
+    W8: 'Motion ≤ level 2: marbles drop once (Motion.count), polaroid develops once 1.4 s; both 0 with reduced motion. Today has no ads (RULE-04)'
+    W10: No page today → empty polaroid invites writing; tap still opens a new page
+    H5: AC in test/app/cr035_styles_test.dart; goldens docs/screens/CR-035
+  label: PROVISIONAL
+  source: CR-035 2026-12-21 (A004-DEC-31)
+  cr: A004-CR-035
+  parents:
+  - A004-SCR-05
+  children: []
+- id: A004-ITEM-SCR07-07
+  type: ITEM
+  name: Word stickers
+  control: 'free section Words in the sticker sheet: 12 Korean and Japanese word badges drawn with subset fonts'
+  required: —
+  format: sticker id word.<name>
+  default: —
+  source_data: entry.sticker_json
+  editable: tap
+  parent_fn: FN-06
+  doc: 40_screen-specs/SCR-07
+  rationale:
+    W1: Cheerful words that suit the 16-25 audience (Owner 12/12)
+    W3: All users, every age band (free, no ads or purchase)
+    W6: Last section of the sticker sheet
+    W8: Each badge reads its English meaning to a screen reader; generic style only, no band names or logos
+    W10: Words look like translated UI text
+    H5: Word stickers placed
+    W2: tiles
+    H1: tap
+  label: PROVISIONAL
+  source: CR-010 2026-12-13 (A004-DEC-11)
+  cr: A004-CR-010
+  parents:
+  - A004-SCR-07
+  children: []
+- id: A004-ITEM-SCR10-22
+  type: ITEM
+  name: Go to a date
+  control: 'Calendar button next to search opens a sheet: years in a row (first page year to this year), a 4x3 month grid with the number of days that have pages, then the days of the picked month (days with pages filled); a day, Show all of <month> or Show all of <year> filters the list; the filter shows as a chip with Clear; Today shortcut'
+  required: —
+  format: year | month | day (local dates)
+  default: no date filter
+  source_data: TBL-01 entry.local_date (REPO-ENTRY-R watchLiveDates, watchSearch from/to)
+  editable: tap
+  parent_fn: FN-09
+  doc: 40_screen-specs/SCR-10
+  rationale:
+    W1: Owner 2026-12-21T08:09Z comment on the preview - pick a year, month and day to find old pages easily
+    W3: All users, more useful as pages build up over years
+    W8: 'UI/UX KB picker pattern, Mobile ✓, no motion beyond the sheet; filter combines with search and tag'
+    W10: Future months and days cannot be picked; months without pages still open (empty result shows No match + Clear); tiles and days are at least 44 dp
+    H5: AC in test/app/history/cr041_date_jump_test.dart
+  label: PROVISIONAL
+  source: CR-041 2026-12-21 (A004-DEC-37)
+  cr: A004-CR-041
+  parents:
+  - A004-SCR-10
+  children: []
+- id: A004-ITEM-SCR11-05
+  type: ITEM
+  name: Month picker on the title
+  control: 'Tap the month title (with a down chevron) to open the same sheet without days: pick a year, then a month to jump there; Today returns to this month'
+  required: —
+  format: year + month
+  default: this month
+  source_data: TBL-01 entry.local_date (REPO-ENTRY-R liveDates)
+  editable: tap
+  parent_fn: FN-17
+  doc: 40_screen-specs/SCR-11
+  rationale:
+    W1: Owner 2026-12-21T08:09Z - jump to any year or month instead of pressing the arrows many times
+    W8: Same sheet as ITEM-SCR10-22; arrows and swipe stay
+    W10: No month after the current one
+    H5: AC in test/app/history/cr041_date_jump_test.dart
+  label: PROVISIONAL
+  source: CR-041 2026-12-21 (A004-DEC-37)
+  cr: A004-CR-041
+  parents:
+  - A004-SCR-11
+  children: []
+- id: A004-ITEM-SCR06-39
+  type: ITEM
+  name: Photo placed freely
+  control: 'Photo sheet (tap a collage photo) adds Move freely on the page: the photo leaves the collage and sits on the page as a white print, in the sticker layer: drag to move, tap for the frame, the corner handle scales and turns it, Flip mirrors it; Remove (or dropping it on the sticker tray) puts it back in the collage, the photo itself is kept'
+  required: —
+  format: TBL-01 entry.sticker_json placement with s = photo:<media id> (no schema change)
+  default: photos in the collage
+  source_data: TBL-02 media_item (decrypted in memory only)
+  editable: drag, handle, tap
+  parent_fn: FN-02
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Owner 2026-12-21T08:44Z - photos should move, turn and scale like stickers
+    W8: 'Reuses the CR-037 sticker frame (UI/UX KB diary3d/dan-sticker-va-bang-washi, Mobile ✓, motion ≤2); lands in the middle of the screen'
+    W10: Removing the photo from the page also removes its placement; Page view and share draw it in the same spot; the Today/History thumb skips it
+    H5: AC in test/app/photos/cr043_free_photo_test.dart
+  label: PROVISIONAL
+  source: CR-043 2026-12-21 (A004-DEC-39)
+  cr: A004-CR-043
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR06-40
+  type: ITEM
+  name: Speak to write
+  control: 'Speak tool (first capture tool, shown only when the phone has an on-device recognizer for its language): opens a bar under the page that starts listening at once; words of the phrase show faded, each finished phrase goes into the text at the caret (capital at a sentence start, "new line"/"new paragraph" become breaks); keeps listening across pauses until Done; Close drops the unfinished phrase. Mic ring follows the voice (static with reduced motion); the line "Heard on this phone only" stays visible. CR-045: before listening it checks the phone''s pack for the language; missing → "Get the <language> voice pack once…" + Get pack (system download, % on Android 14+), scheduled → Check again, none → keyboard-mic hint; line "Downloaded by your phone, not by Pagebloom"'
+  required: —
+  format: text into TBL-01 entry.body (max 10,000 characters)
+  default: closed
+  source_data: Android SpeechRecognizer.createOnDeviceSpeechRecognizer (API 31+), EXTRA_PREFER_OFFLINE, formatting optimize quality (API 33+); IF none, no tool
+  editable: tap
+  parent_fn: FN-01
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Owner 2026-12-21T09:28Z - voice input using the phone's own software and hardware for the best quality; card "Làm ngay bản Android" 09:33Z
+    W5: Audio and words stay on the device (RULE-07); the app never sends audio to a server, so Data safety does not change; RECORD_AUDIO already declared for voice notes (RULE-09 asks on first use)
+    W8: 'UI/UX KB pattern bottom bar with live text, Mobile ✓, motion level 1 (ring), no ads on SCR-06 (RULE-04); screen stays on and a light haptic marks start/end'
+    W10: No on-device model or Android 11 and older → no tool, the keyboard mic still works; mic denied → message + Open settings; recognizer error → Try again; leaving the app ends listening and keeps finished words
+    W10b: 'CR-045 (Owner 09:46Z): language pack missing → offer the phone''s own download (checkRecognitionSupport / triggerModelDownload, Android 13+); Android 12 cannot check → listen as before; language error 12/13 → re-check and offer'
+    H5: AC in test/app/dictation/cr044_speak_test.dart and cr045_pack_test.dart; device check on the Owner's PC build (Remote Control)
+  label: PROVISIONAL
+  source: CR-044 2026-12-21 (A004-DEC-40)
+  cr: A004-CR-044
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR13-20
+  type: ITEM
+  name: App language
+  control: 'Language group row (value = chosen language''s own name or "Phone''s language"); full screen with search, Phone''s language, Ready list, Coming soon list (tap = email request), Another language button (sheet, name field, Write email)'
+  required: —
+  format: BCP 47 tag from the 50-language list, or empty = follow the phone
+  default: empty (phone's language)
+  source_data: TBL-07 app.language
+  editable: tap
+  parent_fn: FN-13
+  doc: 40_screen-specs/SCR-13
+  rationale:
+    W1: Owner 2026-12-21 - pick among the 50 most used languages and ask the publisher for more
+    W3: All users
+    W8: 'Email app (ACTION_SENDTO) instead of a server form: local-first, no new data flow'
+    W10: No email app → address shown with Copy; unknown stored tag → phone language; RTL for Arabic
+    H5: AC in test/app/settings/cr046_language_test.dart; AI drafts dev-only until native review
+  label: PROVISIONAL
+  source: CR-046 2026-12-21 (A004-DEC-42)
+  cr: A004-CR-046
+  parents:
+  - A004-SCR-13
+  children: []
+- id: A004-ITEM-SCR13-21
+  type: ITEM
+  name: Interface style
+  control: 'Appearance group row (value = set name or Custom); full screen (KB forms/cai-dat-tu-luu, pick P-UNB0): live preview card on top, Ready-made sets row (6 tiles drawn in their own style), a rounded card with one row per part (name, current value, sliding pill of choices with drawn samples); every tap saves with a toast + Undo; Reset in the app bar'
+  required: —
+  format: 'p=<set>;b=<button>;f=<frame>;t=<font>;d=<density>;n=<nav>'
+  default: Modern (the look before CR-048)
+  source_data: TBL-07 ui.kit
+  editable: tap
+  parent_fn: FN-13
+  doc: 40_screen-specs/SCR-13
+  ui_kb: 'Phẳng hiện đại; Kính mờ (cards/the-nhieu-lop); Clay/mềm (dash/claymorphism-pastel); Skeuo (dash/skeuo-giay-va-da); Pixel/retro (buttons/cong-tac-ngay-dem-pixel); Neon (w26-blocks/the-neon-vien-xoay, without the moving border); nav/tab-di-dong-co-nut-noi for the floating bar. Mobile ✓ only, motion 0; rev 3 nav/thanh-tab-co-khuyet (Notched tab bar, motion 2), buttons/cong-tac-co-gian-nhu-thach (all Settings switches), states/khung-xuong-khi-tai (Today and History loading)'
+  rationale:
+    W1: Owner 2026-12-22 - choose the look of each part, modern or vintage, with a preview in Settings
+    W3: All users, free (style is not sold)
+    W8: Colours stay with the Space, the kit only changes shapes, frames, headings, spacing and the tab bar, so 6 sets x 9 Spaces all work
+    W10: Unknown or broken stored value → Modern part by part; a wrong tap is one Undo away; compact keeps 48 dp targets
+    H5: AC in test/app/settings/cr048_ui_kit_test.dart; goldens docs/screens/CR-048/
+  label: PROVISIONAL
+  source: CR-048 2026-12-22 (A004-DEC-44, A004-DEC-45, A004-DEC-46)
+  cr: A004-CR-048
+  parents:
+  - A004-SCR-13
+  children: []
+- id: A004-ITEM-SCR13-22
+  type: ITEM
+  name: Settings zones
+  control: 'Every Settings group is a folding zone (gss_core GssSettingsGroup expanded/onExpand): header card with name + chevron; all closed on entry; a tap opens one and closes the others; a tap on the open header or anywhere outside it closes it (not while a dialog or another screen is on top). Appearance is the first zone and holds every look setting (Space, Interface style, Diary style, Writing desk, Effects, Tilt)'
+  required: —
+  format: —
+  default: all closed
+  source_data: none (not saved)
+  editable: tap
+  parent_fn: FN-13
+  doc: 40_screen-specs/SCR-13
+  rationale:
+    W1: Owner 2026-12-22 15:03Z - look settings in one zone, other kinds in their own zones, closed by default, open on tap, close on a tap elsewhere
+    W3: All users
+    W10: Opening a row's dialog does not fold its zone; TalkBack reads each header as a button with expanded or collapsed
+    H5: AC in test/app/settings/cr049_zones_test.dart; goldens docs/screens/CR-049/
+  label: PROVISIONAL
+  source: CR-049 2026-12-22 (A004-DEC-48)
+  cr: A004-CR-049
+  parents:
+  - A004-SCR-13
+  children: []
+- id: A004-ITEM-SCR13-23
+  type: ITEM
+  name: Calm Night look switch
+  control: 'Switch row at the top of the Appearance zone: on turns the whole app to the Calm Night look (UI KB v7.19 family ho-thien-ngu "Thiền & giấc ngủ"): still night sky with aurora, moon, stars and far hills behind every screen; Lora headings (CalmHead), Quicksand text (CalmText); glass cards radius 24 with no border; pill controls; accent #a5b0ff on #0d1024; always dark. Off returns the chosen Space and interface style untouched (the switch never changes them)'
+  required: —
+  format: TBL-07 ui.look = pagebloom | calmNight
+  default: pagebloom (off)
+  source_data: TBL-07 ui.look
+  editable: tap
+  parent_fn: FN-13
+  doc: 40_screen-specs/SCR-13
+  rationale:
+    W1: Owner 2026-12-23 15:19Z - one button that turns Pagebloom to the "Giao diện theo ngành, nhóm 9/50, Thiền & giấc ngủ" look, a fully different design language
+    W3: All users
+    W8: 'UI KB v7.19 ho-thien-ngu: bang-token-bo-da (tokens), trang-chu, thanh-tab-chinh, cai-dat, nut-va-o-nhap-cung-mot-da; Mobile ✓; motion level 0 (still sky, safe beside the History native ad)'
+    W10: The writing page gets the quiet sky (no moon or hills); text on the sky keeps contrast above 7:1
+    H5: AC in test/app/settings/cr052_calm_night_test.dart; goldens docs/screens/CR-052/
+  label: PROVISIONAL
+  source: CR-052 2026-12-23 (A004-DEC-51)
+  cr: A004-CR-052
+  parents:
+  - A004-SCR-13
+  children: []
+- id: A004-ITEM-SCR14-05
+  type: ITEM
+  name: Avatar crop
+  control: 'full screen after Use my photo (also Welcome): square frame with signature corners, drag, pinch, double tap, Rotate, Reset, Done'
+  required: —
+  format: JPEG 512 px after crop
+  default: frame fitted to the middle of the photo
+  source_data: TBL-02 media (avatar file, encrypted)
+  editable: drag, pinch, tap
+  parent_fn: FN-08
+  doc: 40_screen-specs/SCR-14
+  rationale:
+    W1: Owner 2026-12-22 - keep only the part of the photo that matters
+    W3: All users
+    W8: Fixed frame with move/zoom (familiar from phone galleries), not corner handles
+    W10: Back = no change; unreadable photo = no change
+    H5: AC in test/app/photos/cr047_crop_test.dart
+  label: PROVISIONAL
+  source: CR-047 2026-12-22 (A004-DEC-43)
+  cr: A004-CR-047
+  parents:
+  - A004-SCR-14
+  children: []
+- id: A004-ITEM-SCR06-41
+  type: ITEM
+  name: Page photo crop
+  control: 'opens after adding one photo, or Crop photo in the photo sheet: frame Original / Square / 4:3 / 3:4, drag, pinch, Rotate, Reset, Done'
+  required: —
+  format: JPEG ≤ 300 KB (AC-FN04-01)
+  default: frame fitted to the middle of the photo
+  source_data: TBL-02 media_item (new file replaces the old in place)
+  editable: drag, pinch, tap
+  parent_fn: FN-04
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Owner 2026-12-22 - keep only the part of the photo that matters
+    W3: All users
+    W8: Fixed frame with move/zoom (familiar from phone galleries), not corner handles
+    W10: Back = photo unchanged; store failure = MSG-E-13
+    H5: AC in test/app/photos/cr047_crop_test.dart
+  label: PROVISIONAL
+  source: CR-047 2026-12-22 (A004-DEC-43)
+  cr: A004-CR-047
+  parents:
+  - A004-SCR-06
+  children: []
+- id: A004-ITEM-SCR06-42
+  type: ITEM
+  name: Pen colours and shape snap
+  control: 'Pen bar colour button (current colour in a rainbow ring) opens a grid of 16 named colours (ink, violet, blue, pink, red, coral, orange, yellow, lime, green, teal, sky, navy, lavender, brown, grey; 48 dp targets); the pen and the highlighter keep their own colour (highlighter starts yellow). Page pen: draw, then hold still 0.5 s (within 4 dp) and the line becomes a neat shape (line, arrow, curve, circle, oval, square, rectangle, rounded box, triangle, star, heart, tick); a haptic tick and a screen reader line name it; anything else stays as drawn; Undo removes the shape like any stroke'
+  required: —
+  format: stroke colour stored by index (c), indexes 4..15 added at the end
+  default: ink for the pen, yellow for the highlighter
+  source_data: page pen layer strokes (blocks pen JSON)
+  editable: tap, draw and hold
+  parent_fn: FN-26
+  doc: 40_screen-specs/SCR-06
+  rationale:
+    W1: Owner comments 2026-12-22 on the preview - 10 to 20 colours for each pen and highlighter; 10 to 20 common shapes made by drawing and holding
+    W3: All users, free
+    W10: Old pages keep their 4 colours (same indexes); a scribble or a word never snaps (only a 0.5 s hold tries); recognition runs on the phone, nothing is sent
+    H5: AC in test/app/ink/cr050_shape_snap_test.dart and test/app/ink/page_pen_test.dart; goldens docs/screens/CR-050/
+  label: PROVISIONAL
+  source: CR-050 2026-12-22 (A004-DEC-49)
+  cr: A004-CR-050
+  parents:
+  - A004-SCR-06
+  children: []

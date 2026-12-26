@@ -1,0 +1,1 @@
+520/520 flutter test test/app test/acceptance; analyze clean; ARB sync; strings 0; GIC 0/0/0; copyright 0/12; validate_db 0/0/8; baseline 0/3
