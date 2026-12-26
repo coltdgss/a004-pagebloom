@@ -21,6 +21,7 @@ import '../features/insights/streak.dart';
 import '../features/language/app_language.dart';
 import '../features/lock/lock_ports.dart';
 import '../features/profile/photo_source.dart';
+import '../features/profile/profile_gate.dart';
 import '../features/purchase/remove_ads.dart';
 import '../features/profile/profile_screen.dart';
 import '../features/settings/legal_texts.dart';
@@ -256,7 +257,15 @@ class PagebloomHome extends StatelessWidget {
   );
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => _StartWriting(
+    open: (c) async {
+      final p = await services.profile.load();
+      if (c.mounted) _newPage(c, p?.mainMode ?? profile.mainMode);
+    },
+    child: Builder(builder: _home),
+  );
+
+  Widget _home(BuildContext context) {
     return WidgetLaunchListener(
       sync: services.homeWidget,
       settings: services.settings,
@@ -389,4 +398,32 @@ class PagebloomHome extends StatelessWidget {
       ),
     );
   }
+}
+
+/// A004-CR-055: Welcome's "Start writing" opens today's page at once.
+class _StartWriting extends StatefulWidget {
+  const _StartWriting({required this.open, required this.child});
+  final Future<void> Function(BuildContext) open;
+  final Widget child;
+
+  @override
+  State<_StartWriting> createState() => _StartWritingState();
+}
+
+class _StartWritingState extends State<_StartWriting> {
+  bool _checked = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_checked) return;
+    _checked = true;
+    if (!WelcomeHandoff.take(context)) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) widget.open(context);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }

@@ -218,6 +218,11 @@ class _PageViewScreenState extends State<PageViewScreen> {
                               key: PageViewScreen.editKey,
                               style: OutlinedButton.styleFrom(
                                 minimumSize: const Size(48, 48),
+                                // CR-055: a paper fill keeps the label at
+                                // 4.5:1 over a busy Space backdrop.
+                                backgroundColor: Theme.of(context)
+                                    .colorScheme
+                                    .surface,
                               ),
                               onPressed: () => widget.onEdit(widget.entryId),
                               icon: const GlyphIcon(GssGlyph.edit, size: 20),

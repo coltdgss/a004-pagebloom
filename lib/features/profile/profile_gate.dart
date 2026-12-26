@@ -30,6 +30,10 @@ class _ProfileGateState extends State<ProfileGate> {
   Profile? _profile;
   bool _loaded = false;
 
+  /// A004-CR-055: Welcome just finished, so its "Start writing" button
+  /// should land on today's page, not on an empty Today.
+  final _welcomed = WelcomeHandoff._();
+
   @override
   void initState() {
     super.initState();
@@ -51,9 +55,35 @@ class _ProfileGateState extends State<ProfileGate> {
         service: widget.service,
         photos: widget.photos,
         cropper: widget.cropper,
-        onDone: (saved) => setState(() => _profile = saved),
+        onDone: (saved) => setState(() {
+          _profile = saved;
+          _welcomed._pending = true;
+        }),
       );
     }
-    return widget.builder(context, p);
+    return _Handoff(handoff: _welcomed, child: widget.builder(context, p));
   }
+}
+
+/// One-shot note from Welcome to the home screen (A004-CR-055).
+class WelcomeHandoff {
+  WelcomeHandoff._();
+  bool _pending = false;
+
+  /// True once, right after Welcome's "Start writing"; false afterwards and
+  /// on every later app start.
+  static bool take(BuildContext context) {
+    final h = context.getInheritedWidgetOfExactType<_Handoff>()?.handoff;
+    if (h == null || !h._pending) return false;
+    h._pending = false;
+    return true;
+  }
+}
+
+class _Handoff extends InheritedWidget {
+  const _Handoff({required this.handoff, required super.child});
+  final WelcomeHandoff handoff;
+
+  @override
+  bool updateShouldNotify(_Handoff old) => false;
 }
