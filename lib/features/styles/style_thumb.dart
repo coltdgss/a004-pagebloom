@@ -1,6 +1,8 @@
 // © 2026 G-SS CO.,LTD
 import 'package:material_ui/material_ui.dart';
 
+import '../room/room_model.dart';
+import '../room/room_painter.dart';
 import 'desk_paper.dart';
 import 'diary_style.dart';
 
@@ -110,10 +112,17 @@ class WritingDeskThumb extends StatelessWidget {
             border: Border.all(color: const Color(0x22000000)),
             borderRadius: BorderRadius.circular(8),
           ),
-          child: DeskPaper(
-            look: DeskLook.of(DiaryStyle.notebook, desk)!,
-            lampAt: const Offset(20, 18),
-          ),
+          child: desk == WritingDesk.room
+              // CR-056: the user's own room, without the paper veil.
+              ? ValueListenableBuilder(
+                  valueListenable: MyRoom.layout,
+                  builder: (context, room, _) =>
+                      CustomPaint(painter: RoomBackdropPainter(room)),
+                )
+              : DeskPaper(
+                  look: DeskLook.of(DiaryStyle.notebook, desk)!,
+                  lampAt: const Offset(20, 18),
+                ),
         ),
       ),
     ),

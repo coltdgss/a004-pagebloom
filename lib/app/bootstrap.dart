@@ -56,6 +56,7 @@ import '../theme/ui_kit.dart';
 import '../features/spaces/space_scene.dart';
 import '../features/spaces/space_unlocks.dart';
 import '../features/voice/voice_service.dart';
+import '../features/room/room_model.dart';
 
 /// TBL-07-backed store for the shared core's privacy state.
 class SettingsPrivacyStore implements PrivacyStore {
@@ -319,6 +320,7 @@ class AppServices {
     await SpaceScene.load(services.settings);
     await services.diaryStyle.load(services.settings);
     await services.writingDesk.load(services.settings);
+    await MyRoom.load(services.settings);
     await services.language.load(services.settings);
     await services.uiKit.load(services.settings);
     await services.look.load(services.settings);

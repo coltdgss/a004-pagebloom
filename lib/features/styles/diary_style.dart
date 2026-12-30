@@ -81,7 +81,10 @@ enum WritingDesk {
 
   /// A dark room and a warm lamp where you touch
   /// (diary3d/den-ban-roi-trang-viet-dem, rebuilt for touch).
-  lamp('lamp');
+  lamp('lamp'),
+
+  /// A room the user builds from furniture (A004-CR-056, ITEM-SCR13-24).
+  room('room');
 
   const WritingDesk(this.id);
   final String id;
@@ -95,6 +98,7 @@ String writingDeskName(AppLocalizations l, WritingDesk d) => switch (d) {
   WritingDesk.typewriter => l.writingDeskTypewriter,
   WritingDesk.rain => l.writingDeskRain,
   WritingDesk.lamp => l.writingDeskLamp,
+  WritingDesk.room => l.writingDeskRoom,
 };
 
 String writingDeskHint(AppLocalizations l, WritingDesk d) => switch (d) {
@@ -102,6 +106,7 @@ String writingDeskHint(AppLocalizations l, WritingDesk d) => switch (d) {
   WritingDesk.typewriter => l.writingDeskTypewriterHint,
   WritingDesk.rain => l.writingDeskRainHint,
   WritingDesk.lamp => l.writingDeskLampHint,
+  WritingDesk.room => l.writingDeskRoomHint,
 };
 
 class WritingDeskSetting extends ValueNotifier<WritingDesk> {

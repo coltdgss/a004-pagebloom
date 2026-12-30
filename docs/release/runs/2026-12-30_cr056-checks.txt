@@ -1,0 +1,11 @@
+A004-CR-056 My room - checks 2026-12-30 (branch cr/A004-CR-056-my-room)
+flutter analyze: No issues found
+flutter test test/app test/acceptance: 533/533 (532 + CR-035 desk sheet golden retaken with the 5th row My room)
+test/app/room/cr056_my_room_test.dart: 5/5 (JSON round trip, bad data, wall/floor snap, depth, contrast >= 4.5:1, builder flow, editor golden)
+arb_sync --check: in sync (11 languages), 55 new keys
+scan_copy lib/l10n: critical 0 major 0 (minor only)
+check_strings lib: 0 findings
+gic_check: 0/0/0
+validate_db: critical 0 major 0 minor 8
+baseline verify: major 0 minor 3
+check_copyright: major 0, minor 12 (generated l10n files only)

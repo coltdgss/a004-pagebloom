@@ -15,6 +15,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../theme/motion.dart';
 import '../spaces/space_scene.dart';
+import '../room/room_model.dart';
+import '../room/room_painter.dart';
 import 'diary_style.dart';
 import 'paper_stickers.dart';
 
@@ -46,6 +48,9 @@ class DeskLook {
   /// The night veil over light paper (NightTokens.bg at 84 %).
   static const veil = Color(0xD60D1024);
 
+  /// CR-056: the paper over My room (warm paper at 62 %).
+  static const roomVeil = Color(0x9EFBF7EF);
+
   /// Rules on veiled paper: thin and quiet, like the Calm family's lines.
   static const veiledRule = Color(0x3DA9B0D6);
 
@@ -56,6 +61,7 @@ class DeskLook {
     WritingDesk.typewriter => const Color(0xFF26211C),
     WritingDesk.rain => const Color(0xFFF2F6FF),
     WritingDesk.lamp => const Color(0xFFFFE8C2),
+    WritingDesk.room => const Color(0xFF26212B),
     WritingDesk.paper => switch (style) {
       // Fountain-pen blue-black.
       DiaryStyle.notebook => const Color(0xFF1F3A68),
@@ -85,6 +91,13 @@ class DeskPaper extends StatelessWidget {
     key: paperKey,
     fit: StackFit.expand,
     children: [
+      // CR-056: the room the user built, under a paper veil.
+      if (look.desk == WritingDesk.room)
+        ValueListenableBuilder(
+          valueListenable: MyRoom.layout,
+          builder: (context, room, _) =>
+              CustomPaint(painter: RoomBackdropPainter(room)),
+        ),
       CustomPaint(painter: _DeskPainter(look, lampAt)),
       if (look.desk == WritingDesk.rain) const _RainDrops(),
     ],
@@ -158,6 +171,14 @@ class _DeskPainter extends CustomPainter {
         );
       case WritingDesk.paper:
         _paper(canvas, s, r);
+      case WritingDesk.room:
+        // Paper laid over the room: the room shows through, the words stay
+        // readable (worst case dark furniture: about 6.5:1, AC in
+        // cr056_my_room_test.dart).
+        canvas.drawRRect(
+          RRect.fromRectAndRadius(r.deflate(8), const Radius.circular(10)),
+          Paint()..color = DeskLook.roomVeil,
+        );
     }
     // CR-053: under Calm Night the paper keeps its grain, margin and holes,
     // but only as a faint memory under the night.
