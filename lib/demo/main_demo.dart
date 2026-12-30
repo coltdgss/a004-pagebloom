@@ -37,6 +37,7 @@ import '../features/photos/photo_crop.dart';
 import '../features/profile/photo_source.dart';
 import '../features/profile/profile_gate.dart';
 import '../features/profile/profile_service.dart';
+import '../features/room/room_model.dart';
 import '../features/styles/diary_style.dart';
 import '../theme/appearance.dart';
 
@@ -170,6 +171,7 @@ Future<void> _run() async {
   }
   await s.diaryStyle.load(settings);
   await s.writingDesk.load(settings);
+  await MyRoom.load(settings); // CR-056
   await s.bulletMarker.load(settings);
   await s.language.load(settings); // CR-046
   await s.uiKit.load(settings); // CR-048
