@@ -44,6 +44,8 @@ import '../insights/insights_service.dart';
 import '../reminder/reminder_service.dart';
 import '../../theme/ui_kit.dart';
 import 'ui_kit_screen.dart';
+import '../room/room_builder_screen.dart';
+import '../room/room_model.dart';
 
 /// SCR-13 Settings (STD-SCR-04@1 with the deviations in the spec): profile card,
 /// Privacy (App lock, Privacy options), Accessibility (Mood symbols), Data (Trash),
@@ -168,6 +170,7 @@ class SettingsScreen extends StatefulWidget {
   final bool zonesOpen;
   static const languageRowKey = ValueKey('settings.language');
   static const writingDeskRowKey = ValueKey('settings.writingDesk');
+  static const myRoomRowKey = ValueKey('settings.myRoom');
   static ValueKey<String> writingDeskKey(String id) =>
       ValueKey('settings.writingDesk.$id');
   static const diaryStyleRowKey = ValueKey('settings.diaryStyle');
@@ -557,7 +560,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
         ),
       ),
     );
-    if (picked != null) await setting.choose(widget.settings, picked);
+    if (picked == null) return;
+    await setting.choose(widget.settings, picked);
+    // CR-056: the first pick of My room goes straight to the builder.
+    if (picked == WritingDesk.room && !MyRoom.arranged && mounted) {
+      await RoomBuilderScreen.open(context, widget.settings);
+    }
   }
 
   /// CR-032: Full / Light / Off.
@@ -735,6 +743,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     value: writingDeskName(l10n, d),
                     onTap: () => _pickWritingDesk(wd),
                   ),
+                ),
+              // CR-056 ITEM-SCR13-24: arrange My room when it is the desk.
+              if (widget.writingDesk case final wd?)
+                ValueListenableBuilder(
+                  valueListenable: wd,
+                  builder: (context, d, _) => d != WritingDesk.room
+                      ? const SizedBox.shrink()
+                      : GssSettingsRow(
+                          key: SettingsScreen.myRoomRowKey,
+                          title: l10n.settingsMyRoom,
+                          value: l10n.settingsMyRoomArrange,
+                          onTap: () =>
+                              RoomBuilderScreen.open(context, widget.settings),
+                        ),
                 ),
               // CR-032 ITEM-SCR13-15: how much the Space moves.
               ValueListenableBuilder(

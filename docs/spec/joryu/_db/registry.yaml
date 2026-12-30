@@ -2397,6 +2397,7 @@
   - A004-ITEM-SCR13-21
   - A004-ITEM-SCR13-22
   - A004-ITEM-SCR13-23
+  - A004-ITEM-SCR13-24
   label: CONFIRMED
   source: P3 basic design 2026-12-11; approved J3 A004-DEC-07
   p4: W0 spec v0.1
@@ -12914,9 +12915,9 @@
 - id: A004-ITEM-SCR13-19
   type: ITEM
   name: Writing desk
-  control: 'row in Appearance under Diary style; bottom sheet with Paper, Typewriter, Rainy window, Night lamp, each with a drawn preview and a one-line hint'
+  control: 'row in Appearance under Diary style; bottom sheet with Paper, Typewriter, Rainy window, Night lamp, My room (CR-056), each with a drawn preview and a one-line hint'
   required: —
-  format: enum paper|typewriter|rain|lamp
+  format: enum paper|typewriter|rain|lamp|room
   default: paper
   source_data: TBL-07 diary.desk
   editable: tap
@@ -13337,6 +13338,29 @@
   label: PROVISIONAL
   source: CR-052 2026-12-23 (A004-DEC-51)
   cr: A004-CR-052
+  parents:
+  - A004-SCR-13
+  children: []
+- id: A004-ITEM-SCR13-24
+  type: ITEM
+  name: My room builder
+  control: 'full screen opened from the My room row (shown when the desk is My room) and when My room is picked: room canvas 3:4 (back wall, floor, depth lines); start chips Home, Classroom, Workspace; wall and floor colour chips; tray tabs Home, Class, Work, Decor with code-drawn pieces; tap a piece adds it, drag moves it (wall pieces stay on the wall, floor pieces stand on the floor), tap a placed piece selects it: Flip, Size, Front, Remove; Undo in the bar; every change saves'
+  required: —
+  format: 'JSON {v:1, start, wall, floor, items:[{id, x, y, s, f}]} (x, y in 0..1 of the room, s size 0..2, f flipped), at most 40 pieces'
+  default: Home start with its starter pieces
+  source_data: TBL-07 room.layout
+  editable: tap, drag
+  parent_fn: FN-13
+  doc: 40_screen-specs/SCR-13
+  rationale:
+    W1: Owner 2026-12-29 10:52Z - users set up their own home, classroom or workplace from furniture icons as the page background
+    W3: All users who like to decorate; works for under 13 (no ads, nothing to buy)
+    W8: 'UI KB v7.43 has no room-builder pattern: core drawn new, mechanism borrowed from dashkit/van-phong-isometric-tro-ly-ai (tap a desk) and stickers (drag, flip, remove); front view with depth (PROVISIONAL, Owner card 2026-12-30); motion level 0'
+    W10: 'Bad or unknown stored JSON → Home start; unknown piece ids skipped; 40-piece cap shows room.full; text on the page sits on a paper veil (contrast >= 4.5:1); Calm Night veils it at night'
+    H5: AC in test/app/room/cr056_my_room_test.dart; goldens docs/screens/CR-056/
+  label: PROVISIONAL
+  source: CR-056 2026-12-30 (A004-DEC-55)
+  cr: A004-CR-056
   parents:
   - A004-SCR-13
   children: []

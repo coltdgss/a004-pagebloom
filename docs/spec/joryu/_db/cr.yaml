@@ -507,4 +507,13 @@
   impact: "profile_gate.dart (WelcomeHandoff), home.dart (_StartWriting), today_screen.dart (emptyWriteKey), lib/core/gss/screens/age_check_screen.dart, page_view_screen.dart. 5 goldens retaken (T-005 x2, T-008, T-029 x2). New test test/app/ux/cr055_ux_pass_test.dart. No ARB, schema or data change."
   size: S
   proposal: accept
-
+- id: A004-CR-056
+  title: "My room: build a home, classroom or workspace from furniture and write inside it"
+  requester: Owner (2026-12-29 10:52Z "Tôi muốn có một cơ chế cho phép người dùng setup ngôi nhà của mình hoặc lớp học, hoặc môi trường làm việc để làm nền của trang nhật ký bằng cách ghép từng icon nội thất của gia đình này.")
+  status: approved
+  decided: A004-DEC-55
+  date: '2026-12-30'
+  content: "New writing desk My room (ITEM-SCR13-19 gains room) and a room builder (ITEM-SCR13-24) opened from Settings > Appearance > My room and when My room is picked. Three starts: Home, Classroom, Workspace, each with its own wall, floor and starter pieces. A tray of code-drawn furniture (no stock art) in Home / Class / Work / Decor tabs; tap adds a piece, drag moves it, wall pieces stay on the wall and floor pieces stand on the floor; a selected piece can be flipped, resized (3 sizes), brought to front or removed; Undo; wall and floor colours. Every change saves at once (TBL-07 room.layout, JSON, on the phone only). The page is written on a paper veil over the room (ink >= 4.5:1). Still picture, no motion. Free; packs later only with an Owner decision. Front view with depth is PROVISIONAL until the Owner picks the view (card 2026-12-30)."
+  impact: "New lib/features/room/ (room_model.dart, room_furniture.dart, room_painter.dart, room_builder_screen.dart); diary_style.dart (WritingDesk.room), desk_paper.dart (room desk), style_thumb.dart, settings_screen.dart (My room row, desk pick opens the builder), bootstrap.dart (MyRoom.load). ARB room.* keys x 11 languages. TBL-07 new key room.layout. No schema change, no permission, nothing sent, no ads in the builder."
+  size: M
+  proposal: accept
