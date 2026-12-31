@@ -9,3 +9,10 @@ gic_check: 0/0/0
 validate_db: critical 0 major 0 minor 8
 baseline verify: major 0 minor 3
 check_copyright: major 0, minor 12 (generated l10n files only)
+
+2026-12-31 isometric redraw (Owner card, A004-DEC-55)
+flutter analyze: No issues found
+flutter test test/app test/acceptance: 533/533
+arb_sync --check: in sync (room.front removed: 54 room keys)
+scan_copy 0/0 · check_strings 0 · gic 0/0/0 · validate_db 0/0/8 · baseline 0/3 · check_copyright major 0, minor 12
+Goldens retaken: docs/screens/CR-056/room_builder_home.png, editor_my_room.png; CR-035 scr13_writing_desk.png (thumb)

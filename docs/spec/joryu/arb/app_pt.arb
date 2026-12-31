@@ -772,7 +772,6 @@
  "room.hint": "Toque num item abaixo para adicionar. Arraste para mover.",
  "room.flip": "Inverter",
  "room.size": "Tamanho",
- "room.front": "Para frente",
  "room.remove": "Remover",
  "room.undo": "Desfazer",
  "room.full": "O quarto está cheio ({count} itens)",

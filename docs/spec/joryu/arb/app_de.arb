@@ -772,7 +772,6 @@
  "room.hint": "Tippe unten auf ein Teil, um es hinzuzufügen. Zum Verschieben ziehen.",
  "room.flip": "Spiegeln",
  "room.size": "Größe",
- "room.front": "Nach vorn",
  "room.remove": "Entfernen",
  "room.undo": "Rückgängig",
  "room.full": "Dieses Zimmer ist voll ({count} Teile)",

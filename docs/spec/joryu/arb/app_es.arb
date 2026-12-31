@@ -772,7 +772,6 @@
  "room.hint": "Toca una pieza abajo para añadirla. Arrástrala para moverla.",
  "room.flip": "Girar",
  "room.size": "Tamaño",
- "room.front": "Al frente",
  "room.remove": "Quitar",
  "room.undo": "Deshacer",
  "room.full": "La habitación está llena ({count} piezas)",

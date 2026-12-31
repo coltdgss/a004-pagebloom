@@ -40,8 +40,12 @@ const roomFloors = <Color>[
   Color(0xFFC9C58E),
 ];
 
-/// One placed piece. [x], [y]: the piece's centre as a share of the room's
-/// width and height. [size]: 0 small, 1 normal, 2 big.
+/// One placed piece (isometric room). Floor pieces: [x], [y] are the
+/// centre of the footprint on the floor (u along the right wall, v along the
+/// left wall, 0..1). Wall pieces: [x] runs along both walls (0 = front end of
+/// the left wall, .5 = the corner, 1 = front end of the right wall) and [y]
+/// is the height of the centre (0 = top, 1 = floor). [size]: 0 small,
+/// 1 normal, 2 big. [flipped]: floor pieces turn to face the other wall.
 @immutable
 class RoomPiece {
   const RoomPiece(
@@ -99,8 +103,11 @@ class RoomLayout {
 
   static const maxPieces = 40;
 
-  /// Where the back wall meets the floor, as a share of the room height.
-  static const horizon = .58;
+  /// Wall height in floor units (the floor side is 1).
+  static const wallHeight = .8;
+
+  /// Store format: 1 was the front view (replaced 2026-12-31).
+  static const version = 2;
 
   final RoomStart start;
   final int wall;
@@ -121,7 +128,7 @@ class RoomLayout {
       );
 
   String encode() => jsonEncode({
-    'v': 1,
+    'v': version,
     'start': start.id,
     'wall': wall,
     'floor': floor,
@@ -133,7 +140,7 @@ class RoomLayout {
     if (raw == null) return starter(RoomStart.home);
     try {
       final m = jsonDecode(raw);
-      if (m is! Map) return starter(RoomStart.home);
+      if (m is! Map || m['v'] != version) return starter(RoomStart.home);
       final items = <RoomPiece>[];
       for (final it in (m['items'] as List?) ?? const []) {
         if (it is! Map) continue;
@@ -166,64 +173,85 @@ class RoomLayout {
     }
   }
 
-  /// Keeps a piece where it belongs: wall pieces on the wall, floor pieces
-  /// with their feet on the floor, everything inside the room.
+  /// Keeps a piece where it belongs: floor pieces inside the floor, wall
+  /// pieces on one wall (never across the corner) and below the top.
   static RoomPiece place(RoomPiece p) {
     final f = furnitureById(p.id);
-    final x = p.x.clamp(.04, .96);
-    if (f == null) return p.copyWith(x: x, y: p.y.clamp(0, 1));
-    final y = switch (f.zone) {
-      RoomZone.wall => p.y.clamp(.06, horizon - .06),
-      RoomZone.floor => p.y.clamp(horizon + .04, .97),
-    };
-    return p.copyWith(x: x, y: y);
+    if (f == null) return p;
+    final sc = const [.78, 1.0, 1.28][p.size.clamp(0, 2)];
+    double fit(double v, double lo, double hi) =>
+        lo > hi ? (lo + hi) / 2 : v.clamp(lo, hi);
+    switch (f.zone) {
+      case RoomZone.floor:
+        final (fu, fv) = p.flipped ? (f.depth, f.width) : (f.width, f.depth);
+        final hu = fu * sc / 2, hv = fv * sc / 2;
+        return p.copyWith(x: fit(p.x, hu, 1 - hu), y: fit(p.y, hv, 1 - hv));
+      case RoomZone.wall:
+        // One wall is .5 of x; its screen length is sqrt(1.25) floor units.
+        final hs = f.width * sc / 4 + .005;
+        final x = p.x < .5 ? fit(p.x, hs, .5 - hs) : fit(p.x, .5 + hs, 1 - hs);
+        final hh =
+            f.width * sc * f.aspect * 1.118 / (wallHeight * .92) / 2 + .02;
+        return p.copyWith(x: x, y: fit(p.y, hh, 1 - hh));
+    }
   }
 
   /// The three starts, each with its own colours and a few pieces.
   static RoomLayout starter(RoomStart s) => switch (s) {
-    RoomStart.home => const RoomLayout(
+    RoomStart.home => RoomLayout(
       start: RoomStart.home,
       wall: 0,
       floor: 0,
-      pieces: [
-        RoomPiece('window', x: .5, y: .26),
-        RoomPiece('picture', x: .2, y: .24),
-        RoomPiece('wallShelf', x: .8, y: .3),
-        RoomPiece('rug', x: .5, y: .86),
-        RoomPiece('floorLamp', x: .14, y: .74),
-        RoomPiece('sofa', x: .5, y: .76),
-        RoomPiece('plant', x: .87, y: .8),
-        RoomPiece('coffeeTable', x: .5, y: .9),
-      ],
+      pieces: _placed(const [
+        RoomPiece('picture', x: .16, y: .42),
+        RoomPiece('wallShelf', x: .34, y: .36),
+        RoomPiece('window', x: .72, y: .4),
+        RoomPiece('rug', x: .55, y: .58),
+        RoomPiece('sofa', x: .52, y: .12),
+        RoomPiece('floorLamp', x: .08, y: .08),
+        RoomPiece('plant', x: .92, y: .08),
+        RoomPiece('bookshelf', x: .06, y: .62, flipped: true),
+        RoomPiece('coffeeTable', x: .52, y: .45),
+        RoomPiece('armchair', x: .86, y: .55, flipped: true),
+      ]),
     ),
-    RoomStart.classroom => const RoomLayout(
+    RoomStart.classroom => RoomLayout(
       start: RoomStart.classroom,
       wall: 2,
       floor: 2,
-      pieces: [
-        RoomPiece('blackboard', x: .45, y: .26),
-        RoomPiece('clock', x: .86, y: .16),
-        RoomPiece('worldMap', x: .85, y: .38),
-        RoomPiece('globe', x: .86, y: .72),
-        RoomPiece('teacherDesk', x: .25, y: .72),
-        RoomPiece('schoolDesk', x: .38, y: .88),
-        RoomPiece('schoolDesk', x: .72, y: .88),
-      ],
+      pieces: _placed(const [
+        RoomPiece('clock', x: .12, y: .3),
+        RoomPiece('worldMap', x: .3, y: .45),
+        RoomPiece('blackboard', x: .74, y: .42),
+        RoomPiece('lockers', x: .06, y: .72, flipped: true),
+        RoomPiece('globe', x: .1, y: .1),
+        RoomPiece('teacherDesk', x: .55, y: .2),
+        RoomPiece('schoolDesk', x: .42, y: .58),
+        RoomPiece('schoolDesk', x: .74, y: .58),
+        RoomPiece('schoolDesk', x: .42, y: .84),
+        RoomPiece('schoolDesk', x: .74, y: .84),
+      ]),
     ),
-    RoomStart.workspace => const RoomLayout(
+    RoomStart.workspace => RoomLayout(
       start: RoomStart.workspace,
       wall: 3,
       floor: 3,
-      pieces: [
-        RoomPiece('whiteboard', x: .32, y: .26),
-        RoomPiece('window', x: .76, y: .26),
-        RoomPiece('bigPlant', x: .1, y: .74),
-        RoomPiece('filingCabinet', x: .87, y: .74),
-        RoomPiece('workDesk', x: .48, y: .78),
-        RoomPiece('officeChair', x: .52, y: .9),
-      ],
+      pieces: _placed(const [
+        RoomPiece('corkBoard', x: .3, y: .4),
+        RoomPiece('whiteboard', x: .64, y: .4),
+        RoomPiece('window', x: .88, y: .4),
+        RoomPiece('bigPlant', x: .08, y: .08),
+        RoomPiece('printer', x: .08, y: .5, flipped: true),
+        RoomPiece('workDesk', x: .5, y: .1),
+        RoomPiece('filingCabinet', x: .9, y: .12),
+        RoomPiece('officeChair', x: .5, y: .28),
+        RoomPiece('plant', x: .9, y: .9),
+      ]),
     ),
   };
+
+  static List<RoomPiece> _placed(List<RoomPiece> l) =>
+      List.unmodifiable(l.map(place));
 
   @override
   bool operator ==(Object other) =>

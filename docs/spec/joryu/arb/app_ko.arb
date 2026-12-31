@@ -772,7 +772,6 @@
  "room.hint": "아래 가구를 탭해 놓고, 끌어서 옮기세요.",
  "room.flip": "뒤집기",
  "room.size": "크기",
- "room.front": "앞으로",
  "room.remove": "빼기",
  "room.undo": "실행 취소",
  "room.full": "방이 가득 찼어요 ({count}개)",

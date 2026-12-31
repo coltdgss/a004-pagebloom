@@ -5,35 +5,230 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/gen/app_localizations.dart';
 
-/// A004-CR-056: the furniture of My room. Every piece is drawn in code (no
-/// stock art), flat paper-cut shapes with a light edge on top and a darker
-/// edge below, like the CR-051 depth language.
+/// A004-CR-056: the furniture of My room, drawn in code (no stock art).
+/// Isometric (Owner pick 2026-12-31): floor pieces are built from lit boxes,
+/// cylinders and balls; wall pieces are flat art laid on the wall plane.
 enum RoomZone { wall, floor }
 
 enum RoomShelf { home, classroom, work, decor }
 
 typedef PiecePainter = void Function(Canvas c, Rect r);
+typedef IsoPainter = void Function(IsoPen p);
 
 class Furniture {
-  const Furniture(
+  const Furniture.wall(
     this.id,
-    this.shelf,
-    this.zone, {
+    this.shelf, {
     required this.width,
     required this.aspect,
-    required this.paint,
-  });
+    required PiecePainter this.paint,
+  }) : zone = RoomZone.wall,
+       depth = 0,
+       iso = null,
+       flat = false;
+
+  const Furniture.floor(
+    this.id,
+    this.shelf, {
+    required this.width,
+    required this.depth,
+    required IsoPainter this.iso,
+    this.flat = false,
+  }) : zone = RoomZone.floor,
+       aspect = 0,
+       paint = null;
 
   final String id;
   final RoomShelf shelf;
   final RoomZone zone;
 
-  /// Width as a share of the room's width at normal size.
+  /// Wall: width as a share of one wall's length. Floor: size along the
+  /// floor's u axis (the right wall), as a share of the floor's side.
   final double width;
 
-  /// Height / width.
+  /// Floor: size along the v axis (the left wall).
+  final double depth;
+
+  /// Wall: height / width.
   final double aspect;
-  final PiecePainter paint;
+
+  /// Lies flat on the floor (a rug): drawn under everything else.
+  final bool flat;
+
+  final PiecePainter? paint;
+  final IsoPainter? iso;
+}
+
+/// Draws isometric shapes in a piece's own floor units: u along the right
+/// wall, v along the left wall, z up. [map] turns a local point into room
+/// units; the pen also keeps the screen bounds of what it drew (hit tests,
+/// tray previews), and draws nothing when [canvas] is null.
+class IsoPen {
+  IsoPen(this.canvas, this.map, this.project, this.unit);
+
+  final Canvas? canvas;
+
+  /// Local (u, v, z) → room (u, v, z), with size and flip applied.
+  final (double, double, double) Function(double u, double v, double z) map;
+
+  /// Room (u, v, z) → screen.
+  final Offset Function(double u, double v, double z) project;
+
+  /// Screen pixels per local unit along u (for radii).
+  final double unit;
+
+  Rect? bounds;
+
+  Offset at(double u, double v, double z) {
+    final (a, b, c) = map(u, v, z);
+    return project(a, b, c);
+  }
+
+  void _grow(Iterable<Offset> pts) {
+    for (final o in pts) {
+      final r = Rect.fromCenter(center: o, width: 0, height: 0);
+      bounds = bounds?.expandToInclude(r) ?? r;
+    }
+  }
+
+  void _poly(List<Offset> pts, Color col) {
+    _grow(pts);
+    final c = canvas;
+    if (c == null) return;
+    final path = Path()..addPolygon(pts, true);
+    c.drawPath(path, Paint()..color = col);
+    c.drawPath(
+      path,
+      Paint()
+        ..color = const Color(0x14000000)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = .6,
+    );
+  }
+
+  static Color _lit(Color c, double t) => t >= 0
+      ? Color.lerp(c, const Color(0xFFFFFFFF), t)!
+      : Color.lerp(c, const Color(0xFF000000), -t)!;
+
+  /// A box: the top, the front-left face (v = v + b) and the front-right
+  /// face (u = u + a) show. Light from the top left.
+  void box(
+    double u,
+    double v,
+    double z,
+    double a,
+    double b,
+    double h,
+    Color col,
+  ) {
+    // Corners in local units, then mapped: a flip swaps u and v, so pick the
+    // faces after mapping.
+    final pts = [
+      for (final (du, dv) in [(0.0, 0.0), (a, 0.0), (a, b), (0.0, b)])
+        map(u + du, v + dv, z),
+    ];
+    var u0 = double.infinity,
+        v0 = double.infinity,
+        u1 = -double.infinity,
+        v1 = -double.infinity;
+    for (final (pu, pv, _) in pts) {
+      u0 = math.min(u0, pu);
+      u1 = math.max(u1, pu);
+      v0 = math.min(v0, pv);
+      v1 = math.max(v1, pv);
+    }
+    final z0 = map(u, v, z).$3, z1 = map(u, v, z + h).$3;
+    Offset p(double a, double b, double c) => project(a, b, c);
+    if (z1 > z0) {
+      _poly([p(u0, v1, z0), p(u1, v1, z0), p(u1, v1, z1), p(u0, v1, z1)], col);
+      _poly([
+        p(u1, v0, z0),
+        p(u1, v1, z0),
+        p(u1, v1, z1),
+        p(u1, v0, z1),
+      ], _lit(col, -.16));
+    }
+    _poly([
+      p(u0, v0, z1),
+      p(u1, v0, z1),
+      p(u1, v1, z1),
+      p(u0, v1, z1),
+    ], _lit(col, .1));
+  }
+
+  /// A flat shape on the plane v = [v] (front-left face), from u0 to u1.
+  void faceV(double u0, double u1, double v, double z0, double z1, Color col) =>
+      _face([at(u0, v, z0), at(u1, v, z0), at(u1, v, z1), at(u0, v, z1)], col);
+
+  /// A flat shape on the plane u = [u] (front-right face), from v0 to v1.
+  void faceU(double u, double v0, double v1, double z0, double z1, Color col) =>
+      _face([at(u, v0, z0), at(u, v1, z0), at(u, v1, z1), at(u, v0, z1)], col);
+
+  void _face(List<Offset> pts, Color col) {
+    _grow(pts);
+    canvas?.drawPath(Path()..addPolygon(pts, true), Paint()..color = col);
+  }
+
+  /// A flat shape lying on the floor or a top (rugs).
+  void tile(double u, double v, double z, double a, double b, Color col) =>
+      _face([
+        at(u, v, z),
+        at(u + a, v, z),
+        at(u + a, v + b, z),
+        at(u, v + b, z),
+      ], col);
+
+  /// An upright cylinder (or a cone when [r2] differs from [r]).
+  void cyl(
+    double u,
+    double v,
+    double z,
+    double r,
+    double h,
+    Color col, {
+    double? r2,
+  }) {
+    final b = at(u, v, z), t = at(u, v, z + h);
+    final rx = r * unit * math.sqrt2, rx2 = (r2 ?? r) * unit * math.sqrt2;
+    final bottom = Rect.fromCenter(center: b, width: rx * 2, height: rx);
+    final top = Rect.fromCenter(center: t, width: rx2 * 2, height: rx2);
+    _grow([bottom.topLeft, bottom.bottomRight, top.topLeft, top.bottomRight]);
+    final c = canvas;
+    if (c == null) return;
+    final body = Path()
+      ..moveTo(b.dx - rx, b.dy)
+      ..lineTo(t.dx - rx2, t.dy)
+      ..lineTo(t.dx + rx2, t.dy)
+      ..lineTo(b.dx + rx, b.dy)
+      ..close();
+    final side = Rect.fromLTRB(b.dx - rx, t.dy, b.dx + rx, b.dy);
+    c.drawOval(bottom, Paint()..color = _lit(col, -.16));
+    c.drawPath(
+      body,
+      Paint()
+        ..shader = LinearGradient(colors: [col, _lit(col, -.2)])
+            .createShader(side.isEmpty ? bottom : side),
+    );
+    c.drawOval(top, Paint()..color = _lit(col, .12));
+  }
+
+  /// A ball resting at z.
+  void ball(double u, double v, double z, double r, Color col) {
+    final rad = r * unit * 1.05;
+    final ctr = at(u, v, z) - Offset(0, rad);
+    final rect = Rect.fromCircle(center: ctr, radius: rad);
+    _grow([rect.topLeft, rect.bottomRight]);
+    canvas?.drawCircle(
+      ctr,
+      rad,
+      Paint()
+        ..shader = RadialGradient(
+          center: const Alignment(-.4, -.5),
+          colors: [_lit(col, .22), col, _lit(col, -.22)],
+          stops: const [0, .55, 1],
+        ).createShader(rect),
+    );
+  }
 }
 
 Furniture? furnitureById(String id) => _byId[id];
@@ -123,16 +318,6 @@ Rect _f(Rect r, double l, double t, double w, double h) => Rect.fromLTWH(
   r.height * h,
 );
 
-void _legs(Canvas c, Rect r, double top, Color col, {double inset = .08}) {
-  final w = math.max(2.0, r.width * .05);
-  for (final x in [r.left + r.width * inset, r.right - r.width * inset - w]) {
-    c.drawRect(
-      Rect.fromLTRB(x, r.top + r.height * top, x + w, r.bottom),
-      _p(col),
-    );
-  }
-}
-
 void _leafBlob(Canvas c, Offset o, double rad, Color col, double turn) {
   c.save();
   c.translate(o.dx, o.dy);
@@ -151,109 +336,7 @@ void _leafBlob(Canvas c, Offset o, double rad, Color col, double turn) {
   c.restore();
 }
 
-// ---- pieces ----------------------------------------------------------------
-void _bed(Canvas c, Rect r) {
-  _block(c, _f(r, 0, 0, .14, 1), _walnut); // headboard
-  _block(c, _f(r, .04, .42, .96, .38), _oak);
-  _block(c, _f(r, .08, .3, .9, .26), _cream, radius: 8); // mattress
-  _block(c, _f(r, .14, .2, .26, .16), Colors.white, radius: 8); // pillow
-  _block(c, _f(r, .38, .28, .6, .3), _sage, radius: 8); // blanket
-  _legs(c, r, .78, _walnut, inset: .06);
-}
-
-void _sofa(Canvas c, Rect r) {
-  _block(c, _f(r, .06, .05, .88, .5), _clay, radius: 10); // back
-  _block(c, _f(r, 0, .3, .16, .52), _clay.withValues(alpha: 1), radius: 8);
-  _block(c, _f(r, .84, .3, .16, .52), _clay, radius: 8);
-  _block(c, _f(r, .14, .44, .35, .3), const Color(0xFFD98C6E), radius: 6);
-  _block(c, _f(r, .51, .44, .35, .3), const Color(0xFFD98C6E), radius: 6);
-  _block(c, _f(r, .2, .2, .2, .22), _mustard, radius: 6); // cushion
-  _legs(c, r, .82, _walnut, inset: .08);
-}
-
-void _armchair(Canvas c, Rect r) {
-  _block(c, _f(r, .12, 0, .76, .58), _sage, radius: 12);
-  _block(c, _f(r, 0, .32, .22, .5), _sage, radius: 8);
-  _block(c, _f(r, .78, .32, .22, .5), _sage, radius: 8);
-  _block(c, _f(r, .2, .46, .6, .3), const Color(0xFFA7C2A2), radius: 6);
-  _legs(c, r, .8, _walnut, inset: .12);
-}
-
-void _coffeeTable(Canvas c, Rect r) {
-  _block(c, _f(r, 0, 0, 1, .28), _oak, radius: 6);
-  _legs(c, r, .2, _oakDark, inset: .1);
-  _block(c, _f(r, .18, -.34, .14, .36), _cream, radius: 2); // mug
-  c.drawCircle(
-    _f(r, .62, -.2, .1, .1).center,
-    r.height * .14,
-    _p(_mustard),
-  ); // fruit
-}
-
-void _rug(Canvas c, Rect r) {
-  final o = Rect.fromLTRB(r.left, r.top, r.right, r.bottom);
-  c.drawOval(o, _p(const Color(0xFFB65E52)));
-  c.drawOval(o.deflate(r.height * .14), _p(const Color(0xFFE8C9A0)));
-  c.drawOval(o.deflate(r.height * .3), _p(const Color(0xFFB65E52)));
-}
-
-void _floorLamp(Canvas c, Rect r) {
-  c.drawRect(_f(r, .47, .22, .06, .74), _p(_ink));
-  _block(c, _f(r, .25, .94, .5, .06), _ink, radius: 3);
-  final shade = Path()
-    ..moveTo(r.left + r.width * .2, r.top + r.height * .24)
-    ..lineTo(r.left + r.width * .8, r.top + r.height * .24)
-    ..lineTo(r.left + r.width * .66, r.top)
-    ..lineTo(r.left + r.width * .34, r.top)
-    ..close();
-  c.drawPath(shade, _p(const Color(0xFFF3D9A4)));
-  c.drawRect(_f(r, .2, .22, .6, .03), _p(const Color(0x33000000)));
-}
-
-void _bookshelf(Canvas c, Rect r) {
-  _block(c, r, _walnut);
-  final colours = [_clay, _navy, _mustard, _sage, _cream, _leaf];
-  for (var row = 0; row < 3; row++) {
-    final top = .08 + row * .3;
-    c.drawRect(_f(r, .06, top, .88, .24), _p(const Color(0xFF4E3421)));
-    var x = .09;
-    var i = row;
-    while (x < .86) {
-      final w = .07 + (i % 3) * .025;
-      final h = .16 + (i % 2) * .05;
-      c.drawRect(
-        _f(r, x, top + .24 - h, w, h),
-        _p(colours[i % colours.length]),
-      );
-      x += w + .015;
-      i++;
-    }
-  }
-}
-
-void _tv(Canvas c, Rect r) {
-  _block(c, _f(r, 0, .6, 1, .3), _oak, radius: 4);
-  _legs(c, r, .88, _oakDark, inset: .08);
-  _block(c, _f(r, .1, 0, .8, .54), _ink, radius: 4);
-  c.drawRect(_f(r, .14, .05, .72, .44), _p(const Color(0xFF3E4A66)));
-  c.drawRect(_f(r, .14, .05, .3, .44), _p(const Color(0x14FFFFFF)));
-}
-
-void _wardrobe(Canvas c, Rect r) {
-  _block(c, _f(r, 0, 0, 1, .96), _oak);
-  c.drawRect(_f(r, .495, .04, .01, .88), _p(_oakDark));
-  c.drawCircle(_f(r, .42, .5, .04, .03).center, r.width * .025, _p(_ink));
-  c.drawCircle(_f(r, .54, .5, .04, .03).center, r.width * .025, _p(_ink));
-  _legs(c, r, .94, _oakDark, inset: .06);
-}
-
-void _diningTable(Canvas c, Rect r) {
-  _block(c, _f(r, 0, .35, 1, .14), _oak, radius: 4);
-  _legs(c, r, .45, _oakDark, inset: .08);
-  _block(c, _f(r, .38, .12, .24, .24), _cream, radius: 6); // vase
-  c.drawCircle(_f(r, .5, .02, .01, .01).center, r.height * .1, _p(_clay));
-}
-
+// ---- wall pieces (flat art, laid on the wall plane) ----------------------
 void _blackboard(Canvas c, Rect r) {
   _block(c, r, _oak, radius: 3);
   c.drawRect(r.deflate(r.height * .07), _p(const Color(0xFF2F4A3C)));
@@ -278,64 +361,6 @@ void _blackboard(Canvas c, Rect r) {
   c.drawRect(_f(r, .2, .9, .6, .06), _p(_oakDark));
 }
 
-void _schoolDesk(Canvas c, Rect r) {
-  _block(c, _f(r, 0, .3, 1, .16), _oak, radius: 3);
-  c.drawRect(_f(r, .08, .46, .84, .14), _p(_steel));
-  _legs(c, r, .44, _steelDark, inset: .1);
-  _block(c, _f(r, .2, .1, .3, .2), _navy, radius: 2); // book
-  c.drawRect(_f(r, .6, .2, .22, .04), _p(_mustard)); // pencil
-}
-
-void _teacherDesk(Canvas c, Rect r) {
-  _block(c, _f(r, 0, .26, 1, .12), _walnut, radius: 3);
-  _block(c, _f(r, .04, .38, .34, .6), _oak);
-  _block(c, _f(r, .62, .38, .34, .6), _oak);
-  for (final t in [.48, .66, .84]) {
-    c.drawRect(_f(r, .14, t, .14, .03), _p(_oakDark));
-  }
-  c.drawCircle(
-    _f(r, .78, .12, 0, 0).topLeft,
-    r.height * .1,
-    _p(const Color(0xFFD9534F)),
-  ); // apple
-  _block(c, _f(r, .3, .1, .3, .16), _cream, radius: 2);
-}
-
-void _globe(Canvas c, Rect r) {
-  final ctr = _f(r, .5, .36, 0, 0).topLeft;
-  final rad = r.width * .36;
-  c.drawCircle(ctr, rad, _p(const Color(0xFF7DB3D8)));
-  final land = _p(const Color(0xFF8DBF7A));
-  c.drawOval(
-    Rect.fromCenter(
-      center: ctr + Offset(-rad * .3, -rad * .2),
-      width: rad * .8,
-      height: rad * .6,
-    ),
-    land,
-  );
-  c.drawOval(
-    Rect.fromCenter(
-      center: ctr + Offset(rad * .35, rad * .3),
-      width: rad * .6,
-      height: rad * .5,
-    ),
-    land,
-  );
-  c.drawArc(
-    Rect.fromCircle(center: ctr, radius: rad * 1.12),
-    math.pi * .6,
-    math.pi * 1.4,
-    false,
-    Paint()
-      ..color = _oakDark
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = math.max(1.5, rad * .1),
-  );
-  c.drawRect(_f(r, .47, .76, .06, .14), _p(_oakDark));
-  _block(c, _f(r, .22, .9, .56, .1), _walnut, radius: 3);
-}
-
 void _worldMap(Canvas c, Rect r) {
   _block(c, r, _cream, radius: 2);
   c.drawRect(r.deflate(r.height * .08), _p(const Color(0xFFBFDCEB)));
@@ -348,77 +373,6 @@ void _worldMap(Canvas c, Rect r) {
     (.7, .22, .2, .3),
   ]) {
     c.drawOval(_f(r, x, y, w, h), land);
-  }
-}
-
-void _lockers(Canvas c, Rect r) {
-  for (var i = 0; i < 3; i++) {
-    final d = _f(r, i / 3 + .01, 0, 1 / 3 - .02, 1);
-    _block(
-      c,
-      d,
-      i.isEven ? const Color(0xFF5D86B5) : const Color(0xFF6A93C2),
-      radius: 2,
-    );
-    for (final t in [.1, .14, .18]) {
-      c.drawRect(
-        Rect.fromLTWH(
-          d.left + d.width * .25,
-          d.top + d.height * t,
-          d.width * .5,
-          d.height * .015,
-        ),
-        _p(const Color(0x40000000)),
-      );
-    }
-    c.drawRect(
-      Rect.fromLTWH(
-        d.left + d.width * .7,
-        d.top + d.height * .45,
-        d.width * .1,
-        d.height * .08,
-      ),
-      _p(_ink),
-    );
-  }
-}
-
-void _workDesk(Canvas c, Rect r) {
-  _block(c, _f(r, 0, .46, 1, .1), _linen, radius: 3);
-  _legs(c, r, .54, _steelDark, inset: .06);
-  _block(c, _f(r, .66, .54, .26, .3), _linen); // drawers
-  _block(c, _f(r, .26, 0, .44, .32), _ink, radius: 3); // monitor
-  c.drawRect(_f(r, .29, .03, .38, .25), _p(const Color(0xFF6E8FB8)));
-  c.drawRect(_f(r, .46, .32, .04, .1), _p(_steelDark));
-  _block(c, _f(r, .38, .41, .2, .05), _steelDark, radius: 2);
-  _block(c, _f(r, .08, .28, .1, .18), _clay, radius: 3); // mug
-  _block(c, _f(r, .78, .36, .14, .1), _cream, radius: 1); // notebook
-}
-
-void _officeChair(Canvas c, Rect r) {
-  _block(c, _f(r, .18, 0, .64, .5), _ink, radius: 10);
-  _block(c, _f(r, .1, .5, .8, .14), const Color(0xFF3C3B46), radius: 6);
-  c.drawRect(_f(r, .46, .64, .08, .2), _p(_steelDark));
-  c.drawRect(_f(r, .1, .84, .8, .05), _p(_steelDark));
-  for (final x in [.1, .48, .86]) {
-    c.drawCircle(_f(r, x, .93, 0, 0).topLeft, r.width * .05, _p(_ink));
-  }
-}
-
-void _filingCabinet(Canvas c, Rect r) {
-  _block(c, r, _steel, radius: 3);
-  for (var i = 0; i < 3; i++) {
-    final d = _f(r, .06, .05 + i * .32, .88, .28);
-    _block(c, d, const Color(0xFFB3BAC6), radius: 2);
-    c.drawRect(
-      Rect.fromLTWH(
-        d.left + d.width * .36,
-        d.top + d.height * .3,
-        d.width * .28,
-        d.height * .12,
-      ),
-      _p(_steelDark),
-    );
   }
 }
 
@@ -456,19 +410,6 @@ void _corkBoard(Canvas c, Rect r) {
       _p(const Color(0xFFD0533F)),
     );
   }
-}
-
-void _printer(Canvas c, Rect r) {
-  _block(c, _f(r, 0, .52, 1, .14), _linen, radius: 2);
-  _legs(c, r, .64, _steelDark, inset: .08);
-  _block(c, _f(r, .14, .14, .72, .38), const Color(0xFFDADDE3), radius: 6);
-  c.drawRect(_f(r, .26, 0, .48, .2), _p(Colors.white));
-  c.drawRect(_f(r, .24, .3, .52, .05), _p(_steelDark));
-  c.drawCircle(
-    _f(r, .76, .22, 0, 0).topLeft,
-    r.width * .025,
-    _p(const Color(0xFF59A36A)),
-  );
 }
 
 void _window(Canvas c, Rect r) {
@@ -535,7 +476,7 @@ void _clock(Canvas c, Rect r) {
   }
 }
 
-void _plant(Canvas c, Rect r) {
+void _plantFlat(Canvas c, Rect r) {
   final pot = Path()
     ..moveTo(r.left + r.width * .22, r.top + r.height * .62)
     ..lineTo(r.left + r.width * .78, r.top + r.height * .62)
@@ -554,26 +495,6 @@ void _plant(Canvas c, Rect r) {
   }
   c.drawPath(pot, _p(_clay));
   c.drawRect(_f(r, .2, .6, .6, .06), _p(const Color(0xFFB0644A)));
-}
-
-void _bigPlant(Canvas c, Rect r) {
-  final rad = r.width * .2;
-  final stem = Paint()
-    ..color = _leafDark
-    ..strokeWidth = math.max(1.5, r.width * .04);
-  c.drawLine(_f(r, .5, .76, 0, 0).topLeft, _f(r, .5, .15, 0, 0).topLeft, stem);
-  for (var i = 0; i < 7; i++) {
-    final y = .12 + i * .09;
-    final left = i.isEven;
-    _leafBlob(
-      c,
-      _f(r, left ? .32 : .68, y, 0, 0).topLeft,
-      rad,
-      i % 3 == 0 ? _leafDark : _leaf,
-      left ? -.9 : .9,
-    );
-  }
-  _block(c, _f(r, .26, .76, .48, .24), _cream, radius: 4);
 }
 
 void _pendantLamp(Canvas c, Rect r) {
@@ -598,238 +519,442 @@ void _wallShelf(Canvas c, Rect r) {
   c.drawRect(_f(r, .08, .32, .1, .46), _p(_navy));
   c.drawRect(_f(r, .19, .4, .08, .38), _p(_clay));
   c.drawRect(_f(r, .28, .28, .1, .5), _p(_mustard));
-  _plant(c, _f(r, .56, 0, .34, .78));
+  _plantFlat(c, _f(r, .56, 0, .34, .78));
+}
+
+// ---- floor pieces (isometric, local floor units) ---------------------------
+void _legs4(
+  IsoPen p,
+  double a,
+  double b,
+  double h,
+  Color col, {
+  double t = .012,
+  double i = .01,
+}) {
+  for (final (u, v) in [
+    (i, i),
+    (a - i - t, i),
+    (i, b - i - t),
+    (a - i - t, b - i - t),
+  ]) {
+    p.box(u, v, 0, t, t, h, col);
+  }
+}
+
+void _bed(IsoPen p) {
+  p.box(0, 0, 0, .5, .38, .07, _oak);
+  p.box(0, 0, 0, .035, .38, .22, _walnut); // headboard against the wall
+  p.box(.035, .015, .07, .455, .35, .05, _cream);
+  p.box(.05, .04, .12, .08, .14, .03, Colors.white);
+  p.box(.05, .2, .12, .08, .14, .03, Colors.white);
+  p.box(.2, .01, .12, .29, .36, .018, _sage);
+}
+
+void _sofa(IsoPen p) {
+  p.box(0, 0, 0, .5, .22, .09, _clay);
+  p.box(0, 0, .09, .5, .06, .1, _clay); // back
+  p.box(.06, .06, .09, .19, .15, .03, const Color(0xFFD98C6E));
+  p.box(.25, .06, .09, .19, .15, .03, const Color(0xFFD98C6E));
+  p.box(0, 0, 0, .06, .22, .15, _clay);
+  p.box(.44, 0, 0, .06, .22, .15, _clay);
+  p.box(.1, .05, .12, .07, .03, .07, _mustard); // cushion
+}
+
+void _armchair(IsoPen p) {
+  p.box(0, 0, 0, .22, .22, .09, _sage);
+  p.box(0, 0, .09, .22, .055, .1, _sage);
+  p.box(.045, .055, .09, .13, .16, .03, const Color(0xFFA7C2A2));
+  p.box(0, 0, 0, .045, .22, .14, _sage);
+  p.box(.175, 0, 0, .045, .22, .14, _sage);
+}
+
+void _coffeeTable(IsoPen p) {
+  _legs4(p, .26, .16, .07, _oakDark);
+  p.box(0, 0, .07, .26, .16, .018, _oak);
+  p.cyl(.07, .06, .088, .014, .03, _cream);
+  p.ball(.18, .09, .088, .02, _mustard);
+}
+
+void _rug(IsoPen p) {
+  p.tile(0, 0, 0, .6, .4, const Color(0xFFB65E52));
+  p.tile(.04, .04, 0, .52, .32, const Color(0xFFE8C9A0));
+  p.tile(.09, .09, 0, .42, .22, const Color(0xFFB65E52));
+  p.tile(.13, .13, 0, .34, .14, const Color(0xFFF2DCC0));
+}
+
+void _floorLamp(IsoPen p) {
+  p.cyl(.04, .04, 0, .035, .012, _ink);
+  p.cyl(.04, .04, .012, .006, .36, _ink);
+  p.cyl(.04, .04, .34, .055, .09, const Color(0xFFF3D9A4), r2: .035);
+}
+
+void _bookshelf(IsoPen p) {
+  p.box(0, 0, 0, .3, .1, .45, _walnut);
+  final colours = [_clay, _navy, _mustard, _sage, _cream, _leaf];
+  for (var row = 0; row < 3; row++) {
+    final z = .02 + row * .145;
+    p.faceV(.015, .285, .1, z, z + .125, const Color(0xFF4E3421));
+    var u = .02;
+    var i = row;
+    while (u < .26) {
+      final w = .022 + (i % 3) * .008;
+      final h = .08 + (i % 2) * .03;
+      p.faceV(u, u + w, .1, z, z + h, colours[i % colours.length]);
+      u += w + .005;
+      i++;
+    }
+  }
+}
+
+void _tv(IsoPen p) {
+  p.box(0, 0, 0, .34, .11, .12, _oak);
+  p.faceV(.02, .16, .11, .02, .1, _oakDark);
+  p.faceV(.18, .32, .11, .02, .1, _oakDark);
+  p.box(.15, .03, .12, .04, .03, .02, _ink);
+  p.box(.02, .035, .14, .3, .02, .17, _ink);
+  p.faceV(.035, .305, .055, .15, .3, const Color(0xFF3E4A66));
+}
+
+void _wardrobe(IsoPen p) {
+  p.box(0, 0, 0, .26, .14, .5, _oak);
+  p.faceV(.128, .132, .14, .02, .48, _oakDark);
+  p.faceV(.1, .115, .14, .24, .27, _ink);
+  p.faceV(.145, .16, .14, .24, .27, _ink);
+  p.faceV(.005, .255, .14, 0, .02, _oakDark);
+}
+
+void _diningTable(IsoPen p) {
+  _legs4(p, .36, .22, .16, _oakDark, t: .016);
+  p.box(0, 0, .16, .36, .22, .02, _oak);
+  p.cyl(.18, .11, .18, .022, .06, _cream);
+  p.ball(.18, .11, .24, .025, _clay);
+}
+
+void _schoolDesk(IsoPen p) {
+  _legs4(p, .2, .12, .14, _steelDark);
+  p.box(.01, .01, .09, .18, .1, .02, _steel);
+  p.box(0, 0, .14, .2, .12, .014, _oak);
+  p.box(.03, .03, .154, .07, .05, .012, _navy);
+  p.box(.12, .06, .154, .05, .008, .006, _mustard);
+}
+
+void _teacherDesk(IsoPen p) {
+  p.box(0, 0, 0, .11, .16, .17, _oak);
+  p.box(.23, 0, 0, .11, .16, .17, _oak);
+  for (final z in [.03, .08, .13]) {
+    p.faceV(.02, .09, .16, z, z + .008, _oakDark);
+  }
+  p.box(0, 0, .17, .34, .16, .018, _walnut);
+  p.box(.12, .04, .188, .09, .06, .012, _cream);
+  p.ball(.27, .08, .188, .02, const Color(0xFFD9534F));
+}
+
+void _globe(IsoPen p) {
+  p.cyl(.05, .05, 0, .04, .015, _walnut);
+  p.cyl(.05, .05, .015, .006, .08, _oakDark);
+  p.ball(.05, .05, .09, .05, const Color(0xFF7DB3D8));
+  final c = p.canvas;
+  if (c != null) {
+    final ctr = p.at(.05, .05, .09) - Offset(0, .05 * p.unit * 1.05);
+    final r = .05 * p.unit;
+    c.drawOval(
+      Rect.fromCenter(
+        center: ctr + Offset(-r * .3, -r * .25),
+        width: r * .8,
+        height: r * .55,
+      ),
+      Paint()..color = const Color(0xCC8DBF7A),
+    );
+    c.drawOval(
+      Rect.fromCenter(
+        center: ctr + Offset(r * .35, r * .3),
+        width: r * .6,
+        height: r * .45,
+      ),
+      Paint()..color = const Color(0xCC8DBF7A),
+    );
+  }
+}
+
+void _lockers(IsoPen p) {
+  for (var i = 0; i < 3; i++) {
+    final u = i * .1;
+    p.box(
+      u,
+      0,
+      0,
+      .1,
+      .1,
+      .46,
+      i.isEven ? const Color(0xFF5D86B5) : const Color(0xFF6A93C2),
+    );
+    for (final z in [.4, .38, .36]) {
+      p.faceV(u + .025, u + .075, .1, z, z + .006, const Color(0x40000000));
+    }
+    p.faceV(u + .07, u + .08, .1, .2, .24, _ink);
+  }
+}
+
+void _workDesk(IsoPen p) {
+  p.box(.01, .01, 0, .012, .012, .18, _steelDark);
+  p.box(.01, .158, 0, .012, .012, .18, _steelDark);
+  p.box(.27, 0, 0, .12, .18, .18, _linen);
+  for (final z in [.03, .09, .14]) {
+    p.faceV(.29, .37, .18, z, z + .008, _steel);
+  }
+  p.box(0, 0, .18, .4, .18, .018, _linen);
+  p.cyl(.2, .05, .198, .025, .006, _steelDark);
+  p.box(.195, .045, .204, .01, .01, .05, _steelDark);
+  p.box(.11, .045, .24, .18, .015, .11, _ink);
+  p.faceV(.12, .28, .06, .25, .34, const Color(0xFF6E8FB8));
+  p.box(.14, .1, .198, .12, .04, .006, _steelDark); // keyboard
+  p.cyl(.05, .12, .198, .015, .035, _clay); // mug
+}
+
+void _officeChair(IsoPen p) {
+  p.cyl(.07, .07, 0, .065, .012, _ink);
+  p.cyl(.07, .07, .012, .009, .09, _steelDark);
+  p.box(.02, .02, .1, .1, .1, .03, const Color(0xFF3C3B46));
+  p.box(.02, .1, .13, .1, .025, .13, _ink); // back, away from the desk
+}
+
+void _filingCabinet(IsoPen p) {
+  p.box(0, 0, 0, .14, .14, .3, _steel);
+  for (var i = 0; i < 3; i++) {
+    final z = .015 + i * .095;
+    p.faceV(.01, .13, .14, z, z + .085, const Color(0xFFB3BAC6));
+    p.faceV(.05, .09, .14, z + .055, z + .065, _steelDark);
+  }
+}
+
+void _printer(IsoPen p) {
+  _legs4(p, .2, .14, .14, _steelDark);
+  p.box(0, 0, .14, .2, .14, .015, _linen);
+  p.box(.03, .02, .155, .14, .1, .06, const Color(0xFFDADDE3));
+  p.box(.05, .03, .215, .1, .07, .004, Colors.white);
+  p.faceV(.05, .15, .12, .17, .18, _steelDark);
+}
+
+void _plant(IsoPen p) {
+  p.cyl(.05, .05, 0, .03, .06, _clay, r2: .04);
+  for (final (u, v, z, r) in [
+    (.03, .05, .07, .03),
+    (.07, .05, .07, .03),
+    (.05, .03, .1, .028),
+    (.05, .07, .1, .028),
+    (.05, .05, .13, .03),
+  ]) {
+    p.ball(u, v, z, r, z > .09 ? _leaf : _leafDark);
+  }
+}
+
+void _bigPlant(IsoPen p) {
+  p.cyl(.06, .06, 0, .045, .08, _cream);
+  p.cyl(.06, .06, .08, .006, .24, _leafDark);
+  for (var i = 0; i < 7; i++) {
+    final z = .1 + i * .035;
+    final side = i.isEven ? -.025 : .025;
+    p.ball(.06 + side, .06 - side, z, .032, i % 3 == 0 ? _leafDark : _leaf);
+  }
+  p.ball(.06, .06, .33, .03, _leaf);
 }
 
 final furniture = <Furniture>[
-  const Furniture(
+  const Furniture.floor(
     'bed',
     RoomShelf.home,
-    RoomZone.floor,
     width: .5,
-    aspect: .5,
-    paint: _bed,
+    depth: .38,
+    iso: _bed,
   ),
-  const Furniture(
+  const Furniture.floor(
     'sofa',
     RoomShelf.home,
-    RoomZone.floor,
-    width: .46,
-    aspect: .5,
-    paint: _sofa,
+    width: .5,
+    depth: .22,
+    iso: _sofa,
   ),
-  const Furniture(
+  const Furniture.floor(
     'armchair',
     RoomShelf.home,
-    RoomZone.floor,
     width: .22,
-    aspect: .9,
-    paint: _armchair,
+    depth: .22,
+    iso: _armchair,
   ),
-  const Furniture(
+  const Furniture.floor(
     'coffeeTable',
     RoomShelf.home,
-    RoomZone.floor,
     width: .26,
-    aspect: .3,
-    paint: _coffeeTable,
+    depth: .16,
+    iso: _coffeeTable,
   ),
-  const Furniture(
+  const Furniture.floor(
     'rug',
     RoomShelf.home,
-    RoomZone.floor,
     width: .6,
-    aspect: .2,
-    paint: _rug,
+    depth: .4,
+    iso: _rug,
+    flat: true,
   ),
-  const Furniture(
+  const Furniture.floor(
     'floorLamp',
     RoomShelf.home,
-    RoomZone.floor,
-    width: .12,
-    aspect: 3.2,
-    paint: _floorLamp,
+    width: .08,
+    depth: .08,
+    iso: _floorLamp,
   ),
-  const Furniture(
+  const Furniture.floor(
     'bookshelf',
     RoomShelf.home,
-    RoomZone.floor,
-    width: .26,
-    aspect: 1.5,
-    paint: _bookshelf,
+    width: .3,
+    depth: .1,
+    iso: _bookshelf,
   ),
-  const Furniture(
-    'tv',
-    RoomShelf.home,
-    RoomZone.floor,
-    width: .34,
-    aspect: .78,
-    paint: _tv,
-  ),
-  const Furniture(
+  const Furniture.floor('tv', RoomShelf.home, width: .34, depth: .11, iso: _tv),
+  const Furniture.floor(
     'wardrobe',
     RoomShelf.home,
-    RoomZone.floor,
     width: .26,
-    aspect: 1.8,
-    paint: _wardrobe,
+    depth: .14,
+    iso: _wardrobe,
   ),
-  const Furniture(
+  const Furniture.floor(
     'diningTable',
     RoomShelf.home,
-    RoomZone.floor,
     width: .36,
-    aspect: .6,
-    paint: _diningTable,
+    depth: .22,
+    iso: _diningTable,
   ),
-  const Furniture(
+  const Furniture.wall(
     'blackboard',
     RoomShelf.classroom,
-    RoomZone.wall,
     width: .5,
     aspect: .5,
     paint: _blackboard,
   ),
-  const Furniture(
+  const Furniture.floor(
     'schoolDesk',
     RoomShelf.classroom,
-    RoomZone.floor,
-    width: .24,
-    aspect: .6,
-    paint: _schoolDesk,
+    width: .2,
+    depth: .12,
+    iso: _schoolDesk,
   ),
-  const Furniture(
+  const Furniture.floor(
     'teacherDesk',
     RoomShelf.classroom,
-    RoomZone.floor,
     width: .34,
-    aspect: .6,
-    paint: _teacherDesk,
+    depth: .16,
+    iso: _teacherDesk,
   ),
-  const Furniture(
+  const Furniture.floor(
     'globe',
     RoomShelf.classroom,
-    RoomZone.floor,
-    width: .14,
-    aspect: 1.3,
-    paint: _globe,
+    width: .1,
+    depth: .1,
+    iso: _globe,
   ),
-  const Furniture(
+  const Furniture.wall(
     'worldMap',
     RoomShelf.classroom,
-    RoomZone.wall,
     width: .26,
     aspect: .62,
     paint: _worldMap,
   ),
-  const Furniture(
+  const Furniture.floor(
     'lockers',
     RoomShelf.classroom,
-    RoomZone.floor,
     width: .3,
-    aspect: 1.6,
-    paint: _lockers,
+    depth: .1,
+    iso: _lockers,
   ),
-  const Furniture(
+  const Furniture.floor(
     'workDesk',
     RoomShelf.work,
-    RoomZone.floor,
-    width: .44,
-    aspect: .62,
-    paint: _workDesk,
+    width: .4,
+    depth: .18,
+    iso: _workDesk,
   ),
-  const Furniture(
+  const Furniture.floor(
     'officeChair',
     RoomShelf.work,
-    RoomZone.floor,
-    width: .17,
-    aspect: 1.25,
-    paint: _officeChair,
+    width: .14,
+    depth: .14,
+    iso: _officeChair,
   ),
-  const Furniture(
+  const Furniture.floor(
     'filingCabinet',
     RoomShelf.work,
-    RoomZone.floor,
-    width: .16,
-    aspect: 1.6,
-    paint: _filingCabinet,
+    width: .14,
+    depth: .14,
+    iso: _filingCabinet,
   ),
-  const Furniture(
+  const Furniture.wall(
     'whiteboard',
     RoomShelf.work,
-    RoomZone.wall,
     width: .44,
     aspect: .55,
     paint: _whiteboard,
   ),
-  const Furniture(
+  const Furniture.wall(
     'corkBoard',
     RoomShelf.work,
-    RoomZone.wall,
     width: .3,
     aspect: .62,
     paint: _corkBoard,
   ),
-  const Furniture(
+  const Furniture.floor(
     'printer',
     RoomShelf.work,
-    RoomZone.floor,
     width: .2,
-    aspect: .95,
-    paint: _printer,
+    depth: .14,
+    iso: _printer,
   ),
-  const Furniture(
+  const Furniture.wall(
     'window',
     RoomShelf.decor,
-    RoomZone.wall,
-    width: .28,
+    width: .3,
     aspect: 1.05,
     paint: _window,
   ),
-  const Furniture(
+  const Furniture.wall(
     'picture',
     RoomShelf.decor,
-    RoomZone.wall,
     width: .14,
     aspect: 1.2,
     paint: _picture,
   ),
-  const Furniture(
+  const Furniture.wall(
     'clock',
     RoomShelf.decor,
-    RoomZone.wall,
     width: .1,
     aspect: 1,
     paint: _clock,
   ),
-  const Furniture(
+  const Furniture.floor(
     'plant',
     RoomShelf.decor,
-    RoomZone.floor,
-    width: .14,
-    aspect: 1.3,
-    paint: _plant,
+    width: .1,
+    depth: .1,
+    iso: _plant,
   ),
-  const Furniture(
+  const Furniture.floor(
     'bigPlant',
     RoomShelf.decor,
-    RoomZone.floor,
-    width: .18,
-    aspect: 2,
-    paint: _bigPlant,
+    width: .12,
+    depth: .12,
+    iso: _bigPlant,
   ),
-  const Furniture(
+  const Furniture.wall(
     'pendantLamp',
     RoomShelf.decor,
-    RoomZone.wall,
     width: .14,
     aspect: 1,
     paint: _pendantLamp,
   ),
-  const Furniture(
+  const Furniture.wall(
     'wallShelf',
     RoomShelf.decor,
-    RoomZone.wall,
     width: .26,
     aspect: .5,
     paint: _wallShelf,

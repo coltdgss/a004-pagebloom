@@ -9,38 +9,283 @@ import 'room_model.dart';
 /// Size steps of a piece: small, normal, big.
 const roomSizes = [.78, 1.0, 1.28];
 
-/// Where [p] is drawn in a room of [s]. Floor pieces farther back are a
-/// little smaller, so the floor reads as depth (front view with depth).
-Rect roomPieceRect(RoomPiece p, Size s) {
+/// A004-CR-056 isometric room (Owner pick 2026-12-31): a diamond floor on a
+/// thin base, a left wall (plane u = 0) and a right wall (plane v = 0) that
+/// meet at the back corner. Floor units: the floor side is 1.
+class IsoRoom {
+  IsoRoom(Size s) : size = s {
+    k = s.width / 2 * .94;
+    zk = k * .92;
+    wallH = RoomLayout.wallHeight * zk;
+    final total = wallH + k + base * zk;
+    corner = Offset(s.width / 2, (s.height - total) / 2 + wallH);
+  }
+
+  final Size size;
+
+  /// Screen pixels per floor unit, horizontally (half the diamond's width).
+  late final double k;
+
+  /// Screen pixels per height unit.
+  late final double zk;
+
+  /// The back corner of the floor.
+  late final Offset corner;
+  late final double wallH;
+
+  /// Thickness of the floor base and of the walls, in floor units.
+  static const base = .045;
+  static const wallT = .035;
+
+  /// Length of one wall on screen.
+  double get wallLen => k * math.sqrt(1.25);
+
+  Offset project(double u, double v, double z) =>
+      corner + Offset(k * (u - v), k / 2 * (u + v) - z * zk);
+
+  /// Screen point and direction along the wall for a wall position [s]
+  /// (0 = front end of the left wall, .5 = the corner, 1 = front end of the
+  /// right wall) at height share [h] (0 = top, 1 = floor).
+  (Offset, Offset) wallAt(double s, double h) {
+    final top = RoomLayout.wallHeight * (1 - h);
+    if (s < .5) {
+      final t = s / .5;
+      return (project(0, 1 - t, top), const Offset(.8944, -.4472));
+    }
+    final t = (s - .5) / .5;
+    return (project(t, 0, top), const Offset(.8944, .4472));
+  }
+}
+
+/// Paints one piece; returns its screen bounds. With [canvas] null it only
+/// measures (hit tests).
+Rect paintPiece(Canvas? canvas, IsoRoom g, RoomPiece p) {
   final f = furnitureById(p.id);
   if (f == null) return Rect.zero;
-  var scale = roomSizes[p.size.clamp(0, 2)];
-  if (f.zone == RoomZone.floor) {
-    final t = ((p.y - RoomLayout.horizon) / (1 - RoomLayout.horizon)).clamp(
-      0.0,
-      1.0,
-    );
-    scale *= .78 + .22 * t;
+  final sc = roomSizes[p.size.clamp(0, 2)];
+  if (f.zone == RoomZone.wall) {
+    final (ctr, dir) = g.wallAt(p.x, p.y);
+    final w = f.width * g.wallLen * sc;
+    final h = w * f.aspect;
+    final local = Rect.fromCenter(center: Offset.zero, width: w, height: h);
+    if (canvas != null) {
+      canvas.save();
+      canvas.transform(
+        (Matrix4.identity()
+              ..setEntry(0, 0, dir.dx)
+              ..setEntry(1, 0, dir.dy)
+              ..setEntry(0, 3, ctr.dx)
+              ..setEntry(1, 3, ctr.dy))
+            .storage,
+      );
+      // Soft shadow on the wall.
+      canvas.drawRect(
+        local.shift(const Offset(2, 3)),
+        Paint()
+          ..color = const Color(0x22000000)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3),
+      );
+      if (p.flipped) canvas.scale(-1, 1);
+      f.paint!(canvas, local);
+      canvas.restore();
+    }
+    final along = dir * (w / 2);
+    final half = Offset(0, h / 2);
+    return Rect.fromPoints(
+      ctr - along - half,
+      ctr + along + half,
+    ).expandToInclude(Rect.fromPoints(ctr - along + half, ctr + along - half));
   }
-  final w = s.width * f.width * scale;
-  final h = w * f.aspect;
-  final c = Offset(p.x * s.width, p.y * s.height);
-  // Floor pieces stand on their feet: y is where they touch the floor.
-  return f.zone == RoomZone.floor
-      ? Rect.fromLTWH(c.dx - w / 2, c.dy - h, w, h)
-      : Rect.fromCenter(center: c, width: w, height: h);
+  final (fu, fv) = p.flipped ? (f.depth, f.width) : (f.width, f.depth);
+  final u0 = p.x - fu * sc / 2, v0 = p.y - fv * sc / 2;
+  (double, double, double) map(double u, double v, double z) => p.flipped
+      ? (u0 + v * sc, v0 + u * sc, z * sc)
+      : (u0 + u * sc, v0 + v * sc, z * sc);
+  if (canvas != null && !f.flat) {
+    // Contact shadow: the footprint, soft, on the floor.
+    canvas.drawPath(
+      (Path()..addPolygon([
+            g.project(u0, v0, 0),
+            g.project(u0 + fu * sc, v0, 0),
+            g.project(u0 + fu * sc, v0 + fv * sc, 0),
+            g.project(u0, v0 + fv * sc, 0),
+          ], true))
+          .shift(const Offset(2, 2)),
+      Paint()
+        ..color = const Color(0x2E000000)
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4),
+    );
+  }
+  final pen = IsoPen(canvas, map, g.project, g.k * sc);
+  f.iso!(pen);
+  return pen.bounds ?? Rect.zero;
+}
+
+/// The order pieces are drawn in: wall pieces, flat floor pieces, then
+/// floor pieces from back to front (isometric depth).
+List<int> roomDrawOrder(RoomLayout l) {
+  final idx = List.generate(l.pieces.length, (i) => i);
+  int rank(int i) {
+    final f = furnitureById(l.pieces[i].id);
+    if (f == null || f.zone == RoomZone.wall) return 0;
+    return f.flat ? 1 : 2;
+  }
+
+  idx.sort((a, b) {
+    final r = rank(a).compareTo(rank(b));
+    if (r != 0) return r;
+    if (rank(a) == 2) {
+      final pa = l.pieces[a], pb = l.pieces[b];
+      final d = (pa.x + pa.y).compareTo(pb.x + pb.y);
+      if (d != 0) return d;
+    }
+    return a.compareTo(b);
+  });
+  return idx;
 }
 
 /// Index of the topmost piece under [at], or null.
 int? roomHit(RoomLayout l, Size s, Offset at) {
-  for (var i = l.pieces.length - 1; i >= 0; i--) {
-    if (roomPieceRect(l.pieces[i], s).inflate(6).contains(at)) return i;
+  final g = IsoRoom(s);
+  for (final i in roomDrawOrder(l).reversed) {
+    if (paintPiece(null, g, l.pieces[i]).inflate(4).contains(at)) return i;
   }
   return null;
 }
 
-/// The room: back wall, side walls, floor with boards, then every piece
-/// with a contact shadow. A still picture (motion level 0).
+Rect roomPieceRect(RoomPiece p, Size s) => paintPiece(null, IsoRoom(s), p);
+
+/// Moves [p] by a finger [delta] on screen: floor pieces slide on the floor
+/// grid, wall pieces slide along the wall (and round the corner).
+RoomPiece roomDrag(RoomPiece p, Offset delta, Size s) {
+  final g = IsoRoom(s);
+  final f = furnitureById(p.id);
+  if (f == null) return p;
+  if (f.zone == RoomZone.floor) {
+    final a = delta.dx / g.k, b = 2 * delta.dy / g.k;
+    return RoomLayout.place(
+      p.copyWith(x: p.x + (a + b) / 2, y: p.y + (b - a) / 2),
+    );
+  }
+  final left = p.x < .5;
+  final dyLocal = delta.dy + (left ? .5 : -.5) * delta.dx;
+  return RoomLayout.place(
+    p.copyWith(x: p.x + delta.dx / (2 * g.k), y: p.y + dyLocal / g.wallH),
+  );
+}
+
+void paintRoom(Canvas c, IsoRoom g, RoomLayout l) {
+  const hz = RoomLayout.wallHeight;
+  const t = IsoRoom.wallT, b = IsoRoom.base;
+  Offset p(double u, double v, double z) => g.project(u, v, z);
+  Path poly(List<Offset> pts) => Path()..addPolygon(pts, true);
+  final wall = l.wallColor;
+  final fl = l.floorColor;
+  Color dim(Color col, double d) =>
+      Color.lerp(col, const Color(0xFF000000), d)!;
+  Color lift(Color col, double d) =>
+      Color.lerp(col, const Color(0xFFFFFFFF), d)!;
+  Paint fill(Color col) => Paint()..color = col;
+
+  // Ground shadow under the whole room.
+  c.drawOval(
+    Rect.fromCenter(
+      center: p(.5, .5, -b) + Offset(0, g.k * .22),
+      width: g.k * 2.05,
+      height: g.k * .9,
+    ),
+    Paint()
+      ..color = const Color(0x22000000)
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 10),
+  );
+  // Floor base: the two front faces.
+  c.drawPath(
+    poly([p(-t, 1, 0), p(1, 1, 0), p(1, 1, -b), p(-t, 1, -b)]),
+    fill(dim(fl, .3)),
+  );
+  c.drawPath(
+    poly([p(1, -t, 0), p(1, 1, 0), p(1, 1, -b), p(1, -t, -b)]),
+    fill(dim(fl, .42)),
+  );
+  // Floor top.
+  final floor = poly([p(0, 0, 0), p(1, 0, 0), p(1, 1, 0), p(0, 1, 0)]);
+  c.drawPath(
+    floor,
+    Paint()
+      ..shader = LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: [dim(fl, .1), fl],
+      ).createShader(floor.getBounds()),
+  );
+  c.save();
+  c.clipPath(floor);
+  final board = Paint()
+    ..color = const Color(0x1F000000)
+    ..strokeWidth = 1;
+  for (var i = 1; i < 8; i++) {
+    c.drawLine(p(i / 8, 0, 0), p(i / 8, 1, 0), board);
+  }
+  if (l.floor == 2) {
+    // Pale tile: a grid both ways.
+    for (var i = 1; i < 8; i++) {
+      c.drawLine(p(0, i / 8, 0), p(1, i / 8, 0), board);
+    }
+  }
+  c.restore();
+  // Walls.
+  c.drawPath(
+    poly([p(0, 1, 0), p(0, 0, 0), p(0, 0, hz), p(0, 1, hz)]),
+    fill(dim(wall, .07)),
+  );
+  final right = poly([p(0, 0, 0), p(1, 0, 0), p(1, 0, hz), p(0, 0, hz)]);
+  c.drawPath(
+    right,
+    Paint()
+      ..shader = LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: [lift(wall, .1), wall],
+      ).createShader(right.getBounds()),
+  );
+  // Skirting and the corner line.
+  final skirt = lift(wall, .45);
+  c.drawPath(
+    poly([p(.002, 1, 0), p(.002, 0, 0), p(.002, 0, .03), p(.002, 1, .03)]),
+    fill(dim(skirt, .06)),
+  );
+  c.drawPath(
+    poly([p(0, .002, 0), p(1, .002, 0), p(1, .002, .03), p(0, .002, .03)]),
+    fill(skirt),
+  );
+  c.drawLine(
+    p(0, 0, 0),
+    p(0, 0, hz),
+    Paint()
+      ..color = const Color(0x1A000000)
+      ..strokeWidth = 1,
+  );
+  // Wall caps and the cut ends of the walls.
+  final cap = lift(wall, .55);
+  c.drawPath(
+    poly([p(-t, 1, hz), p(-t, -t, hz), p(0, 0, hz), p(0, 1, hz)]),
+    fill(cap),
+  );
+  c.drawPath(
+    poly([p(-t, -t, hz), p(1, -t, hz), p(1, 0, hz), p(0, 0, hz)]),
+    fill(cap),
+  );
+  c.drawPath(
+    poly([p(-t, 1, -b), p(0, 1, -b), p(0, 1, hz), p(-t, 1, hz)]),
+    fill(dim(wall, .25)),
+  );
+  c.drawPath(
+    poly([p(1, -t, -b), p(1, 0, -b), p(1, 0, hz), p(1, -t, hz)]),
+    fill(dim(wall, .32)),
+  );
+}
+
+/// The room and its pieces, with an outline on the selected piece.
 class RoomPainter extends CustomPainter {
   RoomPainter(this.layout, {this.selected, this.selectColor});
 
@@ -50,15 +295,16 @@ class RoomPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size s) {
-    paintRoom(canvas, s, layout);
-    for (var i = 0; i < layout.pieces.length; i++) {
-      paintPiece(canvas, s, layout.pieces[i]);
+    final g = IsoRoom(s);
+    paintRoom(canvas, g, layout);
+    Rect? sel;
+    for (final i in roomDrawOrder(layout)) {
+      final r = paintPiece(canvas, g, layout.pieces[i]);
+      if (i == selected) sel = r;
     }
-    final sel = selected;
-    if (sel != null && sel < layout.pieces.length) {
-      final r = roomPieceRect(layout.pieces[sel], s).inflate(5);
+    if (sel != null) {
       canvas.drawRRect(
-        RRect.fromRectAndRadius(r, const Radius.circular(8)),
+        RRect.fromRectAndRadius(sel.inflate(5), const Radius.circular(8)),
         Paint()
           ..color = selectColor ?? const Color(0xFF3D6FB6)
           ..style = PaintingStyle.stroke
@@ -74,143 +320,45 @@ class RoomPainter extends CustomPainter {
       old.selectColor != selectColor;
 }
 
-void paintRoom(Canvas c, Size s, RoomLayout l) {
-  final hz = s.height * RoomLayout.horizon;
-  final inset = s.width * .08;
-  final side = s.height * .08;
-  final wall = l.wallColor;
-  final shade = Color.lerp(wall, const Color(0xFF000000), .12)!;
-  // Back wall with a soft light from the top left.
-  final back = Rect.fromLTRB(inset, 0, s.width - inset, hz);
-  c.drawRect(back, Paint()..color = wall);
-  c.drawRect(
-    back,
-    Paint()
-      ..shader = RadialGradient(
-        center: const Alignment(-.6, -1),
-        radius: 1.2,
-        colors: [const Color(0x1FFFFFFF), const Color(0x00FFFFFF)],
-      ).createShader(back),
-  );
-  // Side walls.
-  final left = Path()
-    ..moveTo(0, 0)
-    ..lineTo(inset, 0)
-    ..lineTo(inset, hz)
-    ..lineTo(0, hz + side)
-    ..close();
-  final right = Path()
-    ..moveTo(s.width, 0)
-    ..lineTo(s.width - inset, 0)
-    ..lineTo(s.width - inset, hz)
-    ..lineTo(s.width, hz + side)
-    ..close();
-  c.drawPath(left, Paint()..color = shade);
-  c.drawPath(right, Paint()..color = shade);
-  // Floor and boards that run toward the middle.
-  final floor = Path()
-    ..moveTo(inset, hz)
-    ..lineTo(s.width - inset, hz)
-    ..lineTo(s.width, hz + side)
-    ..lineTo(s.width, s.height)
-    ..lineTo(0, s.height)
-    ..lineTo(0, hz + side)
-    ..close();
-  final fl = l.floorColor;
-  c.drawPath(
-    floor,
-    Paint()
-      ..shader = LinearGradient(
-        begin: Alignment.topCenter,
-        end: Alignment.bottomCenter,
-        colors: [Color.lerp(fl, const Color(0xFF000000), .14)!, fl],
-      ).createShader(Rect.fromLTRB(0, hz, s.width, s.height)),
-  );
-  c.save();
-  c.clipPath(floor);
-  final board = Paint()
-    ..color = const Color(0x1F000000)
-    ..strokeWidth = 1;
-  final vp = Offset(s.width / 2, hz - s.height * .5);
-  for (var i = -6; i <= 6; i++) {
-    final x = s.width / 2 + i * s.width * .14;
-    final top = Offset.lerp(vp, Offset(x, s.height), .62)!;
-    c.drawLine(top, Offset(x, s.height), board);
-  }
-  c.restore();
-  // Skirting board where wall meets floor.
-  c.drawRect(
-    Rect.fromLTRB(inset, hz - s.height * .012, s.width - inset, hz),
-    Paint()..color = Color.lerp(wall, const Color(0xFFFFFFFF), .4)!,
-  );
-  c.drawLine(
-    Offset(inset, hz),
-    Offset(s.width - inset, hz),
-    Paint()
-      ..color = const Color(0x24000000)
-      ..strokeWidth = 1,
-  );
-}
-
-void paintPiece(Canvas c, Size s, RoomPiece p) {
-  final f = furnitureById(p.id);
-  if (f == null) return;
-  final r = roomPieceRect(p, s);
-  if (f.zone == RoomZone.floor) {
-    // Contact shadow on the floor.
-    c.drawOval(
-      Rect.fromCenter(
-        center: Offset(r.center.dx, r.bottom),
-        width: r.width * 1.02,
-        height: math.max(4, r.width * .1),
-      ),
-      Paint()
-        ..color = const Color(0x33000000)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3),
-    );
-  } else {
-    c.drawRRect(
-      RRect.fromRectAndRadius(
-        r.shift(const Offset(2, 3)),
-        const Radius.circular(4),
-      ),
-      Paint()
-        ..color = const Color(0x24000000)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3),
-    );
-  }
-  c.save();
-  if (p.flipped) {
-    c.translate(r.center.dx, 0);
-    c.scale(-1, 1);
-    c.translate(-r.center.dx, 0);
-  }
-  f.paint(c, r);
-  c.restore();
-}
-
-/// One piece alone, for the tray.
+/// One piece alone, for the tray: wall art flat, floor pieces in 3D.
 class PiecePreviewPainter extends CustomPainter {
   PiecePreviewPainter(this.furniture);
   final Furniture furniture;
 
   @override
   void paint(Canvas canvas, Size s) {
-    final a = furniture.aspect;
-    final w = math.min(s.width, s.height / a) * .86;
-    final h = w * a;
-    furniture.paint(
-      canvas,
-      Rect.fromCenter(center: s.center(Offset.zero), width: w, height: h),
-    );
+    final f = furniture;
+    if (f.zone == RoomZone.wall) {
+      final w = math.min(s.width, s.height / f.aspect) * .86;
+      f.paint!(
+        canvas,
+        Rect.fromCenter(
+          center: s.center(Offset.zero),
+          width: w,
+          height: w * f.aspect,
+        ),
+      );
+      return;
+    }
+    final g = IsoRoom(const Size(400, 533));
+    final piece = RoomPiece(f.id, x: .5, y: .5);
+    final b = paintPiece(null, g, piece);
+    if (b.isEmpty) return;
+    final scale = math.min(s.width / b.width, s.height / b.height) * .9;
+    canvas.save();
+    canvas.translate(s.width / 2, s.height / 2);
+    canvas.scale(scale);
+    canvas.translate(-b.center.dx, -b.center.dy);
+    paintPiece(canvas, g, piece);
+    canvas.restore();
   }
 
   @override
   bool shouldRepaint(PiecePreviewPainter old) => old.furniture != furniture;
 }
 
-/// The room behind a page: drawn across the page width at 3:4 from the top;
-/// a long page continues with the floor colour below the room.
+/// The room behind a page: a 3:4 room from the top, on a pale wash of the
+/// wall colour that runs down the rest of a long page.
 class RoomBackdropPainter extends CustomPainter {
   RoomBackdropPainter(this.layout);
   final RoomLayout layout;
@@ -218,14 +366,17 @@ class RoomBackdropPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size s) {
     if (s.isEmpty) return;
-    final h = s.width * 4 / 3;
-    canvas.drawRect(Offset.zero & s, Paint()..color = layout.floorColor);
+    canvas.drawRect(
+      Offset.zero & s,
+      Paint()
+        ..color = Color.lerp(layout.wallColor, const Color(0xFFFFFFFF), .5)!,
+    );
     canvas.save();
     canvas.clipRect(Offset.zero & s);
-    final room = Size(s.width, h);
-    paintRoom(canvas, room, layout);
-    for (final p in layout.pieces) {
-      paintPiece(canvas, room, p);
+    final g = IsoRoom(Size(s.width, s.width * 4 / 3));
+    paintRoom(canvas, g, layout);
+    for (final i in roomDrawOrder(layout)) {
+      paintPiece(canvas, g, layout.pieces[i]);
     }
     canvas.restore();
   }

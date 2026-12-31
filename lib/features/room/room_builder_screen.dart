@@ -1,6 +1,7 @@
 // © 2026 G-SS CO.,LTD
 import 'dart:math' as math;
 
+import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../data/repos/settings_repository.dart';
@@ -21,7 +22,6 @@ class RoomBuilderScreen extends StatefulWidget {
   static const undoKey = ValueKey('room.undo');
   static const flipKey = ValueKey('room.flip');
   static const sizeKey = ValueKey('room.size');
-  static const frontKey = ValueKey('room.front');
   static const removeKey = ValueKey('room.remove');
   static const hintKey = ValueKey('room.hint');
   static ValueKey<String> startKey(String id) => ValueKey('room.start.$id');
@@ -107,16 +107,6 @@ class _RoomBuilderScreenState extends State<RoomBuilderScreen> {
     _commit(_room.copyWith(pieces: List.unmodifiable(list)));
   }
 
-  void _front() {
-    final i = _selected;
-    if (i == null || i >= _room.pieces.length) return;
-    final list = [..._room.pieces];
-    final p = list.removeAt(i);
-    list.add(p);
-    _commit(_room.copyWith(pieces: List.unmodifiable(list)));
-    setState(() => _selected = list.length - 1);
-  }
-
   void _remove() {
     final i = _selected;
     if (i == null || i >= _room.pieces.length) return;
@@ -151,11 +141,6 @@ class _RoomBuilderScreenState extends State<RoomBuilderScreen> {
   }
 
   // ---- gestures on the canvas ---------------------------------------------
-  Offset _share(Offset d) => Offset(
-    d.dx / math.max(1, _canvas.width),
-    d.dy / math.max(1, _canvas.height),
-  );
-
   void _tap(TapUpDetails d) =>
       setState(() => _selected = roomHit(_room, _canvas, d.localPosition));
 
@@ -168,10 +153,8 @@ class _RoomBuilderScreenState extends State<RoomBuilderScreen> {
   void _dragMove(DragUpdateDetails d) {
     final i = _selected;
     if (_dragFrom == null || i == null) return;
-    final s = _share(d.delta);
     final list = [..._room.pieces];
-    final p = list[i];
-    list[i] = RoomLayout.place(p.copyWith(x: p.x + s.dx, y: p.y + s.dy));
+    list[i] = roomDrag(list[i], d.delta, _canvas);
     setState(() => _room = _room.copyWith(pieces: List.unmodifiable(list)));
   }
 
@@ -208,7 +191,8 @@ class _RoomBuilderScreenState extends State<RoomBuilderScreen> {
         top: false,
         child: LayoutBuilder(
           builder: (context, box) {
-            final w = math.min(box.maxWidth - 32, box.maxHeight * .44 * 3 / 4);
+            // The isometric room is about as tall as it is wide: a square canvas.
+            final w = math.min(box.maxWidth - 32, box.maxHeight * .42);
             return Column(
               children: [
                 const SizedBox(height: 8),
@@ -217,13 +201,15 @@ class _RoomBuilderScreenState extends State<RoomBuilderScreen> {
                     label: l10n.roomCanvas(_room.pieces.length),
                     child: SizedBox(
                       width: w,
-                      height: w * 4 / 3,
+                      height: w,
                       child: LayoutBuilder(
                         builder: (context, c) {
                           _canvas = c.biggest;
                           return GestureDetector(
                             key: RoomBuilderScreen.canvasKey,
                             behavior: HitTestBehavior.opaque,
+                            // Pick the piece where the finger went down.
+                            dragStartBehavior: DragStartBehavior.down,
                             onTapUp: _tap,
                             onPanStart: _dragStart,
                             onPanUpdate: _dragMove,
@@ -267,7 +253,6 @@ class _RoomBuilderScreenState extends State<RoomBuilderScreen> {
                           size: () => _changeSelected(
                             (p) => p.copyWith(size: (p.size + 1) % 3),
                           ),
-                          front: sel == _room.pieces.length - 1 ? null : _front,
                           remove: _remove,
                         ),
                 ),
@@ -374,16 +359,10 @@ class _Label extends StatelessWidget {
 }
 
 class _Tools extends StatelessWidget {
-  const _Tools({
-    required this.flip,
-    required this.size,
-    required this.front,
-    required this.remove,
-  });
+  const _Tools({required this.flip, required this.size, required this.remove});
 
   final VoidCallback flip;
   final VoidCallback size;
-  final VoidCallback? front;
   final VoidCallback remove;
 
   @override
@@ -404,12 +383,6 @@ class _Tools extends StatelessWidget {
             key: RoomBuilderScreen.sizeKey,
             onPressed: size,
             child: Text(l10n.roomSize),
-          ),
-          const SizedBox(width: 8),
-          OutlinedButton(
-            key: RoomBuilderScreen.frontKey,
-            onPressed: front,
-            child: Text(l10n.roomFront),
           ),
           const SizedBox(width: 8),
           OutlinedButton.icon(

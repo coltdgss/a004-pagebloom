@@ -772,7 +772,6 @@
   "roomHint": "Touche un objet en bas pour l’ajouter. Fais-le glisser pour le déplacer.",
   "roomFlip": "Retourner",
   "roomSize": "Taille",
-  "roomFront": "Au premier plan",
   "roomRemove": "Retirer",
   "roomUndo": "Annuler",
   "roomFull": "La pièce est pleine ({count} objets)",

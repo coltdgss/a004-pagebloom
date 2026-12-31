@@ -39,9 +39,14 @@ void main() {
     // Bad data never breaks the page: it falls back to the Home start.
     expect(RoomLayout.decode('not json'), RoomLayout.starter(RoomStart.home));
     expect(RoomLayout.decode('[1,2]'), RoomLayout.starter(RoomStart.home));
+    // The first, front-view format (v1) is not read into the 3D room.
+    expect(
+      RoomLayout.decode('{"v":1,"start":"workspace","items":[]}'),
+      RoomLayout.starter(RoomStart.home),
+    );
     // Unknown pieces are skipped, odd colours fall back, sizes stay 0..2.
     final odd = RoomLayout.decode(
-      '{"v":1,"start":"classroom","wall":99,"floor":-1,"items":['
+      '{"v":2,"start":"classroom","wall":99,"floor":-1,"items":['
       '{"id":"spaceship","x":0.5,"y":0.5},'
       '{"id":"globe","x":0.5,"y":0.8,"s":9,"f":true}]}',
     );
@@ -66,25 +71,66 @@ void main() {
 
   test('A004-CR-056: wall pieces stay on the wall, floor pieces on the '
       'floor', () {
-    final win = RoomLayout.place(const RoomPiece('window', x: 1.4, y: .95));
-    expect(win.x, lessThanOrEqualTo(.96));
-    expect(win.y, lessThan(RoomLayout.horizon));
-    final sofa = RoomLayout.place(const RoomPiece('sofa', x: -1, y: .1));
-    expect(sofa.x, greaterThanOrEqualTo(.04));
-    expect(sofa.y, greaterThan(RoomLayout.horizon));
+    // A window pushed past the end of the right wall stays on it, whole.
+    final win = RoomLayout.place(const RoomPiece('window', x: 1.4, y: 1.5));
+    expect(win.x, inExclusiveRange(.5, 1));
+    expect(win.x + .3 / 4, lessThanOrEqualTo(1));
+    expect(win.y, inExclusiveRange(0, 1));
+    // A wall piece never hangs across the corner.
+    final board = RoomLayout.place(const RoomPiece('blackboard', x: .5, y: .4));
+    expect((board.x - .5).abs(), greaterThanOrEqualTo(.5 / 4));
+    // A sofa pushed off the floor stays on it, whole.
+    final sofa = RoomLayout.place(const RoomPiece('sofa', x: -1, y: 2));
+    expect(sofa.x, closeTo(.25, 1e-9));
+    expect(sofa.y, closeTo(1 - .11, 1e-9));
+    // Flipped, it turns to the other wall: its long side runs along v.
+    final turned = RoomLayout.place(
+      const RoomPiece('sofa', x: -1, y: 2, flipped: true),
+    );
+    expect(turned.x, closeTo(.11, 1e-9));
+    expect(turned.y, closeTo(.75, 1e-9));
     // Every piece has a name, a shelf and a sensible shape.
     for (final f in furniture) {
       expect(f.width, inExclusiveRange(0, 1), reason: f.id);
-      expect(f.aspect, inExclusiveRange(0, 4), reason: f.id);
+      if (f.zone == RoomZone.wall) {
+        expect(f.aspect, inExclusiveRange(0, 4), reason: f.id);
+      } else {
+        expect(f.depth, inExclusiveRange(0, 1), reason: f.id);
+      }
+    }
+    // Every start fits: no piece outside the floor or across the corner.
+    for (final st in RoomStart.values) {
+      final l = RoomLayout.starter(st);
+      for (final p in l.pieces) {
+        expect(RoomLayout.place(p), p, reason: '${st.id} ${p.id}');
+      }
     }
     for (final s in RoomShelf.values) {
       expect(furnitureOn(s).length, greaterThanOrEqualTo(6), reason: s.name);
     }
-    // Farther floor pieces are drawn smaller (depth).
+    // Isometric depth: wall art first, then rugs, then floor pieces from
+    // the back corner to the front, whatever order they were added in.
+    const l = RoomLayout(
+      start: RoomStart.home,
+      wall: 0,
+      floor: 0,
+      pieces: [
+        RoomPiece('plant', x: .8, y: .8),
+        RoomPiece('rug', x: .5, y: .5),
+        RoomPiece('plant', x: .2, y: .2),
+        RoomPiece('window', x: .75, y: .4),
+      ],
+    );
+    expect(roomDrawOrder(l), [3, 1, 2, 0]);
+    // A drag up the screen moves a floor piece toward the back corner.
     const size = Size(300, 400);
-    final back = roomPieceRect(const RoomPiece('sofa', x: .5, y: .64), size);
-    final front = roomPieceRect(const RoomPiece('sofa', x: .5, y: .96), size);
-    expect(back.width, lessThan(front.width));
+    const p0 = RoomPiece('plant', x: .5, y: .5);
+    final up = roomDrag(p0, const Offset(0, -30), size);
+    expect(up.x + up.y, lessThan(1));
+    expect(up.x, closeTo(up.y, 1e-9));
+    final right = roomDrag(p0, const Offset(30, 0), size);
+    expect(right.x, greaterThan(.5));
+    expect(right.y, lessThan(.5));
   });
 
   test('A004-CR-056: words on the room stay readable (>= 4.5:1)', () {
@@ -202,13 +248,26 @@ void main() {
     final canvas = find.byKey(RoomBuilderScreen.canvasKey);
     final box = tester.getRect(canvas);
     final p = MyRoom.layout.value.pieces.last;
-    final r = roomPieceRect(p, box.size).shift(box.topLeft);
-    await tester.dragFrom(r.center, const Offset(-40, -300));
+    final r = roomPieceRect(p, box.size);
+    final last = MyRoom.layout.value.pieces.length - 1;
+    // A point on the printer that no piece in front covers.
+    Offset? grab;
+    for (var y = r.top + 2; y < r.bottom && grab == null; y += 3) {
+      for (var x = r.left + 2; x < r.right; x += 3) {
+        if (roomHit(MyRoom.layout.value, box.size, Offset(x, y)) == last) {
+          grab = Offset(x, y);
+          break;
+        }
+      }
+    }
+    expect(grab, isNotNull);
+    await tester.dragFrom(box.topLeft + grab!, const Offset(0, -400));
     await tester.pumpAndSettle();
     final moved = MyRoom.layout.value.pieces.last;
     expect(moved.id, 'printer');
-    expect(moved.x, lessThan(p.x));
-    expect(moved.y, greaterThan(RoomLayout.horizon));
+    // Up the screen is toward the back corner; it stops at the walls.
+    expect(moved.x + moved.y, lessThan(p.x + p.y));
+    expect(RoomLayout.place(moved), moved);
 
     await tester.tap(find.byKey(RoomBuilderScreen.removeKey));
     await tester.pump();
