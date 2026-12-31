@@ -14,7 +14,12 @@ const roomInkColor = Color(0xFF3B3631);
 /// marks are left out. The furniture painters stay as they are: they just
 /// draw through this canvas.
 class InkCanvas implements Canvas {
-  InkCanvas(this.c, {this.fill, this.line = 1.25});
+  InkCanvas(this.c, {this.fill, this.line = 1.25, this.sketch = false});
+
+  /// Hand-drawn lines (CR-058): outlines wobble a little, corners round
+  /// off, closed shapes overshoot where the pen comes back, and a faint
+  /// second pass follows the first, like ink on a colouring page.
+  final bool sketch;
 
   final Canvas c;
 
@@ -47,10 +52,10 @@ class InkCanvas implements Canvas {
     ..strokeCap = StrokeCap.round;
 
   /// Draws a shape the line-art way.
-  void _shape(Paint p, void Function(Paint) draw) {
+  void _shape(Paint p, void Function(Paint) draw, Path Function() shape) {
     if (p.maskFilter != null || p.imageFilter != null) return;
     if (p.style == PaintingStyle.stroke) {
-      _stroke(p, draw);
+      _stroke(p, draw, shape);
       return;
     }
     if (p.shader == null && p.color.a < .5) return;
@@ -59,10 +64,71 @@ class InkCanvas implements Canvas {
         ..color = p.shader == null ? tone(p.color) : (fill ?? _white)
         ..blendMode = BlendMode.srcOver,
     );
-    draw(_outline);
+    if (sketch) {
+      _rough(shape(), _outline);
+    } else {
+      draw(_outline);
+    }
   }
 
-  void _stroke(Paint p, void Function(Paint) draw) {
+  /// Draws [src] as a hand-drawn line with [pen].
+  void _rough(Path src, Paint pen) {
+    final b = src.getBounds();
+    final seed = (b.left * 0.37 + b.top * 0.71 + b.width * 0.13).abs();
+    c.drawPath(roughPath(src, seed), pen);
+    if (b.longestSide > 10) {
+      c.drawPath(
+        roughPath(src, seed + 7.3, amp: .8),
+        Paint()
+          ..color = roomInkColor.withValues(alpha: .4)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = pen.strokeWidth * .5
+          ..strokeCap = StrokeCap.round
+          ..strokeJoin = StrokeJoin.round,
+      );
+    }
+  }
+
+  /// A wobbly copy of [src]: resampled every few pixels, pushed sideways by
+  /// a smooth noise, joined with curves (which also rounds the corners).
+  static Path roughPath(Path src, double seed, {double amp = 1}) {
+    final out = Path();
+    for (final m in src.computeMetrics()) {
+      final len = m.length;
+      if (len < .5) continue;
+      final a = math.min(.85, .25 + len * .02) * amp;
+      final over = m.isClosed ? math.min(5.0, len * .06) : 0.0;
+      final total = len + over;
+      final n = math.max(2, (total / 9).ceil());
+      final pts = <Offset>[];
+      for (var i = 0; i <= n; i++) {
+        var t = total * i / n;
+        if (m.isClosed) t %= len;
+        final tan = m.getTangentForOffset(math.min(t, len));
+        if (tan == null) continue;
+        final nrm = Offset(-tan.vector.dy, tan.vector.dx);
+        final w =
+            math.sin(i * .37 + seed) * .6 +
+            math.sin(i * 1.9 + seed * 1.7) * .25 +
+            math.sin(i * 4.3 + seed * 3.1) * .15;
+        pts.add(tan.position + nrm * (w * a));
+      }
+      if (pts.length < 2) continue;
+      out.moveTo(pts.first.dx, pts.first.dy);
+      if (pts.length == 2) {
+        out.lineTo(pts.last.dx, pts.last.dy);
+        continue;
+      }
+      for (var i = 1; i < pts.length - 1; i++) {
+        final mid = (pts[i] + pts[i + 1]) / 2;
+        out.quadraticBezierTo(pts[i].dx, pts[i].dy, mid.dx, mid.dy);
+      }
+      out.lineTo(pts.last.dx, pts.last.dy);
+    }
+    return out;
+  }
+
+  void _stroke(Paint p, void Function(Paint) draw, [Path Function()? shape]) {
     // Faint strokes (edges of lit faces) are covered by the outlines.
     if (p.shader == null && p.color.a < .3) return;
     final w = p.strokeWidth;
@@ -81,38 +147,69 @@ class InkCanvas implements Canvas {
           ..strokeWidth = math.max(.5, w - line * 2),
       );
     } else {
-      draw(base..strokeWidth = math.max(line * .8, math.min(w, line * 1.2)));
+      final pen = base
+        ..strokeWidth = math.max(line * .8, math.min(w, line * 1.2));
+      if (sketch && shape != null) {
+        c.drawPath(roughPath(shape(), shape().getBounds().left * .5), pen);
+      } else {
+        draw(pen);
+      }
     }
   }
 
   // ---- shapes ------------------------------------------------------------
   @override
   void drawRect(Rect rect, Paint paint) =>
-      _shape(paint, (p) => c.drawRect(rect, p));
+      _shape(paint, (p) => c.drawRect(rect, p), () => Path()..addRect(rect));
   @override
-  void drawRRect(RRect rrect, Paint paint) =>
-      _shape(paint, (p) => c.drawRRect(rrect, p));
+  void drawRRect(RRect rrect, Paint paint) => _shape(
+    paint,
+    (p) => c.drawRRect(rrect, p),
+    () => Path()..addRRect(rrect),
+  );
   @override
-  void drawDRRect(RRect outer, RRect inner, Paint paint) =>
-      _shape(paint, (p) => c.drawDRRect(outer, inner, p));
+  void drawDRRect(RRect outer, RRect inner, Paint paint) => _shape(
+    paint,
+    (p) => c.drawDRRect(outer, inner, p),
+    () => Path()
+      ..addRRect(outer)
+      ..addRRect(inner),
+  );
   @override
-  void drawRSuperellipse(RSuperellipse r, Paint paint) =>
-      _shape(paint, (p) => c.drawRSuperellipse(r, p));
+  void drawRSuperellipse(RSuperellipse r, Paint paint) => _shape(
+    paint,
+    (p) => c.drawRSuperellipse(r, p),
+    () => Path()..addRect(r.outerRect),
+  );
   @override
   void drawOval(Rect rect, Paint paint) =>
-      _shape(paint, (p) => c.drawOval(rect, p));
+      _shape(paint, (p) => c.drawOval(rect, p), () => Path()..addOval(rect));
   @override
-  void drawCircle(Offset o, double radius, Paint paint) =>
-      _shape(paint, (p) => c.drawCircle(o, radius, p));
+  void drawCircle(Offset o, double radius, Paint paint) => _shape(
+    paint,
+    (p) => c.drawCircle(o, radius, p),
+    () => Path()..addOval(Rect.fromCircle(center: o, radius: radius)),
+  );
   @override
   void drawArc(Rect r, double a, double s, bool useCenter, Paint paint) =>
-      _shape(paint, (p) => c.drawArc(r, a, s, useCenter, p));
+      _shape(paint, (p) => c.drawArc(r, a, s, useCenter, p), () {
+        final path = Path();
+        if (useCenter) path.moveTo(r.center.dx, r.center.dy);
+        path.arcTo(r, a, s, !useCenter);
+        if (useCenter) path.close();
+        return path;
+      });
   @override
   void drawPath(Path path, Paint paint) =>
-      _shape(paint, (p) => c.drawPath(path, p));
+      _shape(paint, (p) => c.drawPath(path, p), () => path);
   @override
-  void drawLine(Offset p1, Offset p2, Paint paint) =>
-      _stroke(paint, (p) => c.drawLine(p1, p2, p));
+  void drawLine(Offset p1, Offset p2, Paint paint) => _stroke(
+    paint,
+    (p) => c.drawLine(p1, p2, p),
+    () => Path()
+      ..moveTo(p1.dx, p1.dy)
+      ..lineTo(p2.dx, p2.dy),
+  );
   @override
   void drawPoints(ui.PointMode m, List<Offset> pts, Paint paint) =>
       _stroke(paint, (p) => c.drawPoints(m, pts, p));

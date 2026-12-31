@@ -527,3 +527,13 @@
   impact: "New lib/features/room/room_ink.dart (InkCanvas: draws any painter as line art); room_model.dart (roomCrayons, RoomPart, RoomPiece.tint, RoomLayout.lineArt/tints, JSON keys ink, paint, c; still v2); room_painter.dart (paintRoom/paintPiece ink, roomPartAt, previews); room_builder_screen.dart (Style row, Crayons row, colour taps); 8 ARB keys x 11 languages; test/app/room/cr057_room_colouring_test.dart; golden docs/screens/CR-057/room_colour_in.png; CR-056 builder golden retaken (Style row)."
   size: S
   proposal: accept
+- id: A004-CR-058
+  title: "My room Colour it in: hand-drawn room seen from inside, like a colouring page"
+  requester: Owner (2026-12-31 14:13Z "Tôi không muốn kiểu thiết kế vuông hình góc cạnh như hiện tại. Tôi muốn kiểu y hệt như trong ảnh ấy. Không quá cân đối, hoàn mỹ")
+  status: approved
+  decided: A004-DEC-57
+  date: '2026-12-31'
+  content: "The Colour it in room (CR-057) is now seen from inside in perspective (eye at half the wall height, in front of the open corner): floor boards running to the back, two walls with skirting, a strip of ceiling with a double cornice and a round light; nearer pieces are bigger. Every line is hand-drawn: outlines wobble slightly, corners round off, closed shapes overshoot where the pen returns, and a faint second pass follows. Windows get curtains on a rod with folds, tie-backs and a valance. Pieces are still added, dragged on the floor or along the walls, flipped, resized and coloured with crayons; the ceiling can be coloured too. Same stored layout (floor and wall positions do not change between styles). The Colour style stays the isometric room. The Owner's stock pictures are style references only."
+  impact: "room_painter.dart (IsoRoom inside perspective, unitAt, wall3, floorDelta, _paintInside, _partInside, generic wall-art affine, _curtains), room_ink.dart (sketch, roughPath), room_furniture.dart (IsoPen unitAt, eye), room_model.dart (RoomPart.ceiling), room_builder_screen.dart (inside drag and tap); test cr057_room_colouring_test.dart; golden CR-057/room_colour_in.png retaken."
+  size: M
+  proposal: accept
