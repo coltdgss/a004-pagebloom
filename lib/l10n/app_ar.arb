@@ -812,5 +812,7 @@
   "roomMove": "تحريك",
   "roomEraser": "ممحاة",
   "roomCrayon": "اللون {n}",
-  "roomColourHint": "اضغط على جدار أو الأرضية أو قطعة لتلوينها."
+  "roomColourHint": "اضغط على جدار أو الأرضية أو قطعة لتلوينها.",
+  "roomPieceTeddy": "دبدوب",
+  "roomPieceBookStack": "كومة كتب"
 }

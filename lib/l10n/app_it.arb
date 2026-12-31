@@ -812,5 +812,7 @@
   "roomMove": "Sposta",
   "roomEraser": "Gomma",
   "roomCrayon": "Pastello {n}",
-  "roomColourHint": "Tocca una parete, il pavimento o un oggetto per colorarlo."
+  "roomColourHint": "Tocca una parete, il pavimento o un oggetto per colorarlo.",
+  "roomPieceTeddy": "Orsacchiotto",
+  "roomPieceBookStack": "Pila di libri"
 }

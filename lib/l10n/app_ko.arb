@@ -812,5 +812,7 @@
   "roomMove": "옮기기",
   "roomEraser": "지우개",
   "roomCrayon": "크레용 {n}",
-  "roomColourHint": "벽, 바닥, 가구를 탭해 색칠하세요."
+  "roomColourHint": "벽, 바닥, 가구를 탭해 색칠하세요.",
+  "roomPieceTeddy": "곰 인형",
+  "roomPieceBookStack": "책 더미"
 }

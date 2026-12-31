@@ -71,7 +71,12 @@ class IsoPen {
     this.unit, {
     this.unitAt,
     this.eye = double.infinity,
+    this.soft = false,
   });
+
+  /// The hand-drawn colouring room (CR-059): cushions puff, plants grow
+  /// real leaves and shelves fill up. The coloured room keeps its blocks.
+  final bool soft;
 
   /// Perspective room (CR-058): screen pixels per local unit at a room
   /// point; null in the isometric room, where [unit] holds everywhere.
@@ -192,6 +197,103 @@ class IsoPen {
     canvas?.drawPath(Path()..addPolygon(pts, true), Paint()..color = col);
   }
 
+  /// Cloth hanging over the front edge v = [v] from u0 to u1, top at
+  /// [z], with a wavy hem [drop] lower.
+  void drape(double u0, double u1, double v, double z, double drop, Color col) {
+    final c = canvas;
+    final n = 6;
+    final top = [for (var i = 0; i <= n; i++) at(u0 + (u1 - u0) * i / n, v, z)];
+    final hem = [
+      for (var i = n; i >= 0; i--)
+        at(u0 + (u1 - u0) * i / n, v + .005, z - drop * (i.isEven ? 1 : .8)),
+    ];
+    _grow([...top, ...hem]);
+    if (c == null) return;
+    final path = Path()..moveTo(top.first.dx, top.first.dy);
+    for (final o in top.skip(1)) {
+      path.lineTo(o.dx, o.dy);
+    }
+    path.lineTo(hem.first.dx, hem.first.dy);
+    for (var i = 1; i < hem.length; i++) {
+      final a = hem[i - 1], b = hem[i];
+      final mid = (a + b) / 2 + Offset(0, (b - a).distance * .25);
+      path.quadraticBezierTo(mid.dx, mid.dy, b.dx, b.dy);
+    }
+    path.close();
+    c.drawPath(path, Paint()..color = _lit(col, -.08));
+    // Folds.
+    final fold = Paint()
+      ..color = const Color(0x99000000)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = .7;
+    for (var i = 1; i < n; i += 2) {
+      final a = top[i], b = hem[n - i];
+      c.drawLine(a + (b - a) * .15, a + (b - a) * .85, fold);
+    }
+  }
+
+  /// A sitting teddy bear drawn as one soft figure (hand-drawn room).
+  void teddy(double u, double v, Color fur, Color pale) {
+    final b = at(u, v, 0);
+    final s = unitOf(u, v, 0) * .055;
+    Rect o(double x, double y, double w, double h) => Rect.fromCenter(
+      center: b + Offset(x * s, y * s),
+      width: w * s,
+      height: h * s,
+    );
+    _grow([o(-2, -4.2, 0, 0).center, o(2, .4, 0, 0).center]);
+    final c = canvas;
+    if (c == null) return;
+    Paint f(Color col) => Paint()..color = col;
+    void oval(Rect r, Color col, [double turn = 0]) {
+      if (turn == 0) return c.drawOval(r, f(col));
+      c.save();
+      c.translate(r.center.dx, r.center.dy);
+      c.rotate(turn);
+      c.drawOval(
+        Rect.fromCenter(center: Offset.zero, width: r.width, height: r.height),
+        f(col),
+      );
+      c.restore();
+    }
+
+    oval(o(0, -1.35, 1.9, 2.1), fur); // body
+    oval(o(0, -1.2, 1.05, 1.15), pale); // tummy
+    oval(o(-1.0, -1.55, .62, 1.25), fur, .55); // arms
+    oval(o(1.0, -1.55, .62, 1.25), fur, -.55);
+    oval(o(-.6, -.25, 1.0, .75), fur); // legs
+    oval(o(.6, -.25, 1.0, .75), fur);
+    oval(o(-.75, -.2, .45, .45), pale); // foot pads
+    oval(o(.75, -.2, .45, .45), pale);
+    for (final x in [-.72, .72]) {
+      c.drawCircle(b + Offset(x * s, -3.45 * s), .4 * s, f(fur)); // ears
+      c.drawCircle(b + Offset(x * s, -3.45 * s), .2 * s, f(pale));
+    }
+    c.drawCircle(b + Offset(0, -2.85 * s), .95 * s, f(fur)); // head
+    oval(o(0, -2.55, .85, .6), pale); // muzzle
+    oval(o(0, -2.68, .3, .2), _ink); // nose
+    for (final x in [-.35, .35]) {
+      c.drawCircle(b + Offset(x * s, -3.05 * s), .09 * s, f(_ink));
+    }
+  }
+
+  /// A book leaning on the plane v = [v]: [w] wide, [h] tall, tipped right
+  /// by [lean] at the top.
+  void slant(
+    double u,
+    double v,
+    double z,
+    double w,
+    double h,
+    double lean,
+    Color col,
+  ) => _face([
+    at(u, v, z),
+    at(u + w, v, z),
+    at(u + w + lean, v, z + h),
+    at(u + lean, v, z + h),
+  ], col);
+
   /// A flat shape lying on the floor or a top (rugs).
   void tile(double u, double v, double z, double a, double b, Color col) =>
       _face([
@@ -234,6 +336,143 @@ class IsoPen {
             .createShader(side.isEmpty ? bottom : side),
     );
     c.drawOval(top, Paint()..color = _lit(col, .12));
+  }
+
+  /// A soft box (a cushion, a mattress, a seat): every face bulges a
+  /// little and the top corners carry short creases.
+  void cushion(
+    double u,
+    double v,
+    double z,
+    double a,
+    double b,
+    double h,
+    Color col, {
+    double puff = .14,
+    bool creases = true,
+  }) {
+    final pts = [
+      for (final (du, dv) in [(0.0, 0.0), (a, 0.0), (a, b), (0.0, b)])
+        map(u + du, v + dv, z),
+    ];
+    var u0 = double.infinity,
+        v0 = double.infinity,
+        u1 = -double.infinity,
+        v1 = -double.infinity;
+    for (final (pu, pv, _) in pts) {
+      u0 = math.min(u0, pu);
+      u1 = math.max(u1, pu);
+      v0 = math.min(v0, pv);
+      v1 = math.max(v1, pv);
+    }
+    final z0 = map(u, v, z).$3, z1 = map(u, v, z + h).$3;
+    Offset q(double a, double b, double c) => project(a, b, c);
+    void face(List<Offset> f, Color c) {
+      _grow(f);
+      final cv = canvas;
+      if (cv == null) return;
+      final ctr = f.reduce((x, y) => x + y) / f.length.toDouble();
+      final path = Path()..moveTo(f[0].dx, f[0].dy);
+      for (var i = 0; i < f.length; i++) {
+        final s = f[i], e = f[(i + 1) % f.length];
+        final mid = (s + e) / 2;
+        final out = mid - ctr;
+        final k = puff * (e - s).distance / math.max(out.distance, 1);
+        final ctl = mid + out * k;
+        path.quadraticBezierTo(ctl.dx, ctl.dy, e.dx, e.dy);
+      }
+      path.close();
+      cv.drawPath(path, Paint()..color = c);
+    }
+
+    face([q(u0, v1, z0), q(u1, v1, z0), q(u1, v1, z1), q(u0, v1, z1)], col);
+    face([
+      q(u1, v0, z0),
+      q(u1, v1, z0),
+      q(u1, v1, z1),
+      q(u1, v0, z1),
+    ], _lit(col, -.14));
+    if (z1 >= eye) return;
+    final top = [q(u0, v0, z1), q(u1, v0, z1), q(u1, v1, z1), q(u0, v1, z1)];
+    face(top, _lit(col, .1));
+    final cv = canvas;
+    if (!creases || cv == null) return;
+    final ctr = top.reduce((x, y) => x + y) / 4;
+    final crease = Paint()
+      ..color = const Color(0x99000000)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = .8;
+    for (final c in top) {
+      final d = ctr - c;
+      final a = c + d * .12, e = c + d * .34;
+      final bend = Offset(-d.dy, d.dx) * .06;
+      cv.drawPath(
+        Path()
+          ..moveTo(a.dx, a.dy)
+          ..quadraticBezierTo(
+            (a + e).dx / 2 + bend.dx,
+            (a + e).dy / 2 + bend.dy,
+            e.dx,
+            e.dy,
+          ),
+        crease,
+      );
+    }
+  }
+
+  /// A leafy spray from local point (u, v, z): [n] pointed leaves fanning
+  /// up and out, [len] long (local units).
+  void leaves(
+    double u,
+    double v,
+    double z,
+    double len, {
+    int n = 7,
+    double spread = 2.4,
+    double seed = 0,
+  }) {
+    final base = at(u, v, z);
+    final un = unitOf(u, v, z);
+    final l = len * un * 1.4;
+    final tips = <Offset>[];
+    final c = canvas;
+    for (var i = 0; i < n; i++) {
+      final t = n == 1 ? .5 : i / (n - 1);
+      final ang =
+          -math.pi / 2 + (t - .5) * spread + math.sin(i * 2.3 + seed) * .18;
+      final ll =
+          l *
+          (.75 + .25 * math.sin(i * 1.7 + seed).abs()) *
+          (1 - (t - .5).abs() * .35);
+      final dir = Offset(math.cos(ang), math.sin(ang));
+      final tip = base + dir * ll;
+      tips.add(tip);
+      if (c == null) continue;
+      final side = Offset(-dir.dy, dir.dx) * ll * .22;
+      final droop = Offset(0, ll * .12 * (t - .5).abs() * 2);
+      final mid = base + dir * (ll * .5) + droop;
+      final leaf = Path()
+        ..moveTo(base.dx, base.dy)
+        ..quadraticBezierTo(mid.dx + side.dx, mid.dy + side.dy, tip.dx, tip.dy)
+        ..quadraticBezierTo(
+          mid.dx - side.dx,
+          mid.dy - side.dy,
+          base.dx,
+          base.dy,
+        )
+        ..close();
+      c.drawPath(leaf, Paint()..color = i.isEven ? _leaf : _leafDark);
+      c.drawPath(
+        Path()
+          ..moveTo(base.dx, base.dy)
+          ..quadraticBezierTo(mid.dx, mid.dy, tip.dx, tip.dy),
+        Paint()
+          ..color = const Color(0x88000000)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = .7,
+      );
+    }
+    _grow([base, ...tips]);
   }
 
   /// A ball resting at z.
@@ -292,6 +531,8 @@ String furnitureName(AppLocalizations l, String id) => switch (id) {
   'bigPlant' => l.roomPieceBigPlant,
   'pendantLamp' => l.roomPiecePendantLamp,
   'wallShelf' => l.roomPieceWallShelf,
+  'teddy' => l.roomPieceTeddy,
+  'bookStack' => l.roomPieceBookStack,
   _ => id,
 };
 
@@ -567,6 +808,7 @@ void _legs4(
 }
 
 void _bed(IsoPen p) {
+  if (p.soft) return _bedSoft(p);
   p.box(0, 0, 0, .5, .38, .07, _oak);
   p.box(0, 0, 0, .035, .38, .22, _walnut); // headboard against the wall
   p.box(.035, .015, .07, .455, .35, .05, _cream);
@@ -576,6 +818,7 @@ void _bed(IsoPen p) {
 }
 
 void _sofa(IsoPen p) {
+  if (p.soft) return _sofaSoft(p);
   p.box(0, 0, 0, .5, .22, .09, _clay);
   p.box(0, 0, .09, .5, .06, .1, _clay); // back
   p.box(.06, .06, .09, .19, .15, .03, const Color(0xFFD98C6E));
@@ -586,11 +829,70 @@ void _sofa(IsoPen p) {
 }
 
 void _armchair(IsoPen p) {
+  if (p.soft) return _armchairSoft(p);
   p.box(0, 0, 0, .22, .22, .09, _sage);
   p.box(0, 0, .09, .22, .055, .1, _sage);
   p.box(.045, .055, .09, .13, .16, .03, const Color(0xFFA7C2A2));
   p.box(0, 0, 0, .045, .22, .14, _sage);
   p.box(.175, 0, 0, .045, .22, .14, _sage);
+}
+
+void _bedSoft(IsoPen p) {
+  p.box(0, 0, 0, .5, .38, .06, _oak);
+  p.cushion(0, 0, 0, .035, .38, .24, _walnut, puff: .05, creases: false);
+  p.cushion(.035, .01, .06, .46, .36, .06, _cream, puff: .06, creases: false);
+  p.cushion(.045, .035, .12, .1, .15, .045, Colors.white, puff: .22);
+  p.cushion(.05, .2, .12, .1, .15, .045, Colors.white, puff: .22);
+  // A rumpled duvet hanging over the side.
+  p.cushion(.18, .0, .115, .32, .39, .035, _sage, puff: .1);
+  p.drape(.18, .5, .39, .115, .06, _sage);
+}
+
+void _sofaSoft(IsoPen p) {
+  p.cushion(0, 0, 0, .5, .22, .08, _clay, puff: .06, creases: false);
+  p.cushion(0, 0, .08, .5, .07, .12, _clay, puff: .1, creases: false);
+  p.cushion(.065, .07, .08, .185, .15, .045, const Color(0xFFD98C6E));
+  p.cushion(.25, .07, .08, .185, .15, .045, const Color(0xFFD98C6E));
+  p.cushion(0, 0, 0, .065, .22, .155, _clay, puff: .16, creases: false);
+  p.cushion(.435, 0, 0, .065, .22, .155, _clay, puff: .16, creases: false);
+  p.cushion(.09, .06, .125, .09, .035, .08, _mustard, puff: .18);
+  p.cushion(.32, .07, .125, .08, .03, .07, _cream, puff: .18);
+}
+
+void _armchairSoft(IsoPen p) {
+  p.cushion(0, 0, 0, .22, .22, .08, _sage, puff: .06, creases: false);
+  p.cushion(0, 0, .08, .22, .06, .12, _sage, puff: .12, creases: false);
+  p.cushion(.045, .06, .08, .13, .15, .045, const Color(0xFFA7C2A2));
+  p.cushion(0, 0, 0, .05, .22, .15, _sage, puff: .18, creases: false);
+  p.cushion(.17, 0, 0, .05, .22, .15, _sage, puff: .18, creases: false);
+}
+
+void _teddy(IsoPen p) {
+  const fur = Color(0xFFC49A6C);
+  const pale = Color(0xFFE8CFAE);
+  if (p.soft) return p.teddy(.06, .06, fur, pale);
+  p.ball(.03, .06, 0, .022, fur); // feet
+  p.ball(.09, .06, 0, .022, fur);
+  p.ball(.06, .06, .01, .045, fur); // body
+  p.ball(.06, .085, .05, .018, pale); // tummy
+  p.ball(.015, .07, .04, .018, fur); // arms
+  p.ball(.105, .07, .04, .018, fur);
+  p.ball(.06, .06, .085, .035, fur); // head
+  p.ball(.035, .055, .135, .013, fur); // ears
+  p.ball(.085, .055, .135, .013, fur);
+  p.ball(.062, .085, .095, .012, pale); // muzzle
+}
+
+void _bookStack(IsoPen p) {
+  const cs = [_navy, _clay, _mustard, _sage, _cream];
+  var z = 0.0;
+  for (var i = 0; i < 5; i++) {
+    final du = (i * .013) % .03, dv = ((i * 7) % 3) * .008;
+    final t = .016 + (i % 2) * .006;
+    p.box(du, dv, z, .11 - (i % 3) * .01, .08, t, cs[i]);
+    z += t;
+  }
+  p.cyl(.05, .045, z, .016, .025, Colors.white);
 }
 
 void _coffeeTable(IsoPen p) {
@@ -601,6 +903,14 @@ void _coffeeTable(IsoPen p) {
 }
 
 void _rug(IsoPen p) {
+  if (p.soft) {
+    // Fringe at both short ends.
+    for (var i = 0; i <= 12; i++) {
+      final v = .02 + i * .03;
+      p.tile(-.03, v, 0, .03, .006, const Color(0xFFE8C9A0));
+      p.tile(.6, v, 0, .03, .006, const Color(0xFFE8C9A0));
+    }
+  }
   p.tile(0, 0, 0, .6, .4, const Color(0xFFB65E52));
   p.tile(.04, .04, 0, .52, .32, const Color(0xFFE8C9A0));
   p.tile(.09, .09, 0, .42, .22, const Color(0xFFB65E52));
@@ -621,13 +931,36 @@ void _bookshelf(IsoPen p) {
     p.faceV(.015, .285, .1, z, z + .125, const Color(0xFF4E3421));
     var u = .02;
     var i = row;
-    while (u < .26) {
+    // Hand-drawn shelves: rows end early, then a book leans or lies flat.
+    final end = p.soft ? .2 - row * .03 : .26;
+    while (u < end) {
       final w = .022 + (i % 3) * .008;
-      final h = .08 + (i % 2) * .03;
+      final h = .08 + ((i * 7) % 3) * .016;
       p.faceV(u, u + w, .1, z, z + h, colours[i % colours.length]);
-      u += w + .005;
+      u += w + (p.soft ? .002 + (i % 2) * .003 : .005);
       i++;
     }
+    if (!p.soft) continue;
+    if (row.isEven) {
+      p.slant(u + .002, .1, z, .024, .1, .05, colours[(i + 2) % 6]);
+    } else {
+      for (var k = 0; k < 3; k++) {
+        p.faceV(
+          u + .004 + k * .004,
+          u + .07 - k * .006,
+          .1,
+          z + k * .016,
+          z + k * .016 + .014,
+          colours[(i + k) % 6],
+        );
+      }
+    }
+  }
+  if (p.soft) {
+    // Things on top: a little plant and a box.
+    p.cyl(.06, .05, .45, .02, .035, _clay, r2: .026);
+    p.leaves(.06, .05, .485, .05, n: 6, spread: 2.6, seed: 3);
+    p.cushion(.17, .02, .45, .09, .06, .05, _cream, puff: .05, creases: false);
   }
 }
 
@@ -762,6 +1095,12 @@ void _printer(IsoPen p) {
 }
 
 void _plant(IsoPen p) {
+  if (p.soft) {
+    p.cyl(.05, .05, 0, .03, .06, _clay, r2: .04);
+    p.leaves(.05, .05, .06, .09, n: 8, spread: 2.8, seed: 1);
+    p.leaves(.05, .05, .065, .06, n: 4, spread: 1.6, seed: 4);
+    return;
+  }
   p.cyl(.05, .05, 0, .03, .06, _clay, r2: .04);
   for (final (u, v, z, r) in [
     (.03, .05, .07, .03),
@@ -775,6 +1114,14 @@ void _plant(IsoPen p) {
 }
 
 void _bigPlant(IsoPen p) {
+  if (p.soft) {
+    p.cyl(.06, .06, 0, .045, .08, _cream, r2: .05);
+    p.cyl(.06, .06, .08, .005, .16, _leafDark);
+    p.leaves(.06, .06, .14, .12, n: 5, spread: 3.0, seed: 2);
+    p.leaves(.06, .06, .2, .13, n: 6, spread: 2.6, seed: 5);
+    p.leaves(.06, .06, .24, .1, n: 5, spread: 1.8, seed: 7);
+    return;
+  }
   p.cyl(.06, .06, 0, .045, .08, _cream);
   p.cyl(.06, .06, .08, .006, .24, _leafDark);
   for (var i = 0; i < 7; i++) {
@@ -969,6 +1316,20 @@ final furniture = <Furniture>[
     width: .12,
     depth: .12,
     iso: _bigPlant,
+  ),
+  const Furniture.floor(
+    'teddy',
+    RoomShelf.decor,
+    width: .12,
+    depth: .12,
+    iso: _teddy,
+  ),
+  const Furniture.floor(
+    'bookStack',
+    RoomShelf.decor,
+    width: .12,
+    depth: .1,
+    iso: _bookStack,
   ),
   const Furniture.wall(
     'pendantLamp',

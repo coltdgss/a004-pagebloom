@@ -812,5 +812,7 @@
  "room.move": "Mover",
  "room.eraser": "Borracha",
  "room.crayon": "Lápis {n}",
- "room.colourHint": "Toque numa parede, no chão ou num item para o colorir."
+ "room.colourHint": "Toque numa parede, no chão ou num item para o colorir.",
+ "room.piece.teddy": "Ursinho de peluche",
+ "room.piece.bookStack": "Pilha de livros"
 }

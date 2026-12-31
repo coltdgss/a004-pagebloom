@@ -237,6 +237,7 @@ Rect paintPiece(Canvas? canvas, IsoRoom g, RoomPiece p, {bool ink = false}) {
           g.k * sc,
           unitAt: (a, b, c) => g.unitAt(a, b, c) * sc,
           eye: IsoRoom.eyeZ,
+          soft: true,
         )
       : IsoPen(canvas, map, g.project, g.k * sc);
   f.iso!(pen);
@@ -761,7 +762,7 @@ class PiecePreviewPainter extends CustomPainter {
       );
       return;
     }
-    final g = IsoRoom(const Size(400, 533));
+    final g = IsoRoom(const Size(400, 533), inside: lineArt);
     final piece = RoomPiece(f.id, x: .5, y: .5);
     final b = paintPiece(null, g, piece);
     if (b.isEmpty) return;

@@ -812,5 +812,7 @@
  "room.move": "移動",
  "room.eraser": "消しゴム",
  "room.crayon": "クレヨン {n}",
- "room.colourHint": "壁・床・家具をタップして色をぬります。"
+ "room.colourHint": "壁・床・家具をタップして色をぬります。",
+ "room.piece.teddy": "テディベア",
+ "room.piece.bookStack": "本の山"
 }

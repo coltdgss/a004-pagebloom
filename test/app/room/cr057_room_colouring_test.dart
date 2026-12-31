@@ -6,6 +6,7 @@ import 'dart:ui' show PictureRecorder;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pagebloom/features/room/room_builder_screen.dart';
+import 'package:pagebloom/features/room/room_furniture.dart';
 import 'package:pagebloom/features/room/room_ink.dart';
 import 'package:pagebloom/features/room/room_model.dart';
 import 'package:pagebloom/features/room/room_painter.dart';
@@ -89,6 +90,23 @@ void main() {
     final dark = ink.tone(const Color(0xFF333333));
     expect(light.computeLuminance(), greaterThan(dark.computeLuminance()));
     rec.endRecording().dispose();
+  });
+
+  test('A004-CR-059: the hand-drawn room is softer and fuller: puffy '
+      'cushions, leafy plants, a teddy and a pile of books', () {
+    expect(
+      furnitureOn(RoomShelf.decor).map((f) => f.id),
+      containsAll(['teddy', 'bookStack']),
+    );
+    for (final s in RoomStart.values) {
+      expect(RoomLayout.starter(s).pieces.length, greaterThanOrEqualTo(11));
+    }
+    // A plant grows leaves wider than its pot only in the hand-drawn room.
+    const size = Size(400, 400);
+    const plant = RoomPiece('plant', x: .5, y: .5);
+    final soft = roomPieceRect(plant, size, inside: true);
+    final pot = IsoRoom(size, inside: true).unitAt(.5, .5, 0) * .08;
+    expect(soft.width, greaterThan(pot * 1.5));
   });
 
   testWidgets('A004-CR-057 ITEM-SCR13-24: switch to Colour it in, pick a '
