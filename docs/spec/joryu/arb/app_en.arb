@@ -3695,5 +3695,42 @@
  "room.piece.wallShelf": "Wall shelf",
  "@room.piece.wallShelf": {
   "description": "CR-056 furniture name (tray label and screen reader); max 24 chars"
+ },
+ "room.look": "Style",
+ "@room.look": {
+  "description": "CR-057 label of the room style choice"
+ },
+ "room.lookColour": "Colour",
+ "@room.lookColour": {
+  "description": "CR-057 style: the coloured room"
+ },
+ "room.lookLine": "Colour it in",
+ "@room.lookLine": {
+  "description": "CR-057 style: uncoloured line art the user colours in"
+ },
+ "room.crayons": "Crayons",
+ "@room.crayons": {
+  "description": "CR-057 label of the crayon row"
+ },
+ "room.move": "Move",
+ "@room.move": {
+  "description": "CR-057 tool: move pieces (no crayon)"
+ },
+ "room.eraser": "Eraser",
+ "@room.eraser": {
+  "description": "CR-057 tool: remove colour"
+ },
+ "room.crayon": "Crayon {n}",
+ "@room.crayon": {
+  "description": "CR-057 screen reader label of a crayon",
+  "placeholders": {
+   "n": {
+    "type": "int"
+   }
+  }
+ },
+ "room.colourHint": "Tap a wall, the floor or a piece to colour it.",
+ "@room.colourHint": {
+  "description": "CR-057 hint while a crayon is picked"
  }
 }

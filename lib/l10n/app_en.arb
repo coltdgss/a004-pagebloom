@@ -4500,5 +4500,50 @@
   "@roomPieceWallShelf": {
     "description": "CR-056 furniture name (tray label and screen reader); max 24 chars",
     "x-spec-key": "room.piece.wallShelf"
+  },
+  "roomLook": "Style",
+  "@roomLook": {
+    "description": "CR-057 label of the room style choice",
+    "x-spec-key": "room.look"
+  },
+  "roomLookColour": "Colour",
+  "@roomLookColour": {
+    "description": "CR-057 style: the coloured room",
+    "x-spec-key": "room.lookColour"
+  },
+  "roomLookLine": "Colour it in",
+  "@roomLookLine": {
+    "description": "CR-057 style: uncoloured line art the user colours in",
+    "x-spec-key": "room.lookLine"
+  },
+  "roomCrayons": "Crayons",
+  "@roomCrayons": {
+    "description": "CR-057 label of the crayon row",
+    "x-spec-key": "room.crayons"
+  },
+  "roomMove": "Move",
+  "@roomMove": {
+    "description": "CR-057 tool: move pieces (no crayon)",
+    "x-spec-key": "room.move"
+  },
+  "roomEraser": "Eraser",
+  "@roomEraser": {
+    "description": "CR-057 tool: remove colour",
+    "x-spec-key": "room.eraser"
+  },
+  "roomCrayon": "Crayon {n}",
+  "@roomCrayon": {
+    "description": "CR-057 screen reader label of a crayon",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    },
+    "x-spec-key": "room.crayon"
+  },
+  "roomColourHint": "Tap a wall, the floor or a piece to colour it.",
+  "@roomColourHint": {
+    "description": "CR-057 hint while a crayon is picked",
+    "x-spec-key": "room.colourHint"
   }
 }

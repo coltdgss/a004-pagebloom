@@ -804,5 +804,13 @@
   "roomPiecePlant": "Tanaman",
   "roomPieceBigPlant": "Tanaman tinggi",
   "roomPiecePendantLamp": "Lampu gantung",
-  "roomPieceWallShelf": "Rak dinding"
+  "roomPieceWallShelf": "Rak dinding",
+  "roomLook": "Gaya",
+  "roomLookColour": "Berwarna",
+  "roomLookLine": "Warnai sendiri",
+  "roomCrayons": "Krayon",
+  "roomMove": "Pindah",
+  "roomEraser": "Penghapus",
+  "roomCrayon": "Krayon {n}",
+  "roomColourHint": "Ketuk dinding, lantai, atau benda untuk mewarnainya."
 }

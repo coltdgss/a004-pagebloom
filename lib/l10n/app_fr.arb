@@ -804,5 +804,13 @@
   "roomPiecePlant": "Plante",
   "roomPieceBigPlant": "Grande plante",
   "roomPiecePendantLamp": "Suspension",
-  "roomPieceWallShelf": "Étagère murale"
+  "roomPieceWallShelf": "Étagère murale",
+  "roomLook": "Style",
+  "roomLookColour": "En couleur",
+  "roomLookLine": "À colorier",
+  "roomCrayons": "Crayons",
+  "roomMove": "Déplacer",
+  "roomEraser": "Gomme",
+  "roomCrayon": "Crayon {n}",
+  "roomColourHint": "Touche un mur, le sol ou un objet pour le colorier."
 }

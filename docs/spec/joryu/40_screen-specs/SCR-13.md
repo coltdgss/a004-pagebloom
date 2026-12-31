@@ -48,7 +48,7 @@ Uses STD-SCR-04@1 (theme, language, notifications, privacy options, legal, resto
 | ITEM-SCR13-21 | Interface style row + screen | settings row → full screen (KB forms/cai-dat-tu-luu): live preview, 6 set tiles, one card with a sliding pill per part (Buttons, Frames, Headings, Spacing, Tab bar); tap saves + toast with Undo; Reset | — | "Interface style" (uiKit.* keys) | Modern | TBL-07 ui.kit | yes |
 | ITEM-SCR13-22 | Settings zones | each group is a folding zone card (name + chevron), all closed on entry; one open at a time; a tap outside closes it; Appearance first with every look setting | — | group names (settings.group.*) | all closed | — | yes |
 | ITEM-SCR13-23 | Calm Night look | switch at the top of Appearance; on = whole app in the ho-thien-ngu look (night sky, Lora/Quicksand, glass cards, pill controls, dark); off = Space and interface style as before | — | look.calmNight, look.calmNightHint | off | TBL-07 ui.look | yes |
-| ITEM-SCR13-24 | My room builder | row "My room" under Writing desk when the desk is My room, and opens when My room is picked → full screen: isometric room on a square canvas (Owner pick 2026-12-31), starts Home / Classroom / Workspace, wall and floor colours, tray tabs Home / Class / Work / Decor of code-drawn pieces; tap adds, drag moves (floor grid, or along the walls), drawn back to front; tap selects: Flip, Size, Remove; Undo; every change saves | — | room.* keys | Home start | TBL-07 room.layout | yes |
+| ITEM-SCR13-24 | My room builder | row "My room" under Writing desk when the desk is My room, and opens when My room is picked → full screen: isometric room on a square canvas (Owner pick 2026-12-31), starts Home / Classroom / Workspace, wall and floor colours, tray tabs Home / Class / Work / Decor of code-drawn pieces; tap adds, drag moves (floor grid, or along the walls), drawn back to front; tap selects: Flip, Size, Remove; Undo; every change saves; Style Colour / Colour it in (CR-057: line art, Crayons Move / 12 crayons / Eraser, a tap colours a piece, the floor or a wall) | — | room.* keys | Home start | TBL-07 room.layout | yes |
 
 ## 3a. Element rationale (§0.0)
 | Element | Parent | W1 Purpose | W3 User | W6 Moment | W8 Why this form | W10 Without it | H5 Measure |
@@ -160,3 +160,4 @@ None
 | 0.7 | 2026-12-23 | CR-052: Calm Night look switch (ITEM-SCR13-23), Bản UI v7.19 |
 | 0.8 | 2026-12-30 | CR-056: My room desk and room builder (ITEM-SCR13-24), Bản UI v7.43 (no ready pattern; core drawn new) |
 | 0.9 | 2026-12-31 | CR-056: room redrawn isometric (Owner card, A004-DEC-55); Front tool removed (depth order is automatic) |
+| 1.0 | 2026-12-31 | CR-057: Colour it in style, line art the user colours with crayons (ITEM-SCR13-24) |

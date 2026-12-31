@@ -40,12 +40,36 @@ const roomFloors = <Color>[
   Color(0xFFC9C58E),
 ];
 
+/// Crayons for the line-art room (CR-057): soft colouring-book colours.
+const roomCrayons = <Color>[
+  Color(0xFFE5776A),
+  Color(0xFFF2A65A),
+  Color(0xFFF5D565),
+  Color(0xFFAED67A),
+  Color(0xFF6DB585),
+  Color(0xFF5DB7BF),
+  Color(0xFF86BBE8),
+  Color(0xFF5E84CC),
+  Color(0xFFA48AD6),
+  Color(0xFFEF9DC2),
+  Color(0xFFB07D58),
+  Color(0xFFA3A8AE),
+];
+
+int? _crayon(Object? v) =>
+    v is int && v >= 0 && v < roomCrayons.length ? v : null;
+
+/// Parts of the line-art room the user can colour besides the pieces.
+enum RoomPart { wallLeft, wallRight, floor }
+
 /// One placed piece (isometric room). Floor pieces: [x], [y] are the
 /// centre of the footprint on the floor (u along the right wall, v along the
 /// left wall, 0..1). Wall pieces: [x] runs along both walls (0 = front end of
 /// the left wall, .5 = the corner, 1 = front end of the right wall) and [y]
 /// is the height of the centre (0 = top, 1 = floor). [size]: 0 small,
 /// 1 normal, 2 big. [flipped]: floor pieces turn to face the other wall.
+/// [tint]: the crayon (index in [roomCrayons]) the user coloured it with in
+/// the line-art room (CR-057), or null.
 @immutable
 class RoomPiece {
   const RoomPiece(
@@ -54,6 +78,7 @@ class RoomPiece {
     required this.y,
     this.size = 1,
     this.flipped = false,
+    this.tint,
   });
 
   final String id;
@@ -61,6 +86,7 @@ class RoomPiece {
   final double y;
   final int size;
   final bool flipped;
+  final int? tint;
 
   RoomPiece copyWith({double? x, double? y, int? size, bool? flipped}) =>
       RoomPiece(
@@ -69,7 +95,11 @@ class RoomPiece {
         y: y ?? this.y,
         size: size ?? this.size,
         flipped: flipped ?? this.flipped,
+        tint: tint,
       );
+
+  RoomPiece withTint(int? t) =>
+      RoomPiece(id, x: x, y: y, size: size, flipped: flipped, tint: t);
 
   Map<String, Object> toJson() => {
     'id': id,
@@ -77,6 +107,7 @@ class RoomPiece {
     'y': double.parse(y.toStringAsFixed(4)),
     's': size,
     'f': flipped,
+    'c': ?tint,
   };
 
   @override
@@ -86,10 +117,11 @@ class RoomPiece {
       other.x == x &&
       other.y == y &&
       other.size == size &&
-      other.flipped == flipped;
+      other.flipped == flipped &&
+      other.tint == tint;
 
   @override
-  int get hashCode => Object.hash(id, x, y, size, flipped);
+  int get hashCode => Object.hash(id, x, y, size, flipped, tint);
 }
 
 @immutable
@@ -99,6 +131,8 @@ class RoomLayout {
     required this.wall,
     required this.floor,
     required this.pieces,
+    this.lineArt = false,
+    this.tints = const {},
   });
 
   static const maxPieces = 40;
@@ -116,6 +150,32 @@ class RoomLayout {
   /// Back to front: later pieces are drawn over earlier ones.
   final List<RoomPiece> pieces;
 
+  /// CR-057: drawn as uncoloured line art for the user to colour in.
+  final bool lineArt;
+
+  /// Crayons on the walls and floor of the line-art room.
+  final Map<RoomPart, int> tints;
+
+  Color? tintOf(RoomPart p) {
+    final i = tints[p];
+    return i == null ? null : roomCrayons[i];
+  }
+
+  RoomLayout withLook({bool? lineArt, Map<RoomPart, int>? tints}) => RoomLayout(
+    start: start,
+    wall: wall,
+    floor: floor,
+    pieces: pieces,
+    lineArt: lineArt ?? this.lineArt,
+    tints: tints ?? this.tints,
+  );
+
+  RoomLayout withPartTint(RoomPart p, int? t) {
+    final m = {...tints};
+    t == null ? m.remove(p) : m[p] = t;
+    return withLook(tints: Map.unmodifiable(m));
+  }
+
   Color get wallColor => roomWalls[wall.clamp(0, roomWalls.length - 1)];
   Color get floorColor => roomFloors[floor.clamp(0, roomFloors.length - 1)];
 
@@ -125,6 +185,8 @@ class RoomLayout {
         wall: wall ?? this.wall,
         floor: floor ?? this.floor,
         pieces: pieces ?? this.pieces,
+        lineArt: lineArt,
+        tints: tints,
       );
 
   String encode() => jsonEncode({
@@ -132,8 +194,31 @@ class RoomLayout {
     'start': start.id,
     'wall': wall,
     'floor': floor,
+    if (lineArt) 'ink': true,
+    if (tints.isNotEmpty)
+      'paint': {for (final e in tints.entries) e.key.name: e.value},
     'items': [for (final p in pieces) p.toJson()],
   });
+
+  @override
+  bool operator ==(Object other) =>
+      other is RoomLayout &&
+      other.start == start &&
+      other.wall == wall &&
+      other.floor == floor &&
+      other.lineArt == lineArt &&
+      mapEquals(other.tints, tints) &&
+      listEquals(other.pieces, pieces);
+
+  @override
+  int get hashCode => Object.hash(
+    start,
+    wall,
+    floor,
+    lineArt,
+    Object.hashAll(tints.entries.map((e) => (e.key, e.value))),
+    Object.hashAll(pieces),
+  );
 
   /// Bad or unknown data gives the Home start; unknown piece ids are skipped.
   static RoomLayout decode(String? raw) {
@@ -156,6 +241,7 @@ class RoomLayout {
               y: y.toDouble(),
               size: s is int ? s.clamp(0, 2) : 1,
               flipped: it['f'] == true,
+              tint: _crayon(it['c']),
             ),
           ),
         );
@@ -167,6 +253,12 @@ class RoomLayout {
         wall: pick(m['wall'], roomWalls.length),
         floor: pick(m['floor'], roomFloors.length),
         pieces: List.unmodifiable(items),
+        lineArt: m['ink'] == true,
+        tints: Map.unmodifiable({
+          if (m['paint'] case final Map paint)
+            for (final part in RoomPart.values)
+              if (_crayon(paint[part.name]) case final int t) part: t,
+        }),
       );
     } on FormatException {
       return starter(RoomStart.home);
@@ -252,17 +344,6 @@ class RoomLayout {
 
   static List<RoomPiece> _placed(List<RoomPiece> l) =>
       List.unmodifiable(l.map(place));
-
-  @override
-  bool operator ==(Object other) =>
-      other is RoomLayout &&
-      other.start == start &&
-      other.wall == wall &&
-      other.floor == floor &&
-      listEquals(other.pieces, pieces);
-
-  @override
-  int get hashCode => Object.hash(start, wall, floor, Object.hashAll(pieces));
 }
 
 /// The room the whole app shows; the builder writes it, the page reads it.

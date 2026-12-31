@@ -804,5 +804,13 @@
  "room.piece.plant": "Planta",
  "room.piece.bigPlant": "Planta alta",
  "room.piece.pendantLamp": "Pendente",
- "room.piece.wallShelf": "Prateleira"
+ "room.piece.wallShelf": "Prateleira",
+ "room.look": "Estilo",
+ "room.lookColour": "A cores",
+ "room.lookLine": "Para colorir",
+ "room.crayons": "Lápis de cor",
+ "room.move": "Mover",
+ "room.eraser": "Borracha",
+ "room.crayon": "Lápis {n}",
+ "room.colourHint": "Toque numa parede, no chão ou num item para o colorir."
 }

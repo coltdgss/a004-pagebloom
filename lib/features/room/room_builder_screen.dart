@@ -29,6 +29,11 @@ class RoomBuilderScreen extends StatefulWidget {
   static ValueKey<String> floorKey(int i) => ValueKey('room.floor.$i');
   static ValueKey<String> shelfKey(String id) => ValueKey('room.shelf.$id');
   static ValueKey<String> pieceKey(String id) => ValueKey('room.piece.$id');
+  static const lookColourKey = ValueKey('room.look.colour');
+  static const lookLineKey = ValueKey('room.look.line');
+  static const moveKey = ValueKey('room.move');
+  static const eraserKey = ValueKey('room.eraser');
+  static ValueKey<String> crayonKey(int i) => ValueKey('room.crayon.$i');
 
   static Future<void> open(BuildContext context, SettingsRepository s) =>
       Navigator.of(context).push(
@@ -44,6 +49,11 @@ class _RoomBuilderScreenState extends State<RoomBuilderScreen> {
   final _undo = <RoomLayout>[];
   int? _selected;
   RoomShelf _shelf = RoomShelf.home;
+
+  /// Line art (CR-057): the crayon in hand, [eraser] for the eraser; a tap
+  /// on the room then colours instead of selecting.
+  static const eraser = -1;
+  int? _crayon;
 
   /// While a finger drags a piece: the layout before the drag.
   RoomLayout? _dragFrom;
@@ -119,7 +129,8 @@ class _RoomBuilderScreenState extends State<RoomBuilderScreen> {
     final l10n = AppLocalizations.of(context);
     final before = _room;
     setState(() => _selected = null);
-    _commit(RoomLayout.starter(s));
+    // A new start keeps the style; its crayons start over.
+    _commit(RoomLayout.starter(s).withLook(lineArt: before.lineArt));
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
@@ -141,8 +152,31 @@ class _RoomBuilderScreenState extends State<RoomBuilderScreen> {
   }
 
   // ---- gestures on the canvas ---------------------------------------------
-  void _tap(TapUpDetails d) =>
-      setState(() => _selected = roomHit(_room, _canvas, d.localPosition));
+  void _tap(TapUpDetails d) {
+    final crayon = _room.lineArt ? _crayon : null;
+    final i = roomHit(_room, _canvas, d.localPosition);
+    if (crayon == null) {
+      setState(() => _selected = i);
+      return;
+    }
+    final t = crayon == eraser ? null : crayon;
+    if (i != null) {
+      final list = [..._room.pieces];
+      list[i] = list[i].withTint(t);
+      _commit(_room.copyWith(pieces: List.unmodifiable(list)));
+      return;
+    }
+    final part = roomPartAt(_canvas, d.localPosition);
+    if (part != null) _commit(_room.withPartTint(part, t));
+  }
+
+  void _look(bool line) {
+    setState(() {
+      _selected = null;
+      _crayon = null;
+    });
+    _commit(_room.withLook(lineArt: line));
+  }
 
   void _dragStart(DragStartDetails d) {
     final i = roomHit(_room, _canvas, d.localPosition);
@@ -172,7 +206,8 @@ class _RoomBuilderScreenState extends State<RoomBuilderScreen> {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final sel = _selected;
-    final selPiece = sel != null && sel < _room.pieces.length
+    final colouring = _room.lineArt && _crayon != null;
+    final selPiece = !colouring && sel != null && sel < _room.pieces.length
         ? _room.pieces[sel]
         : null;
     return Scaffold(
@@ -221,7 +256,7 @@ class _RoomBuilderScreenState extends State<RoomBuilderScreen> {
                                 size: c.biggest,
                                 painter: RoomPainter(
                                   _room,
-                                  selected: sel,
+                                  selected: colouring ? null : sel,
                                   selectColor: theme.colorScheme.primary,
                                 ),
                               ),
@@ -240,7 +275,7 @@ class _RoomBuilderScreenState extends State<RoomBuilderScreen> {
                           child: Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 16),
                             child: Text(
-                              l10n.roomHint,
+                              colouring ? l10n.roomColourHint : l10n.roomHint,
                               textAlign: TextAlign.center,
                               style: theme.textTheme.bodyMedium,
                             ),
@@ -274,22 +309,52 @@ class _RoomBuilderScreenState extends State<RoomBuilderScreen> {
                             ),
                         ],
                       ),
-                      _Label(l10n.roomWall),
-                      _Swatches(
-                        colors: roomWalls,
-                        selected: _room.wall,
-                        keyOf: RoomBuilderScreen.wallKey,
-                        label: (i) => l10n.roomWallColour(i + 1),
-                        onPick: (i) => _commit(_room.copyWith(wall: i)),
+                      _Label(l10n.roomLook),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: [
+                          ChoiceChip(
+                            key: RoomBuilderScreen.lookColourKey,
+                            label: Text(l10n.roomLookColour),
+                            selected: !_room.lineArt,
+                            onSelected: (_) => _look(false),
+                          ),
+                          ChoiceChip(
+                            key: RoomBuilderScreen.lookLineKey,
+                            label: Text(l10n.roomLookLine),
+                            selected: _room.lineArt,
+                            onSelected: (_) => _look(true),
+                          ),
+                        ],
                       ),
-                      _Label(l10n.roomFloor),
-                      _Swatches(
-                        colors: roomFloors,
-                        selected: _room.floor,
-                        keyOf: RoomBuilderScreen.floorKey,
-                        label: (i) => l10n.roomFloorColour(i + 1),
-                        onPick: (i) => _commit(_room.copyWith(floor: i)),
-                      ),
+                      if (_room.lineArt) ...[
+                        _Label(l10n.roomCrayons),
+                        _Crayons(
+                          selected: _crayon,
+                          onPick: (i) => setState(() {
+                            _crayon = i;
+                            _selected = null;
+                          }),
+                        ),
+                      ] else ...[
+                        _Label(l10n.roomWall),
+                        _Swatches(
+                          colors: roomWalls,
+                          selected: _room.wall,
+                          keyOf: RoomBuilderScreen.wallKey,
+                          label: (i) => l10n.roomWallColour(i + 1),
+                          onPick: (i) => _commit(_room.copyWith(wall: i)),
+                        ),
+                        _Label(l10n.roomFloor),
+                        _Swatches(
+                          colors: roomFloors,
+                          selected: _room.floor,
+                          keyOf: RoomBuilderScreen.floorKey,
+                          label: (i) => l10n.roomFloorColour(i + 1),
+                          onPick: (i) => _commit(_room.copyWith(floor: i)),
+                        ),
+                      ],
                       _Label(l10n.roomFurniture),
                       Wrap(
                         spacing: 8,
@@ -313,6 +378,7 @@ class _RoomBuilderScreenState extends State<RoomBuilderScreen> {
                             _PieceTile(
                               key: RoomBuilderScreen.pieceKey(f.id),
                               furniture: f,
+                              lineArt: _room.lineArt,
                               label: furnitureName(l10n, f.id),
                               onTap: () => _add(f),
                             ),
@@ -458,9 +524,11 @@ class _PieceTile extends StatelessWidget {
     required this.furniture,
     required this.label,
     required this.onTap,
+    this.lineArt = false,
   });
 
   final Furniture furniture;
+  final bool lineArt;
   final String label;
   final VoidCallback onTap;
 
@@ -487,7 +555,7 @@ class _PieceTile extends StatelessWidget {
                     padding: const EdgeInsets.fromLTRB(6, 6, 6, 0),
                     child: CustomPaint(
                       size: Size.infinite,
-                      painter: PiecePreviewPainter(furniture),
+                      painter: PiecePreviewPainter(furniture, lineArt: lineArt),
                     ),
                   ),
                 ),
@@ -507,4 +575,102 @@ class _PieceTile extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Line art (CR-057): Move, the crayons and the eraser.
+class _Crayons extends StatelessWidget {
+  const _Crayons({required this.selected, required this.onPick});
+
+  final int? selected;
+  final ValueChanged<int?> onPick;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final ring = Theme.of(context).colorScheme.primary;
+    Widget dot(Key key, String label, int value, Widget face) {
+      final on = selected == value;
+      return Semantics(
+        button: true,
+        selected: on,
+        label: label,
+        excludeSemantics: true,
+        child: InkResponse(
+          key: key,
+          onTap: () => onPick(value),
+          radius: 26,
+          child: SizedBox(
+            width: 48,
+            height: 48,
+            child: Center(
+              child: Container(
+                width: 36,
+                height: 36,
+                clipBehavior: Clip.antiAlias,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: on ? ring : const Color(0x33000000),
+                    width: on ? 3 : 1,
+                  ),
+                ),
+                child: face,
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Wrap(
+      spacing: 4,
+      runSpacing: 4,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(right: 4),
+          child: ChoiceChip(
+            key: RoomBuilderScreen.moveKey,
+            label: Text(l10n.roomMove),
+            selected: selected == null,
+            onSelected: (_) => onPick(null),
+          ),
+        ),
+        for (var i = 0; i < roomCrayons.length; i++)
+          dot(
+            RoomBuilderScreen.crayonKey(i),
+            l10n.roomCrayon(i + 1),
+            i,
+            ColoredBox(color: roomCrayons[i]),
+          ),
+        dot(
+          RoomBuilderScreen.eraserKey,
+          l10n.roomEraser,
+          _RoomBuilderScreenState.eraser,
+          const CustomPaint(painter: _EraserFace()),
+        ),
+      ],
+    );
+  }
+}
+
+/// White with a slash: "no colour".
+class _EraserFace extends CustomPainter {
+  const _EraserFace();
+
+  @override
+  void paint(Canvas c, Size s) {
+    c.drawRect(Offset.zero & s, Paint()..color = const Color(0xFFFFFFFF));
+    c.drawLine(
+      Offset(s.width * .22, s.height * .78),
+      Offset(s.width * .78, s.height * .22),
+      Paint()
+        ..color = const Color(0xFFD0453A)
+        ..strokeWidth = 2.5
+        ..strokeCap = StrokeCap.round,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_EraserFace old) => false;
 }
