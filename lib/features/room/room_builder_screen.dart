@@ -166,7 +166,7 @@ class _RoomBuilderScreenState extends State<RoomBuilderScreen> {
       _commit(_room.copyWith(pieces: List.unmodifiable(list)));
       return;
     }
-    final part = roomPartAt(_canvas, d.localPosition);
+    final part = roomPartAt(_canvas, d.localPosition, inside: true);
     if (part != null) _commit(_room.withPartTint(part, t));
   }
 
@@ -188,7 +188,7 @@ class _RoomBuilderScreenState extends State<RoomBuilderScreen> {
     final i = _selected;
     if (_dragFrom == null || i == null) return;
     final list = [..._room.pieces];
-    list[i] = roomDrag(list[i], d.delta, _canvas);
+    list[i] = roomDrag(list[i], d.delta, _canvas, inside: _room.lineArt);
     setState(() => _room = _room.copyWith(pieces: List.unmodifiable(list)));
   }
 

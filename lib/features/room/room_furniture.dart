@@ -64,7 +64,29 @@ class Furniture {
 /// units; the pen also keeps the screen bounds of what it drew (hit tests,
 /// tray previews), and draws nothing when [canvas] is null.
 class IsoPen {
-  IsoPen(this.canvas, this.map, this.project, this.unit);
+  IsoPen(
+    this.canvas,
+    this.map,
+    this.project,
+    this.unit, {
+    this.unitAt,
+    this.eye = double.infinity,
+  });
+
+  /// Perspective room (CR-058): screen pixels per local unit at a room
+  /// point; null in the isometric room, where [unit] holds everywhere.
+  final double Function(double u, double v, double z)? unitAt;
+
+  /// Height of the eye in room units: tops above it are not seen.
+  final double eye;
+
+  /// Pixels per local unit at local point (u, v, z).
+  double unitOf(double u, double v, double z) {
+    final f = unitAt;
+    if (f == null) return unit;
+    final (a, b, c) = map(u, v, z);
+    return f(a, b, c);
+  }
 
   final Canvas? canvas;
 
@@ -148,6 +170,7 @@ class IsoPen {
         p(u1, v0, z1),
       ], _lit(col, -.16));
     }
+    if (z1 >= eye) return;
     _poly([
       p(u0, v0, z1),
       p(u1, v0, z1),
@@ -189,7 +212,8 @@ class IsoPen {
     double? r2,
   }) {
     final b = at(u, v, z), t = at(u, v, z + h);
-    final rx = r * unit * math.sqrt2, rx2 = (r2 ?? r) * unit * math.sqrt2;
+    final ub = unitOf(u, v, z), ut = unitOf(u, v, z + h);
+    final rx = r * ub * math.sqrt2, rx2 = (r2 ?? r) * ut * math.sqrt2;
     final bottom = Rect.fromCenter(center: b, width: rx * 2, height: rx);
     final top = Rect.fromCenter(center: t, width: rx2 * 2, height: rx2);
     _grow([bottom.topLeft, bottom.bottomRight, top.topLeft, top.bottomRight]);
@@ -214,7 +238,7 @@ class IsoPen {
 
   /// A ball resting at z.
   void ball(double u, double v, double z, double r, Color col) {
-    final rad = r * unit * 1.05;
+    final rad = r * unitOf(u, v, z) * 1.05;
     final ctr = at(u, v, z) - Offset(0, rad);
     final rect = Rect.fromCircle(center: ctr, radius: rad);
     _grow([rect.topLeft, rect.bottomRight]);
@@ -656,8 +680,9 @@ void _globe(IsoPen p) {
   p.ball(.05, .05, .09, .05, const Color(0xFF7DB3D8));
   final c = p.canvas;
   if (c != null) {
-    final ctr = p.at(.05, .05, .09) - Offset(0, .05 * p.unit * 1.05);
-    final r = .05 * p.unit;
+    final un = p.unitOf(.05, .05, .09);
+    final ctr = p.at(.05, .05, .09) - Offset(0, .05 * un * 1.05);
+    final r = .05 * un;
     c.drawOval(
       Rect.fromCenter(
         center: ctr + Offset(-r * .3, -r * .25),

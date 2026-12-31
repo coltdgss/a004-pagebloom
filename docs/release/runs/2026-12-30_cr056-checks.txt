@@ -20,3 +20,7 @@ Goldens retaken: docs/screens/CR-056/room_builder_home.png, editor_my_room.png; 
 2026-12-31 CR-057 Colour it in (line art, crayons)
 flutter test test/app test/acceptance: 536/536 · analyze clean · arb in sync (+8 keys) · scan_copy 0/0 · check_strings 0 · gic 0/0/0 · validate_db 0/0/8 · baseline 0/3 · check_copyright major 0, minor 12
 Goldens: new docs/screens/CR-057/room_colour_in.png; CR-056 room_builder_home.png retaken (Style row)
+
+2026-12-31 CR-058 hand-drawn colour-it-in room (inside perspective)
+flutter test test/app test/acceptance: 536 passed + 1 golden (CR-035 thumb, 12 px from the wall-art affine) retaken and re-run green · analyze clean · arb in sync · scan_copy 0/0 · check_strings 0 · gic 0/0/0 · validate_db 0/0/8 · baseline 0/3 · check_copyright major 0, minor 12
+Goldens retaken: CR-057/room_colour_in.png, CR-056 room_builder_home.png + editor_my_room.png (sub-pixel), CR-035/scr13_writing_desk.png

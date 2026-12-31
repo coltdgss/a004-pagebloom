@@ -60,6 +60,27 @@ void main() {
     expect(roomPartAt(s, g.project(0, .5, .4)), RoomPart.wallLeft);
     expect(roomPartAt(s, g.project(.5, 0, .4)), RoomPart.wallRight);
     expect(roomPartAt(s, const Offset(2, 2)), isNull);
+    // CR-058: the colour-it-in room is seen from inside, in perspective.
+    final pv = IsoRoom(s, inside: true);
+    for (final (pt, part) in [
+      ((.6, .7, 0.0), RoomPart.floor),
+      ((0.0, .5, .4), RoomPart.wallLeft),
+      ((.5, 0.0, .4), RoomPart.wallRight),
+      ((.5, .1, .8), RoomPart.ceiling),
+    ]) {
+      expect(
+        roomPartAt(s, pv.project(pt.$1, pt.$2, pt.$3), inside: true),
+        part,
+      );
+    }
+    // Nearer is bigger.
+    expect(pv.unitAt(.9, .9, 0), greaterThan(pv.unitAt(.1, .1, 0)));
+    // A drag in perspective still keeps a piece on the floor.
+    final sofa = RoomLayout.starter(RoomStart.home).pieces
+        .firstWhere((p) => p.id == 'sofa');
+    final moved = roomDrag(sofa, const Offset(0, -60), s, inside: true);
+    expect(moved.x + moved.y, lessThan(sofa.x + sofa.y));
+    expect(RoomLayout.place(moved), moved);
     final rec = PictureRecorder();
     final ink = InkCanvas(Canvas(rec));
     expect(ink.tone(const Color(0xFF8A5E3C)), const Color(0xFFFFFFFF));
@@ -116,11 +137,24 @@ void main() {
 
     final canvas = find.byKey(RoomBuilderScreen.canvasKey);
     final box = tester.getRect(canvas);
-    final g = IsoRoom(box.size);
+    final g = IsoRoom(box.size, inside: true);
+    // A bare spot on the floor (no piece over it).
+    Offset? bare;
+    for (var u = .98; u > .3 && bare == null; u -= .04) {
+      for (var v = .98; v > .3; v -= .04) {
+        final at = g.project(u, v, 0);
+        if (roomHit(MyRoom.layout.value, box.size, at) == null &&
+            roomPartAt(box.size, at, inside: true) == RoomPart.floor) {
+          bare = at;
+          break;
+        }
+      }
+    }
+    expect(bare, isNotNull);
     // The sofa.
     final room = MyRoom.layout.value;
     final sofa = room.pieces.indexWhere((p) => p.id == 'sofa');
-    final r = roomPieceRect(room.pieces[sofa], box.size);
+    final r = roomPieceRect(room.pieces[sofa], box.size, inside: true);
     Offset? on;
     for (var y = r.top + 2; y < r.bottom && on == null; y += 3) {
       for (var x = r.left + 2; x < r.right; x += 3) {
@@ -137,9 +171,7 @@ void main() {
     expect(find.byKey(RoomBuilderScreen.flipKey), findsNothing);
 
     // The bare floor near the front corner, and the right wall up high.
-    await tester.tapAt(
-      box.topLeft + g.project(.95, .95, 0) - const Offset(0, 4),
-    );
+    await tester.tapAt(box.topLeft + bare!);
     await tester.pump();
     expect(MyRoom.layout.value.tints[RoomPart.floor], 7);
     await tester.ensureVisible(find.byKey(RoomBuilderScreen.crayonKey(2)));
@@ -158,9 +190,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(RoomBuilderScreen.eraserKey));
     await tester.pump();
-    await tester.tapAt(
-      box.topLeft + g.project(.95, .95, 0) - const Offset(0, 4),
-    );
+    await tester.tapAt(box.topLeft + bare);
     await tester.pump();
     expect(MyRoom.layout.value.tints.containsKey(RoomPart.floor), isFalse);
     await tester.tap(find.byKey(RoomBuilderScreen.undoKey));

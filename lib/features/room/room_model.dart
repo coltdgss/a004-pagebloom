@@ -60,7 +60,7 @@ int? _crayon(Object? v) =>
     v is int && v >= 0 && v < roomCrayons.length ? v : null;
 
 /// Parts of the line-art room the user can colour besides the pieces.
-enum RoomPart { wallLeft, wallRight, floor }
+enum RoomPart { wallLeft, wallRight, floor, ceiling }
 
 /// One placed piece (isometric room). Floor pieces: [x], [y] are the
 /// centre of the footprint on the floor (u along the right wall, v along the
