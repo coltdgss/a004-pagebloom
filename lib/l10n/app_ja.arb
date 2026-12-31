@@ -772,7 +772,6 @@
   "roomHint": "下の家具をタップして置き、ドラッグで動かします。",
   "roomFlip": "反転",
   "roomSize": "サイズ",
-  "roomFront": "前に出す",
   "roomRemove": "外す",
   "roomUndo": "元に戻す",
   "roomFull": "この部屋はいっぱいです（{count}個）",

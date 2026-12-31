@@ -772,7 +772,6 @@
   "roomHint": "Ketuk benda di bawah untuk menambah. Seret untuk memindah.",
   "roomFlip": "Balik",
   "roomSize": "Ukuran",
-  "roomFront": "Ke depan",
   "roomRemove": "Hapus",
   "roomUndo": "Urungkan",
   "roomFull": "Ruang ini penuh ({count} benda)",

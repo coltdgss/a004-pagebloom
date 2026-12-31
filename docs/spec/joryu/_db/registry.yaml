@@ -13344,9 +13344,9 @@
 - id: A004-ITEM-SCR13-24
   type: ITEM
   name: My room builder
-  control: 'full screen opened from the My room row (shown when the desk is My room) and when My room is picked: room canvas 3:4 (back wall, floor, depth lines); start chips Home, Classroom, Workspace; wall and floor colour chips; tray tabs Home, Class, Work, Decor with code-drawn pieces; tap a piece adds it, drag moves it (wall pieces stay on the wall, floor pieces stand on the floor), tap a placed piece selects it: Flip, Size, Front, Remove; Undo in the bar; every change saves'
+  control: 'full screen opened from the My room row (shown when the desk is My room) and when My room is picked: square canvas with an isometric room (diamond floor, left and right walls, back corner); start chips Home, Classroom, Workspace; wall and floor colour chips; tray tabs Home, Class, Work, Decor with code-drawn pieces; tap a piece adds it, drag moves it (floor pieces on the floor grid, wall pieces along the walls, never across the corner), pieces drawn back to front; tap a placed piece selects it: Flip, Size, Remove; Undo in the bar; every change saves'
   required: —
-  format: 'JSON {v:1, start, wall, floor, items:[{id, x, y, s, f}]} (x, y in 0..1 of the room, s size 0..2, f flipped), at most 40 pieces'
+  format: 'JSON {v:2, start, wall, floor, items:[{id, x, y, s, f}]} (floor pieces: x, y = footprint centre on the floor 0..1; wall pieces: x along both walls 0..1 with .5 the corner, y height 0 top..1 floor; s size 0..2, f flipped), at most 40 pieces'
   default: Home start with its starter pieces
   source_data: TBL-07 room.layout
   editable: tap, drag
@@ -13355,7 +13355,7 @@
   rationale:
     W1: Owner 2026-12-29 10:52Z - users set up their own home, classroom or workplace from furniture icons as the page background
     W3: All users who like to decorate; works for under 13 (no ads, nothing to buy)
-    W8: 'UI KB v7.43 has no room-builder pattern: core drawn new, mechanism borrowed from dashkit/van-phong-isometric-tro-ly-ai (tap a desk) and stickers (drag, flip, remove); front view with depth (PROVISIONAL, Owner card 2026-12-30); motion level 0'
+    W8: 'UI KB v7.43 has no room-builder pattern: core drawn new, mechanism borrowed from dashkit/van-phong-isometric-tro-ly-ai (isometric office, tap a desk) and stickers (drag, flip, remove); isometric view picked by the Owner (card 2026-12-31, A004-DEC-55); motion level 0'
     W10: 'Bad or unknown stored JSON → Home start; unknown piece ids skipped; 40-piece cap shows room.full; text on the page sits on a paper veil (contrast >= 4.5:1); Calm Night veils it at night'
     H5: AC in test/app/room/cr056_my_room_test.dart; goldens docs/screens/CR-056/
   label: PROVISIONAL

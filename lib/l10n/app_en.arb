@@ -4326,11 +4326,6 @@
     "description": "CR-056 tool, cycles small/normal/big; max 12 chars",
     "x-spec-key": "room.size"
   },
-  "roomFront": "Bring to front",
-  "@roomFront": {
-    "description": "CR-056 tool; max 16 chars",
-    "x-spec-key": "room.front"
-  },
   "roomRemove": "Remove",
   "@roomRemove": {
     "description": "CR-056 tool; max 12 chars",

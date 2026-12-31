@@ -772,7 +772,6 @@
  "room.hint": "Eklemek için aşağıdan bir parçaya dokun. Taşımak için sürükle.",
  "room.flip": "Çevir",
  "room.size": "Boyut",
- "room.front": "Öne getir",
  "room.remove": "Kaldır",
  "room.undo": "Geri al",
  "room.full": "Oda dolu ({count} parça)",

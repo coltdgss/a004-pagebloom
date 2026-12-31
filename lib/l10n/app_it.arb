@@ -772,7 +772,6 @@
   "roomHint": "Tocca un oggetto qui sotto per aggiungerlo. Trascinalo per spostarlo.",
   "roomFlip": "Specchia",
   "roomSize": "Misura",
-  "roomFront": "In primo piano",
   "roomRemove": "Rimuovi",
   "roomUndo": "Annulla",
   "roomFull": "La stanza è piena ({count} oggetti)",
