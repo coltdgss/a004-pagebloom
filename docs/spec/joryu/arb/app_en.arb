@@ -3732,5 +3732,13 @@
  "room.colourHint": "Tap a wall, the floor or a piece to colour it.",
  "@room.colourHint": {
   "description": "CR-057 hint while a crayon is picked"
+ },
+ "room.piece.teddy": "Teddy bear",
+ "@room.piece.teddy": {
+  "description": "CR-059 furniture piece: a soft toy bear"
+ },
+ "room.piece.bookStack": "Pile of books",
+ "@room.piece.bookStack": {
+  "description": "CR-059 furniture piece: books piled on the floor"
  }
 }

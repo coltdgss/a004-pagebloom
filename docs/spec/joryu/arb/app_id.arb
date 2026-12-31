@@ -812,5 +812,7 @@
  "room.move": "Pindah",
  "room.eraser": "Penghapus",
  "room.crayon": "Krayon {n}",
- "room.colourHint": "Ketuk dinding, lantai, atau benda untuk mewarnainya."
+ "room.colourHint": "Ketuk dinding, lantai, atau benda untuk mewarnainya.",
+ "room.piece.teddy": "Boneka beruang",
+ "room.piece.bookStack": "Tumpukan buku"
 }

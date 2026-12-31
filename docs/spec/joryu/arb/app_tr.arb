@@ -812,5 +812,7 @@
  "room.move": "Taşı",
  "room.eraser": "Silgi",
  "room.crayon": "Boya {n}",
- "room.colourHint": "Boyamak için bir duvara, zemine ya da bir parçaya dokun."
+ "room.colourHint": "Boyamak için bir duvara, zemine ya da bir parçaya dokun.",
+ "room.piece.teddy": "Oyuncak ayı",
+ "room.piece.bookStack": "Kitap yığını"
 }

@@ -4545,5 +4545,15 @@
   "@roomColourHint": {
     "description": "CR-057 hint while a crayon is picked",
     "x-spec-key": "room.colourHint"
+  },
+  "roomPieceTeddy": "Teddy bear",
+  "@roomPieceTeddy": {
+    "description": "CR-059 furniture piece: a soft toy bear",
+    "x-spec-key": "room.piece.teddy"
+  },
+  "roomPieceBookStack": "Pile of books",
+  "@roomPieceBookStack": {
+    "description": "CR-059 furniture piece: books piled on the floor",
+    "x-spec-key": "room.piece.bookStack"
   }
 }

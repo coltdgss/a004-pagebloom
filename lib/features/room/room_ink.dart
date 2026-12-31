@@ -99,7 +99,8 @@ class InkCanvas implements Canvas {
       final a = math.min(.85, .25 + len * .02) * amp;
       final over = m.isClosed ? math.min(5.0, len * .06) : 0.0;
       final total = len + over;
-      final n = math.max(2, (total / 9).ceil());
+      final step = (len / 14).clamp(3.0, 11.0);
+      final n = math.max(2, (total / step).ceil());
       final pts = <Offset>[];
       for (var i = 0; i <= n; i++) {
         var t = total * i / n;

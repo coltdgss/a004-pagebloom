@@ -812,5 +812,7 @@
   "roomMove": "Verschieben",
   "roomEraser": "Radierer",
   "roomCrayon": "Stift {n}",
-  "roomColourHint": "Tippe auf eine Wand, den Boden oder ein Teil, um es auszumalen."
+  "roomColourHint": "Tippe auf eine Wand, den Boden oder ein Teil, um es auszumalen.",
+  "roomPieceTeddy": "Teddybär",
+  "roomPieceBookStack": "Bücherstapel"
 }

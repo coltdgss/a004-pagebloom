@@ -537,3 +537,13 @@
   impact: "room_painter.dart (IsoRoom inside perspective, unitAt, wall3, floorDelta, _paintInside, _partInside, generic wall-art affine, _curtains), room_ink.dart (sketch, roughPath), room_furniture.dart (IsoPen unitAt, eye), room_model.dart (RoomPart.ceiling), room_builder_screen.dart (inside drag and tap); test cr057_room_colouring_test.dart; golden CR-057/room_colour_in.png retaken."
   size: M
   proposal: accept
+- id: A004-CR-059
+  title: "My room Colour it in: softer, fuller furniture like a colouring page"
+  requester: Owner (2026-12-31 14:13Z "Tôi không muốn kiểu thiết kế vuông hình góc cạnh như hiện tại. Tôi muốn kiểu y hệt như trong ảnh ấy. Không quá cân đối, hoàn mỹ"), follow-up after CR-058
+  status: approved
+  decided: A004-DEC-58
+  date: '2026-12-31'
+  content: "In the hand-drawn room only: sofas, armchairs and the bed are built from puffy cushions with creases; the bed has pillows and a duvet hanging over the side with folds; plants grow pointed leaves instead of stacked balls; bookshelves have uneven books, a leaning book, a flat pile and things on top; rugs get a fringe; outlines round off more on big shapes. Two new pieces on the Decor shelf for both styles: Teddy bear and Pile of books. The three sample rooms gain a few pieces each (Home: clock, big plant, pile of books, teddy; Classroom: picture, plant, pile of books; Workspace: clock, pile of books). The tray previews follow the room's style."
+  impact: "room_furniture.dart (IsoPen soft, cushion, leaves, drape, slant, teddy; soft bed/sofa/armchair/plants/bookshelf/rug; pieces teddy, bookStack), room_painter.dart (soft pen inside, previews), room_ink.dart (rounding grows with shape size), room_model.dart (fuller starters); 2 ARB keys x 11 languages; goldens CR-056, CR-057, CR-035 thumb retaken."
+  size: M
+  proposal: accept

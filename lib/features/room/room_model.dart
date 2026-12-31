@@ -305,6 +305,10 @@ class RoomLayout {
         RoomPiece('bookshelf', x: .06, y: .62, flipped: true),
         RoomPiece('coffeeTable', x: .52, y: .45),
         RoomPiece('armchair', x: .86, y: .55, flipped: true),
+        RoomPiece('clock', x: .56, y: .22),
+        RoomPiece('bigPlant', x: .08, y: .9),
+        RoomPiece('bookStack', x: .25, y: .88),
+        RoomPiece('teddy', x: .6, y: .88, size: 2),
       ]),
     ),
     RoomStart.classroom => RoomLayout(
@@ -322,6 +326,9 @@ class RoomLayout {
         RoomPiece('schoolDesk', x: .74, y: .58),
         RoomPiece('schoolDesk', x: .42, y: .84),
         RoomPiece('schoolDesk', x: .74, y: .84),
+        RoomPiece('picture', x: .93, y: .42),
+        RoomPiece('plant', x: .92, y: .1),
+        RoomPiece('bookStack', x: .84, y: .3),
       ]),
     ),
     RoomStart.workspace => RoomLayout(
@@ -338,6 +345,8 @@ class RoomLayout {
         RoomPiece('filingCabinet', x: .9, y: .12),
         RoomPiece('officeChair', x: .5, y: .28),
         RoomPiece('plant', x: .9, y: .9),
+        RoomPiece('clock', x: .12, y: .32),
+        RoomPiece('bookStack', x: .28, y: .1),
       ]),
     ),
   };
