@@ -804,5 +804,13 @@
  "room.piece.plant": "نبتة",
  "room.piece.bigPlant": "نبتة طويلة",
  "room.piece.pendantLamp": "مصباح معلق",
- "room.piece.wallShelf": "رف حائط"
+ "room.piece.wallShelf": "رف حائط",
+ "room.look": "النمط",
+ "room.lookColour": "ملوّن",
+ "room.lookLine": "لوّنها بنفسك",
+ "room.crayons": "الألوان",
+ "room.move": "تحريك",
+ "room.eraser": "ممحاة",
+ "room.crayon": "اللون {n}",
+ "room.colourHint": "اضغط على جدار أو الأرضية أو قطعة لتلوينها."
 }

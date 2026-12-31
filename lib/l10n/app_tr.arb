@@ -804,5 +804,13 @@
   "roomPiecePlant": "Bitki",
   "roomPieceBigPlant": "Büyük bitki",
   "roomPiecePendantLamp": "Sarkıt lamba",
-  "roomPieceWallShelf": "Duvar rafı"
+  "roomPieceWallShelf": "Duvar rafı",
+  "roomLook": "Stil",
+  "roomLookColour": "Renkli",
+  "roomLookLine": "Kendin boya",
+  "roomCrayons": "Boyalar",
+  "roomMove": "Taşı",
+  "roomEraser": "Silgi",
+  "roomCrayon": "Boya {n}",
+  "roomColourHint": "Boyamak için bir duvara, zemine ya da bir parçaya dokun."
 }

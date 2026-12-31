@@ -517,3 +517,13 @@
   impact: "New lib/features/room/ (room_model.dart, room_furniture.dart, room_painter.dart, room_builder_screen.dart); diary_style.dart (WritingDesk.room), desk_paper.dart (room desk), style_thumb.dart, settings_screen.dart (My room row, desk pick opens the builder), bootstrap.dart (MyRoom.load). ARB room.* keys x 11 languages. TBL-07 new key room.layout. No schema change, no permission, nothing sent, no ads in the builder."
   size: M
   proposal: accept
+- id: A004-CR-057
+  title: "My room: a line-art style the user colours in"
+  requester: Owner (2026-12-31 13:54Z "Tôi muốn bạn dùng thiết kế kiểu không màu này cho ng dùng tùy ý tô vẽ cơ"; 13:54Z "Ko gian đã lm để lại ok nhưng thêm kiểu thoải mái như vậy"; 13:57Z "Kiểu này cũng phải xếp theo mô hình kiểu 3D nhé")
+  status: approved
+  decided: A004-DEC-56
+  date: '2026-12-31'
+  content: "The room builder (ITEM-SCR13-24) gains a Style choice: Colour (the isometric room of CR-056, unchanged) or Colour it in. Colour it in draws the same isometric room and the same furniture as a colouring page: white shapes with dark ink outlines, ink floor boards, no shadows. Pieces are still added, dragged in 3D, flipped and resized. A Crayons row (Move, 12 crayons, Eraser) replaces the wall and floor paints; with a crayon picked, a tap on a piece, the floor, the left wall or the right wall colours it (shaded like the original art), the Eraser takes colour off, Undo walks back. The page backdrop and the desk thumbnail show the coloured-in room. The Owner's pictures (Pngtree and other stock sites) are style references only; every line is drawn in code."
+  impact: "New lib/features/room/room_ink.dart (InkCanvas: draws any painter as line art); room_model.dart (roomCrayons, RoomPart, RoomPiece.tint, RoomLayout.lineArt/tints, JSON keys ink, paint, c; still v2); room_painter.dart (paintRoom/paintPiece ink, roomPartAt, previews); room_builder_screen.dart (Style row, Crayons row, colour taps); 8 ARB keys x 11 languages; test/app/room/cr057_room_colouring_test.dart; golden docs/screens/CR-057/room_colour_in.png; CR-056 builder golden retaken (Style row)."
+  size: S
+  proposal: accept

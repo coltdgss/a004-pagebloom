@@ -804,5 +804,13 @@
  "room.piece.plant": "화분",
  "room.piece.bigPlant": "큰 화분",
  "room.piece.pendantLamp": "펜던트 조명",
- "room.piece.wallShelf": "벽 선반"
+ "room.piece.wallShelf": "벽 선반",
+ "room.look": "스타일",
+ "room.lookColour": "컬러",
+ "room.lookLine": "색칠하기",
+ "room.crayons": "크레용",
+ "room.move": "옮기기",
+ "room.eraser": "지우개",
+ "room.crayon": "크레용 {n}",
+ "room.colourHint": "벽, 바닥, 가구를 탭해 색칠하세요."
 }

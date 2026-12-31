@@ -804,5 +804,13 @@
   "roomPiecePlant": "Planta",
   "roomPieceBigPlant": "Planta alta",
   "roomPiecePendantLamp": "Lámpara colgante",
-  "roomPieceWallShelf": "Estante de pared"
+  "roomPieceWallShelf": "Estante de pared",
+  "roomLook": "Estilo",
+  "roomLookColour": "En color",
+  "roomLookLine": "Para colorear",
+  "roomCrayons": "Ceras",
+  "roomMove": "Mover",
+  "roomEraser": "Goma",
+  "roomCrayon": "Cera {n}",
+  "roomColourHint": "Toca una pared, el suelo o una pieza para colorearla."
 }

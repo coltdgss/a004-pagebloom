@@ -804,5 +804,13 @@
   "roomPiecePlant": "Pflanze",
   "roomPieceBigPlant": "Große Pflanze",
   "roomPiecePendantLamp": "Hängelampe",
-  "roomPieceWallShelf": "Wandregal"
+  "roomPieceWallShelf": "Wandregal",
+  "roomLook": "Stil",
+  "roomLookColour": "Farbig",
+  "roomLookLine": "Selbst ausmalen",
+  "roomCrayons": "Stifte",
+  "roomMove": "Verschieben",
+  "roomEraser": "Radierer",
+  "roomCrayon": "Stift {n}",
+  "roomColourHint": "Tippe auf eine Wand, den Boden oder ein Teil, um es auszumalen."
 }

@@ -804,5 +804,13 @@
  "room.piece.plant": "植物",
  "room.piece.bigPlant": "大きな植物",
  "room.piece.pendantLamp": "ペンダントライト",
- "room.piece.wallShelf": "壁の棚"
+ "room.piece.wallShelf": "壁の棚",
+ "room.look": "スタイル",
+ "room.lookColour": "カラー",
+ "room.lookLine": "ぬりえ",
+ "room.crayons": "クレヨン",
+ "room.move": "移動",
+ "room.eraser": "消しゴム",
+ "room.crayon": "クレヨン {n}",
+ "room.colourHint": "壁・床・家具をタップして色をぬります。"
 }

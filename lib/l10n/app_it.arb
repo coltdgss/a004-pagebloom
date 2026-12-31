@@ -804,5 +804,13 @@
   "roomPiecePlant": "Pianta",
   "roomPieceBigPlant": "Pianta alta",
   "roomPiecePendantLamp": "Lampada a sospensione",
-  "roomPieceWallShelf": "Mensola"
+  "roomPieceWallShelf": "Mensola",
+  "roomLook": "Stile",
+  "roomLookColour": "A colori",
+  "roomLookLine": "Da colorare",
+  "roomCrayons": "Pastelli",
+  "roomMove": "Sposta",
+  "roomEraser": "Gomma",
+  "roomCrayon": "Pastello {n}",
+  "roomColourHint": "Tocca una parete, il pavimento o un oggetto per colorarlo."
 }
