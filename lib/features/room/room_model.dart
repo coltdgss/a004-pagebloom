@@ -366,10 +366,34 @@ abstract final class MyRoom {
   /// True once the user opened the builder (or a layout is stored).
   static bool arranged = false;
 
+  /// A004-CR-060: the pieces added lately, newest first (TBL-07 room.recent).
+  static const recentKey = 'room.recent';
+  static const recentMax = 8;
+  static final recent = ValueNotifier<List<String>>(const []);
+
   static Future<void> load(SettingsRepository settings) async {
     final raw = await settings.read(key);
     arranged = raw != null;
     layout.value = RoomLayout.decode(raw);
+    recent.value = decodeRecent(await settings.read(recentKey));
+  }
+
+  /// Known piece ids only, no repeats, at most [recentMax].
+  static List<String> decodeRecent(String? raw) {
+    final out = <String>[];
+    for (final id in (raw ?? '').split(',')) {
+      if (furnitureById(id) != null && !out.contains(id)) out.add(id);
+      if (out.length == recentMax) break;
+    }
+    return List.unmodifiable(out);
+  }
+
+  static Future<void> noteRecent(SettingsRepository settings, String id) async {
+    final next = List<String>.unmodifiable(
+      [id, ...recent.value.where((e) => e != id)].take(recentMax),
+    );
+    recent.value = next;
+    await settings.write(recentKey, next.join(','));
   }
 
   static Future<void> save(SettingsRepository settings, RoomLayout l) async {

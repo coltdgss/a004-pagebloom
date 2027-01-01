@@ -814,5 +814,7 @@
   "roomCrayon": "Krayon {n}",
   "roomColourHint": "Ketuk dinding, lantai, atau benda untuk mewarnainya.",
   "roomPieceTeddy": "Boneka beruang",
-  "roomPieceBookStack": "Tumpukan buku"
+  "roomPieceBookStack": "Tumpukan buku",
+  "roomRecent": "Terbaru",
+  "roomAnother": "Tambah lagi"
 }

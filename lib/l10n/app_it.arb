@@ -814,5 +814,7 @@
   "roomCrayon": "Pastello {n}",
   "roomColourHint": "Tocca una parete, il pavimento o un oggetto per colorarlo.",
   "roomPieceTeddy": "Orsacchiotto",
-  "roomPieceBookStack": "Pila di libri"
+  "roomPieceBookStack": "Pila di libri",
+  "roomRecent": "Recenti",
+  "roomAnother": "Aggiungi un altro"
 }

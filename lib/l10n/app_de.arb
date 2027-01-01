@@ -814,5 +814,7 @@
   "roomCrayon": "Stift {n}",
   "roomColourHint": "Tippe auf eine Wand, den Boden oder ein Teil, um es auszumalen.",
   "roomPieceTeddy": "Teddybär",
-  "roomPieceBookStack": "Bücherstapel"
+  "roomPieceBookStack": "Bücherstapel",
+  "roomRecent": "Zuletzt",
+  "roomAnother": "Noch eins"
 }

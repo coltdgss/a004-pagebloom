@@ -814,5 +814,7 @@
  "room.crayon": "Lápis {n}",
  "room.colourHint": "Toque numa parede, no chão ou num item para o colorir.",
  "room.piece.teddy": "Ursinho de peluche",
- "room.piece.bookStack": "Pilha de livros"
+ "room.piece.bookStack": "Pilha de livros",
+ "room.recent": "Recentes",
+ "room.another": "Adicionar outro"
 }

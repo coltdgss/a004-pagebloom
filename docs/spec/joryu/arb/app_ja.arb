@@ -814,5 +814,7 @@
  "room.crayon": "クレヨン {n}",
  "room.colourHint": "壁・床・家具をタップして色をぬります。",
  "room.piece.teddy": "テディベア",
- "room.piece.bookStack": "本の山"
+ "room.piece.bookStack": "本の山",
+ "room.recent": "最近",
+ "room.another": "もう一つ"
 }

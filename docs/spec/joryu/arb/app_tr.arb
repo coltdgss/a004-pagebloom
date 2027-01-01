@@ -814,5 +814,7 @@
  "room.crayon": "Boya {n}",
  "room.colourHint": "Boyamak için bir duvara, zemine ya da bir parçaya dokun.",
  "room.piece.teddy": "Oyuncak ayı",
- "room.piece.bookStack": "Kitap yığını"
+ "room.piece.bookStack": "Kitap yığını",
+ "room.recent": "Son kullanılanlar",
+ "room.another": "Bir tane daha"
 }

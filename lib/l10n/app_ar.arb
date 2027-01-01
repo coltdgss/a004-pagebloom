@@ -814,5 +814,7 @@
   "roomCrayon": "اللون {n}",
   "roomColourHint": "اضغط على جدار أو الأرضية أو قطعة لتلوينها.",
   "roomPieceTeddy": "دبدوب",
-  "roomPieceBookStack": "كومة كتب"
+  "roomPieceBookStack": "كومة كتب",
+  "roomRecent": "الأخيرة",
+  "roomAnother": "أضف آخر"
 }

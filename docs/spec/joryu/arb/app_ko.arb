@@ -814,5 +814,7 @@
  "room.crayon": "크레용 {n}",
  "room.colourHint": "벽, 바닥, 가구를 탭해 색칠하세요.",
  "room.piece.teddy": "곰 인형",
- "room.piece.bookStack": "책 더미"
+ "room.piece.bookStack": "책 더미",
+ "room.recent": "최근",
+ "room.another": "하나 더"
 }

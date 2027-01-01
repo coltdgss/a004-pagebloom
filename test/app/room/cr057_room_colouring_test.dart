@@ -22,6 +22,7 @@ void main() {
 
   setUp(() {
     MyRoom.layout.value = RoomLayout.starter(RoomStart.home);
+    MyRoom.recent.value = const [];
     MyRoom.arranged = false;
   });
 

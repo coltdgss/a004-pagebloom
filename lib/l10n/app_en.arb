@@ -4555,5 +4555,15 @@
   "@roomPieceBookStack": {
     "description": "CR-059 furniture piece: books piled on the floor",
     "x-spec-key": "room.piece.bookStack"
+  },
+  "roomRecent": "Recent",
+  "@roomRecent": {
+    "description": "CR-060 tray row: pieces added lately; max 18 chars",
+    "x-spec-key": "room.recent"
+  },
+  "roomAnother": "Add another",
+  "@roomAnother": {
+    "description": "CR-060 button and long-press on a placed piece: adds the same piece beside it; max 18 chars",
+    "x-spec-key": "room.another"
   }
 }
