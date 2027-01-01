@@ -163,3 +163,4 @@ None
 | 1.0 | 2026-12-31 | CR-057: Colour it in style, line art the user colours with crayons (ITEM-SCR13-24) |
 | 1.1 | 2026-12-31 | CR-058: Colour it in drawn by hand and seen from inside (perspective), curtains, ceiling colourable |
 | 1.2 | 2026-12-31 | CR-059: soft cushions, leafy plants, fuller shelves, Teddy bear and Pile of books, fuller sample rooms |
+| 1.3 | 2027-01-01 | CR-060: Recent row in the My room tray, tray opens on the fitting tab, Add another and long press copy a piece |

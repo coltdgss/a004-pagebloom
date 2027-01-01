@@ -547,3 +547,13 @@
   impact: "room_furniture.dart (IsoPen soft, cushion, leaves, drape, slant, teddy; soft bed/sofa/armchair/plants/bookshelf/rug; pieces teddy, bookStack), room_painter.dart (soft pen inside, previews), room_ink.dart (rounding grows with shape size), room_model.dart (fuller starters); 2 ARB keys x 11 languages; goldens CR-056, CR-057, CR-035 thumb retaken."
   size: M
   proposal: accept
+- id: A004-CR-060
+  title: "My room tray: find pieces fast (Recent, right tab, Add another)"
+  requester: Owner (2027-01-01 11:10Z, chose "A ngay, B khi quá 40 món" on the card after the analysis Doc https://claude.ai/artifact/69J78PKszD3ykP1jQFCTCL)
+  status: approved
+  decided: A004-DEC-59
+  date: '2027-01-01'
+  content: "Option A now: a Recent row at the top of the furniture tray (up to 8 pieces added lately, newest first, saved as TBL-07 room.recent); the tray opens on the tab that fits the room's start (Home, Class, Work) and follows a new start; a placed piece can be copied beside itself with an Add another button in the piece tools or a long press on the piece. Remove in the piece tools becomes an icon button with a tooltip so the four tools fit one row at 360 dp. Option B (type and space filters plus an expanding search box) is built only when the tray holds more than 40 pieces; today it holds 31."
+  impact: "room_model.dart (MyRoom.recent, decodeRecent, noteRecent), room_builder_screen.dart (Recent row, shelfFor, _another, long press), 2 ARB keys x 11 languages, new test cr060_room_quick_pick_test.dart, golden docs/screens/CR-060/room_recent.png. No schema change (new TBL-07 key)."
+  size: S
+  proposal: accept

@@ -28,6 +28,7 @@ void main() {
 
   setUp(() {
     MyRoom.layout.value = RoomLayout.starter(RoomStart.home);
+    MyRoom.recent.value = const [];
     MyRoom.arranged = false;
   });
 
@@ -300,6 +301,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     MyRoom.layout.value = RoomLayout.starter(RoomStart.home);
+    MyRoom.recent.value = const [];
     final h = EditorHarness();
     addTearDown(h.db.close);
     await h.pumpEditor(

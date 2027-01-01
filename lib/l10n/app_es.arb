@@ -814,5 +814,7 @@
   "roomCrayon": "Cera {n}",
   "roomColourHint": "Toca una pared, el suelo o una pieza para colorearla.",
   "roomPieceTeddy": "Osito de peluche",
-  "roomPieceBookStack": "Pila de libros"
+  "roomPieceBookStack": "Pila de libros",
+  "roomRecent": "Recientes",
+  "roomAnother": "Añadir otro"
 }

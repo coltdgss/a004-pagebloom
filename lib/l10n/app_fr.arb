@@ -814,5 +814,7 @@
   "roomCrayon": "Crayon {n}",
   "roomColourHint": "Touche un mur, le sol ou un objet pour le colorier.",
   "roomPieceTeddy": "Ours en peluche",
-  "roomPieceBookStack": "Pile de livres"
+  "roomPieceBookStack": "Pile de livres",
+  "roomRecent": "Récents",
+  "roomAnother": "Un de plus"
 }

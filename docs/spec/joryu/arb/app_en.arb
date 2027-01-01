@@ -3740,5 +3740,13 @@
  "room.piece.bookStack": "Pile of books",
  "@room.piece.bookStack": {
   "description": "CR-059 furniture piece: books piled on the floor"
+ },
+ "room.recent": "Recent",
+ "@room.recent": {
+  "description": "CR-060 tray row: pieces added lately; max 18 chars"
+ },
+ "room.another": "Add another",
+ "@room.another": {
+  "description": "CR-060 button and long-press on a placed piece: adds the same piece beside it; max 18 chars"
  }
 }

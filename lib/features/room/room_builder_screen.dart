@@ -34,6 +34,8 @@ class RoomBuilderScreen extends StatefulWidget {
   static const moveKey = ValueKey('room.move');
   static const eraserKey = ValueKey('room.eraser');
   static ValueKey<String> crayonKey(int i) => ValueKey('room.crayon.$i');
+  static ValueKey<String> recentKey(String id) => ValueKey('room.recent.$id');
+  static const anotherKey = ValueKey('room.another');
 
   static Future<void> open(BuildContext context, SettingsRepository s) =>
       Navigator.of(context).push(
@@ -48,7 +50,9 @@ class _RoomBuilderScreenState extends State<RoomBuilderScreen> {
   late RoomLayout _room = MyRoom.layout.value;
   final _undo = <RoomLayout>[];
   int? _selected;
-  RoomShelf _shelf = RoomShelf.home;
+
+  /// CR-060: the tray opens on the tab that fits the room's start.
+  late RoomShelf _shelf = shelfFor(_room.start);
 
   /// Line art (CR-057): the crayon in hand, [eraser] for the eraser; a tap
   /// on the room then colours instead of selecting.
@@ -107,6 +111,23 @@ class _RoomBuilderScreenState extends State<RoomBuilderScreen> {
     );
     _commit(_room.copyWith(pieces: List.unmodifiable([..._room.pieces, p])));
     setState(() => _selected = _room.pieces.length - 1);
+    MyRoom.noteRecent(widget.settings, f.id);
+  }
+
+  /// CR-060: the same piece again, just beside the selected one.
+  void _another([int? at]) {
+    final i = at ?? _selected;
+    if (i == null || i >= _room.pieces.length) return;
+    if (_room.pieces.length >= RoomLayout.maxPieces) {
+      _add(furnitureById(_room.pieces[i].id)!);
+      return;
+    }
+    final src = _room.pieces[i];
+    final dx = src.x > .8 ? -.08 : .08;
+    final p = RoomLayout.place(src.copyWith(x: src.x + dx));
+    _commit(_room.copyWith(pieces: List.unmodifiable([..._room.pieces, p])));
+    setState(() => _selected = _room.pieces.length - 1);
+    MyRoom.noteRecent(widget.settings, src.id);
   }
 
   void _changeSelected(RoomPiece Function(RoomPiece) f) {
@@ -128,7 +149,10 @@ class _RoomBuilderScreenState extends State<RoomBuilderScreen> {
   void _start(RoomStart s) {
     final l10n = AppLocalizations.of(context);
     final before = _room;
-    setState(() => _selected = null);
+    setState(() {
+      _selected = null;
+      _shelf = shelfFor(s);
+    });
     // A new start keeps the style; its crayons start over.
     _commit(RoomLayout.starter(s).withLook(lineArt: before.lineArt));
     ScaffoldMessenger.of(context)
@@ -168,6 +192,12 @@ class _RoomBuilderScreenState extends State<RoomBuilderScreen> {
     }
     final part = roomPartAt(_canvas, d.localPosition, inside: true);
     if (part != null) _commit(_room.withPartTint(part, t));
+  }
+
+  void _longPress(LongPressStartDetails d) {
+    if (_room.lineArt && _crayon != null) return;
+    final i = roomHit(_room, _canvas, d.localPosition);
+    if (i != null) _another(i);
   }
 
   void _look(bool line) {
@@ -246,6 +276,7 @@ class _RoomBuilderScreenState extends State<RoomBuilderScreen> {
                             // Pick the piece where the finger went down.
                             dragStartBehavior: DragStartBehavior.down,
                             onTapUp: _tap,
+                            onLongPressStart: _longPress,
                             onPanStart: _dragStart,
                             onPanUpdate: _dragMove,
                             onPanEnd: _dragEnd,
@@ -288,6 +319,7 @@ class _RoomBuilderScreenState extends State<RoomBuilderScreen> {
                           size: () => _changeSelected(
                             (p) => p.copyWith(size: (p.size + 1) % 3),
                           ),
+                          another: () => _another(),
                           remove: _remove,
                         ),
                 ),
@@ -356,6 +388,48 @@ class _RoomBuilderScreenState extends State<RoomBuilderScreen> {
                         ),
                       ],
                       _Label(l10n.roomFurniture),
+                      ValueListenableBuilder<List<String>>(
+                        valueListenable: MyRoom.recent,
+                        builder: (context, ids, _) => ids.isEmpty
+                            ? const SizedBox.shrink()
+                            : Padding(
+                                padding: const EdgeInsets.only(bottom: 12),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      l10n.roomRecent,
+                                      style: theme.textTheme.labelLarge,
+                                    ),
+                                    const SizedBox(height: 6),
+                                    SingleChildScrollView(
+                                      scrollDirection: Axis.horizontal,
+                                      child: Row(
+                                        children: [
+                                          for (final id in ids)
+                                            Padding(
+                                              padding: const EdgeInsets.only(
+                                                right: 8,
+                                              ),
+                                              child: _PieceTile(
+                                                key:
+                                                    RoomBuilderScreen.recentKey(
+                                                      id,
+                                                    ),
+                                                furniture: furnitureById(id)!,
+                                                lineArt: _room.lineArt,
+                                                label: furnitureName(l10n, id),
+                                                onTap: () =>
+                                                    _add(furnitureById(id)!),
+                                              ),
+                                            ),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                      ),
                       Wrap(
                         spacing: 8,
                         runSpacing: 8,
@@ -402,6 +476,13 @@ String _startName(AppLocalizations l, RoomStart s) => switch (s) {
   RoomStart.workspace => l.roomStartWorkspace,
 };
 
+/// CR-060: the furniture tab that fits a start.
+RoomShelf shelfFor(RoomStart s) => switch (s) {
+  RoomStart.home => RoomShelf.home,
+  RoomStart.classroom => RoomShelf.classroom,
+  RoomStart.workspace => RoomShelf.work,
+};
+
 String _shelfName(AppLocalizations l, RoomShelf s) => switch (s) {
   RoomShelf.home => l.roomStartHome,
   RoomShelf.classroom => l.roomShelfClass,
@@ -425,10 +506,16 @@ class _Label extends StatelessWidget {
 }
 
 class _Tools extends StatelessWidget {
-  const _Tools({required this.flip, required this.size, required this.remove});
+  const _Tools({
+    required this.flip,
+    required this.size,
+    required this.another,
+    required this.remove,
+  });
 
   final VoidCallback flip;
   final VoidCallback size;
+  final VoidCallback another;
   final VoidCallback remove;
 
   @override
@@ -451,11 +538,18 @@ class _Tools extends StatelessWidget {
             child: Text(l10n.roomSize),
           ),
           const SizedBox(width: 8),
-          OutlinedButton.icon(
+          OutlinedButton(
+            key: RoomBuilderScreen.anotherKey,
+            onPressed: another,
+            child: Text(l10n.roomAnother),
+          ),
+          const SizedBox(width: 8),
+          // CR-060: icon only, so all four tools fit one row at 360 dp.
+          IconButton.outlined(
             key: RoomBuilderScreen.removeKey,
+            tooltip: l10n.roomRemove,
             onPressed: remove,
-            icon: const GlyphIcon(GssGlyph.trash, size: 18),
-            label: Text(l10n.roomRemove),
+            icon: const GlyphIcon(GssGlyph.trash, size: 20),
           ),
         ],
       ),

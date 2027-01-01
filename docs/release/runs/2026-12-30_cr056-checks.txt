@@ -27,3 +27,6 @@ Goldens retaken: CR-057/room_colour_in.png, CR-056 room_builder_home.png + edito
 
 2026-12-31 CR-059 softer, fuller colour-it-in room
 flutter test test/app test/acceptance: 537/537 · analyze clean · arb in sync (+2 keys) · scan_copy 0/0 · check_strings 0 · gic 0/0/0 · validate_db 0/0/8 · baseline 0/3 · check_copyright major 0, minor 12
+
+2027-01-01 CR-060 quick picks in the My room tray
+flutter test test/app test/acceptance: 539/539 · analyze clean · arb in sync (+2 keys) · scan_copy 0/0 · check_strings 0 · gic 0/0/0 · validate_db 0/0/8 · baseline 0/3 · check_copyright major 0, minor 12
