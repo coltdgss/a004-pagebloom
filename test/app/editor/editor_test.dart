@@ -11,6 +11,7 @@ import 'package:pagebloom/features/editor/tags.dart';
 import '../shell/shell_test.dart' show loadBrandFont;
 import '../today/today_fakes.dart' show testNow;
 import 'editor_fakes.dart';
+import 'chrome_helpers.dart';
 
 class FailingWriter extends EntryWriter {
   FailingWriter(super.db);
@@ -69,7 +70,10 @@ void main() {
     for (final w in ['Drained', 'Stuck', 'Steady', 'Productive', 'Great']) {
       expect(find.text(w), findsOneWidget);
     }
-    expect(find.text('What happened today?'), findsOneWidget);
+    // CR-028: a new page asks a morning question (10:00) instead of the
+    // generic placeholder; Another prompt moves to the next one.
+    expect(find.text('What are you looking forward to today?'), findsOneWidget);
+    expect(find.byKey(EditorScreen.anotherPromptKey), findsOneWidget);
     expect(find.text('Sat, Dec 12 · 10:00 AM'), findsOneWidget);
     await expectLater(
       find.byType(EditorScreen),
@@ -102,7 +106,7 @@ void main() {
         .onDeleted!();
     await tester.pump();
     expect(find.byKey(EditorScreen.tagKey('park')), findsNothing);
-    await tester.tap(find.byKey(EditorScreen.saveKey));
+    await tapSave(tester);
     await tester.pumpAndSettle();
     final row = (await h.reader.byLocalDate('2026-12-12')).single;
     expect(row.body, 'Picnic with Lan #friends #sun');
@@ -217,7 +221,7 @@ void main() {
     await h.pumpEditor(tester, h.editor(writer: FailingWriter(h.db)));
     await tester.tap(find.byKey(EditorScreen.moodKey(3)));
     await tester.enterText(find.byKey(EditorScreen.textKey), 'do not lose me');
-    await tester.tap(find.byKey(EditorScreen.saveKey));
+    await tapSave(tester);
     await tester.pumpAndSettle();
     expect(
       find.text(
@@ -244,7 +248,7 @@ void main() {
     await h.pumpEditor(tester, h.editor(entryId: id));
     expect(find.text('old text'), findsOneWidget);
     await tester.enterText(find.byKey(EditorScreen.textKey), 'new text');
-    await tester.tap(find.byKey(EditorScreen.saveKey));
+    await tapSave(tester);
     await tester.pumpAndSettle();
     final row = (await h.reader.byId(id))!;
     expect(row.body, 'new text');
@@ -270,7 +274,7 @@ void main() {
     await tester.tap(find.byKey(PastDatePicker.dayKey(10)));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(EditorScreen.moodKey(4)));
-    await tester.tap(find.byKey(EditorScreen.saveKey));
+    await tapSave(tester);
     await tester.pumpAndSettle();
     final rows = await h.reader.byLocalDate('2026-12-10');
     expect(rows, hasLength(1));

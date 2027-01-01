@@ -1,19 +1,28 @@
 // © 2026 G-SS CO.,LTD
+import 'package:flutter/foundation.dart' show ValueListenable;
+import 'package:pagebloom/features/styles/diary_style.dart';
 import 'package:pagebloom/core/gss/stickers/sticker_shop.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pagebloom/app/app.dart';
 import 'package:pagebloom/core/gss/age.dart';
 import 'package:pagebloom/core/gss/analytics.dart';
+import 'package:pagebloom/features/ads/frame_packs.dart';
 import 'package:pagebloom/core/gss/privacy_policy.dart';
 import 'package:pagebloom/data/repos/entry_repository.dart';
 import 'package:pagebloom/features/editor/draft_store.dart';
+import 'package:pagebloom/features/editor/list_markers.dart';
+import 'package:pagebloom/features/dictation/dictation.dart';
 import 'package:pagebloom/features/editor/editor_screen.dart';
 import 'package:pagebloom/features/today/today_screen.dart';
+import 'package:pagebloom/features/photos/photo_service.dart';
+import 'package:pagebloom/features/scan/scan_port.dart';
 import 'package:pagebloom/features/voice/voice_service.dart';
 
 import '../gss/fakes.dart';
 import '../today/today_fakes.dart';
+
+import 'package:pagebloom/features/photos/photo_crop.dart';
 
 /// Today + Editor wired like the app, analytics allowed (adult, consent given).
 class EditorHarness extends TodayHarness {
@@ -34,8 +43,19 @@ class EditorHarness extends TodayHarness {
     EntryWriter? writer,
     List<EditorTool> tools = const [],
     VoiceService? voice,
+    DictationPort? dictation,
+    PhotoService? photos,
+    ScanPort? scanner,
+    PhotoCropper? cropper,
     bool openVoice = false,
     StickerShop? stickers,
+    FramePacks? framePacks,
+    bool showTips = false,
+    DateTime Function()? clock,
+    ValueListenable<DiaryStyle>? style,
+    ValueListenable<WritingDesk>? desk,
+    ValueListenable<ListMarker>? bullet,
+    ValueChanged<ListMarker>? onDefaultBullet,
   }) => EditorScreen(
     mode: mode,
     entryId: entryId,
@@ -43,11 +63,21 @@ class EditorHarness extends TodayHarness {
     writer: writer ?? this.writer,
     drafts: drafts,
     analytics: allowed,
-    clock: () => testNow,
+    clock: clock ?? () => testNow,
     tools: tools,
     voice: voice,
+    dictation: dictation,
+    photos: photos,
+    scanner: scanner,
+    cropper: cropper,
     openVoice: openVoice,
     stickers: stickers,
+    framePacks: framePacks,
+    showTips: showTips,
+    style: style,
+    desk: desk,
+    bullet: bullet,
+    onDefaultBullet: onDefaultBullet,
   );
 
   /// Pumps Today; + opens the editor on top, as in the app.

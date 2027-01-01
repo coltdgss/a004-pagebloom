@@ -9,6 +9,16 @@ class NoopAnalyticsPort implements AnalyticsPort {
 
   @override
   Future<void> logEvent(String name, Map<String, Object> params) async {}
+
+  @override
+  Future<void> setUserProperty(String name, String? value) async {}
+}
+
+/// No Remote Config yet (Firebase project pending): every value unknown, so
+/// callers use their built-in defaults.
+class NoRemoteConfigPort implements RemoteConfigPort {
+  @override
+  Future<double?> number(String key) async => null;
 }
 
 /// Play age signals: no Flutter binding chosen yet (IF-AGE availability per market is

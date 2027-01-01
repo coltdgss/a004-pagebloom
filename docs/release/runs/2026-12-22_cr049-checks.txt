@@ -1,0 +1,10 @@
+A004-CR-048 rev 4 + A004-CR-049 checks, 2026-12-22 (container Linux, Flutter 3.50.3)
+flutter analyze: no issues
+flutter test test/app test/acceptance: 505/505 passed
+arb_sync --check: in sync (11 languages)
+scan_copy lib/l10n: critical 0, major 0, minor 640 (baseline)
+check_strings lib: 0 findings
+gic_check: 0/0/0
+check_copyright: major 0, minor 12 (baseline)
+validate_db: critical 0, major 0, minor 8
+baseline verify: major 0, minor 3

@@ -1,0 +1,6 @@
+A004-CR-040 swipe back + tab flick, checks 2026-12-21
+flutter analyze: No issues found
+flutter test test/app test/acceptance: 471/471 passed
+arb_sync --check: in sync · scan_copy: 0/0/0 · check_strings: 0 findings
+gic_check: 0/0/0 · check_copyright: major 0, minor 2 (known, generated l10n)
+validate_db: 676 elements · critical 0 · major 0 · minor 8 (known)

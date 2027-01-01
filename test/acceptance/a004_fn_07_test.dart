@@ -5,11 +5,13 @@ import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
 import 'package:material_ui/material_ui.dart';
+import 'package:pagebloom/features/ads/ad_placements.dart';
 import 'package:pagebloom/features/export/export_service.dart';
 import 'package:pagebloom/features/export/share_preview.dart';
 import 'package:pagebloom/features/page/page_render.dart';
 import 'package:pagebloom/features/page/page_view_screen.dart';
 
+import '../app/ads/ad_fakes.dart';
 import '../app/page/page_fakes.dart';
 import '../app/shell/shell_test.dart' show loadBrandFont;
 import '../app/stickers/sticker_shop_test.dart' show phone;
@@ -91,8 +93,25 @@ void main() {
       // When:  Export finishes and the user returns
       // Then:  An interstitial may show per RULE-05; never before the export
       //        has finished
-      // A004-T-024 wires AD-03 on PageViewScreen.onShared.
-      fail('Not implemented: A004-AC-FN07-03');
+      phone(tester);
+      final h = PageHarness();
+      addTearDown(h.db.close);
+      final w = AdWorld(h.settings);
+      final placements = AdPlacements(w.ads, w.pacing);
+      final id = await h.addRich(voiceMs: 0);
+      await h.pumpPage(tester, id);
+      await tester.tap(find.byKey(PageViewScreen.shareKey));
+      await tester.pumpAndSettle();
+      // Preview open, export not done: the app has not been told to share.
+      expect(h.shared, isEmpty);
+      await h.confirm(tester);
+      // onShared fires only after the PNG went to the share sheet.
+      expect(h.share.calls, hasLength(1));
+      expect(h.shared, [4]);
+      expect(w.loader.interstitials, 0);
+      expect(await placements.afterShare(h.shared.single), isTrue);
+      expect(w.loader.interstitials, 1);
+      await h.finish(tester);
     });
 
     testWidgets('A004-AC-FN07-04', (tester) async {

@@ -22,3 +22,13 @@ const Map<String, Map<String, String>> gssEventCatalogue = {
   'gss_feature_use': {'fn_id': 'str'},
   'gss_paywall_view': {'placement': 'str'},
 };
+
+/// GIC user properties (events.yaml user_properties). Values are short codes.
+const Set<String> gssUserProperties = {
+  'gss_app_code',
+  'gss_archetype',
+  'gss_age_band',
+  'gss_consent_state',
+  'gss_channel',
+  'gss_ad_cohort', // holdout | ads (FN-21; in GIC since gss-core e82efb0)
+};

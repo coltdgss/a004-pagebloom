@@ -105,6 +105,18 @@ class PrivacyService {
     }
   }
 
+  /// Settings for an ad request now, or null when none may be made (age
+  /// unknown, under 13, no consent, or the SDK has not started).
+  AdRequestSettings? get adSettings {
+    final d = decision;
+    if (!d.adsSdkAllowed || !ads.initialised) return null;
+    return AdRequestSettings(
+      nonPersonalised: !d.personalisedAds,
+      maxAdContentRating: d.maxAdContentRating.code,
+      teenTreatment: d.teenTreatment,
+    );
+  }
+
   Future<void> _apply() async {
     final d = decision;
     await analytics.apply(d);

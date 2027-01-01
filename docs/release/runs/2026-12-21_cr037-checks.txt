@@ -1,0 +1,7 @@
+# A004-CR-037 checks, 2026-12-21 (container Linux, Flutter 3.50.3)
+flutter analyze: No issues found
+flutter test test/app test/acceptance: 461/461 passed
+arb_sync --check: in sync · scan_copy: 0/0/0 · check_strings: 0 · gic_check: 0/0/0
+check_copyright: major 0, minor 2 (generated l10n) · validate_db: 0/0/8 (pre-existing minor)
+Goldens new: docs/screens/CR-037/scr06_sticker_selected.png, scr06_sticker_flipped.png, scr06_photo_card.png
+Goldens redrawn (sticker shadow): T-010 scr06_framed

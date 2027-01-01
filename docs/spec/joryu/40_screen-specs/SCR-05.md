@@ -35,7 +35,7 @@ Header: greeting, avatar · Status: streak chip, mode switch · Content: today's
 | ITEM-SCR05-06 | Empty state | illustration + text | — | "Your page for today is waiting." + arrow to + | shown when 0 today | — | no |
 | ITEM-SCR05-09 | Retry (error state) | text button 48 dp | — | "Retry" | shown on MSG-E-11 | — | tap → reload |
 | ITEM-SCR05-07 | New page FAB | FAB 64 dp | — | + icon, label "New page" for TalkBack | — | — | tap → SCR-06 |
-| ITEM-SCR05-08 | Tab bar | nav bar 64 dp | — | Today / History / Stats / Settings, glyph + label | Today | — | — |
+| ITEM-SCR05-08 | Tab bar | bubble tabs 64 dp (CR-048 rev 4) | — | Today / History / Stats / Settings; the chosen tab is a pill with glyph + label, the others glyph only; every tab has its label in Semantics and a 48 dp+ target | Today | — | — |
 | ITEM-SCR05-10 | Insight card | card | — | one insight sentence + optional action + "Why am I seeing this?" + close | hidden when none or insights off | SVC-14 | dismiss (14-day cooldown per kind) |
 | ITEM-SCR05-11 | Why sheet | bottom sheet | — | rule and data used + "Your words are never read…" + "Turn off insights" | — | SVC-14 | tap |
 
@@ -129,3 +129,4 @@ No mascot (FN-16 Won't)
 | 0.1 | 2026-12-11 | First draft, wave W0 |
 | 0.2 | 2026-12-11 | Review fixes (RV-010) |
 | 0.3 | 2026-12-12 | CR-013: insight card and Why sheet (FN-23, RULE-13) |
+| 0.4 | 2026-12-22 | CR-048 rev 4: bubble tabs and redrawn tab glyphs (ITEM-SCR05-08, A004-DEC-47) |

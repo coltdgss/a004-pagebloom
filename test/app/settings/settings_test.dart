@@ -7,6 +7,7 @@ import 'package:pagebloom/data/repos/entry_repository.dart';
 import 'package:pagebloom/features/lock/lock_screen.dart';
 import 'package:pagebloom/features/lock/pin_setup_screen.dart';
 import 'package:pagebloom/features/settings/settings_screen.dart';
+import 'package:pagebloom/core/gss/screens/jelly_switch.dart';
 
 import '../shell/shell_test.dart' show loadBrandFont;
 import 'settings_fakes.dart';
@@ -116,7 +117,7 @@ void main() {
     expect(await h.lock.isEnabled(), isTrue);
     expect(h.secure.on, isTrue);
     expect(
-      tester.widget<SwitchListTile>(find.byType(SwitchListTile).first).value,
+      tester.widget<GssJellySwitch>(find.byType(GssJellySwitch).first).value,
       isTrue,
     );
     await h.finish(tester);

@@ -15,5 +15,13 @@ icons or SF Symbols in release builds; CI licence check reads this file).
 | assets/fonts/BlackHanSans-subset.ttf (Korean word stickers only: 오늘 사랑해 화이팅 대박 행복 최고) | Google Fonts "Black Han Sans" (Zess Type), subset by the fonts.googleapis.com text= API | SIL OFL 1.1 (assets/fonts/OFL-BlackHanSans.txt) | A004-CR-010, 2026-12-12 |
 | assets/fonts/MochiyPopOne-subset.ttf (Japanese word stickers only: かわいい 最高 ありがとう 夢 がんばって すごい) | Google Fonts "Mochiy Pop One" (Fontdasu), subset the same way | SIL OFL 1.1 (assets/fonts/OFL-MochiyPopOne.txt) | A004-CR-010, 2026-12-12 |
 | lib/features/templates/themes.dart backdrops (Futuristic, Fairyland, K-pop pink) | Drawn in code for GSS Labs; Canva AI images were concepts only and do not ship | GSS Labs own work | A004-CR-010, 2026-12-12 |
+| lib/features/templates/frames.dart Dreamy pack (Neon grid, Fairy garden, Pink stage) | Drawn in code from the CR-010 backdrops | G-SS CO.,LTD own work | A004-T-024, 2026-12-13 |
+| assets/legal/terms_en.txt, privacy_en.txt | Written for G-SS CO.,LTD (DRAFT, LEG-004) | G-SS CO.,LTD own text | A004 LEG-004, 2026-12-13 |
+
+| assets/fonts/Caveat-SemiBold.ttf (family PagebloomHand) | Caveat by The Caveat Project Authors, Google Fonts | SIL OFL 1.1 (assets/fonts/OFL-Caveat.txt) | A004-CR-035, 2026-12-21 |
+| assets/fonts/CourierPrime-Regular.ttf (family PagebloomType) | Courier Prime by The Courier Prime Project Authors, Google Fonts | SIL OFL 1.1 (assets/fonts/OFL-CourierPrime.txt) | A004-CR-035, 2026-12-21 |
+| assets/fonts/Fraunces-SemiBold.ttf (family PagebloomSerif) | Fraunces by The Fraunces Project Authors, Google Fonts; static instance wght 600 opsz 36 SOFT 50, Latin subset (fontTools) | SIL OFL 1.1 (assets/fonts/OFL-Fraunces.txt) | A004-CR-048, 2026-12-22 |
+| assets/fonts/Lora-Medium.ttf, Lora-SemiBold.ttf (family CalmHead) | Lora by The Lora Project Authors, Google Fonts; static instances wght 500 and 600 (fontTools) | SIL OFL 1.1 (assets/fonts/OFL-Lora.txt) | A004-CR-052, 2026-12-23 |
+| assets/fonts/Quicksand-Medium.ttf, Quicksand-Bold.ttf (family CalmText) | Quicksand by The Quicksand Project Authors, Google Fonts; static instances wght 500 and 700 (fontTools) | SIL OFL 1.1 (assets/fonts/OFL-Quicksand.txt) | A004-CR-052, 2026-12-23 |
 
 Subset fonts hold only the glyphs of the word stickers. When a sticker word changes, fetch a new subset with `https://fonts.googleapis.com/css2?family=<Family>&text=<all words>` and replace the file (CR-010).

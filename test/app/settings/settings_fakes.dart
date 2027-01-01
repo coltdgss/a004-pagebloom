@@ -1,5 +1,10 @@
 // © 2026 G-SS CO.,LTD
 import 'package:flutter_test/flutter_test.dart';
+import 'package:pagebloom/theme/calm_night.dart';
+import 'package:pagebloom/features/styles/diary_style.dart';
+import 'package:pagebloom/core/gss/billing/ad_free.dart';
+import 'package:pagebloom/theme/appearance.dart';
+import 'package:pagebloom/features/spaces/space_unlocks.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pagebloom/app/app.dart';
 import 'package:pagebloom/core/gss/analytics.dart';
@@ -10,6 +15,8 @@ import 'package:pagebloom/data/repos/profile_repository.dart';
 import 'package:pagebloom/features/lock/lock_gate.dart';
 import 'package:pagebloom/features/reminder/reminder_service.dart';
 import 'package:pagebloom/features/settings/settings_screen.dart';
+import 'package:pagebloom/features/language/app_language.dart';
+import 'package:pagebloom/theme/ui_kit.dart';
 
 import '../gss/fakes.dart';
 import '../lock/lock_fakes.dart';
@@ -59,10 +66,28 @@ class SettingsHarness extends LockHarness {
     ReminderService? reminder,
     Future<TimeOfDay?> Function(BuildContext, TimeOfDay)? pickTime,
     VoidCallback? onMoreApps,
+    Appearance? appearance,
+    AdFreeEntitlement? removeAds,
+    Future<void> Function()? onRemoveAds,
+    Future<void> Function()? onRestored,
+    SpaceUnlocks? spaces,
+    AdFreeEntitlement? spacesPack,
+    DiaryStyleSetting? diaryStyle,
+    WritingDeskSetting? writingDesk,
+    AppLanguageSetting? language,
+    UiKitSetting? uiKit,
+    AppLookSetting? look,
+    MailPort? mail,
+    bool draftLanguages = false,
+    bool zonesOpen = true,
   }) async {
     await privacy.start();
     await tester.pumpWidget(
       PagebloomApp(
+        appearance: appearance,
+        language: language,
+        kit: uiKit,
+        look: look,
         home: LockGate(
           key: gateKey,
           lock: lock,
@@ -85,6 +110,20 @@ class SettingsHarness extends LockHarness {
                 reminder: reminder,
                 pickTime: pickTime,
                 onMoreApps: onMoreApps,
+                appearance: appearance,
+                spaces: spaces,
+                spacesPack: spacesPack,
+                diaryStyle: diaryStyle,
+                writingDesk: writingDesk,
+                language: language,
+                uiKit: uiKit,
+                look: look,
+                mail: mail ?? const SystemMail(),
+                draftLanguages: draftLanguages,
+                zonesOpen: zonesOpen,
+                removeAds: removeAds,
+                onRemoveAds: onRemoveAds,
+                onRestored: onRestored,
                 onOpenProfile: (p) async {
                   profilesOpened.add(p);
                   return null;

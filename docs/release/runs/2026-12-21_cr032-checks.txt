@@ -1,0 +1,8 @@
+# A004-CR-032 Spaces · checks on the Claude Linux container (ci.tests container_linux)
+date: 2026-12-21 (Owner time)
+flutter test test/app test/acceptance: 431 passed, 0 failed (20 new in test/app/cr032_test.dart)
+flutter analyze: no issues
+arb_sync --check: in sync · scan_copy: 0/0/0 · check_strings: 0 findings
+gic_check: 0/0/0 · validate_db: 656 elements, 0/0/8 · baseline verify: 0 major
+check_copyright: 0 major, 2 minor (generated l10n, unchanged)
+check_ac_evidence: 0/0/0

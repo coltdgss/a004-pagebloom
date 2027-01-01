@@ -195,7 +195,8 @@ void main() {
           childAspectRatio: 176 / 360,
           physics: const NeverScrollableScrollPhysics(),
           children: [
-            for (final t in PagebloomTheme.values)
+            // The four CR-010 themes; CR-032 Spaces have their own sheet.
+            for (final t in _themeNames.keys)
               Column(
                 children: [
                   Expanded(child: _preview(t)),

@@ -114,9 +114,27 @@ class ReminderService {
       await notifications.scheduleAt(
         i,
         at,
-        text: l10n.notifPrompt,
+        text: reminderLine(l10n, day),
         channelName: l10n.settingsReminder,
       );
     }
   }
+}
+
+/// CR-028: the reminder line changes by day so it never reads like a nag.
+/// Every line is fixed copy without diary content (RULE-07).
+String reminderLine(AppLocalizations l10n, DateTime day) {
+  final lines = [
+    l10n.notifPrompt,
+    l10n.notifPrompt2,
+    l10n.notifPrompt3,
+    l10n.notifPrompt4,
+    l10n.notifPrompt5,
+  ];
+  final dayNumber = DateTime.utc(
+    day.year,
+    day.month,
+    day.day,
+  ).difference(DateTime.utc(2026)).inDays;
+  return lines[dayNumber % lines.length];
 }

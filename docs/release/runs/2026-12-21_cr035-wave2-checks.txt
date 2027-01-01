@@ -1,0 +1,9 @@
+A004-CR-035 wave 2 (writing page: desk paper, writing desk, page turn, washi stickers) - checks 2026-12-21, Linux container, Flutter 3.50.3
+flutter analyze: No issues found
+flutter test test/app test/acceptance: full run 2 failures, both fixed and re-run (30/30 in the 3 affected files):
+  - sticker_shop_test word tiles: the new Washi section moves them lower; the test now scrolls the tile fully into view
+  - appearance_test CR-010 scr13_themes: previews tint by the wall-clock hour; the test now pins SpaceScene.clock (golden regenerated at 10:00)
+test/app/cr035_wave2_test.dart: 11/11 (6 desk goldens, SCR-13 sheet golden)
+Real bug found: Diary style / Writing desk sheets overflowed 8 px on 640 dp phones; now scroll-controlled.
+arb_sync --check: in sync · scan_copy: 0/0/0 · check_strings: 0 · gic_check: 0/0/0 · check_copyright: major 0
+validate_db: 661 elements, 0 critical, 0 major, 8 minor (pre-existing)

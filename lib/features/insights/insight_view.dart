@@ -338,13 +338,18 @@ class InsightsList extends StatefulWidget {
     required this.service,
     required this.actions,
     this.onUsed,
+    this.limit,
   });
 
   final InsightsService service;
   final InsightActions actions;
   final VoidCallback? onUsed;
 
+  /// CR-028: on top of Stats only the first few show until Show more.
+  final int? limit;
+
   static const emptyKey = ValueKey('insights.empty');
+  static const moreKey = ValueKey('insights.more');
 
   @override
   State<InsightsList> createState() => _InsightsListState();
@@ -353,6 +358,7 @@ class InsightsList extends StatefulWidget {
 class _InsightsListState extends State<InsightsList> {
   List<Insight>? _all;
   bool _on = true;
+  bool _expanded = false;
 
   @override
   void initState() {
@@ -376,6 +382,10 @@ class _InsightsListState extends State<InsightsList> {
     final l10n = AppLocalizations.of(context);
     final all = _all;
     if (!_on || all == null) return const SizedBox.shrink();
+    final limit = widget.limit;
+    final shown = limit == null || _expanded || all.length <= limit
+        ? all
+        : all.take(limit).toList();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -390,7 +400,7 @@ class _InsightsListState extends State<InsightsList> {
             key: InsightsList.emptyKey,
             style: Theme.of(context).textTheme.bodyMedium,
           ),
-        for (final i in all)
+        for (final i in shown)
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
             child: InsightCard(
@@ -406,6 +416,12 @@ class _InsightsListState extends State<InsightsList> {
                 await _load();
               },
             ),
+          ),
+        if (shown.length < all.length)
+          TextButton(
+            key: InsightsList.moreKey,
+            onPressed: () => setState(() => _expanded = true),
+            child: Text(l10n.statsInsightsMore(all.length - shown.length)),
           ),
       ],
     );

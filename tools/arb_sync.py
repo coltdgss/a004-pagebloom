@@ -4,15 +4,17 @@
 
 Spec keys use dots (today.greeting); gen-l10n needs Dart identifiers, so each key becomes
 lowerCamelCase (todayGreeting, mood.work.1 -> moodWork1). Text and metadata are copied as is.
-  python3 tools/arb_sync.py          write lib/l10n/app_en.arb
-  python3 tools/arb_sync.py --check  exit 1 if lib/l10n/app_en.arb is out of date (CI)
+  python3 tools/arb_sync.py          write lib/l10n/app_<locale>.arb for every spec ARB
+  python3 tools/arb_sync.py --check  exit 1 if any is out of date (CI)
+A004-CR-046: translations (app_es.arb, app_pt_BR.arb, ...) sit beside app_en.arb in the spec
+folder, keyed by the same spec keys; a key missing there falls back to English at run time.
 """
 import json, re, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = ROOT / "docs/spec/joryu/arb/app_en.arb"
-DST = ROOT / "lib/l10n/app_en.arb"
+SRC_DIR = ROOT / "docs/spec/joryu/arb"
+DST_DIR = ROOT / "lib/l10n"
 IDENT = re.compile(r"[a-z][A-Za-z0-9]*$")
 
 
@@ -24,8 +26,8 @@ def dart_key(key: str) -> str:
     return out
 
 
-def build() -> str:
-    src = json.loads(SRC.read_text(encoding="utf-8"))
+def build(src_path: Path) -> str:
+    src = json.loads(src_path.read_text(encoding="utf-8"))
     out, seen = {}, {}
     for k, v in src.items():
         if k.startswith("@@"):
@@ -46,16 +48,28 @@ def build() -> str:
 
 
 def main() -> int:
-    text = build()
-    if "--check" in sys.argv:
-        if not DST.exists() or DST.read_text(encoding="utf-8") != text:
-            print(f"{DST.relative_to(ROOT)} is out of date: run python3 tools/arb_sync.py")
-            return 1
-        print("ARB in sync with the spec")
-        return 0
-    DST.parent.mkdir(parents=True, exist_ok=True)
-    DST.write_text(text, encoding="utf-8")
-    print(f"wrote {DST.relative_to(ROOT)}")
+    check = "--check" in sys.argv
+    bad = 0
+    srcs = sorted(SRC_DIR.glob("app_*.arb"))
+    for src in srcs:
+        dst = DST_DIR / src.name
+        text = build(src)
+        if check:
+            if not dst.exists() or dst.read_text(encoding="utf-8") != text:
+                print(f"{dst.relative_to(ROOT)} is out of date: run python3 tools/arb_sync.py")
+                bad += 1
+            continue
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        dst.write_text(text, encoding="utf-8")
+        print(f"wrote {dst.relative_to(ROOT)}")
+    if check:
+        stale = {p.name for p in DST_DIR.glob("app_*.arb")} - {p.name for p in srcs}
+        for name in sorted(stale):
+            print(f"lib/l10n/{name} has no spec ARB")
+            bad += 1
+        if not bad:
+            print(f"ARB in sync with the spec ({len(srcs)} languages)")
+        return 1 if bad else 0
     return 0
 
 

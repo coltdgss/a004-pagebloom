@@ -66,13 +66,16 @@ class _Text(HTMLParser):
 INTERNAL = [
     (r"\b(?:A\d{3}-)?(?:BR|FN|SCR|EVT|AD|CPY|AC|TC|NFR|SEC|LGL|MKT|DEC|STD-SCR)-\d+", "internal ID"),
     (r"\bgss_[a-z_]+\b", "analytics event name"),
-    (r"\b(?:TODO|FIXME|XXX)\b|lorem ipsum", "placeholder text"),
+    # Hotfix ahead of 4.35 (A004 CR-046): markers are upper case only; es/pt "todo" = "all".
+    (r"\b(?:TODO|FIXME|XXX)\b|(?i:lorem ipsum)", "placeholder text"),
     (r"⟦|⟧", "internal note marker"),
     (r"\{[A-Za-z_][A-Za-z0-9_]*\}", "unresolved placeholder (check it is an ARB parameter)"),
     (r"\b\d{3,4}\s?[x×]\s?\d{3,4}\b|\b\d+\s?dp\b", "technical size"),
     (r"(?:Exception|StackTrace|NullPointer|HTTP\s?\d{3}|errno)", "technical error"),
 ]
-VIETNAMESE = re.compile(r"[ăâđêôơưĂÂĐÊÔƠƯạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]")
+# Hotfix ahead of skill 4.35 (A004 CR-046): only letters no other Latin-script locale uses;
+# ă â ê ô flagged pt "Mês", fr "Fenêtre", ro "Română".
+VIETNAMESE = re.compile(r"[đơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]", re.I)
 # --mode owner: documents for the Owner, partners or investors (references/22 §3): business language only
 OWNER_TECH = [r"\bsql(?:ite)?\b", r"\bdatabase\b", r"\bschema\b", r"\bapi\b", r"\bendpoints?\b", r"\bdocker\b",
               r"\bmonorepo\b", r"\brepo(?:sitory)?\b", r"\bvitest\b", r"\bflutter\b", r"\bdart\b", r"\byaml\b",
@@ -222,7 +225,7 @@ def main(argv):
                 continue
             low = s.lower().strip()
             for pat, what in INTERNAL:
-                if re.search(pat, s, re.I if what == "placeholder text" else 0):
+                if re.search(pat, s):
                     sev = "minor" if what.startswith("unresolved placeholder") and f.suffix == ".arb" else "critical"
                     findings.append((sev, f, key, what, s))
             if file_locale != "vi" and VIETNAMESE.search(s):

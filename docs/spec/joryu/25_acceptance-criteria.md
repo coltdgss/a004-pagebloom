@@ -52,7 +52,7 @@
 | AC-FN10-01 | FN-10 | Lock is on | Open the app, or return after 1 minute | The lock screen is shown; it unlocks with biometrics or PIN | PROVISIONAL | — |
 | AC-FN10-02 | FN-10 | Wrong PIN entered 5 times | Enter it a 6th time | A 30-second wait, increasing each time; no data is deleted | PROVISIONAL | — |
 | AC-FN10-03 | FN-10 | Lock is on | Open the recent apps list | The app preview is hidden (FLAG_SECURE) | PROVISIONAL | — |
-| AC-FN11-01 | FN-11 | Reminder set for 20:00 and no entry today | Device clock reaches 20:00 | A local notification shows a fixed prompt ("Time for today's page") with no diary text, mood or tag | PROVISIONAL | — |
+| AC-FN11-01 | FN-11 | Reminder set for 20:00 and no entry today | Device clock reaches 20:00 | A local notification shows one of the fixed reminder lines (MSG-I-05 or notif.prompt2..5, rotating by day, CR-028) with no diary text, mood or tag | PROVISIONAL | — |
 | AC-FN11-02 | FN-11 | Notification permission denied | User turns on the reminder | Explanation plus a link to system settings; the app keeps working without reminders | PROVISIONAL | — |
 | AC-FN11-03 | FN-11 | Home-screen widget added and device locked | Widget is shown | Widget shows only the streak count and a + button, never entry text (RULE-07) | PROVISIONAL | — |
 | AC-FN12-01 | FN-12 | Not purchased | Remove ads purchase succeeds | All ads disappear at once, without restarting the app | PROVISIONAL | — |

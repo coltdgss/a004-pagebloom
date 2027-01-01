@@ -139,7 +139,7 @@ void main() {
           childAspectRatio: 168 / 250,
           physics: const NeverScrollableScrollPhysics(),
           children: [
-            for (final f in FrameFamily.values)
+            for (final f in FrameFamily.values.where((f) => f.pack == null))
               Column(
                 children: [
                   Expanded(child: _framed(f)),

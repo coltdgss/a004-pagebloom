@@ -39,10 +39,11 @@ class PageHarness extends TodayHarness {
     int voiceMs = 32000,
     String body = 'Picnic by the lake with Lan.',
     String? blocksJson,
+    int mood = 4,
   }) => writer.create(
     EntryDraft(
       mode: mode,
-      mood: 4,
+      mood: mood,
       localDate: localDateKey(testNow),
       body: body,
       blocksJson: blocksJson,
@@ -75,6 +76,7 @@ class PageHarness extends TodayHarness {
     onEdit: (id) async => edited.add(id),
     onShared: shared.add,
     branches: branches,
+    media: media,
   );
 
   Future<void> pumpPage(WidgetTester tester, String id) async {

@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/gen/app_localizations.dart';
 import '../../theme/brand.dart';
+import '../../theme/motion.dart';
 import '../../theme/glyphs.dart';
 import 'lock_ports.dart';
 import 'lock_service.dart';
@@ -39,7 +40,7 @@ class _LockScreenState extends State<LockScreen>
     with SingleTickerProviderStateMixin {
   late final AnimationController _shake = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 360),
+    duration: Motion.shake,
   );
   String _pin = '';
   int _length = 4;
@@ -119,6 +120,7 @@ class _LockScreenState extends State<LockScreen>
       case PinOk():
         widget.onUnlocked();
       case PinWrong():
+        _shake.duration = Motion.of(context, Motion.shake);
         _shake.forward(from: 0);
         setState(() {
           _pin = '';

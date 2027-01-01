@@ -31,6 +31,10 @@ class Entries extends Table {
     #id,
     onDelete: KeyAction.setNull,
   )();
+  // v4 (CR-029): page title (null = cards use the first line) and the exact
+  // moment the user ticked the date, in milliseconds since epoch.
+  TextColumn get title => text().nullable()();
+  IntColumn get stampedAtMs => integer().nullable()();
   DateTimeColumn get deletedAt => dateTime().nullable()();
   DateTimeColumn get updatedAt => dateTime()();
 

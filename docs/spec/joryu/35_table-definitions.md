@@ -8,7 +8,7 @@ Storage: Drift on SQLCipher (AES-256), key in Android Keystore (ADR-0002). Media
 
 | TBL | Name | Columns | Indexes | Storage | Retention |
 |---|---|---|---|---|---|
-| TBL-01 | entry | id TEXT PK (UUIDv7), created_at, local_date, mode CODE-MODE, mood INT 1-5, body TEXT (plain text of the blocks), layout_id, frame_id, colour, sticker_json (sticker layer), blocks_json NULL (schema v2, CR-016), branch_id NULL FK branch.id ON DELETE SET NULL (schema v3, CR-020), deleted_at NULL, updated_at | idx(local_date), idx(deleted_at) | DB (SQLCipher) | Trash 30 days then purge |
+| TBL-01 | entry | id TEXT PK (UUIDv7), created_at, local_date, mode CODE-MODE, mood INT 1-5, body TEXT (plain text of the blocks), layout_id, frame_id, colour, sticker_json (sticker layer), blocks_json NULL (schema v2, CR-016), branch_id NULL FK branch.id ON DELETE SET NULL (schema v3, CR-020), title NULL (schema v4, CR-029), stamped_at_ms NULL INT (schema v4, CR-029), deleted_at NULL, updated_at | idx(local_date), idx(deleted_at) | DB (SQLCipher) | Trash 30 days then purge |
 | TBL-02 | media_item | id PK, entry_id FK, kind CODE-MEDIA, file_name, duration_ms, bytes, slot | idx(entry_id) | DB | With entry |
 | TBL-03 | tag | id PK, name UNIQUE | unique(name) | DB | Hidden when unused |
 | TBL-04 | entry_tag | entry_id, tag_id PK(both) | idx(tag_id) | DB | With entry |

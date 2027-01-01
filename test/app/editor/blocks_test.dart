@@ -13,6 +13,7 @@ import 'package:pagebloom/features/editor/sticker_layer.dart';
 import '../shell/shell_test.dart' show loadBrandFont;
 import '../today/today_fakes.dart' show testNow;
 import 'editor_fakes.dart';
+import 'chrome_helpers.dart';
 
 void phone(WidgetTester tester) {
   tester.view.physicalSize = const Size(360, 640);
@@ -21,6 +22,7 @@ void phone(WidgetTester tester) {
 }
 
 Future<void> addBlock(WidgetTester tester, BlockKind k) async {
+  await showBottomTools(tester);
   await tester.tap(find.text('Add block'));
   await tester.pumpAndSettle();
   await tester.tap(find.byKey(BlockList.addKindKey(k)));
@@ -87,6 +89,11 @@ void main() {
       final back = StickerPlacement.decode(StickerPlacement.encode([moved]));
       expect(back.single.stickerId, 'cat');
       expect(StickerPlacement.decode(null), isEmpty);
+      // CR-022: y is in page widths and may go far down a long page.
+      expect(s.copyWith(y: 3.5).y, 3.5);
+      // Pages saved before CR-022 kept y as a fraction of a 3:4 page.
+      final old = StickerPlacement.decode('[{"id":"a","s":"cat","y":0.3}]');
+      expect(old.single.y, closeTo(0.4, 1e-9));
     });
   });
 
@@ -123,20 +130,26 @@ void main() {
       final menus = find.byWidgetPredicate(
         (w) => w is IconButton && w.tooltip == 'Block options',
       );
-      expect(menus, findsNWidgets(3));
-      await tester.tap(menus.at(1));
+      // CR-023: only the block in use (the list, typed last) has a menu.
+      expect(menus, findsOneWidget);
+      await tester.tap(quote);
+      await tester.pump();
+      expect(menus, findsOneWidget);
+      await tester.tap(menus);
       await tester.pumpAndSettle();
       expect(find.byKey(BlockList.removeKey), findsOneWidget);
       await tester.tap(find.byKey(BlockList.moveUpKey));
       await tester.pumpAndSettle();
       // The lead block cannot be removed.
-      await tester.tap(menus.at(1));
+      await tester.tap(find.byKey(EditorScreen.textKey));
+      await tester.pump();
+      await tester.tap(menus);
       await tester.pumpAndSettle();
       expect(find.byKey(BlockList.removeKey), findsNothing);
       await tester.tapAt(const Offset(180, 40));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.byKey(EditorScreen.saveKey));
+      await tapSave(tester);
       await tester.pumpAndSettle();
       final row = (await h.reader.byLocalDate('2026-12-12')).single;
       final saved = PageBlocks.decode(row.blocksJson!);
@@ -189,13 +202,22 @@ void main() {
     final menus = find.byWidgetPredicate(
       (w) => w is IconButton && w.tooltip == 'Block options',
     );
+    // CR-023: a touch on the divider shows its menu.
+    expect(menus, findsNothing);
+    await tester.tap(
+      find.descendant(
+        of: find.byType(BlockList),
+        matching: find.byType(Divider),
+      ),
+    );
+    await tester.pump();
     await tester.tap(menus.last);
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(BlockList.removeKey));
     await tester.pumpAndSettle();
     expect(menus, findsNothing);
     await addBlock(tester, BlockKind.text);
-    await tester.tap(find.byKey(EditorScreen.saveKey));
+    await tapSave(tester);
     await tester.pumpAndSettle();
     final row = (await h.reader.byId(id))!;
     final saved = PageBlocks.decode(row.blocksJson!);

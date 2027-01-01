@@ -1,0 +1,10 @@
+A004-CR-050 checks, 2026-12-22 (container Linux, Flutter 3.50.3)
+flutter analyze: no issues
+flutter test test/app test/acceptance: 519 passed, 1 golden (T-033 scr06_ink, colour button) re-taken and that file re-run 4/4
+arb_sync --check: in sync (11 languages)
+scan_copy lib/l10n: critical 0, major 0, minor 650 (640 baseline + 10 non-English placeholder notes for pen.shape.made and pen.colourNow, same pattern as existing keys)
+check_strings lib: 0 findings
+gic_check: 0/0/0
+check_copyright: major 0, minor 12 (baseline)
+validate_db: critical 0, major 0, minor 8
+baseline verify: major 0, minor 3

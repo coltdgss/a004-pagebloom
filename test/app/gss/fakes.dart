@@ -69,6 +69,10 @@ class FakeAnalytics implements AnalyticsPort {
   @override
   Future<void> logEvent(String name, Map<String, Object> params) async =>
       events.add(name);
+  final Map<String, String?> userProperties = {};
+  @override
+  Future<void> setUserProperty(String name, String? value) async =>
+      userProperties[name] = value;
 }
 
 const consentOk = ConsentSnapshot(

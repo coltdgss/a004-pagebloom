@@ -541,6 +541,26 @@ class $EntriesTable extends Entries with TableInfo<$EntriesTable, EntryRow> {
       'REFERENCES branch (id) ON DELETE SET NULL',
     ),
   );
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _stampedAtMsMeta = const VerificationMeta(
+    'stampedAtMs',
+  );
+  @override
+  late final GeneratedColumn<int> stampedAtMs = GeneratedColumn<int>(
+    'stamped_at_ms',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _deletedAtMeta = const VerificationMeta(
     'deletedAt',
   );
@@ -577,6 +597,8 @@ class $EntriesTable extends Entries with TableInfo<$EntriesTable, EntryRow> {
     stickerJson,
     blocksJson,
     branchId,
+    title,
+    stampedAtMs,
     deletedAt,
     updatedAt,
   ];
@@ -674,6 +696,21 @@ class $EntriesTable extends Entries with TableInfo<$EntriesTable, EntryRow> {
         branchId.isAcceptableOrUnknown(data['branch_id']!, _branchIdMeta),
       );
     }
+    if (data.containsKey('title')) {
+      context.handle(
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
+      );
+    }
+    if (data.containsKey('stamped_at_ms')) {
+      context.handle(
+        _stampedAtMsMeta,
+        stampedAtMs.isAcceptableOrUnknown(
+          data['stamped_at_ms']!,
+          _stampedAtMsMeta,
+        ),
+      );
+    }
     if (data.containsKey('deleted_at')) {
       context.handle(
         _deletedAtMeta,
@@ -745,6 +782,14 @@ class $EntriesTable extends Entries with TableInfo<$EntriesTable, EntryRow> {
         DriftSqlType.string,
         data['${effectivePrefix}branch_id'],
       ),
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      ),
+      stampedAtMs: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}stamped_at_ms'],
+      ),
       deletedAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}deleted_at'],
@@ -775,6 +820,8 @@ class EntryRow extends DataClass implements Insertable<EntryRow> {
   final String? stickerJson;
   final String? blocksJson;
   final String? branchId;
+  final String? title;
+  final int? stampedAtMs;
   final DateTime? deletedAt;
   final DateTime updatedAt;
   const EntryRow({
@@ -790,6 +837,8 @@ class EntryRow extends DataClass implements Insertable<EntryRow> {
     this.stickerJson,
     this.blocksJson,
     this.branchId,
+    this.title,
+    this.stampedAtMs,
     this.deletedAt,
     required this.updatedAt,
   });
@@ -819,6 +868,12 @@ class EntryRow extends DataClass implements Insertable<EntryRow> {
     }
     if (!nullToAbsent || branchId != null) {
       map['branch_id'] = Variable<String>(branchId);
+    }
+    if (!nullToAbsent || title != null) {
+      map['title'] = Variable<String>(title);
+    }
+    if (!nullToAbsent || stampedAtMs != null) {
+      map['stamped_at_ms'] = Variable<int>(stampedAtMs);
     }
     if (!nullToAbsent || deletedAt != null) {
       map['deleted_at'] = Variable<DateTime>(deletedAt);
@@ -853,6 +908,12 @@ class EntryRow extends DataClass implements Insertable<EntryRow> {
       branchId: branchId == null && nullToAbsent
           ? const Value.absent()
           : Value(branchId),
+      title: title == null && nullToAbsent
+          ? const Value.absent()
+          : Value(title),
+      stampedAtMs: stampedAtMs == null && nullToAbsent
+          ? const Value.absent()
+          : Value(stampedAtMs),
       deletedAt: deletedAt == null && nullToAbsent
           ? const Value.absent()
           : Value(deletedAt),
@@ -878,6 +939,8 @@ class EntryRow extends DataClass implements Insertable<EntryRow> {
       stickerJson: serializer.fromJson<String?>(json['stickerJson']),
       blocksJson: serializer.fromJson<String?>(json['blocksJson']),
       branchId: serializer.fromJson<String?>(json['branchId']),
+      title: serializer.fromJson<String?>(json['title']),
+      stampedAtMs: serializer.fromJson<int?>(json['stampedAtMs']),
       deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
     );
@@ -898,6 +961,8 @@ class EntryRow extends DataClass implements Insertable<EntryRow> {
       'stickerJson': serializer.toJson<String?>(stickerJson),
       'blocksJson': serializer.toJson<String?>(blocksJson),
       'branchId': serializer.toJson<String?>(branchId),
+      'title': serializer.toJson<String?>(title),
+      'stampedAtMs': serializer.toJson<int?>(stampedAtMs),
       'deletedAt': serializer.toJson<DateTime?>(deletedAt),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
     };
@@ -916,6 +981,8 @@ class EntryRow extends DataClass implements Insertable<EntryRow> {
     Value<String?> stickerJson = const Value.absent(),
     Value<String?> blocksJson = const Value.absent(),
     Value<String?> branchId = const Value.absent(),
+    Value<String?> title = const Value.absent(),
+    Value<int?> stampedAtMs = const Value.absent(),
     Value<DateTime?> deletedAt = const Value.absent(),
     DateTime? updatedAt,
   }) => EntryRow(
@@ -931,6 +998,8 @@ class EntryRow extends DataClass implements Insertable<EntryRow> {
     stickerJson: stickerJson.present ? stickerJson.value : this.stickerJson,
     blocksJson: blocksJson.present ? blocksJson.value : this.blocksJson,
     branchId: branchId.present ? branchId.value : this.branchId,
+    title: title.present ? title.value : this.title,
+    stampedAtMs: stampedAtMs.present ? stampedAtMs.value : this.stampedAtMs,
     deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
     updatedAt: updatedAt ?? this.updatedAt,
   );
@@ -952,6 +1021,10 @@ class EntryRow extends DataClass implements Insertable<EntryRow> {
           ? data.blocksJson.value
           : this.blocksJson,
       branchId: data.branchId.present ? data.branchId.value : this.branchId,
+      title: data.title.present ? data.title.value : this.title,
+      stampedAtMs: data.stampedAtMs.present
+          ? data.stampedAtMs.value
+          : this.stampedAtMs,
       deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
     );
@@ -972,6 +1045,8 @@ class EntryRow extends DataClass implements Insertable<EntryRow> {
           ..write('stickerJson: $stickerJson, ')
           ..write('blocksJson: $blocksJson, ')
           ..write('branchId: $branchId, ')
+          ..write('title: $title, ')
+          ..write('stampedAtMs: $stampedAtMs, ')
           ..write('deletedAt: $deletedAt, ')
           ..write('updatedAt: $updatedAt')
           ..write(')'))
@@ -992,6 +1067,8 @@ class EntryRow extends DataClass implements Insertable<EntryRow> {
     stickerJson,
     blocksJson,
     branchId,
+    title,
+    stampedAtMs,
     deletedAt,
     updatedAt,
   );
@@ -1011,6 +1088,8 @@ class EntryRow extends DataClass implements Insertable<EntryRow> {
           other.stickerJson == this.stickerJson &&
           other.blocksJson == this.blocksJson &&
           other.branchId == this.branchId &&
+          other.title == this.title &&
+          other.stampedAtMs == this.stampedAtMs &&
           other.deletedAt == this.deletedAt &&
           other.updatedAt == this.updatedAt);
 }
@@ -1028,6 +1107,8 @@ class EntriesCompanion extends UpdateCompanion<EntryRow> {
   final Value<String?> stickerJson;
   final Value<String?> blocksJson;
   final Value<String?> branchId;
+  final Value<String?> title;
+  final Value<int?> stampedAtMs;
   final Value<DateTime?> deletedAt;
   final Value<DateTime> updatedAt;
   final Value<int> rowid;
@@ -1044,6 +1125,8 @@ class EntriesCompanion extends UpdateCompanion<EntryRow> {
     this.stickerJson = const Value.absent(),
     this.blocksJson = const Value.absent(),
     this.branchId = const Value.absent(),
+    this.title = const Value.absent(),
+    this.stampedAtMs = const Value.absent(),
     this.deletedAt = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.rowid = const Value.absent(),
@@ -1061,6 +1144,8 @@ class EntriesCompanion extends UpdateCompanion<EntryRow> {
     this.stickerJson = const Value.absent(),
     this.blocksJson = const Value.absent(),
     this.branchId = const Value.absent(),
+    this.title = const Value.absent(),
+    this.stampedAtMs = const Value.absent(),
     this.deletedAt = const Value.absent(),
     required DateTime updatedAt,
     this.rowid = const Value.absent(),
@@ -1083,6 +1168,8 @@ class EntriesCompanion extends UpdateCompanion<EntryRow> {
     Expression<String>? stickerJson,
     Expression<String>? blocksJson,
     Expression<String>? branchId,
+    Expression<String>? title,
+    Expression<int>? stampedAtMs,
     Expression<DateTime>? deletedAt,
     Expression<DateTime>? updatedAt,
     Expression<int>? rowid,
@@ -1100,6 +1187,8 @@ class EntriesCompanion extends UpdateCompanion<EntryRow> {
       if (stickerJson != null) 'sticker_json': stickerJson,
       if (blocksJson != null) 'blocks_json': blocksJson,
       if (branchId != null) 'branch_id': branchId,
+      if (title != null) 'title': title,
+      if (stampedAtMs != null) 'stamped_at_ms': stampedAtMs,
       if (deletedAt != null) 'deleted_at': deletedAt,
       if (updatedAt != null) 'updated_at': updatedAt,
       if (rowid != null) 'rowid': rowid,
@@ -1119,6 +1208,8 @@ class EntriesCompanion extends UpdateCompanion<EntryRow> {
     Value<String?>? stickerJson,
     Value<String?>? blocksJson,
     Value<String?>? branchId,
+    Value<String?>? title,
+    Value<int?>? stampedAtMs,
     Value<DateTime?>? deletedAt,
     Value<DateTime>? updatedAt,
     Value<int>? rowid,
@@ -1136,6 +1227,8 @@ class EntriesCompanion extends UpdateCompanion<EntryRow> {
       stickerJson: stickerJson ?? this.stickerJson,
       blocksJson: blocksJson ?? this.blocksJson,
       branchId: branchId ?? this.branchId,
+      title: title ?? this.title,
+      stampedAtMs: stampedAtMs ?? this.stampedAtMs,
       deletedAt: deletedAt ?? this.deletedAt,
       updatedAt: updatedAt ?? this.updatedAt,
       rowid: rowid ?? this.rowid,
@@ -1181,6 +1274,12 @@ class EntriesCompanion extends UpdateCompanion<EntryRow> {
     if (branchId.present) {
       map['branch_id'] = Variable<String>(branchId.value);
     }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (stampedAtMs.present) {
+      map['stamped_at_ms'] = Variable<int>(stampedAtMs.value);
+    }
     if (deletedAt.present) {
       map['deleted_at'] = Variable<DateTime>(deletedAt.value);
     }
@@ -1208,6 +1307,8 @@ class EntriesCompanion extends UpdateCompanion<EntryRow> {
           ..write('stickerJson: $stickerJson, ')
           ..write('blocksJson: $blocksJson, ')
           ..write('branchId: $branchId, ')
+          ..write('title: $title, ')
+          ..write('stampedAtMs: $stampedAtMs, ')
           ..write('deletedAt: $deletedAt, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('rowid: $rowid')
@@ -3814,6 +3915,8 @@ typedef $$EntriesTableCreateCompanionBuilder = EntriesCompanion Function({
   Value<String?> stickerJson,
   Value<String?> blocksJson,
   Value<String?> branchId,
+  Value<String?> title,
+  Value<int?> stampedAtMs,
   Value<DateTime?> deletedAt,
   required DateTime updatedAt,
   Value<int> rowid,
@@ -3831,6 +3934,8 @@ typedef $$EntriesTableUpdateCompanionBuilder = EntriesCompanion Function({
   Value<String?> stickerJson,
   Value<String?> blocksJson,
   Value<String?> branchId,
+  Value<String?> title,
+  Value<int?> stampedAtMs,
   Value<DateTime?> deletedAt,
   Value<DateTime> updatedAt,
   Value<int> rowid,
@@ -3955,6 +4060,16 @@ class $$EntriesTableFilterComposer
 
   ColumnFilters<String> get blocksJson => $composableBuilder(
     column: $table.blocksJson,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get stampedAtMs => $composableBuilder(
+    column: $table.stampedAtMs,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -4106,6 +4221,16 @@ class $$EntriesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get stampedAtMs => $composableBuilder(
+    column: $table.stampedAtMs,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
     column: $table.deletedAt,
     builder: (column) => ColumnOrderings(column),
@@ -4183,6 +4308,14 @@ class $$EntriesTableAnnotationComposer
 
   GeneratedColumn<String> get blocksJson => $composableBuilder(
     column: $table.blocksJson,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<int> get stampedAtMs => $composableBuilder(
+    column: $table.stampedAtMs,
     builder: (column) => column,
   );
 
@@ -4310,6 +4443,8 @@ class $$EntriesTableTableManager
                 Value<String?> stickerJson = const Value.absent(),
                 Value<String?> blocksJson = const Value.absent(),
                 Value<String?> branchId = const Value.absent(),
+                Value<String?> title = const Value.absent(),
+                Value<int?> stampedAtMs = const Value.absent(),
                 Value<DateTime?> deletedAt = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
@@ -4326,6 +4461,8 @@ class $$EntriesTableTableManager
                 stickerJson: stickerJson,
                 blocksJson: blocksJson,
                 branchId: branchId,
+                title: title,
+                stampedAtMs: stampedAtMs,
                 deletedAt: deletedAt,
                 updatedAt: updatedAt,
                 rowid: rowid,
@@ -4344,6 +4481,8 @@ class $$EntriesTableTableManager
                 Value<String?> stickerJson = const Value.absent(),
                 Value<String?> blocksJson = const Value.absent(),
                 Value<String?> branchId = const Value.absent(),
+                Value<String?> title = const Value.absent(),
+                Value<int?> stampedAtMs = const Value.absent(),
                 Value<DateTime?> deletedAt = const Value.absent(),
                 required DateTime updatedAt,
                 Value<int> rowid = const Value.absent(),
@@ -4360,6 +4499,8 @@ class $$EntriesTableTableManager
                 stickerJson: stickerJson,
                 blocksJson: blocksJson,
                 branchId: branchId,
+                title: title,
+                stampedAtMs: stampedAtMs,
                 deletedAt: deletedAt,
                 updatedAt: updatedAt,
                 rowid: rowid,

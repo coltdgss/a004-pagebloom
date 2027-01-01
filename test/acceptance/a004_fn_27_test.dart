@@ -170,7 +170,7 @@ void main() {
         await old.customStatement(insert);
         await old.close();
         final db = AppDatabase(schema.newConnection());
-        await verifier.migrateAndValidate(db, 3);
+        await verifier.migrateAndValidate(db, 4); // current schema (CR-029 v4)
         final rows = await db.select(db.entries).get();
         final tree = buildTree(rows, await db.select(db.branches).get(), {});
         String? dayOf(String id) {

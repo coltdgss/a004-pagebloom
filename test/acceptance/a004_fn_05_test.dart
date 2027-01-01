@@ -12,6 +12,7 @@ import 'package:pagebloom/l10n/gen/app_localizations_en.dart';
 import '../app/editor/editor_fakes.dart';
 import '../app/shell/shell_test.dart' show loadBrandFont;
 import '../app/stickers/sticker_shop_test.dart' show phone;
+import '../app/editor/chrome_helpers.dart';
 
 void main() {
   setUpAll(loadBrandFont);
@@ -49,7 +50,7 @@ void main() {
         matchesGoldenFile('../../docs/screens/T-010/scr06_work_meeting.png'),
       );
       await tester.tap(find.byKey(EditorScreen.moodKey(3)));
-      await tester.tap(find.byKey(EditorScreen.saveKey));
+      await tapSave(tester);
       await tester.pumpAndSettle();
       final row = (await eh.reader.byLocalDate('2026-12-12')).single;
       expect(row.layoutId, 'meeting_note');
@@ -123,7 +124,7 @@ void main() {
       await tester.tap(find.byKey(TemplatePicker.closeKey));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(EditorScreen.moodKey(4)));
-      await tester.tap(find.byKey(EditorScreen.saveKey));
+      await tapSave(tester);
       await tester.pumpAndSettle();
       final row = (await eh.reader.byLocalDate('2026-12-12')).single;
       expect(row.body, contains('Kept text'));

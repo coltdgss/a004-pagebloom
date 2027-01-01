@@ -79,6 +79,35 @@ class EntryReader {
             ..orderBy([(e) => OrderingTerm.desc(e.createdAt)]))
           .watch();
 
+  /// CR-035 keepsake drawer: the newest photos, scans and voice notes of
+  /// live pages, one row per media item, watched.
+  Stream<List<({EntryRow entry, String kind})>> watchKept({int limit = 12}) {
+    final q =
+        _db.select(_db.mediaItems).join([
+            innerJoin(
+              _db.entries,
+              _db.entries.id.equalsExp(_db.mediaItems.entryId),
+            ),
+          ])
+          ..where(_db.entries.deletedAt.isNull())
+          // Ties (one page, several keepsakes) keep a steady order.
+          ..orderBy([
+            OrderingTerm.desc(_db.entries.createdAt),
+            OrderingTerm.desc(_db.mediaItems.kind),
+            OrderingTerm.asc(_db.mediaItems.id),
+          ])
+          ..limit(limit);
+    return q.watch().map(
+      (rows) => [
+        for (final r in rows)
+          (
+            entry: r.readTable(_db.entries),
+            kind: r.readTable(_db.mediaItems).kind,
+          ),
+      ],
+    );
+  }
+
   /// Live entries of one local day, newest first, watched.
   Stream<List<EntryRow>> watchByLocalDate(String localDate) =>
       (_db.select(_db.entries)
@@ -94,14 +123,22 @@ class EntryReader {
     String query = '',
     String? tag,
     int limit = 30,
+    String? from,
+    String? to,
   }) {
     final q = _db.select(_db.entries)..where((e) => e.deletedAt.isNull());
+    // CR-041 date jump: local dates in from..to (yyyy-MM-dd, inclusive).
+    if (from != null && to != null) {
+      q.where((e) => e.localDate.isBetweenValues(from, to));
+    }
     final text = query.trim();
     if (text.length >= 2) {
       final like = '%${_escapeLike(text)}%';
       q.where(
         (e) =>
             e.body.like(like, escapeChar: r'\') |
+            // CR-029: the page title is searched too.
+            e.title.like(like, escapeChar: r'\') |
             existsQuery(
               _tagLink(e)..where(_db.tags.name.like(like, escapeChar: r'\')),
             ),
@@ -188,6 +225,8 @@ class EntryDraft {
     this.blocksJson,
     this.tags = const [],
     this.createdAt,
+    this.title,
+    this.stampedAtMs,
     this.addMedia = const [],
     this.removeMediaIds = const [],
   });
@@ -213,6 +252,17 @@ class EntryDraft {
   /// Page date/time when the user back-dates it (SCR-06 date button); null = now.
   final DateTime? createdAt;
 
+  /// CR-029: page title; null or blank = cards use the first line.
+  final String? title;
+
+  /// CR-029: exact moment the user ticked the date (ms since epoch), or null.
+  final int? stampedAtMs;
+
+  String? get storedTitle {
+    final t = title?.trim();
+    return t == null || t.isEmpty ? null : t;
+  }
+
   /// Files already encrypted into the media store, attached on save (TBL-02).
   final List<NewMedia> addMedia;
 
@@ -227,7 +277,12 @@ class NewMedia {
     required this.fileName,
     required this.bytes,
     this.durationMs,
+    this.id,
   });
+
+  /// The media_item id, when the page's blocks already point at it (photos
+  /// and scans, T-011); null lets the repository pick one.
+  final String? id;
 
   /// CODE-MEDIA: photo | scan | voice.
   final String kind;
@@ -265,6 +320,8 @@ class EntryWriter {
             colour: Value(d.colour),
             stickerJson: Value(d.stickerJson),
             blocksJson: Value(d.blocksJson),
+            title: Value(d.storedTitle),
+            stampedAtMs: Value(d.stampedAtMs),
           ),
         );
     await _setTags(id, d.tags);
@@ -289,6 +346,8 @@ class EntryWriter {
             colour: Value(d.colour),
             stickerJson: Value(d.stickerJson),
             blocksJson: Value(d.blocksJson),
+            title: Value(d.storedTitle),
+            stampedAtMs: Value(d.stampedAtMs),
             updatedAt: Value(_clock()),
           ),
         );
@@ -311,7 +370,7 @@ class EntryWriter {
           .into(_db.mediaItems)
           .insert(
             MediaItemsCompanion.insert(
-              id: _newId(),
+              id: m.id ?? _newId(),
               entryId: entryId,
               kind: m.kind,
               fileName: m.fileName,

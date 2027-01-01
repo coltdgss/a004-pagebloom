@@ -1,5 +1,11 @@
 // © 2026 G-SS CO.,LTD
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
+
+import '../theme/bloom.dart';
+
+import '../theme/appearance.dart';
 
 import '../data/repos/profile_repository.dart';
 import '../features/backup/backup_ports.dart';
@@ -12,18 +18,29 @@ import '../features/history/history_screen.dart';
 import '../features/insights/feature_use.dart';
 import '../features/insights/insight_view.dart';
 import '../features/insights/streak.dart';
+import '../features/language/app_language.dart';
 import '../features/lock/lock_ports.dart';
 import '../features/profile/photo_source.dart';
+import '../features/profile/profile_gate.dart';
+import '../features/purchase/remove_ads.dart';
 import '../features/profile/profile_screen.dart';
+import '../features/settings/legal_texts.dart';
 import '../features/settings/settings_screen.dart';
+import '../features/spaces/space_layer.dart';
+import '../features/spaces/space_scene.dart';
 import '../features/shortcuts/app_shortcuts.dart';
 import '../features/stats/stats_screen.dart';
+import '../features/styles/diary_style.dart';
+import '../features/styles/page_turn.dart';
 import '../features/today/today_screen.dart';
 import '../features/widget/widget_launch.dart';
 import '../features/trash/trash_screen.dart';
+import '../l10n/gen/app_localizations.dart';
 import 'bootstrap.dart';
+import 'flavor.dart';
 import 'restart.dart';
 import 'shell/app_shell.dart';
+import '../features/photos/photo_crop.dart';
 
 /// The tab shell with its screens wired to the app services.
 class PagebloomHome extends StatelessWidget {
@@ -34,7 +51,11 @@ class PagebloomHome extends StatelessWidget {
     required this.photos,
     required this.version,
     required this.biometrics,
+    this.appearance,
   });
+
+  /// CR-010 theme (Settings > Appearance).
+  final Appearance? appearance;
 
   final AppServices services;
   final Profile profile;
@@ -51,6 +72,7 @@ class PagebloomHome extends StatelessWidget {
           service: services.profile,
           photos: photos,
           initial: current,
+          cropper: showPhotoCrop,
         ),
       ),
     );
@@ -65,8 +87,9 @@ class PagebloomHome extends StatelessWidget {
     bool voice = false,
   }) async {
     final id = await Navigator.of(context).push<String>(
-      MaterialPageRoute(
+      _editorRoute(
         builder: (_) => EditorScreen(
+          showTips: true,
           mode: mode,
           initialDate: day,
           openVoice: voice,
@@ -74,14 +97,32 @@ class PagebloomHome extends StatelessWidget {
           writer: services.writer,
           drafts: services.drafts,
           analytics: services.analytics,
-          voice: services.voice,
+          voice: services.capture ? services.voice : null,
+          dictation: services.dictation,
+          photos: services.photoTool ? services.photos : null,
+          scanner: services.capture ? services.scanner : null,
+          cropper: showPhotoCrop,
           onSaveError: services.review.saveFailed,
           stickers: services.stickers,
+          framePacks: services.framePacks,
+          style: services.diaryStyle,
+          desk: services.writingDesk,
+          bullet: services.bulletMarker,
+          onDefaultBullet: (m) =>
+              services.bulletMarker.choose(services.settings, m),
+          onRemoveAds: services.removeAds.offered
+              ? () => _removeAds(context)
+              : null,
         ),
       ),
     );
     // EVT-SCR21-01: a successful save may lead to the store's review sheet.
     if (id == null) return;
+    // CR-032: the Space's pace follows the mood of the page just saved.
+    SpaceScene.mood.value = (await services.entries.byId(id))?.mood;
+    // CR-031: a flower opens over Today for a saved page; CR-032: the open
+    // Space adds its own burst (petals, bubbles, stars...).
+    if (context.mounted) showBloom(context, theme: appearance?.value);
     // BAT-03: today's reminder is dropped once a page exists today.
     await services.reminder.rearm();
     await services.homeWidget.sync(); // BAT-04: the streak may have changed
@@ -102,30 +143,69 @@ class PagebloomHome extends StatelessWidget {
             exporter: ExportService(version: version.split(' ').first),
             share: SystemShare(),
             branches: services.branches,
-            // AD-03 interstitial after a share arrives with T-024.
+            onShared: _afterShare,
             onEdit: (id) => _editPage(c, id),
           ),
         ),
       );
 
+  /// SCR-15 from Settings or an unlock sheet (never under 13). Logs
+  /// gss_feature_use for FN-12 once the purchase went through.
+  Future<void> _removeAds(BuildContext context) => openRemoveAds(
+    context,
+    services.removeAds,
+    onPurchased: () => logFeatureUseOncePerDay(
+      services.settings,
+      services.analytics,
+      'FN-12',
+      localDateKey(DateTime.now()),
+    ),
+  );
+
+  /// AD-03: after a finished share, an interstitial may show (RULE-05 pacing),
+  /// never for a page in a low mood (P-021: mood 1-2).
+  void _afterShare(int mood) => unawaited(services.placements.afterShare(mood));
+
   /// EVT-SCR09-03 → SCR-06 on the saved page.
   Future<void> _editPage(BuildContext context, String id) async {
     await Navigator.of(context).push<String>(
-      MaterialPageRoute(
+      _editorRoute(
         builder: (_) => EditorScreen(
+          showTips: true,
           mode: 'personal', // replaced by the page's own mode on load
           entryId: id,
           reader: services.entries,
           writer: services.writer,
           drafts: services.drafts,
           analytics: services.analytics,
-          voice: services.voice,
+          voice: services.capture ? services.voice : null,
+          dictation: services.dictation,
+          photos: services.photoTool ? services.photos : null,
+          scanner: services.capture ? services.scanner : null,
+          cropper: showPhotoCrop,
           onSaveError: services.review.saveFailed,
           stickers: services.stickers,
+          framePacks: services.framePacks,
+          style: services.diaryStyle,
+          desk: services.writingDesk,
+          bullet: services.bulletMarker,
+          onDefaultBullet: (m) =>
+              services.bulletMarker.choose(services.settings, m),
+          onRemoveAds: services.removeAds.offered
+              ? () => _removeAds(context)
+              : null,
         ),
       ),
     );
     await services.homeWidget.sync();
+  }
+
+  /// CR-035: the Notebook style turns a sheet to open a page.
+  PageRoute<String> _editorRoute({required WidgetBuilder builder}) {
+    const settings = RouteSettings(name: SpaceLayer.quietRoute);
+    return services.diaryStyle.value == DiaryStyle.notebook
+        ? PageTurnRoute<String>(builder: builder, settings: settings)
+        : MaterialPageRoute<String>(builder: builder, settings: settings);
   }
 
   /// EVT-SCR10-03 → SCR-11; completes with the view picked there.
@@ -177,7 +257,15 @@ class PagebloomHome extends StatelessWidget {
   );
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => _StartWriting(
+    open: (c) async {
+      final p = await services.profile.load();
+      if (c.mounted) _newPage(c, p?.mainMode ?? profile.mainMode);
+    },
+    child: Builder(builder: _home),
+  );
+
+  Widget _home(BuildContext context) {
     return WidgetLaunchListener(
       sync: services.homeWidget,
       settings: services.settings,
@@ -217,9 +305,11 @@ class PagebloomHome extends StatelessWidget {
                 onUsed: _logInsightUse,
                 changes: services.entries.watchLiveDates(),
               ),
+              style: services.diaryStyle,
             ),
             AppTab.history: HistoryScreen(
               entries: services.entries,
+              style: services.diaryStyle,
               settings: services.settings,
               analytics: services.analytics,
               onOpenEntry: (id) => _openPage(context, id),
@@ -231,9 +321,11 @@ class PagebloomHome extends StatelessWidget {
               },
               onCalendar: () => _openCalendar(context),
               branches: services.branches,
+              adSlot: services.placements.history,
             ),
             AppTab.stats: StatsScreen(
               entries: services.entries,
+              style: services.diaryStyle,
               settings: services.settings,
               analytics: services.analytics,
               mode: profile.mainMode,
@@ -241,8 +333,15 @@ class PagebloomHome extends StatelessWidget {
                 service: services.insights,
                 actions: _insightActions(context),
                 onUsed: _logInsightUse,
+                limit: 3,
               ),
-              // AD-02 banner slot arrives with T-024.
+              adSlot: services.placements.stats,
+              onWrite: () async {
+                final p = await services.profile.load();
+                if (context.mounted) {
+                  _newPage(context, p?.mainMode ?? profile.mainMode);
+                }
+              },
             ),
             AppTab.settings: SettingsScreen(
               profiles: services.profile,
@@ -255,6 +354,19 @@ class PagebloomHome extends StatelessWidget {
               version: version,
               reminder: services.reminder,
               insights: services.insights,
+              appearance: appearance,
+              spaces: services.spaces,
+              spacesPack: services.spacesPack,
+              diaryStyle: services.diaryStyle,
+              writingDesk: services.writingDesk,
+              language: services.language,
+              uiKit: services.uiKit,
+              look: services.look,
+              mail: const SystemMail(),
+              draftLanguages: currentFlavor() == Flavor.dev,
+              removeAds: services.removeAds,
+              onRemoveAds: () => _removeAds(context),
+              onRestored: services.stickers.restore,
               onOpenBackup: () => Navigator.of(context).push(
                 MaterialPageRoute<void>(
                   builder: (_) => BackupScreen(
@@ -275,11 +387,43 @@ class PagebloomHome extends StatelessWidget {
                   ),
                 ),
               ),
-              // Terms and Privacy policy rows appear once LEG-004 texts are bundled.
+              // LEG-004 drafts: dev builds only until reviewed.
+              legalDocuments: legalDocuments(
+                AppLocalizations.of(context),
+                currentFlavor(),
+              ),
             ),
           },
         ),
       ),
     );
   }
+}
+
+/// A004-CR-055: Welcome's "Start writing" opens today's page at once.
+class _StartWriting extends StatefulWidget {
+  const _StartWriting({required this.open, required this.child});
+  final Future<void> Function(BuildContext) open;
+  final Widget child;
+
+  @override
+  State<_StartWriting> createState() => _StartWritingState();
+}
+
+class _StartWritingState extends State<_StartWriting> {
+  bool _checked = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_checked) return;
+    _checked = true;
+    if (!WelcomeHandoff.take(context)) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) widget.open(context);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }

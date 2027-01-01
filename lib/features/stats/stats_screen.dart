@@ -2,6 +2,7 @@
 import 'dart:async';
 
 import 'package:intl/intl.dart';
+import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/gss/analytics.dart';
@@ -10,9 +11,14 @@ import '../../data/repos/entry_repository.dart';
 import '../../data/repos/settings_repository.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../theme/brand.dart';
+import '../../theme/motion.dart';
+import '../../theme/odometer.dart';
 import '../insights/feature_use.dart';
 import '../insights/mood.dart';
 import '../insights/streak.dart';
+import '../styles/diary_style.dart';
+import '../styles/review_views.dart';
+import '../styles/scrapbook_bits.dart';
 import 'stats.dart';
 
 /// SCR-12 Stats (FN-09): 7 / 30-day range, mood distribution, pages per week
@@ -27,6 +33,8 @@ class StatsScreen extends StatefulWidget {
     required this.mode,
     this.adSlot,
     this.insights,
+    this.onWrite,
+    this.style,
     this.clock = DateTime.now,
   });
 
@@ -42,6 +50,12 @@ class StatsScreen extends StatefulWidget {
 
   /// ITEM-SCR12-07 "Patterns" list (FN-23), under the charts.
   final Widget? insights;
+
+  /// CR-030 empty state: one line and one button that opens a new page.
+  final VoidCallback? onWrite;
+
+  /// CR-035 wave 3: paper styles add the hills, blocks and month ring.
+  final ValueListenable<DiaryStyle>? style;
   final DateTime Function() clock;
 
   static const rangeKey = ValueKey('stats.range');
@@ -49,6 +63,7 @@ class StatsScreen extends StatefulWidget {
   static const moodsKey = ValueKey('stats.moods');
   static const weeksKey = ValueKey('stats.weeks');
   static const streakKey = ValueKey('stats.streak');
+  static const writeKey = ValueKey('stats.write');
   static ValueKey<String> moodBarKey(int level) =>
       ValueKey('stats.mood.$level');
 
@@ -60,9 +75,12 @@ class _StatsScreenState extends State<StatsScreen> {
   late final Stream<List<EntryRow>> _live = widget.entries.watchLive();
   int _range = 7;
 
+  void _restyle() => setState(() {});
+
   @override
   void initState() {
     super.initState();
+    widget.style?.addListener(_restyle);
     unawaited(
       logFeatureUseOncePerDay(
         widget.settings,
@@ -71,6 +89,12 @@ class _StatsScreenState extends State<StatsScreen> {
         localDateKey(widget.clock()),
       ),
     );
+  }
+
+  @override
+  void dispose() {
+    widget.style?.removeListener(_restyle);
+    super.dispose();
   }
 
   @override
@@ -100,6 +124,11 @@ class _StatsScreenState extends State<StatsScreen> {
                   ),
                 ),
                 const SizedBox(height: 12),
+                // CR-028: what the numbers mean comes first, charts below.
+                if (widget.insights != null) ...[
+                  widget.insights!,
+                  const SizedBox(height: 12),
+                ],
                 // ITEM-SCR12-01.
                 SegmentedButton<int>(
                   key: StatsScreen.rangeKey,
@@ -117,13 +146,66 @@ class _StatsScreenState extends State<StatsScreen> {
                   Padding(
                     key: StatsScreen.hintKey,
                     padding: const EdgeInsets.symmetric(vertical: 48),
-                    child: Text(
-                      l10n.statsNotEnough,
-                      textAlign: TextAlign.center,
-                      style: theme.textTheme.titleMedium,
+                    child: Column(
+                      children: [
+                        Text(
+                          l10n.statsNotEnough,
+                          textAlign: TextAlign.center,
+                          style: theme.textTheme.titleMedium,
+                        ),
+                        if (widget.onWrite != null) ...[
+                          const SizedBox(height: 16),
+                          FilledButton(
+                            key: StatsScreen.writeKey,
+                            onPressed: widget.onWrite,
+                            child: Text(l10n.statsWritePage),
+                          ),
+                        ],
+                      ],
                     ),
                   )
                 else ...[
+                  if ((widget.style?.value ?? DiaryStyle.classic) !=
+                      DiaryStyle.classic) ...[
+                    _Card(
+                      title: l10n.reviewHillsTitle,
+                      child: PaperHills(
+                        entries: snap.data ?? const [],
+                        today: widget.clock(),
+                      ),
+                    ),
+                    _Card(
+                      title: l10n.reviewBlocksTitle,
+                      child: MoodBlocks(
+                        entries: snap.data ?? const [],
+                        today: widget.clock(),
+                      ),
+                    ),
+                    _Card(
+                      title: l10n.reviewRingTitle,
+                      child: MonthRing(
+                        entries: snap.data ?? const [],
+                        today: widget.clock(),
+                      ),
+                    ),
+                    // CR-039 (UI pack P-KQ6X).
+                    _Card(
+                      title: l10n.moodJarTitle,
+                      child: MoodJar(
+                        entries: snap.data ?? const [],
+                        today: widget.clock(),
+                        mode: widget.mode,
+                      ),
+                    ),
+                    _Card(
+                      title: l10n.receiptTitle,
+                      child: MonthReceipt(
+                        entries: snap.data ?? const [],
+                        today: widget.clock(),
+                        mode: widget.mode,
+                      ),
+                    ),
+                  ],
                   _Card(
                     key: StatsScreen.moodsKey,
                     title: l10n.statsMoods,
@@ -138,7 +220,6 @@ class _StatsScreenState extends State<StatsScreen> {
                     key: StatsScreen.streakKey,
                     title: l10n.statsBestStreak(s.bestStreak),
                   ),
-                  if (widget.insights != null) widget.insights!,
                   if (widget.adSlot != null) widget.adSlot!(context),
                 ],
               ],
@@ -195,16 +276,18 @@ class _MoodBars extends StatelessWidget {
     return Column(
       children: [
         for (var level = 5; level >= 1; level--)
-          Semantics(
-            key: StatsScreen.moodBarKey(level),
-            label: moodWord(l10n, mode, level),
-            value: fmt.formatDecimal(counts[level - 1]),
-            excludeSemantics: true,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 4),
-              child: Row(
-                children: [
-                  SizedBox(
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 4),
+            child: Row(
+              children: [
+                // One node per bar, on the word: the screen reader reads
+                // "Great, 4"; the bar and number are drawn only.
+                Semantics(
+                  key: StatsScreen.moodBarKey(level),
+                  label: moodWord(l10n, mode, level),
+                  value: fmt.formatDecimal(counts[level - 1]),
+                  excludeSemantics: true,
+                  child: SizedBox(
                     width: 88,
                     child: Text(
                       moodWord(l10n, mode, level),
@@ -212,37 +295,44 @@ class _MoodBars extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
-                  Expanded(
-                    child: LayoutBuilder(
-                      builder: (context, c) {
-                        final n = counts[level - 1];
-                        final w = max == 0 ? 0.0 : c.maxWidth * n / max;
-                        return Align(
-                          alignment: Alignment.centerLeft,
-                          child: Container(
-                            width: n == 0 ? 2 : w,
-                            height: 14,
-                            decoration: BoxDecoration(
-                              color: Brand.mood(level),
-                              borderRadius: BorderRadius.circular(7),
-                            ),
+                ),
+                Expanded(
+                  child: LayoutBuilder(
+                    builder: (context, c) {
+                      final n = counts[level - 1];
+                      final w = max == 0 ? 0.0 : c.maxWidth * n / max;
+                      return Align(
+                        alignment: Alignment.centerLeft,
+                        // CR-030: the bar grows to its new length.
+                        child: AnimatedContainer(
+                          duration: Motion.of(context, Motion.count),
+                          curve: Motion.enter,
+                          width: n == 0 ? 2 : w,
+                          height: 14,
+                          decoration: BoxDecoration(
+                            color: Brand.mood(level),
+                            borderRadius: BorderRadius.circular(7),
                           ),
-                        );
-                      },
-                    ),
+                        ),
+                      );
+                    },
                   ),
-                  SizedBox(
+                ),
+                ExcludeSemantics(
+                  child: SizedBox(
                     width: 32,
-                    child: Text(
-                      fmt.formatDecimal(counts[level - 1]),
-                      textAlign: TextAlign.end,
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        fontWeight: FontWeight.w700,
+                    child: Align(
+                      alignment: Alignment.centerRight,
+                      child: Odometer(
+                        text: fmt.formatDecimal(counts[level - 1]),
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
                       ),
                     ),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
       ],

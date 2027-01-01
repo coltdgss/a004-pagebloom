@@ -9,6 +9,7 @@ import 'package:pagebloom/features/voice/voice_ports.dart';
 
 import '../shell/shell_test.dart' show loadBrandFont;
 import 'voice_fakes.dart';
+import '../editor/chrome_helpers.dart';
 
 /// Opens the editor with Voice and the recorder panel.
 Future<void> openPanel(
@@ -157,7 +158,7 @@ void main() {
     await tester.tap(find.byKey(VoicePanel.closeKey));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(EditorScreen.moodKey(4)));
-    await tester.tap(find.byKey(EditorScreen.saveKey));
+    await tapSave(tester);
     await tester.pumpAndSettle();
     final id = (await h.db.select(h.db.entries).get()).single.id;
     final media = await h.reader.media(id);
@@ -201,7 +202,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('0:09'), findsNothing);
     expect(h.media.files, contains(file)); // kept until Save
-    await tester.tap(find.byKey(EditorScreen.saveKey));
+    await tapSave(tester);
     await tester.pumpAndSettle();
     expect(await h.reader.media(id), isEmpty);
     expect(h.media.files, isEmpty);

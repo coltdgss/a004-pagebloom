@@ -8,6 +8,7 @@ import '../../theme/brand.dart';
 import 'avatars.dart';
 import 'photo_source.dart';
 import 'profile_service.dart';
+import '../photos/photo_crop.dart';
 
 /// SCR-04 Welcome (STD-SCR-03@1, deviation: 2 cards). Card 1 mode, card 2 name + avatar.
 /// Skip on both cards. Nothing is saved until Start writing or Skip.
@@ -17,11 +18,15 @@ class WelcomeScreen extends StatefulWidget {
     required this.service,
     required this.photos,
     required this.onDone,
+    this.cropper,
   });
 
   final ProfileService service;
   final PhotoSource photos;
   final ValueChanged<Profile> onDone;
+
+  /// CR-047: crop the picked photo before it becomes the avatar.
+  final PhotoCropper? cropper;
 
   static const skipKey = ValueKey('welcome.skip');
   static const primaryKey = ValueKey('welcome.primary');
@@ -71,8 +76,13 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
   }
 
   Future<void> _pickPhoto() async {
-    final bytes = await widget.photos.pick();
-    if (bytes == null) return; // cancelled: no change
+    final picked = await widget.photos.pick();
+    if (picked == null || !mounted) return; // cancelled: no change
+    final crop = widget.cropper;
+    final bytes = crop == null
+        ? picked
+        : await crop(context, Uint8List.fromList(picked), CropKind.avatar);
+    if (bytes == null) return; // crop cancelled: no change
     final name = await widget.service.storeOwnPhoto(bytes);
     if (_avatarKind == 'own_photo') {
       await widget.service.discardPhoto(_avatarRef);
@@ -206,38 +216,38 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
         ),
       ),
       const SizedBox(height: 20),
-      SizedBox(
-        height: 64,
-        child: ListView(
-          scrollDirection: Axis.horizontal,
-          children: [
-            if (_photo != null)
-              _AvatarChoice(
-                selected: _avatarKind == 'own_photo',
-                label: l10n.profileUsePhoto,
-                onTap: () {},
-                child: AvatarView(avatarRef: _avatarRef, photo: _photo),
-              ),
-            for (final (i, ref) in SystemAvatars.welcomeRow.indexed)
-              _AvatarChoice(
-                key: WelcomeScreen.avatarKey(ref),
-                selected: _avatarKind == 'system' && _avatarRef == ref,
-                label: l10n.profileTitle,
-                value: '${i + 1}', // proper avatar label needs an ARB key (CR proposed in PR)
-                onTap: () async {
-                  if (_avatarKind == 'own_photo') {
-                    await widget.service.discardPhoto(_avatarRef);
-                  }
-                  setState(() {
-                    _avatarKind = 'system';
-                    _avatarRef = ref;
-                    _photo = null;
-                  });
-                },
-                child: AvatarView(avatarRef: ref),
-              ),
-          ],
-        ),
+      // All avatars stay in view: they wrap to a second line on narrow
+      // phones instead of running off the edge (Android check 13/12).
+      Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: [
+          if (_photo != null)
+            _AvatarChoice(
+              selected: _avatarKind == 'own_photo',
+              label: l10n.profileUsePhoto,
+              onTap: () {},
+              child: AvatarView(avatarRef: _avatarRef, photo: _photo),
+            ),
+          for (final (i, ref) in SystemAvatars.welcomeRow.indexed)
+            _AvatarChoice(
+              key: WelcomeScreen.avatarKey(ref),
+              selected: _avatarKind == 'system' && _avatarRef == ref,
+              label: l10n.profileTitle,
+              value: '${i + 1}', // proper avatar label needs an ARB key (CR proposed in PR)
+              onTap: () async {
+                if (_avatarKind == 'own_photo') {
+                  await widget.service.discardPhoto(_avatarRef);
+                }
+                setState(() {
+                  _avatarKind = 'system';
+                  _avatarRef = ref;
+                  _photo = null;
+                });
+              },
+              child: AvatarView(avatarRef: ref),
+            ),
+        ],
       ),
       const SizedBox(height: 8),
       Align(
@@ -353,7 +363,6 @@ class _AvatarChoice extends StatelessWidget {
       child: GestureDetector(
         onTap: onTap,
         child: Container(
-          margin: const EdgeInsets.only(right: 8),
           padding: const EdgeInsets.all(2),
           decoration: BoxDecoration(
             borderRadius: Brand.signature(20),

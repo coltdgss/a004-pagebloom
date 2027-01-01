@@ -1,0 +1,7 @@
+A004-CR-035 wave 3 (History bookshelf + keepsake drawer; Stats paper hills, mood blocks, month ring) - checks 2026-12-21, Linux container, Flutter 3.50.3
+flutter analyze: No issues found
+flutter test test/app test/acceptance: 453 passed, 0 failed
+test/app/cr035_wave3_test.dart: 3/3 (goldens history_notebook.png, stats_notebook.png)
+Bug found by the test and fixed: the year showed as "2,026" (int placeholder with number format); year placeholders are now strings.
+arb_sync --check: in sync · scan_copy: 0/0/0 · check_strings: 0 · gic_check: 0/0/0 · check_copyright: major 0
+validate_db: 663 elements, 0 critical, 0 major, 8 minor (pre-existing)

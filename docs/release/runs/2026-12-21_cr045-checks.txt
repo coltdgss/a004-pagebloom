@@ -1,0 +1,7 @@
+A004-CR-045 checks, 2026-12-21 (container_linux)
+flutter analyze: No issues found
+flutter test test/app test/acceptance: 486/486 passed
+arb_sync --check: in sync · scan_copy lib/l10n: 0/0/0 · check_strings: 0 findings
+gic_check: 0/0/0 · check_copyright: major 0, minor 2 (known)
+validate_db: critical 0, major 0, minor 8 (known)
+Kotlin (Dictation.kt pack/download) not compiled here: no Android SDK in the container; build on the Owner's PC.
