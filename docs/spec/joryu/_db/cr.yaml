@@ -507,4 +507,53 @@
   impact: "profile_gate.dart (WelcomeHandoff), home.dart (_StartWriting), today_screen.dart (emptyWriteKey), lib/core/gss/screens/age_check_screen.dart, page_view_screen.dart. 5 goldens retaken (T-005 x2, T-008, T-029 x2). New test test/app/ux/cr055_ux_pass_test.dart. No ARB, schema or data change."
   size: S
   proposal: accept
-
+- id: A004-CR-056
+  title: "My room: build a home, classroom or workspace from furniture and write inside it"
+  requester: Owner (2026-12-29 10:52Z "Tôi muốn có một cơ chế cho phép người dùng setup ngôi nhà của mình hoặc lớp học, hoặc môi trường làm việc để làm nền của trang nhật ký bằng cách ghép từng icon nội thất của gia đình này.")
+  status: approved
+  decided: A004-DEC-55
+  date: '2026-12-30'
+  content: "New writing desk My room (ITEM-SCR13-19 gains room) and a room builder (ITEM-SCR13-24) opened from Settings > Appearance > My room and when My room is picked. Three starts: Home, Classroom, Workspace, each with its own wall, floor and starter pieces. Isometric room (Owner pick 2026-12-31 card): diamond floor on a thin base, left and right walls meeting at the back corner, wall caps. A tray of code-drawn furniture (no stock art) in Home / Class / Work / Decor tabs: floor pieces built from lit boxes, cylinders and balls, wall pieces laid flat on the wall plane. Tap adds a piece, drag moves it on the floor grid or along the walls (never across the corner, never off the floor); pieces are drawn back to front by depth; a selected piece can be flipped (turns to face the other wall), resized (3 sizes) or removed; Undo; wall and floor colours. Every change saves at once (TBL-07 room.layout, JSON, on the phone only). The page is written on a paper veil over the room (ink >= 4.5:1). Still picture, no motion. Free; packs later only with an Owner decision."
+  impact: "New lib/features/room/ (room_model.dart, room_furniture.dart, room_painter.dart, room_builder_screen.dart); diary_style.dart (WritingDesk.room), desk_paper.dart (room desk), style_thumb.dart, settings_screen.dart (My room row, desk pick opens the builder), bootstrap.dart (MyRoom.load). ARB room.* keys x 11 languages. TBL-07 new key room.layout. No schema change, no permission, nothing sent, no ads in the builder."
+  size: M
+  proposal: accept
+- id: A004-CR-057
+  title: "My room: a line-art style the user colours in"
+  requester: Owner (2026-12-31 13:54Z "Tôi muốn bạn dùng thiết kế kiểu không màu này cho ng dùng tùy ý tô vẽ cơ"; 13:54Z "Ko gian đã lm để lại ok nhưng thêm kiểu thoải mái như vậy"; 13:57Z "Kiểu này cũng phải xếp theo mô hình kiểu 3D nhé")
+  status: approved
+  decided: A004-DEC-56
+  date: '2026-12-31'
+  content: "The room builder (ITEM-SCR13-24) gains a Style choice: Colour (the isometric room of CR-056, unchanged) or Colour it in. Colour it in draws the same isometric room and the same furniture as a colouring page: white shapes with dark ink outlines, ink floor boards, no shadows. Pieces are still added, dragged in 3D, flipped and resized. A Crayons row (Move, 12 crayons, Eraser) replaces the wall and floor paints; with a crayon picked, a tap on a piece, the floor, the left wall or the right wall colours it (shaded like the original art), the Eraser takes colour off, Undo walks back. The page backdrop and the desk thumbnail show the coloured-in room. The Owner's pictures (Pngtree and other stock sites) are style references only; every line is drawn in code."
+  impact: "New lib/features/room/room_ink.dart (InkCanvas: draws any painter as line art); room_model.dart (roomCrayons, RoomPart, RoomPiece.tint, RoomLayout.lineArt/tints, JSON keys ink, paint, c; still v2); room_painter.dart (paintRoom/paintPiece ink, roomPartAt, previews); room_builder_screen.dart (Style row, Crayons row, colour taps); 8 ARB keys x 11 languages; test/app/room/cr057_room_colouring_test.dart; golden docs/screens/CR-057/room_colour_in.png; CR-056 builder golden retaken (Style row)."
+  size: S
+  proposal: accept
+- id: A004-CR-058
+  title: "My room Colour it in: hand-drawn room seen from inside, like a colouring page"
+  requester: Owner (2026-12-31 14:13Z "Tôi không muốn kiểu thiết kế vuông hình góc cạnh như hiện tại. Tôi muốn kiểu y hệt như trong ảnh ấy. Không quá cân đối, hoàn mỹ")
+  status: approved
+  decided: A004-DEC-57
+  date: '2026-12-31'
+  content: "The Colour it in room (CR-057) is now seen from inside in perspective (eye at half the wall height, in front of the open corner): floor boards running to the back, two walls with skirting, a strip of ceiling with a double cornice and a round light; nearer pieces are bigger. Every line is hand-drawn: outlines wobble slightly, corners round off, closed shapes overshoot where the pen returns, and a faint second pass follows. Windows get curtains on a rod with folds, tie-backs and a valance. Pieces are still added, dragged on the floor or along the walls, flipped, resized and coloured with crayons; the ceiling can be coloured too. Same stored layout (floor and wall positions do not change between styles). The Colour style stays the isometric room. The Owner's stock pictures are style references only."
+  impact: "room_painter.dart (IsoRoom inside perspective, unitAt, wall3, floorDelta, _paintInside, _partInside, generic wall-art affine, _curtains), room_ink.dart (sketch, roughPath), room_furniture.dart (IsoPen unitAt, eye), room_model.dart (RoomPart.ceiling), room_builder_screen.dart (inside drag and tap); test cr057_room_colouring_test.dart; golden CR-057/room_colour_in.png retaken."
+  size: M
+  proposal: accept
+- id: A004-CR-059
+  title: "My room Colour it in: softer, fuller furniture like a colouring page"
+  requester: Owner (2026-12-31 14:13Z "Tôi không muốn kiểu thiết kế vuông hình góc cạnh như hiện tại. Tôi muốn kiểu y hệt như trong ảnh ấy. Không quá cân đối, hoàn mỹ"), follow-up after CR-058
+  status: approved
+  decided: A004-DEC-58
+  date: '2026-12-31'
+  content: "In the hand-drawn room only: sofas, armchairs and the bed are built from puffy cushions with creases; the bed has pillows and a duvet hanging over the side with folds; plants grow pointed leaves instead of stacked balls; bookshelves have uneven books, a leaning book, a flat pile and things on top; rugs get a fringe; outlines round off more on big shapes. Two new pieces on the Decor shelf for both styles: Teddy bear and Pile of books. The three sample rooms gain a few pieces each (Home: clock, big plant, pile of books, teddy; Classroom: picture, plant, pile of books; Workspace: clock, pile of books). The tray previews follow the room's style."
+  impact: "room_furniture.dart (IsoPen soft, cushion, leaves, drape, slant, teddy; soft bed/sofa/armchair/plants/bookshelf/rug; pieces teddy, bookStack), room_painter.dart (soft pen inside, previews), room_ink.dart (rounding grows with shape size), room_model.dart (fuller starters); 2 ARB keys x 11 languages; goldens CR-056, CR-057, CR-035 thumb retaken."
+  size: M
+  proposal: accept
+- id: A004-CR-060
+  title: "My room tray: find pieces fast (Recent, right tab, Add another)"
+  requester: Owner (2027-01-01 11:10Z, chose "A ngay, B khi quá 40 món" on the card after the analysis Doc https://claude.ai/artifact/69J78PKszD3ykP1jQFCTCL)
+  status: approved
+  decided: A004-DEC-59
+  date: '2027-01-01'
+  content: "Option A now: a Recent row at the top of the furniture tray (up to 8 pieces added lately, newest first, saved as TBL-07 room.recent); the tray opens on the tab that fits the room's start (Home, Class, Work) and follows a new start; a placed piece can be copied beside itself with an Add another button in the piece tools or a long press on the piece. Remove in the piece tools becomes an icon button with a tooltip so the four tools fit one row at 360 dp. Option B (type and space filters plus an expanding search box) is built only when the tray holds more than 40 pieces; today it holds 31."
+  impact: "room_model.dart (MyRoom.recent, decodeRecent, noteRecent), room_builder_screen.dart (Recent row, shelfFor, _another, long press), 2 ARB keys x 11 languages, new test cr060_room_quick_pick_test.dart, golden docs/screens/CR-060/room_recent.png. No schema change (new TBL-07 key)."
+  size: S
+  proposal: accept

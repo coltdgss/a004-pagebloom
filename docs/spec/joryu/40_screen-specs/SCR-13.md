@@ -8,7 +8,7 @@
 | Actors / permissions | User (single actor); Lock applies (SCR-01) |
 | Traceability | BR-02, BR-04 · FN-10, FN-11, FN-12, FN-19, FN-20 · UC-08, UC-09, UC-10 · SVC-07, SVC-08, SVC-09, SVC-12 · TBL-06, TBL-07, TBL-08 |
 | Mockup | 41_mockups/SCR-13.html |
-| Bản UI | v7.19 (UI KB; Calm Night look = family ho-thien-ngu: bang-token-bo-da, trang-chu, thanh-tab-chinh, cai-dat, nut-va-o-nhap-cung-mot-da) |
+| Bản UI | v7.43 (UI KB; Calm Night look = family ho-thien-ngu: bang-token-bo-da, trang-chu, thanh-tab-chinh, cai-dat, nut-va-o-nhap-cung-mot-da; My room builder CR-056: no ready pattern, mechanism from dashkit/van-phong-isometric-tro-ly-ai and the sticker layer) |
 
 ## 1. Entry / exit
 | From | Parameters | Result |
@@ -48,6 +48,7 @@ Uses STD-SCR-04@1 (theme, language, notifications, privacy options, legal, resto
 | ITEM-SCR13-21 | Interface style row + screen | settings row → full screen (KB forms/cai-dat-tu-luu): live preview, 6 set tiles, one card with a sliding pill per part (Buttons, Frames, Headings, Spacing, Tab bar); tap saves + toast with Undo; Reset | — | "Interface style" (uiKit.* keys) | Modern | TBL-07 ui.kit | yes |
 | ITEM-SCR13-22 | Settings zones | each group is a folding zone card (name + chevron), all closed on entry; one open at a time; a tap outside closes it; Appearance first with every look setting | — | group names (settings.group.*) | all closed | — | yes |
 | ITEM-SCR13-23 | Calm Night look | switch at the top of Appearance; on = whole app in the ho-thien-ngu look (night sky, Lora/Quicksand, glass cards, pill controls, dark); off = Space and interface style as before | — | look.calmNight, look.calmNightHint | off | TBL-07 ui.look | yes |
+| ITEM-SCR13-24 | My room builder | row "My room" under Writing desk when the desk is My room, and opens when My room is picked → full screen: isometric room on a square canvas (Owner pick 2026-12-31), starts Home / Classroom / Workspace, wall and floor colours, tray tabs Home / Class / Work / Decor of code-drawn pieces; tap adds, drag moves (floor grid, or along the walls), drawn back to front; tap selects: Flip, Size, Remove; Undo; every change saves; Style Colour / Colour it in (CR-057: line art, Crayons Move / 12 crayons / Eraser, a tap colours a piece, the floor, a wall or the ceiling; CR-058: hand-drawn lines, room seen from inside in perspective, curtains) | — | room.* keys | Home start | TBL-07 room.layout | yes |
 
 ## 3a. Element rationale (§0.0)
 | Element | Parent | W1 Purpose | W3 User | W6 Moment | W8 Why this form | W10 Without it | H5 Measure |
@@ -68,6 +69,7 @@ Uses STD-SCR-04@1 (theme, language, notifications, privacy options, legal, resto
 | ITEM-SCR13-21 | FN-13 | Make the app look like mine, part by part (CR-048) | All users | Appearance group | Preview + autosave with Undo (P-UNB0); sets from UI/UX KB (Mobile ✓, motion 0) | One look for everyone; Owner request unmet | test/app/settings/cr048_ui_kit_test.dart |
 | ITEM-SCR13-22 | FN-13 | Find a setting without a long list (CR-049) | All users | Whole screen | Zones closed by default, accordion, tap outside closes | Long scroll, look settings hard to find | test/app/settings/cr049_zones_test.dart |
 | ITEM-SCR13-23 | FN-13 | Switch the whole app to a calm night design (CR-052) | All users | Appearance zone | One switch, saved, reversible without losing the Space | Only colour changes, no different design language | test/app/settings/cr052_calm_night_test.dart |
+| ITEM-SCR13-24 | FN-13 | Write inside a room I built myself: home, classroom or workplace (CR-056) | All users | Appearance zone > Writing desk | Writing desk so one room serves every page; drawn pieces, snap to wall/floor, autosave + Undo; still picture (motion 0) | Page background only from fixed sets; Owner request unmet | test/app/room/cr056_my_room_test.dart |
 
 ## 4. Events
 | EVT | Trigger | Service | Message | Next |
@@ -156,3 +158,9 @@ None
 | 0.5 | 2026-12-22 | CR-048: Interface style row and screen (ITEM-SCR13-21); CR-046 language row is ITEM-SCR13-20 in the registry |
 | 0.6 | 2026-12-22 | CR-049: folding Settings zones, Appearance first (ITEM-SCR13-22) |
 | 0.7 | 2026-12-23 | CR-052: Calm Night look switch (ITEM-SCR13-23), Bản UI v7.19 |
+| 0.8 | 2026-12-30 | CR-056: My room desk and room builder (ITEM-SCR13-24), Bản UI v7.43 (no ready pattern; core drawn new) |
+| 0.9 | 2026-12-31 | CR-056: room redrawn isometric (Owner card, A004-DEC-55); Front tool removed (depth order is automatic) |
+| 1.0 | 2026-12-31 | CR-057: Colour it in style, line art the user colours with crayons (ITEM-SCR13-24) |
+| 1.1 | 2026-12-31 | CR-058: Colour it in drawn by hand and seen from inside (perspective), curtains, ceiling colourable |
+| 1.2 | 2026-12-31 | CR-059: soft cushions, leafy plants, fuller shelves, Teddy bear and Pile of books, fuller sample rooms |
+| 1.3 | 2027-01-01 | CR-060: Recent row in the My room tray, tray opens on the fitting tab, Add another and long press copy a piece |

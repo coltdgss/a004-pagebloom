@@ -1,0 +1,32 @@
+A004-CR-056 My room - checks 2026-12-30 (branch cr/A004-CR-056-my-room)
+flutter analyze: No issues found
+flutter test test/app test/acceptance: 533/533 (532 + CR-035 desk sheet golden retaken with the 5th row My room)
+test/app/room/cr056_my_room_test.dart: 5/5 (JSON round trip, bad data, wall/floor snap, depth, contrast >= 4.5:1, builder flow, editor golden)
+arb_sync --check: in sync (11 languages), 55 new keys
+scan_copy lib/l10n: critical 0 major 0 (minor only)
+check_strings lib: 0 findings
+gic_check: 0/0/0
+validate_db: critical 0 major 0 minor 8
+baseline verify: major 0 minor 3
+check_copyright: major 0, minor 12 (generated l10n files only)
+
+2026-12-31 isometric redraw (Owner card, A004-DEC-55)
+flutter analyze: No issues found
+flutter test test/app test/acceptance: 533/533
+arb_sync --check: in sync (room.front removed: 54 room keys)
+scan_copy 0/0 · check_strings 0 · gic 0/0/0 · validate_db 0/0/8 · baseline 0/3 · check_copyright major 0, minor 12
+Goldens retaken: docs/screens/CR-056/room_builder_home.png, editor_my_room.png; CR-035 scr13_writing_desk.png (thumb)
+
+2026-12-31 CR-057 Colour it in (line art, crayons)
+flutter test test/app test/acceptance: 536/536 · analyze clean · arb in sync (+8 keys) · scan_copy 0/0 · check_strings 0 · gic 0/0/0 · validate_db 0/0/8 · baseline 0/3 · check_copyright major 0, minor 12
+Goldens: new docs/screens/CR-057/room_colour_in.png; CR-056 room_builder_home.png retaken (Style row)
+
+2026-12-31 CR-058 hand-drawn colour-it-in room (inside perspective)
+flutter test test/app test/acceptance: 536 passed + 1 golden (CR-035 thumb, 12 px from the wall-art affine) retaken and re-run green · analyze clean · arb in sync · scan_copy 0/0 · check_strings 0 · gic 0/0/0 · validate_db 0/0/8 · baseline 0/3 · check_copyright major 0, minor 12
+Goldens retaken: CR-057/room_colour_in.png, CR-056 room_builder_home.png + editor_my_room.png (sub-pixel), CR-035/scr13_writing_desk.png
+
+2026-12-31 CR-059 softer, fuller colour-it-in room
+flutter test test/app test/acceptance: 537/537 · analyze clean · arb in sync (+2 keys) · scan_copy 0/0 · check_strings 0 · gic 0/0/0 · validate_db 0/0/8 · baseline 0/3 · check_copyright major 0, minor 12
+
+2027-01-01 CR-060 quick picks in the My room tray
+flutter test test/app test/acceptance: 539/539 · analyze clean · arb in sync (+2 keys) · scan_copy 0/0 · check_strings 0 · gic 0/0/0 · validate_db 0/0/8 · baseline 0/3 · check_copyright major 0, minor 12

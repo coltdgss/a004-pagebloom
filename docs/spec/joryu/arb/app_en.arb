@@ -3454,5 +3454,299 @@
  "look.calmNightHint": "A quiet night-sky design for the whole app. Turn it off to go back to your Space.",
  "@look.calmNightHint": {
   "description": "CR-052 subtitle under the Calm Night switch; max 100 chars"
+ },
+ "settings.myRoom": "My room",
+ "@settings.myRoom": {
+  "description": "CR-056 Appearance row under Writing desk; max 20 chars"
+ },
+ "settings.myRoomArrange": "Arrange",
+ "@settings.myRoomArrange": {
+  "description": "CR-056 value of the My room row; max 16 chars"
+ },
+ "writingDesk.room": "My room",
+ "@writingDesk.room": {
+  "description": "Writing desk name (CR-056)"
+ },
+ "writingDesk.roomHint": "Write inside a room you build",
+ "@writingDesk.roomHint": {
+  "description": "Writing desk hint (CR-056); max 40 chars"
+ },
+ "room.title": "My room",
+ "@room.title": {
+  "description": "CR-056 room builder title; max 20 chars"
+ },
+ "room.start": "Start from",
+ "@room.start": {
+  "description": "CR-056 section label: room starts"
+ },
+ "room.start.home": "Home",
+ "@room.start.home": {
+  "description": "CR-056 start and furniture tab; max 14 chars"
+ },
+ "room.start.classroom": "Classroom",
+ "@room.start.classroom": {
+  "description": "CR-056 start; max 14 chars"
+ },
+ "room.start.workspace": "Workspace",
+ "@room.start.workspace": {
+  "description": "CR-056 start; max 14 chars"
+ },
+ "room.startSet": "Room set to {name}",
+ "@room.startSet": {
+  "description": "CR-056 toast after a start replaces the room; has Undo",
+  "placeholders": {
+   "name": {
+    "type": "String"
+   }
+  }
+ },
+ "room.wall": "Wall",
+ "@room.wall": {
+  "description": "CR-056 section label"
+ },
+ "room.floor": "Floor",
+ "@room.floor": {
+  "description": "CR-056 section label"
+ },
+ "room.wallColour": "Wall colour {n}",
+ "@room.wallColour": {
+  "description": "CR-056 screen reader label of a wall colour",
+  "placeholders": {
+   "n": {
+    "type": "int"
+   }
+  }
+ },
+ "room.floorColour": "Floor colour {n}",
+ "@room.floorColour": {
+  "description": "CR-056 screen reader label of a floor colour",
+  "placeholders": {
+   "n": {
+    "type": "int"
+   }
+  }
+ },
+ "room.furniture": "Furniture",
+ "@room.furniture": {
+  "description": "CR-056 section label"
+ },
+ "room.shelf.class": "Class",
+ "@room.shelf.class": {
+  "description": "CR-056 furniture tab; max 14 chars"
+ },
+ "room.shelf.work": "Work",
+ "@room.shelf.work": {
+  "description": "CR-056 furniture tab; max 14 chars"
+ },
+ "room.shelf.decor": "Decor",
+ "@room.shelf.decor": {
+  "description": "CR-056 furniture tab; max 14 chars"
+ },
+ "room.hint": "Tap a piece below to add it. Drag it to move.",
+ "@room.hint": {
+  "description": "CR-056 hint under the room when nothing is selected; max 60 chars"
+ },
+ "room.flip": "Flip",
+ "@room.flip": {
+  "description": "CR-056 tool; max 12 chars"
+ },
+ "room.size": "Size",
+ "@room.size": {
+  "description": "CR-056 tool, cycles small/normal/big; max 12 chars"
+ },
+ "room.remove": "Remove",
+ "@room.remove": {
+  "description": "CR-056 tool; max 12 chars"
+ },
+ "room.undo": "Undo",
+ "@room.undo": {
+  "description": "CR-056 undo button and toast action"
+ },
+ "room.full": "This room is full ({count} pieces)",
+ "@room.full": {
+  "description": "CR-056 toast when the room holds the most pieces",
+  "placeholders": {
+   "count": {
+    "type": "int"
+   }
+  }
+ },
+ "room.canvas": "Your room, {count} pieces",
+ "@room.canvas": {
+  "description": "CR-056 screen reader label of the room",
+  "placeholders": {
+   "count": {
+    "type": "int"
+   }
+  }
+ },
+ "room.piece.bed": "Bed",
+ "@room.piece.bed": {
+  "description": "CR-056 furniture name (tray label and screen reader); max 24 chars"
+ },
+ "room.piece.sofa": "Sofa",
+ "@room.piece.sofa": {
+  "description": "CR-056 furniture name (tray label and screen reader); max 24 chars"
+ },
+ "room.piece.armchair": "Armchair",
+ "@room.piece.armchair": {
+  "description": "CR-056 furniture name (tray label and screen reader); max 24 chars"
+ },
+ "room.piece.coffeeTable": "Coffee table",
+ "@room.piece.coffeeTable": {
+  "description": "CR-056 furniture name (tray label and screen reader); max 24 chars"
+ },
+ "room.piece.rug": "Rug",
+ "@room.piece.rug": {
+  "description": "CR-056 furniture name (tray label and screen reader); max 24 chars"
+ },
+ "room.piece.floorLamp": "Floor lamp",
+ "@room.piece.floorLamp": {
+  "description": "CR-056 furniture name (tray label and screen reader); max 24 chars"
+ },
+ "room.piece.bookshelf": "Bookshelf",
+ "@room.piece.bookshelf": {
+  "description": "CR-056 furniture name (tray label and screen reader); max 24 chars"
+ },
+ "room.piece.tv": "TV",
+ "@room.piece.tv": {
+  "description": "CR-056 furniture name (tray label and screen reader); max 24 chars"
+ },
+ "room.piece.wardrobe": "Wardrobe",
+ "@room.piece.wardrobe": {
+  "description": "CR-056 furniture name (tray label and screen reader); max 24 chars"
+ },
+ "room.piece.diningTable": "Dining table",
+ "@room.piece.diningTable": {
+  "description": "CR-056 furniture name (tray label and screen reader); max 24 chars"
+ },
+ "room.piece.blackboard": "Blackboard",
+ "@room.piece.blackboard": {
+  "description": "CR-056 furniture name (tray label and screen reader); max 24 chars"
+ },
+ "room.piece.schoolDesk": "School desk",
+ "@room.piece.schoolDesk": {
+  "description": "CR-056 furniture name (tray label and screen reader); max 24 chars"
+ },
+ "room.piece.teacherDesk": "Teacher’s desk",
+ "@room.piece.teacherDesk": {
+  "description": "CR-056 furniture name (tray label and screen reader); max 24 chars"
+ },
+ "room.piece.globe": "Globe",
+ "@room.piece.globe": {
+  "description": "CR-056 furniture name (tray label and screen reader); max 24 chars"
+ },
+ "room.piece.worldMap": "World map",
+ "@room.piece.worldMap": {
+  "description": "CR-056 furniture name (tray label and screen reader); max 24 chars"
+ },
+ "room.piece.lockers": "Lockers",
+ "@room.piece.lockers": {
+  "description": "CR-056 furniture name (tray label and screen reader); max 24 chars"
+ },
+ "room.piece.workDesk": "Desk with computer",
+ "@room.piece.workDesk": {
+  "description": "CR-056 furniture name (tray label and screen reader); max 24 chars"
+ },
+ "room.piece.officeChair": "Office chair",
+ "@room.piece.officeChair": {
+  "description": "CR-056 furniture name (tray label and screen reader); max 24 chars"
+ },
+ "room.piece.filingCabinet": "Filing cabinet",
+ "@room.piece.filingCabinet": {
+  "description": "CR-056 furniture name (tray label and screen reader); max 24 chars"
+ },
+ "room.piece.whiteboard": "Whiteboard",
+ "@room.piece.whiteboard": {
+  "description": "CR-056 furniture name (tray label and screen reader); max 24 chars"
+ },
+ "room.piece.corkBoard": "Cork board",
+ "@room.piece.corkBoard": {
+  "description": "CR-056 furniture name (tray label and screen reader); max 24 chars"
+ },
+ "room.piece.printer": "Printer",
+ "@room.piece.printer": {
+  "description": "CR-056 furniture name (tray label and screen reader); max 24 chars"
+ },
+ "room.piece.window": "Window",
+ "@room.piece.window": {
+  "description": "CR-056 furniture name (tray label and screen reader); max 24 chars"
+ },
+ "room.piece.picture": "Picture",
+ "@room.piece.picture": {
+  "description": "CR-056 furniture name (tray label and screen reader); max 24 chars"
+ },
+ "room.piece.clock": "Clock",
+ "@room.piece.clock": {
+  "description": "CR-056 furniture name (tray label and screen reader); max 24 chars"
+ },
+ "room.piece.plant": "Plant",
+ "@room.piece.plant": {
+  "description": "CR-056 furniture name (tray label and screen reader); max 24 chars"
+ },
+ "room.piece.bigPlant": "Tall plant",
+ "@room.piece.bigPlant": {
+  "description": "CR-056 furniture name (tray label and screen reader); max 24 chars"
+ },
+ "room.piece.pendantLamp": "Hanging lamp",
+ "@room.piece.pendantLamp": {
+  "description": "CR-056 furniture name (tray label and screen reader); max 24 chars"
+ },
+ "room.piece.wallShelf": "Wall shelf",
+ "@room.piece.wallShelf": {
+  "description": "CR-056 furniture name (tray label and screen reader); max 24 chars"
+ },
+ "room.look": "Style",
+ "@room.look": {
+  "description": "CR-057 label of the room style choice"
+ },
+ "room.lookColour": "Colour",
+ "@room.lookColour": {
+  "description": "CR-057 style: the coloured room"
+ },
+ "room.lookLine": "Colour it in",
+ "@room.lookLine": {
+  "description": "CR-057 style: uncoloured line art the user colours in"
+ },
+ "room.crayons": "Crayons",
+ "@room.crayons": {
+  "description": "CR-057 label of the crayon row"
+ },
+ "room.move": "Move",
+ "@room.move": {
+  "description": "CR-057 tool: move pieces (no crayon)"
+ },
+ "room.eraser": "Eraser",
+ "@room.eraser": {
+  "description": "CR-057 tool: remove colour"
+ },
+ "room.crayon": "Crayon {n}",
+ "@room.crayon": {
+  "description": "CR-057 screen reader label of a crayon",
+  "placeholders": {
+   "n": {
+    "type": "int"
+   }
+  }
+ },
+ "room.colourHint": "Tap a wall, the floor or a piece to colour it.",
+ "@room.colourHint": {
+  "description": "CR-057 hint while a crayon is picked"
+ },
+ "room.piece.teddy": "Teddy bear",
+ "@room.piece.teddy": {
+  "description": "CR-059 furniture piece: a soft toy bear"
+ },
+ "room.piece.bookStack": "Pile of books",
+ "@room.piece.bookStack": {
+  "description": "CR-059 furniture piece: books piled on the floor"
+ },
+ "room.recent": "Recent",
+ "@room.recent": {
+  "description": "CR-060 tray row: pieces added lately; max 18 chars"
+ },
+ "room.another": "Add another",
+ "@room.another": {
+  "description": "CR-060 button and long-press on a placed piece: adds the same piece beside it; max 18 chars"
  }
 }
